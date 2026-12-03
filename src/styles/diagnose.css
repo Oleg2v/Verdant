@@ -1,0 +1,556 @@
+/*
+ * Diagnose section (components/sections/Diagnose.astro). Loaded only by pages that render it.
+ *
+ * One DOM, two presentations:
+ *   default                      the stepper: tiles (01) -> chips (02) -> drawing + card (03).
+ *                                <details> summaries are hidden; buttons drive details[open].
+ *   @media (scripting: none)     the static list: tiles and chips hidden, summaries shown.
+ * Everything keys off details[open], so the layout is right before the lazy script arrives.
+ */
+@layer components {
+  .dx {
+    border-top: var(--hairline);
+  }
+  .dx-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent);
+    transition: background-color var(--dur-ui) linear;
+  }
+
+  /* Header */
+  .dx-head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+  .dx-eyebrow,
+  .dx-step,
+  .dx-group__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .dx-lead {
+    max-width: 44ch;
+  }
+  @media (min-width: 60rem) {
+    .dx-head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+    .dx-eyebrow {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .dx-step {
+    color: var(--graphite);
+    margin-bottom: var(--space-3);
+  }
+  .dx-step__n {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* 01 Machine: tiles in temperature groups, joined by hairlines */
+  .dx-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--gutter);
+  }
+  .dx-group {
+    flex: var(--n) 1 calc(var(--n) * 6.5rem);
+    min-width: 0;
+  }
+  .dx-group__label {
+    margin-bottom: var(--space-2);
+    white-space: nowrap;
+  }
+  .dx-group__note {
+    color: var(--graphite);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dx-tiles {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  .dx-tile {
+    position: relative;
+    display: grid;
+    grid-template: 'icon n' auto 'l l' 1fr / 1fr auto;
+    gap: var(--space-2);
+    min-height: 5.75rem;
+    padding: var(--space-3);
+    border: 1px solid var(--rule);
+    margin-left: -1px;
+    background: var(--paper);
+    text-align: left;
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+  .dx-tile:first-child {
+    margin-left: 0;
+  }
+  .dx-tile::before {
+    content: '';
+    position: absolute;
+    inset: -1px -1px auto;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-ui) var(--ease-mech);
+  }
+  .dx-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  .dx-tile__n {
+    grid-area: n;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking-label);
+    color: var(--graphite);
+  }
+  .dx-tile__l {
+    grid-area: l;
+    align-self: end;
+    font-size: 0.875rem;
+    font-weight: 620;
+    line-height: 1.15;
+  }
+  .dx-tile:hover {
+    background: var(--paper-2);
+  }
+  .dx-tile:focus-visible {
+    z-index: 2;
+  }
+  .dx-tile[aria-pressed='true'] {
+    z-index: 1;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    --accent: var(--paper);
+  }
+  .dx-tile[aria-pressed='true'][data-temp='cold'] {
+    --accent: var(--cold-on-ink);
+  }
+  .dx-tile[aria-pressed='true'][data-temp='heat'] {
+    --accent: var(--heat-on-ink);
+  }
+  .dx-tile[aria-pressed='true']::before {
+    transform: none;
+  }
+  .dx-tile[aria-pressed='true'] .dx-tile__n {
+    color: var(--graphite-on-ink);
+  }
+  @media (min-width: 60rem) {
+    .dx-tile {
+      min-height: 7rem;
+      padding: var(--space-4) var(--space-3) var(--space-3);
+    }
+    .dx-tile__l {
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* 02 Symptom: chips */
+  .dx-m__sum,
+  .dx-s__sum,
+  .dx-list {
+    display: none;
+  }
+  .dx-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6) var(--gutter);
+    margin-top: var(--space-6);
+  }
+  .dx[data-single] .dx-body {
+    margin-top: 0;
+  }
+  .dx-chiprow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .dx-chip {
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--graphite);
+    border-radius: var(--radius-chip);
+    font-size: 0.9375rem;
+    font-weight: 560;
+    line-height: 1.1;
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+  .dx-chip:hover {
+    border-color: var(--ink);
+    background: var(--paper-2);
+  }
+  .dx-chip[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  /* 03 The plate: the machine drawing on drafting paper */
+  .dx-plate {
+    --d-bg: var(--paper);
+    --_grid: color-mix(in srgb, var(--rule) 38%, transparent);
+    position: relative;
+    margin: 0;
+    padding: var(--space-5) var(--space-4) var(--space-3);
+    border: 1px solid var(--rule);
+    background:
+      linear-gradient(var(--_grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+      linear-gradient(90deg, var(--_grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+      var(--paper);
+  }
+  /* Registration corners */
+  .dx-plate::before,
+  .dx-plate::after {
+    content: '';
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: solid var(--ink);
+    pointer-events: none;
+  }
+  .dx-plate::before {
+    inset: -1px auto auto -1px;
+    border-width: 1px 0 0 1px;
+  }
+  .dx-plate::after {
+    inset: auto -1px -1px auto;
+    border-width: 0 1px 1px 0;
+  }
+  .dx-plate .diagram,
+  .dx-plate__wait {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  /* Lite machine: the drawing arrives with its fragment; hold its space meanwhile. */
+  .dx-plate__wait {
+    aspect-ratio: 5 / 6;
+  }
+  .dx-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: var(--hairline);
+    color: var(--graphite);
+    font-size: 0.6875rem;
+  }
+  .dx-legend__on {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .dx-legend__on,
+  .dx-legend__off,
+  .dx-m:has(.dx-s[open]) .dx-legend__idle {
+    display: none;
+  }
+  .dx-m:has(.dx-s[open]) .dx-legend__on {
+    display: inline-flex;
+  }
+  .dx-m:has(.dx-s[open]) .dx-legend__off {
+    display: inline;
+  }
+
+  /* 03 The card */
+  .dx-out {
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .dx-card,
+  .dx-empty {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .dx-card > .dx-step,
+  .dx-empty > .dx-step {
+    margin-bottom: calc(var(--space-3) * -1);
+  }
+  .dx-m:has(.dx-s[open]) .dx-empty {
+    display: none;
+  }
+  /* Lite machine, shown without JS or when its fragment could not be fetched. */
+  .dx-list li {
+    padding: var(--space-3) 0;
+    border-top: var(--hairline);
+  }
+  .dx-m[data-offline] .dx-list {
+    display: block;
+  }
+  .dx-m[data-offline] :is(.dx-chips, .dx-plate, .dx-empty) {
+    display: none;
+  }
+  .dx-empty__t {
+    max-width: 22ch;
+  }
+  .dx-card__sum {
+    max-width: 52ch;
+    font-size: var(--step-lead);
+    line-height: 1.45;
+  }
+  .dx-parts {
+    border-top: 1px solid var(--ink);
+  }
+  .dx-parts li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: baseline;
+    padding: var(--space-3) 0;
+    border-bottom: var(--hairline);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .dx-parts__n {
+    display: grid;
+    place-items: center;
+    height: 1.75rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .dx-parts__name {
+    display: block;
+    line-height: 1.3;
+  }
+  .dx-parts__why {
+    font-size: var(--step-small);
+    line-height: 1.45;
+  }
+  @media (hover: hover) {
+    .dx-parts li:hover {
+      background: var(--paper-2);
+    }
+    .dx-parts li:hover .dx-parts__n {
+      background: var(--accent);
+      color: var(--paper);
+    }
+  }
+
+  .dx-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5) var(--gutter);
+  }
+  @container (min-width: 30rem) {
+    .dx-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dx-col--stop {
+      grid-column: 1 / -1;
+    }
+  }
+  @container (min-width: 44rem) {
+    .dx-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dx-col--stop {
+      grid-column: auto;
+    }
+  }
+  .dx-col__h {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--ink);
+  }
+  .dx-col li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-size: var(--step-small);
+    line-height: 1.45;
+  }
+  .dx-col li + li {
+    margin-top: var(--space-2);
+  }
+  .dx-col li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.375rem;
+    height: 0.375rem;
+    background: var(--graphite);
+  }
+  /* Safety column is always the warm colour, whatever machine is selected. */
+  .dx-col--stop .dx-col__h {
+    border-color: var(--heat);
+    color: var(--heat);
+  }
+  .dx-col--stop li::before {
+    background: var(--heat);
+  }
+
+  .dx-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+  .dx-link {
+    font-size: var(--step-small);
+    font-weight: 600;
+  }
+  .dx-link::after {
+    content: ' \2192';
+  }
+  .dx-more {
+    margin-top: var(--space-5);
+  }
+  .dx-note {
+    max-width: var(--measure);
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: var(--hairline);
+    font-size: var(--step-small);
+  }
+
+  @media (min-width: 60rem) {
+    .dx-body {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .dx-chips {
+      grid-column: 1 / -1;
+    }
+    .dx-plate {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-4));
+      align-self: start;
+    }
+    /* Keep the whole plate inside a short laptop viewport (drawings are roughly 5:6). */
+    .dx-plate .diagram,
+    .dx-plate__wait {
+      max-width: min(30rem, (100dvh - var(--header-h) - 9.5rem) * 0.82);
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .dx-group {
+      flex-basis: 100%;
+    }
+    .dx-cta .btn {
+      width: 100%;
+    }
+  }
+
+  /* Same-document View Transitions (script adds html.dx-vt + [data-vt] only while one runs). */
+  .dx[data-vt] .dx-m[open] .dx-s[open] > .dx-card,
+  .dx[data-vt] .dx-m[open] .dx-empty {
+    view-transition-name: dx-card;
+  }
+  .dx[data-vt='m'] .dx-m[open] .dx-plate {
+    view-transition-name: dx-plate;
+  }
+  .dx[data-vt='m'] .dx-m[open] .dx-chips {
+    view-transition-name: dx-chips;
+  }
+  /* Clicks pass through the transition layer, so fast tapping is never swallowed. */
+  html.dx-vt::view-transition {
+    pointer-events: none;
+  }
+  html.dx-vt::view-transition-old(root) {
+    display: none;
+  }
+  html.dx-vt::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-group(dx-card),
+  ::view-transition-group(dx-plate),
+  ::view-transition-group(dx-chips) {
+    animation-duration: var(--dur-ui);
+    animation-timing-function: var(--ease-mech);
+  }
+  ::view-transition-old(dx-card),
+  ::view-transition-old(dx-plate),
+  ::view-transition-old(dx-chips) {
+    mix-blend-mode: normal;
+    animation: dx-out var(--dur-micro) linear both;
+  }
+  ::view-transition-new(dx-card),
+  ::view-transition-new(dx-plate),
+  ::view-transition-new(dx-chips) {
+    mix-blend-mode: normal;
+    animation: dx-in 320ms var(--ease-mech) both;
+  }
+  @keyframes dx-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes dx-in {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* No JavaScript: a plain, crawlable list. Machines -> symptoms -> causes. */
+  @media (scripting: none) {
+    .dx-pick,
+    .dx-chips,
+    .dx-empty,
+    .dx-legend,
+    .dx-card > .dx-step,
+    .dx-plate:has(.dx-plate__wait) {
+      display: none;
+    }
+    .dx-m {
+      border-top: 1px solid var(--ink);
+    }
+    .dx-m__sum {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: var(--tap);
+      padding: var(--space-3) 0;
+      cursor: pointer;
+      font-size: var(--step-h3);
+      font-weight: 650;
+    }
+    .dx-m__sum .label {
+      margin-left: auto;
+    }
+    .dx-body {
+      margin: var(--space-4) 0 var(--space-6);
+    }
+    .dx-plate {
+      position: static;
+    }
+    .dx-s {
+      border-top: var(--hairline);
+    }
+    .dx-list {
+      display: block;
+    }
+    .dx-s__sum {
+      display: list-item;
+      padding: var(--space-3) 0;
+      cursor: pointer;
+      font-weight: 620;
+    }
+    .dx-card {
+      padding: var(--space-3) 0 var(--space-6);
+    }
+  }
+}

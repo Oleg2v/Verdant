@@ -1,0 +1,218 @@
+---
+/**
+ * "Diagnose": the signature symptom-first troubleshooter (doc 06 §7.1).
+ *   01 machine -> 02 symptom -> 03 likely parts on the diagram + what we check / safe to try / stop and call.
+ *
+ * One DOM, two presentations (src/styles/diagnose.css):
+ *   - No JS  (@media (scripting: none)): a crawlable list. Machines and symptoms are native <details>.
+ *   - With JS: the same <details> are driven by real <button aria-pressed> tiles and chips
+ *     (src/scripts/diagnose.ts, loaded only when the section nears the viewport or is touched).
+ *     The <details open> state is the single source of truth, so find-in-page and #hash links work.
+ *
+ * Weight: with several machines the section ships "lite" (see `inline`): the first machine in full,
+ * the others as chips + title, summary and likely parts per symptom. The script fetches each
+ * machine's full panel (drawing + check / try / stop) from /diagnose/<machine>.json on idle or on
+ * pick. A full section with all ten machines is about 34 KB brotli of HTML; lite is about a third.
+ *
+ * The drawing is rendered plain; the script lights up the likely parts (so the no-JS list never
+ * shows a highlight that belongs to a different symptom).
+ *
+ * Data: src/content/site/symptoms.json through getPanels() (publish + HVAC gates).
+ * Booking: every state has an <a href="/book/" data-book data-machine data-symptom data-source="diagnose">,
+ *   which the booking sheet enhances into `book:open` (shared contract). No JS = it opens /book/.
+ * Guide links render only for symptoms with `guidePublished: true`.
+ *
+ *   <Diagnose />                                                      home: every live machine, lite
+ *   <Diagnose machines={['dryer']} heading="What is your dryer doing?" />   service page, in full
+ */
+import '../../styles/diagnose.css';
+import Fact from '../ui/Fact.astro';
+import DiagnosePanel from './DiagnosePanel.astro';
+import { fragmentUrl, getPanels } from './diagnose-data';
+import type { MachineId, Temp } from '../../lib/taxonomy';
+import { hasFact, IS_PREVIEW } from '../../lib/facts';
+
+interface Props {
+  /** Restrict to these machines (service pages). Default: every machine with live symptoms. */
+  machines?: MachineId[];
+  /** Start state. Default: first machine, first symptom (so the section never opens empty). */
+  machine?: MachineId;
+  symptom?: string;
+  /**
+   * How much ships in the HTML. 'all' = every machine in full. 'first' = lite: the start machine in full,
+   * the rest fetched. 'none' = leanest: every machine fetched (the start state fills in when the script
+   * loads, so keep this for pages where the section sits well below the fold). Default: 'first' for 3+ machines.
+   */
+  inline?: 'first' | 'all' | 'none';
+  eyebrow?: string;
+  heading?: string;
+  lead?: string;
+  headingLevel?: 2 | 3;
+  class?: string;
+}
+const {
+  machines,
+  eyebrow = 'Diagnose',
+  heading = 'What is it doing?',
+  lead = 'Pick the machine, then the symptom. You get the parts that usually cause it, what is safe to check yourself, and when to stop.',
+  headingLevel = 2,
+  class: cls,
+} = Astro.props;
+/** One Diagnose per page: ids and #hash links are "dx-<machine>-<symptom>", shared with the fragments. */
+const id = 'dx';
+
+/** Picker tile labels (short enough for a 4-up row at 390 px). */
+const SHORT: Record<MachineId, string> = {
+  refrigerator: 'Refrigerator',
+  'wine-ice': 'Freezer, wine, ice',
+  dishwasher: 'Dishwasher',
+  washer: 'Washer',
+  dryer: 'Dryer',
+  oven: 'Oven',
+  range: 'Range, cooktop',
+  luxury: 'Built-in columns',
+  ac: 'Air conditioner',
+  furnace: 'Furnace',
+};
+
+/** 32 px line icons, drawn in the diagram hand (1.25 stroke, round joins). */
+const ICONS: Record<MachineId, string> = {
+  refrigerator: 'M9 3.5h14v25H9zM9 12.5h14M12.5 6.5v3M12.5 15.5v5',
+  'wine-ice': 'M8 6.5h16v21H8zM8 11h16M11 8.75h3M16 15.5v8M12.5 17.5l7 4M19.5 17.5l-7 4',
+  dishwasher: 'M6 5.5h20v22H6zM6 10.5h20M12 8h8M10.5 22.5h11M16 22.5V19M11 15.5v1M16 14.5v1M21 15.5v1',
+  washer: 'M6 4.5h20v23H6zM6 9.5h20M9 7h2M21.5 7h1.5M22 18.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM12.5 18.5c1.2-1.2 2.3 1.2 3.5 0s2.3 1.2 3.5 0',
+  dryer: 'M6 4.5h20v23H6zM6 9.5h20M9 7h2M21.5 7h1.5M22 18.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14 21c-1-1.5 1-2 0-3.5s1-2 0-3M18 21c-1-1.5 1-2 0-3.5s1-2 0-3',
+  oven: 'M6 5.5h20v22H6zM6 11h20M9.5 8.25h1M13.5 8.25h1M21 8.25h1.5M10 15h12v8.5H10zM12.5 13h7',
+  range: 'M5 13.5h22v14H5zM5 18h22M9 15.75h1M13 15.75h1M18 15.75h1M22 15.75h1M9.5 21.5h13v3h-13zM8 10.5c0-1.7 1.3-3 3-3s3 1.3 3 3M18 10.5c0-1.7 1.3-3 3-3s3 1.3 3 3M5 10.5h22',
+  luxury: 'M4.5 3.5h11v25h-11zM16.5 3.5h11v25h-11zM13 11v7M19 11v7M4.5 24.5h11M16.5 24.5h11',
+  ac: 'M5 9.5h22v17H5zM7 26.5v2M25 26.5v2M21.5 18a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0zM16 18v-5.5M16 18l4.75 2.75M16 18l-4.75 2.75M5 6.5h22',
+  furnace: 'M9 3.5h14v25H9zM9 10.5h14M12.5 7h7M16 25c-2.2 0-3.7-1.4-3.7-3.3 0-2.2 1.9-3.1 2.5-5.4 2.5 1.2 4.9 3.3 4.9 5.7 0 1.8-1.5 3-3.7 3z',
+};
+
+const GROUPS: { temp: Temp; label: string; note: string }[] = [
+  { temp: 'cold', label: 'Cold', note: 'moves heat out' },
+  { temp: 'heat', label: 'Heat', note: 'makes heat' },
+  { temp: 'neutral', label: 'Water + built-in', note: 'washes, or does it all' },
+];
+
+const panels = await getPanels(id, machines);
+const start = panels.find((p) => p.m === Astro.props.machine) ?? panels[0];
+const startSymptom = Astro.props.symptom ?? (Astro.props.machine ? undefined : start?.symptoms[0]?.slug);
+const inline = Astro.props.inline ?? (panels.length > 2 ? 'first' : 'all');
+const isLite = (p: (typeof panels)[number]) => inline === 'none' || (inline === 'first' && p !== start);
+const startId = start && startSymptom ? start.symptoms.find((s) => s.slug === startSymptom)?.id : undefined;
+const groups = GROUPS.map((g) => ({ ...g, items: panels.filter((p) => p.temp === g.temp) })).filter((g) => g.items.length);
+const single = panels.length === 1;
+/** Tile numbers follow the picker's reading order (grouped by temperature), not the taxonomy order. */
+const tileNo = new Map(groups.flatMap((g) => g.items).map((p, i) => [p.m, String(i + 1).padStart(2, '0')]));
+const showFee = hasFact('pricing.diagnosticFee') || IS_PREVIEW;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const cardLevel = (headingLevel + 1) as 3 | 4;
+---
+
+{
+  start && (
+    <section
+      id={id}
+      class:list={['dx section', cls]}
+      aria-labelledby={`${id}-h`}
+      data-diagnose
+      data-temp={start.temp}
+      data-single={single ? '' : undefined}
+      data-start={inline === 'none' ? startId : undefined}
+    >
+      <div class="container">
+        <header class="dx-head">
+          <p class="label dx-eyebrow">
+            <span class="dx-dot" aria-hidden="true" />
+            {eyebrow}
+          </p>
+          <H id={`${id}-h`} class="h2 dx-title">{heading}</H>
+          <p class="lead muted dx-lead">{lead}</p>
+        </header>
+
+        {!single && (
+          <div class="dx-pick" role="group" aria-labelledby={`${id}-s1`}>
+            <p class="label dx-step" id={`${id}-s1`}>
+              <span class="dx-step__n">01</span> Machine
+            </p>
+            <div class="dx-groups">
+              {groups.map((g) => (
+                <div class="dx-group" data-temp={g.temp} style={`--n:${g.items.length}`}>
+                  <p class="label dx-group__label">
+                    <span class="dx-dot" aria-hidden="true" />
+                    {g.label} <span class="dx-group__note">· {g.note}</span>
+                  </p>
+                  <div class="dx-tiles">
+                    {g.items.map((p) => (
+                      <button type="button" class="dx-tile" data-for={`${id}-${p.m}`} data-temp={p.temp} aria-pressed={p === start ? 'true' : 'false'} aria-controls={`${id}-${p.m}`}>
+                        <svg class="dx-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d={ICONS[p.m]} />
+                        </svg>
+                        <span class="dx-tile__n" aria-hidden="true">{tileNo.get(p.m)}</span>
+                        <span class="dx-tile__l">{SHORT[p.m]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="dx-machines">
+          {panels.map((p) => (
+            <details class="dx-m" id={`${id}-${p.m}`} name={`${id}-m`} data-machine={p.m} data-label={p.label} data-temp={p.temp} data-src={isLite(p) ? fragmentUrl(p.m) : undefined} open={p === start}>
+              <summary class="dx-m__sum">
+                <svg class="dx-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={ICONS[p.m]} />
+                </svg>
+                <span class="dx-m__name">{p.label}</span>
+                <span class="label muted">{p.symptoms.length} symptoms</span>
+              </summary>
+              <div class="dx-body">
+                <DiagnosePanel id={id} panel={p} lite={isLite(p)} open={p === start ? startSymptom : undefined} level={cardLevel} />
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <p class="dx-note muted">
+          This narrows it down. It is not a diagnosis: the same symptom can come from different parts, and a technician confirms the cause on site with a meter before anything is replaced.
+          {showFee && <Fragment>{' '}Diagnostic visit: <Fact k="pricing.diagnosticFee" optional />.</Fragment>}
+        </p>
+        <p class="visually-hidden" role="status" aria-live="polite" data-dx-live />
+      </div>
+    </section>
+  )
+}
+
+<script>
+  // Loader only (runs on load, < 0.4 KB). The stepper itself is a lazy chunk: src/scripts/diagnose.ts.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-diagnose]')) {
+    let started = false;
+    let last: Element | null = null;
+    let io: IntersectionObserver | undefined;
+    const onClick = (e: Event) => {
+      last = e.target as Element;
+      load();
+    };
+    const load = () => {
+      if (started) return;
+      started = true;
+      io?.disconnect();
+      root.removeEventListener('focusin', load);
+      void import('../../scripts/diagnose').then((m) => {
+        root.removeEventListener('click', onClick);
+        m.init(root, last);
+      });
+    };
+    root.addEventListener('click', onClick);
+    root.addEventListener('focusin', load);
+    if (location.hash.startsWith(`#${root.id}-`) || !('IntersectionObserver' in window)) load();
+    else {
+      io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && load(), { rootMargin: '600px 0px' });
+      io.observe(root);
+    }
+  }
+</script>

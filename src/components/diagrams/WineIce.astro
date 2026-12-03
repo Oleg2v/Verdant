@@ -1,0 +1,54 @@
+---
+import Shell from "./DiagramShell.astro";
+import P from "./Part.astro";
+import Sym from "./Sym.astro";
+interface Props {
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+---
+
+<Shell machine="wine-ice" fig="FIG. 02" view="Wine column and ice maker, front section" title="Wine column, freezer and ice maker: cut-away parts diagram" desc="Front section of a cooling column with the door removed. Control board at the top, evaporator above the bottle racks, thermistor on the side wall and the door gasket around the opening. Below, the ice maker with its water valve. At the base: compressor, condenser fan and drain pump." {...Astro.props}>
+  <g class="d-b">
+    <rect x="110" y="36" width="180" height="408" rx="6" />
+    <rect x="118" y="66" width="164" height="172" rx="3" />
+    <rect x="118" y="252" width="164" height="94" rx="3" />
+    <rect x="118" y="358" width="164" height="78" rx="3" />
+    <path d="M124 444v5h14v-5M262 444v5h14v-5" />
+    <path class="d-m" d="M118 132H282M118 180H282M118 228H282M130 300h140l-8 34h-124z" />
+    <g class="d-m"><circle cx="146" cy="118" r="10" /><circle cx="173" cy="118" r="10" /><circle cx="200" cy="118" r="10" /><circle cx="227" cy="118" r="10" /><circle cx="254" cy="118" r="10" /><circle cx="146" cy="166" r="10" /><circle cx="173" cy="166" r="10" /><circle cx="227" cy="166" r="10" /><circle cx="254" cy="166" r="10" /><circle cx="173" cy="214" r="10" /><circle cx="200" cy="214" r="10" /><circle cx="227" cy="214" r="10" /></g>
+    <path class="d-r" d="M146 115v6M173 115v6M200 115v6M227 115v6M254 115v6M146 163v6M173 163v6M227 163v6M254 163v6M173 211v6M200 211v6M227 211v6M150 312l6 6 6-6-6-6zM176 318l7 5 5-7-7-5zM204 312h9v9h-9zM232 316l6 6 6-6-6-6z" />
+  </g>
+  <P id="control-board" l="Control|board" a={[130, 52]} y={62} d={[-8, -12]}>
+    <Sym k="board" x={130} y={44} w={58} h={14} />
+  </P>
+  <P id="thermistor" l="Thermistor" a={[122, 152]} y={152} d={[-14, 0]}>
+    <rect x="122" y="144" width="5" height="15" rx="2.5" />
+    <path d="M124.5 144v-8h8" />
+  </P>
+  <P id="door-gasket" l="Door|gasket" a={[114, 208]} y={208} d={[-8, 0]}>
+    <rect x="114" y="62" width="172" height="180" rx="5" stroke-dasharray="4 3" />
+  </P>
+  <P id="ice-maker" l="Ice maker" a={[130, 276]} y={286} d={[-12, 8]}>
+    <rect x="130" y="260" width="96" height="24" rx="2" />
+    <path d="M142 260v24M154 260v24M166 260v24M178 260v24M190 260v24M202 260v24M214 260v24M130 272h96" />
+  </P>
+  <P id="compressor" l="Compressor" a={[134, 424]} y={440} d={[-10, 10]}>
+    <Sym k="comp" x={150} y={430} w={40} h={38} />
+  </P>
+  <P id="evaporator" l="Evaporator" a={[277, 78]} y={72} s="r" d={[12, -10]}>
+    <Sym k="coil" x={128} y={74} w={144} n={3} p={8} c="d-a" />
+  </P>
+  <P id="water-valve" l="Water|valve" a={[268, 270]} y={290} s="r" d={[14, -4]}>
+    <Sym k="valve" x={262} y={272} />
+    <path d="M253 276h-22v-4" />
+  </P>
+  <P id="condenser-fan" l="Condenser|fan" a={[216, 389]} y={380} s="r" d={[0, 14]}>
+    <Sym k="fan" x={206} y={400} r={14} />
+  </P>
+  <P id="drain-pump" l="Drain|pump" a={[262, 424]} y={440} s="r" d={[14, 12]}>
+    <Sym k="pump" x={254} y={418} r={9} />
+  </P>
+</Shell>

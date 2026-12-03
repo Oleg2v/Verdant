@@ -1,0 +1,58 @@
+---
+import Shell from "./DiagramShell.astro";
+import P from "./Part.astro";
+import Sym from "./Sym.astro";
+interface Props {
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+---
+
+<Shell machine="luxury" fig="FIG. 08" view="Built-in column pair, front section" title="Built-in refrigerator and freezer columns: cut-away parts diagram" desc="Front section of a built-in column pair. Each column carries its sealed system on top. Left, the refrigerator column with its control board and a wine zone below. Right, the freezer column with the ice maker, the lower half covered by a panel door on articulating hinges." {...Astro.props}>
+  <g class="d-b">
+    <rect x="110" y="36" width="88" height="408" rx="4" />
+    <rect x="202" y="36" width="88" height="408" rx="4" />
+    <path d="M110 96h88M202 96h88M110 432h88M202 432h88" />
+    <path class="d-m" d="M116 150h76M116 196h76M116 242h76M122 256h64v32h-64zM142 266h24M208 172h76M208 212h76M208 150h76" />
+    <path class="d-m" d="M226 90v-13a14 14 0 0 1 28 0v13zM226 77h28M222 90h36M262 48h20a3.5 3.5 0 0 1 0 7h-20a3.5 3.5 0 0 0 0 7h20a3.5 3.5 0 0 1 0 7h-20" />
+    <path class="d-r" d="M208 44h14M208 50h14M208 56h14M208 62h14" />
+  </g>
+  <P id="sealed-system" l="Sealed|system" a={[120, 74]} y={62} d={[-4, -14]}>
+    <Sym k="comp" x={134} y={90} w={28} h={27} />
+    <Sym k="coil" x={166} y={48} w={22} n={4} p={7} c="d-a" />
+    <path class="d-a" d="M146 59h8v-11h12" />
+  </P>
+  <P id="control-board" l="Control|board" a={[122, 110]} y={118} d={[-14, -2]}>
+    <Sym k="board" x={122} y={104} w={44} h={12} />
+  </P>
+  <P id="column-fridge" l="Fridge|column" a={[116, 204]} y={204} d={[-10, 0]}>
+    <rect x="116" y="100" width="76" height="196" rx="3" />
+  </P>
+  <P id="wine-zone" l="Wine|zone" a={[116, 350]} y={350} d={[-14, 10]}>
+    <rect x="116" y="304" width="76" height="122" rx="3" />
+    <path d="M116 344h76M116 386h76" />
+    <circle cx="134" cy="332" r="9" />
+    <circle cx="156" cy="332" r="9" />
+    <circle cx="178" cy="332" r="9" />
+    <circle cx="134" cy="374" r="9" />
+    <circle cx="178" cy="374" r="9" />
+    <circle cx="156" cy="416" r="9" />
+  </P>
+  <P id="door-hinge" l="Door|hinge" a={[288, 252]} y={258} s="r" d={[14, -10]}>
+    <path d="M282 244h8v16h-8zM282 408h8v16h-8zM282 252h-6M282 416h-6" />
+  </P>
+  <P id="ice-maker" l="Ice maker" a={[256, 120]} y={128} s="r" d={[16, -6]}>
+    <rect x="214" y="108" width="44" height="26" rx="2" />
+    <path d="M214 116h44M220 122a4 4 0 0 0 8 0M232 122a4 4 0 0 0 8 0M244 122a4 4 0 0 0 8 0" />
+  </P>
+  <P id="column-freezer" l="Freezer|column" a={[284, 190]} y={190} s="r" d={[10, 0]}>
+    <path d="M208 236v-133a3 3 0 0 1 3-3h70a3 3 0 0 1 3 3v133" />
+  </P>
+  <P id="panel-door" l="Panel|door" a={[280, 330]} y={330} s="r" d={[18, 12]}>
+    <path d="M206 236l10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5v190h-80z" />
+    <rect x="214" y="262" width="5" height="120" rx="2.5" />
+    <path class="d-r" d="M232 262v150M246 262v150M260 262v150M274 262v150" />
+  </P>
+</Shell>

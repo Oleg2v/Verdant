@@ -1,0 +1,63 @@
+---
+/**
+ * Shared <svg> shell for every machine diagram (internal to src/components/diagrams).
+ * - Draws the frame: figure caption, registration marks, centreline, width dimension line.
+ * - Injects pathLength="1" on every shape (scroll-driven draw-in needs no runtime measurement).
+ * - Marks highlighted parts with [data-on] and sets [data-highlight] on the <svg>.
+ *   Client code can do the same at runtime: svg.dataset.highlight = 'a b'; part.toggleAttribute('data-on').
+ */
+import '../../styles/diagrams.css';
+import { MACHINE_TEMP, type MachineId } from '../../lib/taxonomy';
+
+interface Props {
+  machine: MachineId;
+  fig: string;
+  view: string;
+  title: string;
+  desc: string;
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+  /** viewBox height (width is always 400). */
+  h?: number;
+  /** y of the width dimension line. */
+  dim?: number;
+  /** x extent of the machine, for the dimension line. */
+  x?: [number, number];
+}
+const { machine, fig, view, title, desc, id, exploded, class: cls, highlight = [], h = 480, dim = 462, x = [110, 290] } = Astro.props;
+const on = new Set(highlight);
+let html = await Astro.slots.render('default');
+html = html
+  .replace(/<(path|rect|circle|ellipse|line)(?! class="d-[ld]")(?![^>]*stroke-dasharray)/g, '<$1 pathLength="1"')
+  .replace(/data-part="([a-z0-9-]+)"/g, (m: string, p: string) => (on.has(p) ? `${m} data-on` : m));
+const [x0, x1] = x;
+const cx = (x0 + x1) / 2;
+---
+
+<svg
+  id={id}
+  class:list={['diagram', cls, exploded && 'is-exploded']}
+  viewBox={`0 0 400 ${h}`}
+  role="img"
+  aria-labelledby={id ? `${id}-t ${id}-d` : undefined}
+  data-machine={machine}
+  data-temp={MACHINE_TEMP[machine]}
+  data-highlight={highlight.length ? highlight.join(' ') : undefined}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <title id={id ? `${id}-t` : undefined}>{title}</title>
+  <desc id={id ? `${id}-d` : undefined}>{desc}</desc>
+  <g class="d-f" aria-hidden="true">
+    <path class="d-r" pathLength="1" d={`M${x0 - 14} 22h8m-4-4v8M${x1 + 6} 22h8m-4-4v8M${x0 - 14} ${dim}h8m-4-4v8M${x1 + 6} ${dim}h8m-4-4v8`} />
+    <path class="d-r d-c" d={`M${cx} 26V${dim - 8}`} />
+    <path class="d-r" pathLength="1" d={`M${x0} ${dim}H${x1}M${x0} ${dim - 4}v8M${x1} ${dim - 4}v8M${cx} ${dim - 3}v6`} />
+    <text class="d-t" x="2" y="12">{fig} · {view}</text>
+  </g>
+  <Fragment set:html={html} />
+</svg>

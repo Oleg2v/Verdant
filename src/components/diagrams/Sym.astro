@@ -1,0 +1,64 @@
+---
+/**
+ * Shared component glyphs (internal), so every machine is drawn with one vocabulary.
+ * k: coil | fan | board | comp | pump | valve | motor | cage. c = extra class (e.g. "d-a").
+ */
+interface Props {
+  k: 'coil' | 'fan' | 'board' | 'comp' | 'pump' | 'valve' | 'motor' | 'cage';
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  r?: number;
+  n?: number;
+  p?: number;
+  c?: string | undefined;
+}
+const { k, x, y, w = 0, h = 0, r = 0, n = 3, p = 8, c } = Astro.props;
+const f = (v: number) => Math.round(v * 10) / 10;
+const pt = (R: number, t: number) => `${f(x + R * Math.cos(t))} ${f(y + R * Math.sin(t))}`;
+let d = '';
+if (k === 'coil') {
+  d = `M${x} ${y}`;
+  for (let i = 0; i < n; i++) {
+    d += `h${i % 2 ? -w : w}`;
+    if (i < n - 1) d += `a${p / 2} ${p / 2} 0 0 ${i % 2 ? 0 : 1} 0 ${p}`;
+  }
+}
+if (k === 'fan') {
+  for (let i = 0; i < n; i++) {
+    const t = (i / n) * Math.PI * 2 - 0.5;
+    d += `M${pt(r * 0.24, t)}Q${pt(r * 0.75, t - 0.5)} ${pt(r * 0.86, t + 0.25)}Q${pt(r * 0.6, t + 0.75)} ${pt(r * 0.24, t + 0.9)}`;
+  }
+}
+if (k === 'cage') {
+  const m = n > 3 ? n : 16;
+  for (let i = 0; i < m; i++) {
+    const t = (i / m) * Math.PI * 2;
+    d += `M${pt(r * 0.72, t)}L${pt(r, t + 0.22)}`;
+  }
+}
+if (k === 'comp') {
+  d = `M${f(x - w / 2)} ${y}v${f(-h * 0.5)}a${f(w / 2)} ${f(h * 0.5)} 0 0 1 ${w} 0v${f(h * 0.5)}zM${f(x - w / 2)} ${f(y - h * 0.5)}h${w}M${f(x - w / 2 - 4)} ${y}h${w + 8}M${f(x + w * 0.2)} ${f(y - h * 0.96)}v-5h7M${f(x - w * 0.22)} ${f(y - h * 0.95)}v-4`;
+}
+if (k === 'valve') {
+  d = `M${x - 6} ${y - 11}h12v11h-12zM${x - 6} ${y - 7.5}h12M${x - 6} ${y - 3.5}h12M${x - 4} ${y}v7h8v-7M${x - 4} ${y + 4}h-5M${x + 4} ${y + 4}h5`;
+}
+if (k === 'motor') {
+  d = `M${f(x - w * 0.22)} ${f(y - h / 2)}v${h}M${f(x + w * 0.22)} ${f(y - h / 2)}v${h}M${f(x + w / 2)} ${y}h6`;
+}
+if (k === 'board') {
+  d = `M${f(x + w * 0.1)} ${f(y + h * 0.25)}h${f(w * 0.26)}v${f(h * 0.5)}h${f(-w * 0.26)}zM${f(x + w * 0.46)} ${f(y + h * 0.34)}h${f(w * 0.3)}M${f(x + w * 0.46)} ${f(y + h * 0.66)}h${f(w * 0.2)}M${f(x + w * 0.88)} ${f(y + h * 0.3)}v${f(h * 0.4)}`;
+}
+---
+
+{k === 'fan' && <circle class={c} cx={x} cy={y} r={r} />}
+{k === 'fan' && <circle class={c} cx={x} cy={y} r={f(r * 0.2)} />}
+{k === 'cage' && <circle class={c} cx={x} cy={y} r={r} />}
+{k === 'cage' && <circle class={c} cx={x} cy={y} r={f(r * 0.72)} />}
+{k === 'pump' && <circle class={c} cx={x} cy={y} r={r} />}
+{k === 'pump' && <circle class={c} cx={x} cy={y} r={f(r * 0.4)} />}
+{k === 'pump' && <path class={c} d={`M${f(x + r * 0.5)} ${f(y - r * 0.87)}l${f(r * 0.9)} ${f(-r * 0.5)}M${f(x + r)} ${y}l${f(r * 0.9)} ${f(-r * 0.5)}M${f(x + r * 1.4)} ${f(y - r * 1.37)}l${f(r * 0.5)} ${f(r * 0.87)}`} />}
+{k === 'motor' && <rect class={c} x={f(x - w / 2)} y={f(y - h / 2)} width={w} height={h} rx="3" />}
+{k === 'board' && <rect class={c} x={x} y={y} width={w} height={h} rx="1.5" />}
+{d && <path class={c} d={d} />}

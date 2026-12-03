@@ -1,0 +1,66 @@
+---
+import Shell from "./DiagramShell.astro";
+import P from "./Part.astro";
+import Sym from "./Sym.astro";
+interface Props {
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+---
+
+<Shell machine="furnace" fig="FIG. 10" view="Gas furnace, front section" dim={466} h={484} title="Gas furnace: cut-away parts diagram" desc="Front section of an upflow gas furnace. At the top, the heat exchanger with the limit switch. Below it, the pressure switch and inducer motor. Then the burners with the flame sensor and igniter, fed by the gas valve. In the lower compartment: the control board, the blower motor and the air filter." {...Astro.props}>
+  <g class="d-b">
+    <rect x="110" y="36" width="180" height="408" rx="6" />
+    <path d="M110 244H290M184 36v-9h32v9" />
+    <path class="d-m" d="M170 150h46M200 300v-56M152 244v0M236 130V36" />
+    <path class="d-r" d="M124 232h152" />
+  </g>
+  <P id="limit-switch" l="Limit|switch" a={[123, 54]} y={62} d={[-14, -4]}>
+    <circle cx="128" cy="54" r="6" />
+    <path d="M122 54h-4M134 54h4" />
+    <circle cx="128" cy="54" r="2" />
+  </P>
+  <P id="pressure-switch" l="Pressure|switch" a={[151, 146]} y={118} d={[-14, -6]}>
+    <circle cx="160" cy="150" r="10" />
+    <circle cx="160" cy="150" r="4" />
+    <path d="M154 159v5M166 159v5" />
+  </P>
+  <P id="flame-sensor" l="Flame|sensor" a={[120, 188]} y={170} d={[-16, 2]}>
+    <rect x="118" y="186" width="8" height="5" rx="1" />
+    <path class="d-a" d="M126 188.5h8" />
+  </P>
+  <P id="burners" l="Burners" a={[126, 208]} y={222} d={[-8, 12]}>
+    <path d="M128 200h18v10h-18zM158 200h18v10h-18zM188 200h18v10h-18zM218 200h18v10h-18zM122 216h118M137 210v6M167 210v6M197 210v6M227 210v6" />
+    <path class="d-a" d="M137 197q-6-9 0-17q6 8 0 17M167 197q-6-9 0-17q6 8 0 17M197 197q-6-9 0-17q6 8 0 17M227 197q-6-9 0-17q6 8 0 17" />
+  </P>
+  <P id="control-board" l="Control|board" a={[124, 272]} y={282} d={[-14, 6]}>
+    <Sym k="board" x={124} y={256} w={52} h={32} />
+  </P>
+  <P id="air-filter" l="Air|filter" a={[120, 426]} y={434} d={[0, 14]}>
+    <path d="M120 418h160v16h-160zM120 434l8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-16 8 16" />
+  </P>
+  <P id="heat-exchanger" l="Heat|exchanger" a={[270, 80]} y={74} s="r" d={[12, -6]}>
+    <Sym k="coil" x={146} y={56} w={116} n={5} p={16} c="d-a" />
+  </P>
+  <P id="inducer-motor" l="Inducer|motor" a={[252, 142]} y={142} s="r" d={[14, -4]}>
+    <Sym k="fan" x={236} y={150} r={13} n={5} />
+    <circle cx="236" cy="150" r="20" />
+  </P>
+  <P id="igniter" l="Igniter" a={[254, 190]} y={190} s="r" d={[14, -8]}>
+    <rect x="250" y="186" width="9" height="6" rx="1" />
+    <path class="d-a" d="M250 189h-9M241 187v4" />
+  </P>
+  <P id="gas-valve" l="Gas|valve" a={[274, 222]} y={236} s="r" d={[14, 10]}>
+    <rect x="248" y="202" width="28" height="26" rx="3" />
+    <circle cx="262" cy="215" r="6" />
+    <path d="M262 209v6M248 216h-8M276 220h14" />
+  </P>
+  <P id="blower-motor" l="Blower|motor" a={[212, 346]} y={330} s="r" d={[10, 10]}>
+    <path d="M176 300h48v10" />
+    <circle cx="200" cy="350" r="48" />
+    <Sym k="cage" x={200} y={350} r={34} n={22} />
+    <circle cx="200" cy="350" r="10" />
+  </P>
+</Shell>

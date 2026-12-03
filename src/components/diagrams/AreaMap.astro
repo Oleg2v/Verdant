@@ -1,0 +1,133 @@
+---
+/**
+ * Service-area map as a technical drawing: the San Diego County coast from Oceanside to Point Loma,
+ * projected from real coordinates (equirectangular at 33° N), with one dot per area in areas.json.
+ * Not a map tile and not interactive: pair it with a real list of area links.
+ * Every dot is <g data-area="<area id>" data-tier="...">; add [data-on] (or pass `highlight`) to accent one.
+ */
+import '../../styles/diagrams.css';
+import { getAreas } from '../../lib/content';
+
+interface Props {
+  id?: string | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+const { id, class: cls, highlight = [] } = Astro.props;
+const on = new Set(highlight);
+const areas = await getAreas();
+
+const K = 880;
+const f = (n: number) => Math.round(n * 10) / 10;
+const X = (lon: number) => f(20 + (lon + 117.42) * K * 0.8387);
+const Y = (lat: number) => f(20 + (33.225 - lat) * K);
+type LL = [number, number];
+/** Smooth open path through lat/lon points (quadratic through midpoints). */
+const line = (pts: LL[]) => {
+  const p = pts.map(([la, lo]) => [X(lo), Y(la)] as const);
+  let d = `M${p[0]![0]} ${p[0]![1]}`;
+  for (let i = 1; i < p.length - 1; i++) {
+    const [ax, ay] = p[i]!;
+    const [bx, by] = p[i + 1]!;
+    d += `Q${ax} ${ay} ${f((ax + bx) / 2)} ${f((ay + by) / 2)}`;
+  }
+  const z = p[p.length - 1]!;
+  return `${d}L${z[0]} ${z[1]}`;
+};
+
+const coast: LL[] = [
+  [33.222, -117.412], [33.205, -117.395], [33.194, -117.386], [33.16, -117.357], [33.123, -117.328], [33.088, -117.313],
+  [33.067, -117.308], [33.047, -117.298], [33.035, -117.293], [33.012, -117.282], [32.991, -117.277], [32.959, -117.27],
+  [32.92, -117.257], [32.88, -117.253], [32.857, -117.257], [32.851, -117.274], [32.83, -117.282], [32.814, -117.274],
+  [32.797, -117.258], [32.77, -117.253], [32.749, -117.255], [32.72, -117.257], [32.69, -117.25], [32.665, -117.243],
+  [32.672, -117.236], [32.7, -117.236], [32.716, -117.228], [32.727, -117.21], [32.722, -117.178], [32.7, -117.155],
+  [32.676, -117.132], [32.652, -117.122],
+];
+const coronado: LL[] = [[32.652, -117.15], [32.676, -117.172], [32.69, -117.19], [32.698, -117.222], [32.712, -117.214], [32.708, -117.185], [32.692, -117.166], [32.672, -117.158], [32.652, -117.14]];
+const missionBay: LL[] = [[32.762, -117.25], [32.768, -117.228], [32.782, -117.212], [32.794, -117.222], [32.79, -117.24], [32.776, -117.244]];
+const roads: [string, LL[]][] = [
+  ['I-5', [[33.222, -117.392], [33.16, -117.34], [33.12, -117.315], [33.07, -117.295], [33.03, -117.28], [32.99, -117.262], [32.95, -117.245], [32.91, -117.232], [32.87, -117.228], [32.83, -117.232], [32.8, -117.215], [32.76, -117.2], [32.73, -117.175], [32.7, -117.14], [32.652, -117.105]]],
+  ['I-15', [[33.222, -117.155], [33.12, -117.1], [33.02, -117.072], [32.96, -117.1], [32.91, -117.115], [32.84, -117.12], [32.78, -117.11], [32.72, -117.118]]],
+  ['78', [[33.186, -117.362], [33.182, -117.25], [33.14, -117.17], [33.125, -117.1]]],
+  ['56', [[32.935, -117.236], [32.955, -117.19], [32.962, -117.13], [32.955, -117.102]]],
+];
+const roadTag: Record<string, LL> = { 'I-5': [32.765, -117.196], 'I-15': [32.845, -117.115], '78': [33.166, -117.215], '56': [32.966, -117.16] };
+
+/** Label placement per labelled area: side (l = over the ocean, r = inland), dx, dy. Others get a dot only. */
+const place: Record<string, ['l' | 'r', number, number]> = {
+  'san-diego': ['r', 11, 4],
+  'la-jolla': ['l', -8, 4],
+  'del-mar': ['l', -8, 4],
+  'rancho-santa-fe': ['r', 6, -8],
+  encinitas: ['l', -8, 4],
+  carlsbad: ['l', -8, 4],
+  'carmel-valley': ['r', 8, 5],
+  'rancho-bernardo': ['r', 8, 4],
+  'rancho-penasquitos': ['r', 7, -8],
+  poway: ['r', 6, 13],
+  'san-marcos': ['r', 8, 4],
+  escondido: ['r', 8, 4],
+  oceanside: ['r', 8, 4],
+  vista: ['r', 8, 4],
+  'point-loma': ['l', -8, 4],
+};
+const R = { core: 4, primary: 3.25, boundary: 3, secondary: 1.75 } as const;
+const mi5 = f((5 / 69.05) * K);
+const labelled = areas.filter((a) => place[a.id]).map((a) => a.data.name);
+---
+
+<svg
+  id={id}
+  class:list={['diagram', 'area-map', cls]}
+  viewBox="0 0 400 560"
+  role="img"
+  aria-labelledby={id ? `${id}-t ${id}-d` : undefined}
+  data-highlight={highlight.length ? highlight.join(' ') : undefined}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <title id={id ? `${id}-t` : undefined}>Service area: San Diego and coastal North County</title>
+  <desc id={id ? `${id}-d` : undefined}>Line drawing of the San Diego County coast from Oceanside south to Point Loma, with a dot for each community we list: {labelled.join(', ')} and nearby neighbourhoods.</desc>
+  <g aria-hidden="true">
+    <path class="d-r" pathLength="1" d={`M2 ${Y(33.2)}H398M2 ${Y(33)}H398M2 ${Y(32.8)}H398M${X(-117.3)} 20V540M${X(-117.1)} 20V540`} />
+    <text class="d-t" x="2" y="12">FIG. 11 · Service area, coast section</text>
+    <text class="d-t" x="398" y={Y(33.2) - 4} text-anchor="end">33.2°N</text>
+    <text class="d-t" x="398" y={Y(33) - 4} text-anchor="end">33.0°N</text>
+    <text class="d-t" x="398" y={Y(32.8) - 4} text-anchor="end">32.8°N</text>
+    <text class="d-t" x={X(-117.3) + 4} y="536">117.3°W</text>
+    <text class="d-t" x={X(-117.1) + 4} y="536">117.1°W</text>
+    <text class="d-t d-sea" x="10" y="318">Pacific</text>
+    <text class="d-t d-sea" x="10" y="332">Ocean</text>
+    {roads.map(([, pts]) => <path class="d-r" pathLength="1" d={line(pts)} />)}
+    {Object.entries(roadTag).map(([n, [la, lo]]) => <text class="d-t" x={X(lo) + 4} y={Y(la)}>{n}</text>)}
+    <g class="d-r" transform="translate(-5 2)"><path pathLength="1" d={line(coast.slice(0, 24))} /></g>
+    <g class="d-r" transform="translate(-11 4)"><path pathLength="1" d={line(coast.slice(0, 24))} /></g>
+    <path class="d-a" pathLength="1" d={line(coast)} />
+    <path class="d-m" pathLength="1" d={line(coronado)} />
+    <path class="d-m" pathLength="1" d={`${line(missionBay)}z`} />
+    <path pathLength="1" d={`M24 520h${mi5}M24 516v8M${f(24 + mi5)} 516v8M${f(24 + mi5 / 2)} 518v4M24 498V470m-5 9l5-9l5 9`} />
+    <text class="d-t" x={f(30 + mi5)} y="524">5 mi</text>
+    <text class="d-t" x="24" y="464" text-anchor="middle">N</text>
+  </g>
+  {
+    areas.map((a) => {
+      const x = X(a.data.lon);
+      const y = Y(a.data.lat);
+      const p = place[a.id];
+      return (
+        <g data-area={a.id} data-tier={a.data.tier} data-on={on.has(a.id) ? '' : undefined}>
+          {a.data.tier === 'core' && <circle class="d-ring" cx={x} cy={y} r="8" />}
+          <circle class="d-d" cx={x} cy={y} r={R[a.data.tier]} />
+          {p && (
+            <text data-callout={a.id} x={f(x + p[1])} y={f(y + p[2])} text-anchor={p[0] === 'l' ? 'end' : 'start'}>
+              {a.data.name}
+            </text>
+          )}
+        </g>
+      );
+    })
+  }
+</svg>

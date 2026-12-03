@@ -1,0 +1,61 @@
+---
+import Shell from "./DiagramShell.astro";
+import P from "./Part.astro";
+import Sym from "./Sym.astro";
+interface Props {
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+---
+
+<Shell machine="ac" fig="FIG. 09" view="Split-system air conditioner, section" title="Central air conditioner: cut-away parts diagram" desc="Section of a split-system air conditioner. Indoors: the thermostat, and an air handler with the evaporator coil, condensate drain, blower motor and air filter. Refrigerant lines run to the outdoor condenser, which holds the condenser coil, the condenser fan motor, the compressor, the capacitor and the contactor." {...Astro.props}>
+  <g class="d-b">
+    <rect x="176" y="40" width="92" height="216" rx="4" />
+    <path d="M176 136h92M176 218h92M194 40v-8h56v8" />
+    <rect x="110" y="296" width="136" height="138" rx="6" />
+    <path d="M110 310h136" />
+    <path class="d-m" d="M146 66h30M104 434h148v8h-148zM212 352h30v72h-30zM124 303h108" />
+    <path class="d-r" d="M206 104l8-16M214 108l10-20M238 104l-8-16M230 108l-6-12M146 318v106M154 318v106M162 318v106M170 318v106" />
+  </g>
+  <P id="thermostat" l="Thermostat" a={[112, 66]} y={66} d={[-10, -8]}>
+    <rect x="112" y="48" width="34" height="36" rx="5" />
+    <rect x="118" y="54" width="22" height="12" rx="1.5" />
+    <path d="M122 60h8M122 76h14" />
+  </P>
+  <P id="condensate-drain" l="Condensate|drain" a={[166, 146]} y={150} d={[-10, 10]}>
+    <path d="M186 126h72v6h-72zM186 129h-20v24a5 5 0 0 0 10 0v-10" />
+  </P>
+  <P id="condenser-fan-motor" l="Condenser|fan motor" a={[168, 330]} y={304} d={[0, -16]}>
+    <rect x="168" y="318" width="20" height="20" rx="3" />
+    <path d="M178 318v-5M134 314q22-7 44 0q22 7 44 0M168 324h20" />
+  </P>
+  <P id="condenser-coil" l="Condenser|coil" a={[116, 372]} y={372} d={[-14, 0]}>
+    <path class="d-a" d="M116 322h22a4.5 4.5 0 0 1 0 9h-22M116 340h22a4.5 4.5 0 0 1 0 9h-22M116 358h22a4.5 4.5 0 0 1 0 9h-22M116 376h22a4.5 4.5 0 0 1 0 9h-22M116 394h22a4.5 4.5 0 0 1 0 9h-22M116 412h22a4.5 4.5 0 0 1 0 9h-22" />
+  </P>
+  <P id="compressor" l="Compressor" a={[166, 418]} y={436} d={[-4, 14]}>
+    <Sym k="comp" x={182} y={426} w={38} h={58} />
+  </P>
+  <P id="evaporator-coil" l="Evaporator|coil" a={[248, 106]} y={80} s="r" d={[8, -12]}>
+    <path class="d-a" d="M188 124l34-70 34 70M200 124l22-46 22 46" />
+  </P>
+  <P id="blower-motor" l="Blower|motor" a={[234, 170]} y={172} s="r" d={[12, 4]}>
+    <Sym k="cage" x={222} y={178} r={26} n={18} />
+    <circle cx="222" cy="178" r="7" />
+  </P>
+  <P id="air-filter" l="Air|filter" a={[260, 238]} y={240} s="r" d={[10, 14]}>
+    <path d="M184 230h76v14h-76zM184 244l6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14 6-14 6 14 4-9" />
+  </P>
+  <P id="refrigerant-lines" l="Refrigerant|lines" a={[286, 290]} y={296} s="r" d={[12, 6]}>
+    <path class="d-a" d="M258 104h28v236h-40M258 112h20v236h-32" />
+  </P>
+  <P id="capacitor" l="Capacitor" a={[230, 370]} y={368} s="r" d={[12, -6]}>
+    <rect x="218" y="360" width="13" height="26" rx="6" />
+    <path d="M222 360v-4M227 360v-4" />
+  </P>
+  <P id="contactor" l="Contactor" a={[238, 406]} y={420} s="r" d={[14, 12]}>
+    <rect x="217" y="396" width="21" height="22" rx="2" />
+    <path d="M222 396v-3M233 396v-3M222 418v3M233 418v3M222 407h11" />
+  </P>
+</Shell>

@@ -1,0 +1,228 @@
+/*
+ * Line-diagram system (doc 06 §7.1, §9.3). Loaded by DiagramShell / HeroDiagram / AreaMap only,
+ * so pages without a diagram never pay for it. base.css sets the stroke + callout type.
+ *
+ * States (all on the <svg class="diagram">):
+ *   default            fully drawn, assembled
+ *   .is-exploded       parts translate by their --dx/--dy; leaders stretch to follow
+ *   [data-highlight]   parts without [data-on] dim; [data-on] parts take --accent, callout pulses
+ *   [data-draw="off"]  opt out of the scroll-driven draw-in
+ * Classes inside: .d-r rule hairline · .d-m muted secondary line · .d-a accent (temperature)
+ *   .d-b body · .d-s part shapes · .d-l leader · .d-h label shelf · .d-d anchor dot · .d-t caption
+ */
+@layer components {
+  .diagram {
+    --d-rule: var(--rule);
+    --d-mute: var(--graphite);
+    --d-fill: var(--d-bg, var(--paper));
+    display: block;
+    width: 100%;
+    height: auto;
+    view-timeline: --dg block;
+  }
+  [data-surface='ink'] .diagram {
+    --d-rule: var(--rule-on-ink);
+    --d-mute: var(--graphite-on-ink);
+    --d-fill: var(--d-bg, var(--ink));
+  }
+  /* Neutral machines accent in the drawing's own ink (works on paper and on ink surfaces). */
+  .diagram[data-temp='neutral'] {
+    --accent: currentColor;
+  }
+  .diagram .d-r {
+    stroke: var(--d-rule);
+    stroke-width: 1;
+  }
+  .diagram .d-m,
+  .diagram .d-l,
+  .diagram .d-h {
+    stroke: var(--d-mute);
+    stroke-width: 1;
+  }
+  .diagram .d-a {
+    stroke: var(--accent);
+  }
+  /* Opaque faces (axonometric hero): hide what is behind. Set --d-bg to the plate colour. */
+  .diagram .d-o {
+    fill: var(--d-fill);
+  }
+  .diagram .d-c {
+    stroke-dasharray: 9 3 1.5 3;
+  }
+  .diagram .d-t {
+    fill: var(--d-mute);
+    font-size: 10px;
+  }
+  .diagram .d-d {
+    fill: currentColor;
+    stroke: none;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Leader: a unit line mapped from the label elbow (--ex,--ey) to the part anchor (+ --vx,--vy). */
+  .diagram .d-l {
+    transform: matrix(var(--vx), var(--vy), calc(var(--vy) * -1), var(--vx), var(--ex), var(--ey));
+  }
+  .diagram .d-s,
+  .diagram .d-l {
+    transition: transform var(--dur-reveal) var(--ease-mech);
+  }
+  .diagram.is-exploded .d-s {
+    transform: translate(var(--dx), var(--dy));
+  }
+  .diagram.is-exploded .d-l {
+    transform: matrix(
+      calc(var(--vx) + var(--ux)),
+      calc(var(--vy) + var(--uy)),
+      calc((var(--vy) + var(--uy)) * -1),
+      calc(var(--vx) + var(--ux)),
+      var(--ex),
+      var(--ey)
+    );
+  }
+
+  /* Highlight: dim the rest, accent the likely parts. */
+  .diagram .d-s,
+  .diagram .d-b {
+    transition:
+      transform var(--dur-reveal) var(--ease-mech),
+      opacity var(--dur-ui) linear;
+  }
+  .diagram[data-highlight] .d-b {
+    opacity: 0.45;
+  }
+  .diagram[data-highlight] [data-part]:not([data-on]) .d-s {
+    opacity: 0.25;
+  }
+  .diagram[data-highlight] [data-part]:not([data-on]) text {
+    fill: var(--d-mute);
+  }
+  .diagram[data-highlight] [data-part]:not([data-on]) :is(.d-l, .d-h) {
+    stroke: var(--d-rule);
+  }
+  .diagram[data-highlight] [data-on] .d-s :is(path, rect, circle, ellipse, line):not(.d-d, .d-r),
+  .diagram[data-highlight] [data-on] :is(.d-l, .d-h) {
+    stroke: var(--accent);
+    stroke-width: 1.75;
+  }
+  .diagram[data-highlight] [data-on] :is(.d-l, .d-h) {
+    stroke-width: 1.25;
+  }
+  .diagram[data-highlight] [data-on] .d-d {
+    fill: var(--accent);
+  }
+  .diagram[data-highlight] [data-on] text {
+    fill: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Area map: dots by tier; [data-on] accents one place. */
+  .area-map .d-sea {
+    letter-spacing: 0.3em;
+  }
+  .area-map [data-tier='secondary'] .d-d {
+    fill: var(--d-mute);
+  }
+  .area-map [data-tier='boundary'] .d-d {
+    fill: var(--d-fill);
+    stroke: currentColor;
+  }
+  .area-map [data-tier='core'] text {
+    font-weight: 600;
+  }
+  .area-map [data-on] .d-d {
+    fill: var(--accent);
+    stroke: var(--accent);
+    stroke-width: 4;
+  }
+  .area-map [data-on] text {
+    fill: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Hero: two drawings in one grid cell; data-mode on the wrapper picks one. Showing a drawing
+     again restarts its settle, so the toggle gets the motion for free. */
+  .hero-diagram {
+    display: grid;
+  }
+  .hero-diagram > .diagram {
+    grid-area: 1 / 1;
+  }
+  .hero-diagram .diagram text {
+    font-size: 12px;
+  }
+  .hero-diagram .diagram .d-t {
+    font-size: 10px;
+  }
+  .hero-diagram[data-mode='cold'] > [data-mode='heat'],
+  .hero-diagram[data-mode='heat'] > [data-mode='cold'] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .diagram[data-highlight] [data-on] .d-d {
+      animation: d-pulse 0.7s var(--ease-mech) 6 alternate;
+    }
+    /* The one hero "settle": parts start assembled and drift to the exploded state (transform only). */
+    .hero-diagram .is-exploded .d-s {
+      animation: d-settle var(--dur-hero) var(--ease-mech) 0.2s backwards;
+    }
+    .hero-diagram .is-exploded .d-l {
+      animation: d-settle-l var(--dur-hero) var(--ease-mech) 0.2s backwards;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .diagram .d-s,
+    .diagram .d-l,
+    .diagram .d-b {
+      transition: none;
+    }
+  }
+
+  @keyframes d-pulse {
+    to {
+      transform: scale(2.2);
+    }
+  }
+  @keyframes d-settle {
+    from {
+      transform: none;
+    }
+  }
+  @keyframes d-settle-l {
+    from {
+      transform: matrix(var(--vx), var(--vy), calc(var(--vy) * -1), var(--vx), var(--ex), var(--ey));
+    }
+  }
+
+  /* Scroll-driven draw-in. No support, reduced motion or [data-draw=off] = the finished drawing. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .diagram:not([data-draw='off']) :is(path, rect, circle, ellipse, line):not(.d-l, .d-d, .d-c, [stroke-dasharray]) {
+        animation: d-draw linear both;
+      }
+      /* Separate rule on purpose: the minifier folds animation-timeline into the shorthand, which browsers reject. */
+      svg.diagram:not([data-draw='off']) :is(path, rect, circle, ellipse, line):not(.d-l, .d-d) {
+        animation-timeline: --dg;
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+  /*
+   * Dash lengths are deliberately oversized: with non-scaling-stroke, Chromium measures dashes in screen
+   * px against a pathLength in user units, so "1" only covers the path when the SVG renders at <= 1x.
+   * 0 -> 2.5 completes at any render scale up to 2.5x; the last keyframe drops the dash entirely.
+   */
+  @keyframes d-draw {
+    from {
+      stroke-dasharray: 0 4;
+    }
+    99% {
+      stroke-dasharray: 2.5 4;
+    }
+    to {
+      stroke-dasharray: none;
+    }
+  }
+}

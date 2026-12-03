@@ -36,6 +36,12 @@
     "page": false,
     "wikipedia": "https://en.wikipedia.org/wiki/San_Diego",
     "note": "The home page is the San Diego page (doc 04 §6.0.3); no /service-areas/san-diego/ URL.",
+    "localNote": "California’s second-most populous city, home to about 1.4 million people, runs from beach neighborhoods and the Point Loma peninsula to inland mesas and canyons that are warmer and drier. Its housing spans post-war subdivisions such as Clairemont, first mapped in 1950, and the master-planned communities of the northern city built from the 1960s onward.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/San_Diego",
+      "https://en.wikipedia.org/wiki/Clairemont,_San_Diego",
+      "https://en.wikipedia.org/wiki/Rancho_Bernardo,_San_Diego"
+    ],
     "zipsVerified": false,
     "order": 0,
     "status": "published",
@@ -55,6 +61,10 @@
     "page": true,
     "parent": "san-diego",
     "wikipedia": "https://en.wikipedia.org/wiki/La_Jolla",
+    "localNote": "A coastal neighborhood of San Diego with seven miles of Pacific shoreline between Pacific Beach and Torrey Pines. Its building history begins with beach cottages from the 1890s, and homes now climb from the village toward Mount Soledad, at 822 feet one of the highest points in the city.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/La_Jolla"
+    ],
     "seo": {
       "title": "Appliance Repair in La Jolla | Built-In & Luxury Brands",
       "h1": "Appliance repair in La Jolla",
@@ -86,6 +96,10 @@
     "lon": -117.2653,
     "page": true,
     "wikipedia": "https://en.wikipedia.org/wiki/Del_Mar,_California",
+    "localNote": "A small coastal city founded in 1885 as a seaside resort, and home to the San Diego County Fair at the Del Mar Fairgrounds since 1936. Del Mar incorporated in 1959 to preserve its small-town feel, and fewer than 4,000 people lived there at the 2020 census.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Del_Mar,_California"
+    ],
     "seo": {
       "title": "Appliance Repair in Del Mar & Solana Beach",
       "h1": "Appliance repair in Del Mar and Solana Beach",
@@ -110,6 +124,10 @@
     "lon": -117.2028,
     "page": true,
     "wikipedia": "https://en.wikipedia.org/wiki/Rancho_Santa_Fe,_California",
+    "localNote": "An unincorporated community of country estates a few miles inland, laid out from a 1920s master plan by architect Lilian Rice whose low-density design is still in effect. Its founding Covenant has been a California Historical Landmark since 1989, and 3,156 people lived there at the 2020 census.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Rancho_Santa_Fe,_California"
+    ],
     "seo": {
       "title": "Appliance Repair in Rancho Santa Fe | Sub-Zero, Wolf",
       "h1": "Appliance repair in Rancho Santa Fe",
@@ -134,6 +152,10 @@
     "lon": -117.292,
     "page": true,
     "wikipedia": "https://en.wikipedia.org/wiki/Encinitas,_California",
+    "localNote": "A coastal city formed in 1986 from five communities: historic Encinitas, New Encinitas, Leucadia, Cardiff-by-the-Sea and Olivenhain. In the north the land rises into bluffs above narrow beaches, and Coast Highway 101 runs through the older beach neighborhoods.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Encinitas,_California"
+    ],
     "seo": {
       "title": "Appliance Repair in Encinitas, Cardiff & Leucadia",
       "h1": "Appliance repair in Encinitas, Cardiff and Leucadia",
@@ -174,6 +196,10 @@
     "lon": -117.3506,
     "page": true,
     "wikipedia": "https://en.wikipedia.org/wiki/Carlsbad,_California",
+    "localNote": "A coastal city incorporated in 1952, framed by the Buena Vista and Agua Hedionda lagoons. Its southeast quadrant (92009), east of El Camino Real, holds newer master-planned communities such as Bressi Ranch and the La Costa neighborhoods, set among hillsides and golf courses.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Carlsbad,_California"
+    ],
     "seo": {
       "title": "Appliance Repair in Carlsbad, CA | Fridge, Washer, Oven",
       "h1": "Appliance repair in Carlsbad",
@@ -198,6 +224,10 @@
     "page": true,
     "parent": "san-diego",
     "wikipedia": "https://en.wikipedia.org/wiki/Carmel_Valley,_San_Diego",
+    "localNote": "A planned community a few miles inland from Del Mar, laid out by the City of San Diego in 1975 under the name North City West. Building began in 1983 and the Carmel Valley name was restored in 1991, so its neighborhoods date from the mid-1980s onward.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Carmel_Valley,_San_Diego"
+    ],
     "seo": {
       "title": "Appliance Repair in Carmel Valley, San Diego (92130)",
       "h1": "Appliance repair in Carmel Valley",
@@ -231,6 +261,10 @@
     "page": true,
     "parent": "san-diego",
     "wikipedia": "https://en.wikipedia.org/wiki/Rancho_Bernardo,_San_Diego",
+    "localNote": "A master-planned community in the hills of northern San Diego, annexed by the city in the 1960s and developed by AVCO Community Developers until 1984. It grew around the Rancho Bernardo Inn, which opened in 1963, and its inland summers are warm and dry.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Rancho_Bernardo,_San_Diego"
+    ],
     "seo": {
       "title": "Appliance Repair in Rancho Bernardo & 4S Ranch",
       "h1": "Appliance repair in Rancho Bernardo and 4S Ranch",
@@ -255,6 +289,10 @@
     "page": true,
     "parent": "san-diego",
     "wikipedia": "https://en.wikipedia.org/wiki/Rancho_Pe%C3%B1asquitos,_San_Diego",
+    "localNote": "An inland community of northern San Diego named for the county’s first Mexican land grant, bordering Los Peñasquitos Canyon Preserve. San Diego annexed most of it in 1964, and its neighborhoods grew out from developer Irvin Kahn’s planned community.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Rancho_Pe%C3%B1asquitos,_San_Diego"
+    ],
     "seo": {
       "title": "Appliance Repair in Rancho Peñasquitos, San Diego",
       "h1": "Appliance repair in Rancho Peñasquitos",
@@ -278,6 +316,10 @@
     "lon": -117.0359,
     "page": true,
     "wikipedia": "https://en.wikipedia.org/wiki/Poway,_California",
+    "localNote": "An inland city whose motto, “The City in the Country,” reflects its rural roots; about 48,800 people lived there in 2020. Its first housing tracts went up in 1957, once the sewer system was finished.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Poway,_California"
+    ],
     "seo": {
       "title": "Appliance Repair in Poway, CA | Fridge, Washer, Oven",
       "h1": "Appliance repair in Poway",
@@ -302,6 +344,10 @@
     "lon": -117.1661,
     "page": true,
     "wikipedia": "https://en.wikipedia.org/wiki/San_Marcos,_California",
+    "localNote": "An inland North County city incorporated in 1963 and home to California State University San Marcos and Palomar College. In the 1970s it was the third-fastest-growing city in California, and growth has continued with newer communities such as San Elijo Hills.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/San_Marcos,_California"
+    ],
     "seo": {
       "title": "Appliance Repair in San Marcos, CA & San Elijo Hills",
       "h1": "Appliance repair in San Marcos",
@@ -329,6 +375,10 @@
     "page": false,
     "wikipedia": "https://en.wikipedia.org/wiki/Escondido,_California",
     "note": "Owner decision: at the ~28-30 mi boundary.",
+    "localNote": "One of San Diego County’s oldest cities, incorporated in 1888 in an inland valley, with about 151,000 residents in 2020. Citrus, olive and walnut groves followed the 1894–95 dam that formed Lake Wohlford, and since the 1970s most of that farmland has given way to housing.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Escondido,_California"
+    ],
     "zipsVerified": false,
     "order": 200,
     "status": "review",
@@ -351,6 +401,10 @@
     "page": false,
     "wikipedia": "https://en.wikipedia.org/wiki/Oceanside,_California",
     "note": "Owner decision: at the ~30 mi boundary.",
+    "localNote": "North County’s most populous city, with about 174,000 residents in 2020, whose history reaches back to Mission San Luis Rey, founded in 1798. Its pier, first built in 1888 and now in its sixth version, is one of the longest wooden piers on the West Coast.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Oceanside,_California"
+    ],
     "zipsVerified": false,
     "order": 210,
     "status": "review",
@@ -372,6 +426,10 @@
     "page": false,
     "wikipedia": "https://en.wikipedia.org/wiki/Vista,_California",
     "note": "Owner decision: the prototype covered only 'South Vista' at ZIP/address level.",
+    "localNote": "An inland city incorporated in 1963 and once known as the avocado capital of the world. Housing booms from the 1970s through the early 2000s greatly increased its population, and its breweries now make it a significant part of San Diego’s craft beer scene.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Vista,_California"
+    ],
     "zipsVerified": false,
     "order": 220,
     "status": "review",
@@ -391,6 +449,10 @@
     "page": false,
     "parent": "del-mar",
     "wikipedia": "https://en.wikipedia.org/wiki/Solana_Beach,_California",
+    "localNote": "A small coastal city incorporated in 1986, with about 12,900 residents in 2020. Large condominium buildings stand on its sandstone bluffs, built before incorporation, and the area began to grow quickly after Lake Hodges Dam was built in 1917–18.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Solana_Beach,_California"
+    ],
     "zipsVerified": false,
     "order": 300,
     "status": "published",
@@ -408,6 +470,10 @@
     "lat": 33.0203,
     "lon": -117.2795,
     "page": false,
+    "localNote": "A beach community of Encinitas with its own ZIP code, 92007, and the well-known Cardiff Reef surf break. Lots were first sold in 1909, and a housing boom followed from the 1920s to the 1950s.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Cardiff-by-the-Sea,_Encinitas,_California"
+    ],
     "parent": "encinitas",
     "zipsVerified": false,
     "order": 310,
@@ -426,6 +492,10 @@
     "lat": 33.067,
     "lon": -117.302,
     "page": false,
+    "localNote": "A beach community of Encinitas set on bluffs above relatively secluded beaches, along the historic Coast Highway 101 corridor. An early developer gave its streets Greco-Roman names such as Hymettus, Neptune, Phoebe and Daphne.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Leucadia,_Encinitas,_California"
+    ],
     "parent": "encinitas",
     "zipsVerified": false,
     "order": 320,
@@ -444,6 +514,10 @@
     "lat": 33.0581,
     "lon": -117.2306,
     "page": false,
+    "localNote": "The easternmost part of Encinitas, inland on rolling hills next to Rancho Santa Fe, settled by German colonists in the 1890s whose meeting hall still stands. Homes are mostly custom-built on lots of half an acre to five acres, with equestrian trails winding between them.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Olivenhain,_Encinitas,_California"
+    ],
     "parent": "encinitas",
     "zipsVerified": false,
     "order": 330,
@@ -462,6 +536,10 @@
     "lat": 32.92,
     "lon": -117.22,
     "page": false,
+    "localNote": "A compact community of 784 acres between State Route 56 and Los Peñasquitos Canyon, just east of Interstate 5 and a short drive from the coast. Its planning began after the canyon preserve’s boundary was set in 1980, as a neighbor to Carmel Valley.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Torrey_Hills,_San_Diego"
+    ],
     "parent": "carmel-valley",
     "zipsVerified": false,
     "order": 340,
@@ -480,6 +558,10 @@
     "lat": 32.956,
     "lon": -117.19,
     "page": false,
+    "localNote": "A residential community of about 2,650 acres just east of Carmel Valley, often treated as part of it, on land once farmed for tomatoes and strawberries. Its development was approved in 1998, and most homes were built by Pardee Homes in the 2000s.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Pacific_Highlands_Ranch,_San_Diego"
+    ],
     "parent": "carmel-valley",
     "zipsVerified": false,
     "order": 350,
@@ -500,6 +582,10 @@
     "page": false,
     "parent": "carmel-valley",
     "note": "Residential only.",
+    "localNote": "Originally zoned for industry, Sorrento Valley is a center for tech, biotech and scientific research near UC San Diego. More than 5,000 residents live in its three main single-family and condominium developments.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Sorrento_Valley,_San_Diego"
+    ],
     "zipsVerified": false,
     "order": 360,
     "status": "published",
@@ -517,6 +603,10 @@
     "lat": 32.993,
     "lon": -117.187,
     "page": false,
+    "localNote": "An unincorporated community of about 3,000 people (2020), all living within two gated communities on either side of San Dieguito Road. It borders Rancho Santa Fe to the northwest and the Del Sur area of Black Mountain Ranch to the east, with the San Dieguito River to the north.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Fairbanks_Ranch,_California"
+    ],
     "parent": "rancho-santa-fe",
     "zipsVerified": false,
     "order": 370,
@@ -535,6 +625,10 @@
     "lat": 32.985,
     "lon": -117.16,
     "page": false,
+    "localNote": "The southern half of Black Mountain Ranch, a 5,100-acre suburban community in northern San Diego whose northern half is Del Sur. It lies inland, east of Fairbanks Ranch and Rancho Santa Fe, and the wider development took more than 17 years to complete.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Black_Mountain_Ranch,_San_Diego"
+    ],
     "parent": "rancho-santa-fe",
     "zipsVerified": false,
     "order": 380,
@@ -553,6 +647,10 @@
     "lat": 33.0219,
     "lon": -117.1197,
     "page": false,
+    "localNote": "An unincorporated master-planned community of about 2,900 acres, roughly 13 miles inland from the Pacific between Rancho Bernardo and Black Mountain Ranch. Housing construction began in the early 2000s and was completed in 2014.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/4S_Ranch,_California"
+    ],
     "parent": "rancho-bernardo",
     "zipsVerified": false,
     "order": 390,
@@ -571,6 +669,10 @@
     "lat": 32.985,
     "lon": -117.082,
     "page": false,
+    "localNote": "An inland community in the shadow of Black Mountain, at the eastern end of State Route 56 where it becomes Ted Williams Parkway. Its plans date from 1971 and 1981, and nearly 5,000 homes were in place by 1999.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Carmel_Mountain_Ranch,_San_Diego"
+    ],
     "parent": "rancho-bernardo",
     "zipsVerified": false,
     "order": 400,
@@ -589,6 +691,10 @@
     "lat": 32.952,
     "lon": -117.086,
     "page": false,
+    "localNote": "An inland community between Interstate 15 and the city of Poway, cut north to south by Poway Road. Pardee Homes opened its first neighborhood here in 1985, and the area was largely built out by 2010.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Sabre_Springs,_San_Diego"
+    ],
     "parent": "rancho-bernardo",
     "zipsVerified": false,
     "order": 410,
@@ -607,6 +713,10 @@
     "lat": 32.965,
     "lon": -117.155,
     "page": false,
+    "localNote": "A mainly residential community on former farmland in northern San Diego, crossed by State Route 56 between Pacific Highlands Ranch and Rancho Peñasquitos. Its plan was approved in 1996, and most of it has been built since 2000.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Torrey_Highlands,_San_Diego"
+    ],
     "parent": "rancho-penasquitos",
     "zipsVerified": false,
     "order": 420,
@@ -625,6 +735,10 @@
     "lat": 33.097,
     "lon": -117.203,
     "page": false,
+    "localNote": "An inland master-planned community in the hills of San Marcos, built around its own town center. Its overall plan was approved in 1997, and Double Peak Park opened in 2009.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/San_Elijo_Hills,_San_Marcos,_California"
+    ],
     "parent": "san-marcos",
     "zipsVerified": false,
     "order": 430,
@@ -643,6 +757,10 @@
     "lat": 32.7978,
     "lon": -117.24,
     "page": false,
+    "localNote": "A beach neighborhood between La Jolla and Mission Bay, anchored by Crystal Pier, which opened in 1927. Its population grew fivefold during World War II, and its homes now range widely in age and price.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Pacific_Beach,_San_Diego"
+    ],
     "parent": "san-diego",
     "zipsVerified": false,
     "order": 500,
@@ -662,6 +780,10 @@
     "lat": 32.7244,
     "lon": -117.2437,
     "page": false,
+    "localNote": "A hilly peninsula bordered by the Pacific to the west and south and San Diego Bay to the east, where residential neighborhoods share the land with two military bases. It was the landing place of the first European expedition to come ashore in present-day California.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Point_Loma,_San_Diego"
+    ],
     "parent": "san-diego",
     "zipsVerified": false,
     "order": 510,
@@ -680,6 +802,10 @@
     "lat": 32.818,
     "lon": -117.19,
     "page": false,
+    "localNote": "A mesa community of about 81,600 people that includes North Clairemont, Clairemont Mesa and Bay Park, overlooking Mission Bay. Its first subdivision, mapped in 1950 by Carlos Tavares and Lou Burgener, became San Diego’s largest post-war subdivision.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Clairemont,_San_Diego"
+    ],
     "parent": "san-diego",
     "zipsVerified": false,
     "order": 520,
@@ -698,6 +824,10 @@
     "lat": 32.8708,
     "lon": -117.2108,
     "page": false,
+    "localNote": "A master-planned community begun in 1959 to house faculty of the new University of California, San Diego, set in a triangle between Interstate 5 and Interstate 805. The older section south of Rose Canyon was built out from the 1960s to the 1980s around Governor Drive; the northern half is home to Westfield UTC.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/University_City,_San_Diego"
+    ],
     "parent": "san-diego",
     "zipsVerified": false,
     "order": 530,
@@ -716,6 +846,10 @@
     "lat": 32.9156,
     "lon": -117.1436,
     "page": false,
+    "localNote": "An inland mesa community established in the late 1960s between Interstate 805 and Interstate 15, north of Marine Corps Air Station Miramar. It was built so fast that schools and shops lagged behind, and today it has more than 23,000 homes.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Mira_Mesa,_San_Diego"
+    ],
     "parent": "san-diego",
     "zipsVerified": false,
     "order": 540,
@@ -734,6 +868,10 @@
     "lat": 32.9094,
     "lon": -117.0985,
     "page": false,
+    "localNote": "An inland bedroom community east of Interstate 15, known for the mature eucalyptus trees along Pomerado Road and for Miramar Reservoir. In October 2003 the Cedar Fire destroyed more than 300 homes in the southern part of the community.",
+    "localNoteSources": [
+      "https://en.wikipedia.org/wiki/Scripps_Ranch,_San_Diego"
+    ],
     "parent": "san-diego",
     "zipsVerified": false,
     "order": 550,

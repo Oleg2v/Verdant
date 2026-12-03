@@ -3,6 +3,7 @@
     "id": "sub-zero",
     "name": "Sub-Zero",
     "tier": "luxury",
+    "blurb": "Built-in and column refrigerators and freezers, undercounter units, ice makers and wine storage.",
     "products": [
       { "service": "refrigerator-repair", "label": "Built-in refrigerators and freezers" },
       { "service": "ice-maker-repair", "label": "Ice makers" },
@@ -21,6 +22,7 @@
     "id": "wolf",
     "name": "Wolf",
     "tier": "luxury",
+    "blurb": "Wall, steam and speed ovens, dual-fuel ranges, rangetops, cooktops and warming drawers.",
     "products": [
       { "service": "oven-repair", "label": "Wall, steam and speed ovens" },
       { "service": "stove-cooktop-repair", "label": "Ranges, rangetops and cooktops" },
@@ -39,6 +41,7 @@
     "id": "thermador",
     "name": "Thermador",
     "tier": "luxury",
+    "blurb": "Wall ovens, ranges, rangetops, cooktops, dishwashers and built-in refrigerator columns.",
     "products": [
       { "service": "oven-repair", "label": "Wall ovens and ranges" },
       { "service": "stove-cooktop-repair", "label": "Cooktops and rangetops" },
@@ -58,6 +61,7 @@
     "id": "viking",
     "name": "Viking",
     "tier": "luxury",
+    "blurb": "Pro-style gas and dual-fuel ranges, rangetops, wall ovens and built-in refrigerators.",
     "products": [
       { "service": "stove-cooktop-repair", "label": "Ranges and rangetops" },
       { "service": "oven-repair", "label": "Ovens" },
@@ -76,6 +80,7 @@
     "id": "miele",
     "name": "Miele",
     "tier": "luxury",
+    "blurb": "Dishwashers, washers, dryers, and wall and steam ovens, from fault codes to drainage and heating.",
     "products": [
       { "service": "dishwasher-repair", "label": "Dishwashers" },
       { "service": "washer-repair", "label": "Washers" },
@@ -95,6 +100,7 @@
     "id": "dacor",
     "name": "Dacor",
     "tier": "luxury",
+    "blurb": "Wall ovens, ranges, cooktops, warming drawers and refrigerators.",
     "products": [
       { "service": "oven-repair", "label": "Wall ovens and ranges" },
       { "service": "stove-cooktop-repair", "label": "Cooktops" },
@@ -113,6 +119,7 @@
     "id": "monogram",
     "name": "Monogram",
     "tier": "luxury",
+    "blurb": "GE Appliances’ built-in line: built-in refrigerators, wall ovens, ranges and cooktops.",
     "parent": "ge",
     "products": [
       { "service": "refrigerator-repair", "label": "Built-in refrigerators" },
@@ -132,6 +139,7 @@
     "id": "fisher-paykel",
     "name": "Fisher & Paykel",
     "tier": "premium",
+    "blurb": "DishDrawer dishwashers, refrigerators, ovens and ranges: drainage, leaks, error codes and cooling.",
     "products": [
       { "service": "dishwasher-repair", "label": "DishDrawer dishwashers" },
       { "service": "refrigerator-repair", "label": "Refrigerators" },
@@ -150,6 +158,7 @@
     "id": "bosch",
     "name": "Bosch",
     "tier": "premium",
+    "blurb": "Dishwashers, refrigerators, ovens, ranges and washers, including E15, E24 and E25 codes.",
     "products": [
       { "service": "dishwasher-repair", "label": "Dishwashers" },
       { "service": "refrigerator-repair", "label": "Refrigerators" },
@@ -169,6 +178,7 @@
     "id": "samsung",
     "name": "Samsung",
     "tier": "standard",
+    "blurb": "Washers, dryers, refrigerators, ice makers, dishwashers and ranges, including error codes.",
     "products": [
       { "service": "washer-repair", "label": "Washers" },
       { "service": "refrigerator-repair", "label": "Refrigerators" },
@@ -178,7 +188,7 @@
     ],
     "seo": {
       "title": "Samsung Washer & Refrigerator Repair in San Diego",
-      "description": "Samsung washer, refrigerator, dryer, dishwasher and range repair in San Diego. 4C, SC, UE and LC codes, ice makers and cooling faults.",
+      "description": "Samsung washer, refrigerator, dryer, dishwasher and range repair in San Diego. 4C, 5C, UE and LC codes, ice makers and cooling faults.",
       "h1": "Samsung appliance repair in San Diego"
     },
     "order": 100,
@@ -189,6 +199,7 @@
     "id": "lg",
     "name": "LG",
     "tier": "standard",
+    "blurb": "Refrigerators, washers, dryers, dishwashers and ranges, from cooling faults to OE and UE codes.",
     "products": [
       { "service": "refrigerator-repair", "label": "Refrigerators" },
       { "service": "washer-repair", "label": "Washers" },
@@ -209,6 +220,7 @@
     "id": "whirlpool",
     "name": "Whirlpool",
     "tier": "standard",
+    "blurb": "Washers, dryers, dishwashers, refrigerators and ovens: drainage, spin, heating and cooling faults.",
     "products": [
       { "service": "washer-repair", "label": "Washers" },
       { "service": "dishwasher-repair", "label": "Dishwashers" },
@@ -229,6 +241,7 @@
     "id": "ge",
     "name": "GE",
     "tier": "standard",
+    "blurb": "GE, GE Profile and Café washers, dryers, dishwashers, refrigerators and ovens.",
     "products": [
       { "service": "washer-repair", "label": "Washers" },
       { "service": "dishwasher-repair", "label": "Dishwashers" },

@@ -1,0 +1,32 @@
+---
+/**
+ * One diagram part (internal): <g data-part> = shapes (.d-s, translated when exploded) + anchor dot
+ * + leader (.d-l, a unit line stretched by a CSS matrix so it follows the part) + shelf + mono callout.
+ * a = anchor point on the part, y = shelf baseline of the label, s = label column (l | r),
+ * d = explode offset [dx, dy] in px, l = label ("|" breaks the line).
+ */
+interface Props {
+  id: string;
+  l: string;
+  a: [number, number];
+  y: number;
+  s?: 'l' | 'r';
+  d?: [number, number];
+  /** viewBox width, label column width, callout line height (hero uses a wider plate). */
+  w?: number;
+  cw?: number;
+  lh?: number;
+}
+const { id, l, a, y, s = 'l', d = [0, 0], w = 400, cw = 84, lh = 13 } = Astro.props;
+const left = s === 'l';
+const ex = left ? cw : w - cw;
+const lines = l.split('|');
+const tx = left ? 2 : w - 2;
+---
+
+<g data-part={id} style={`--dx:${d[0]}px;--dy:${d[1]}px;--ux:${d[0]};--uy:${d[1]}`}>
+  <g class="d-s"><slot /><circle class="d-d" cx={a[0]} cy={a[1]} r="2.25" /></g>
+  <line class="d-l" x2="1" style={`--vx:${a[0] - ex};--vy:${a[1] - y};--ex:${ex};--ey:${y}`} />
+  <path class="d-h" d={left ? `M2 ${y}H${cw}` : `M${w - cw} ${y}H${w - 2}`} />
+  <text data-callout={id} text-anchor={left ? 'start' : 'end'}>{lines.map((t, i) => <tspan x={tx} y={y - 5 - (lines.length - 1 - i) * lh}>{t}</tspan>)}</text>
+</g>

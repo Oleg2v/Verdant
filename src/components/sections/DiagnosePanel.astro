@@ -1,0 +1,156 @@
+---
+/**
+ * One machine's panel inside Diagnose: 02 symptom chips, the drawing plate, and one <details> card
+ * per symptom. Internal to Diagnose.astro; also rendered on its own by the fragment endpoint
+ * (src/pages/diagnose/[machine].json.ts) for machines the home page ships "lite".
+ *
+ * lite = chips, a reserved plate and a plain list (title, summary, likely parts per symptom) for
+ * crawlers and no-JS readers. The script swaps in the full fragment on idle or when the machine is picked.
+ */
+import Refrigerator from '../diagrams/Refrigerator.astro';
+import WineIce from '../diagrams/WineIce.astro';
+import Dishwasher from '../diagrams/Dishwasher.astro';
+import Washer from '../diagrams/Washer.astro';
+import Dryer from '../diagrams/Dryer.astro';
+import Oven from '../diagrams/Oven.astro';
+import Range from '../diagrams/Range.astro';
+import Luxury from '../diagrams/Luxury.astro';
+import Ac from '../diagrams/Ac.astro';
+import Furnace from '../diagrams/Furnace.astro';
+import { routes } from '../../lib/site';
+import { partLabel } from '../../lib/taxonomy';
+import type { DxPanel } from './diagnose-data';
+
+interface Props {
+  /** Id prefix of the section. */
+  id: string;
+  panel: DxPanel;
+  lite?: boolean;
+  /** Slug of the symptom rendered open. */
+  open?: string | undefined;
+  /** Heading level of the card title (the column heads are one below). */
+  level?: 3 | 4;
+}
+const { id, panel: p, lite = false, open, level = 3 } = Astro.props;
+const DIAGRAMS = { refrigerator: Refrigerator, 'wine-ice': WineIce, dishwasher: Dishwasher, washer: Washer, dryer: Dryer, oven: Oven, range: Range, luxury: Luxury, ac: Ac, furnace: Furnace } as const;
+const Diagram = DIAGRAMS[p.m];
+const H = `h${level}` as 'h3' | 'h4';
+const H2 = `h${level + 1}` as 'h4' | 'h5';
+---
+
+<div class="dx-chips" role="group" aria-labelledby={`${id}-${p.m}-s2`}>
+  <p class="label dx-step" id={`${id}-${p.m}-s2`}>
+    <span class="dx-step__n">02</span> Symptom <span class="visually-hidden">: {p.label}</span>
+  </p>
+  <div class="dx-chiprow">
+    {
+      p.symptoms.map((s) => (
+        <button type="button" class="dx-chip" data-for={s.id} aria-pressed={s.slug === open ? 'true' : 'false'} aria-controls={s.id}>
+          {s.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<figure class="dx-plate">
+  {
+    lite ? (
+      <div class="dx-plate__wait" />
+    ) : (
+      <Fragment>
+        <Diagram id={`${id}-fig-${p.m}`} />
+        <figcaption class="label dx-legend">
+          <span class="dx-legend__on"><span class="dx-dot" aria-hidden="true" /> Most likely</span>
+          <span class="dx-legend__off">Dimmed: not usually this symptom</span>
+          <span class="dx-legend__idle">Pick a symptom to light up the likely parts</span>
+        </figcaption>
+      </Fragment>
+    )
+  }
+</figure>
+
+<div class="dx-out">
+  {
+    lite && (
+      <ul class="dx-list" role="list">
+        {p.symptoms.map((s) => (
+          <li id={s.id}>
+            <strong>{s.title}.</strong> {s.summary} <span class="muted">Most likely: {s.causes.map((c) => partLabel(c.part).toLowerCase()).join(', ')}.</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <div class="dx-syms">
+    {
+      !lite && p.symptoms.map((s) => (
+        <details class="dx-s" id={s.id} name={`${id}-${p.m}-s`} data-label={s.label} data-title={s.title} data-parts={s.causes.map((c) => c.part).join(' ')} open={s.slug === open}>
+          <summary class="dx-s__sum">{s.label}</summary>
+          <article class="dx-card">
+            <p class="label dx-step">
+              <span class="dx-step__n">03</span> Likely cause
+            </p>
+            <H class="h3 dx-card__title">{s.title}</H>
+            {s.summary && <p class="dx-card__sum">{s.summary}</p>}
+            <ol class="dx-parts" role="list" aria-label="Parts that most often cause it, most likely first">
+              {s.causes.map((c, i) => (
+                <li data-part={c.part}>
+                  <span class="dx-parts__n label" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                  <span>
+                    <strong class="dx-parts__name">{partLabel(c.part)}</strong>
+                    {c.why && <span class="dx-parts__why muted">{c.why}</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div class="dx-cols">
+                <section class="dx-col">
+                  <H2 class="label dx-col__h">What we'll check</H2>
+                  <ul role="list">{s.checks.map((t) => <li>{t}</li>)}</ul>
+                </section>
+                <section class="dx-col">
+                  <H2 class="label dx-col__h">Safe things to try first</H2>
+                  <ul role="list">{s.tryFirst.map((t) => <li>{t}</li>)}</ul>
+                </section>
+                <section class="dx-col dx-col--stop">
+                  <H2 class="label dx-col__h">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.75 15 14H1zM8 6.5v3.5M8 12v.25" /></svg>
+                    Stop and call if…
+                  </H2>
+                  <ul role="list">{s.stopIf.map((t) => <li>{t}</li>)}</ul>
+                </section>
+            </div>
+            <div class="dx-cta">
+              <a class="btn btn--signal" href={routes.book} data-book data-machine={p.m} data-symptom={s.label} data-source="diagnose">
+                Book this diagnosis
+              </a>
+              {s.guide && (
+                <a class="dx-link" href={s.guide}>
+                  Full guide: {s.title.toLowerCase()}
+                </a>
+              )}
+            </div>
+          </article>
+        </details>
+      ))
+    }
+  </div>
+  <div class="dx-empty">
+    <p class="label dx-step">
+      <span class="dx-step__n">03</span> Likely cause
+    </p>
+    <p class="h3 dx-empty__t">Now pick what your {p.label.toLowerCase()} is doing.</p>
+    <p class="muted">The likely parts light up on the drawing. Not on the list, or more than one thing at once? Book it and tell us in your own words.</p>
+    <div class="dx-cta">
+      <a class="btn btn--line" href={routes.book} data-book data-machine={p.m} data-source="diagnose">Book a diagnosis</a>
+    </div>
+  </div>
+  {
+    p.service && (
+      <p class="dx-more">
+        <a class="dx-link" href={p.service.href}>{p.service.name}: how we work on it</a>
+      </p>
+    )
+  }
+</div>

@@ -1,0 +1,247 @@
+---
+/**
+ * Hero composite: COLD (built-in column refrigerator) and HEAT (professional range), drawn as
+ * exploded axonometric cut-aways and stacked in one grid cell. The wrapper's data-mode
+ * ("cold" | "heat") picks the visible drawing; the hero toggle only has to flip that attribute.
+ * Parts start assembled and settle apart once (CSS, transform only, 900 ms); see diagrams.css.
+ * Faces are filled with --d-bg (default: paper) to hide the lines behind them.
+ */
+import '../../styles/diagrams.css';
+import P from './Part.astro';
+import Sym from './Sym.astro';
+
+interface Props {
+  id?: string | undefined;
+  mode?: 'cold' | 'heat' | undefined;
+  class?: string | undefined;
+}
+const { id = 'hero-diagram', mode = 'cold', class: cls } = Astro.props;
+
+const C = 0.866;
+const S = 0.5;
+const f = (n: number) => Math.round(n * 10) / 10;
+/** Axonometric helpers around a screen origin: plane matrices, a point projector and explode vectors. */
+const iso = (ox: number, oy: number) => ({
+  pr: (x: number, y: number, z: number): [number, number] => [f(ox + (x - y) * C), f(oy + (x + y) * S - z)],
+  /** plane y = y0, local coords (x, -z) */
+  py: (y0: number) => `matrix(${C} ${S} 0 1 ${f(ox - y0 * C)} ${f(oy + y0 * S)})`,
+  /** plane x = x0, local coords (y, -z) */
+  px: (x0: number) => `matrix(${-C} ${S} 0 1 ${f(ox + x0 * C)} ${f(oy + x0 * S)})`,
+  /** plane z = z0, local coords (x, y) */
+  pz: (z0: number) => `matrix(${C} ${S} ${-C} ${S} ${ox} ${f(oy - z0)})`,
+});
+const dv = (dx: number, dy: number, dz: number): [number, number] => [f((dx - dy) * C), f((dx + dy) * S - dz)];
+const st = (d: [number, number]) => `--dx:${d[0]}px;--dy:${d[1]}px;--ux:${d[0]};--uy:${d[1]}`;
+/** Upright cylinder silhouette: centre of the base in screen space, radius and height in model units. */
+const cyl = (cx: number, cy: number, r: number, h: number) => {
+  const a = f(r * 1.2247);
+  const b = f(r * 0.7071);
+  return `M${f(cx - a)} ${cy}v${-h}a${a} ${b} 0 0 1 ${2 * a} 0v${h}a${a} ${b} 0 0 1 ${-2 * a} 0z`;
+};
+
+// COLD: column refrigerator. x = width 84, y = depth 68, z = height 250.
+const A = iso(240, 362);
+const aDoor = dv(0, 70, 0);
+const aSide = dv(60, 0, 0);
+const aDeck = dv(0, 0, 44);
+const aGasket = dv(0, 34, 0);
+const aFan = dv(0, 30, 0);
+const aCoil = dv(0, 14, 0);
+const aDrawer = dv(0, 36, 0);
+const [kx, ky] = A.pr(26, 36, 250);
+
+// HEAT: professional range. x = width 140, y = depth 80, z = height 120. The right side is cut away.
+const B = iso(243, 286);
+const bDoor = dv(0, 60, 0);
+const bCaps = dv(0, 0, 24);
+const bGrate = dv(0, 0, 54);
+const bKnob = dv(0, 24, 0);
+const bFan = dv(0, 12, 0);
+const bBake = dv(0, 10, 0);
+const bRack = dv(0, 44, 0);
+const burners = [26, 70, 114].flatMap((x) => [23, 57].map((y) => [x, y] as const));
+const knobs = [17, 38, 59, 81, 102, 123];
+const pp = { w: 480, cw: 96, lh: 14 };
+const svg = {
+  viewBox: '0 0 480 500',
+  role: 'img',
+  'data-draw': 'off',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '1.25',
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+} as const;
+const marks = 'M100 26h8m-4-4v8M372 26h8m-4-4v8M100 486h8m-4-4v8M372 486h8m-4-4v8';
+---
+
+<div id={id} class:list={['hero-diagram', cls]} data-mode={mode}>
+  <svg {...svg} class="diagram is-exploded" data-mode="cold" data-temp="cold" aria-labelledby={`${id}-ct ${id}-cd`}>
+    <title id={`${id}-ct`}>Built-in column refrigerator, exploded view</title>
+    <desc id={`${id}-cd`}>The cabinet is cut away: the panel door and its gasket are pulled forward, a side panel is pulled aside and the compressor and condenser coil are lifted off the top. Inside, the evaporator fan and evaporator coil sit on the back wall above the shelves and the crisper drawer.</desc>
+    <g aria-hidden="true">
+      <path class="d-r" d={marks} />
+      <text class="d-t" x="2" y="12">FIG. A · Built-in column, exploded</text>
+    </g>
+    <g class="d-b">
+      <rect class="d-o" transform={A.px(0)} y="-250" width="68" height="250" />
+      <rect class="d-o" transform={A.py(0)} y="-250" width="84" height="250" />
+      <rect class="d-o" transform={A.pz(0)} width="84" height="68" />
+      <rect class="d-o" transform={A.py(68)} x="-5" y="-250" width="5" height="255" />
+      <rect class="d-o" transform={A.px(84)} x="-5" y="-250" width="5" height="255" />
+      <rect class="d-o" transform={A.py(68)} width="84" height="5" />
+      <rect class="d-o" transform={A.px(84)} width="68" height="5" />
+      <path class="d-o" transform={A.pz(250)} d="M-5-5h89v5h-84v68h-5z" />
+      <path class="d-r" transform={A.px(0)} d="M4-60h60M4-105h60M4-150h60" />
+      <path class="d-r" transform={A.py(0)} d="M4-60h76M4-105h76M4-150h76M42-150V0" />
+    </g>
+    <g data-part="evaporator-coil" style={st(aCoil)}>
+      <g class="d-s"><g transform={A.py(0)}>
+        <path class="d-r" d="M18-200v44M26-200v44M34-200v44M42-200v44M50-200v44M58-200v44M66-200v44" />
+        <Sym k="coil" x={13} y={-196} w={58} n={5} p={9} c="d-a" />
+      </g></g>
+    </g>
+    <g data-part="evaporator-fan" style={st(aFan)}>
+      <g class="d-s"><g transform={A.py(0)}>
+        <rect class="d-o" x="24" y="-240" width="36" height="34" rx="3" />
+        <Sym k="fan" x={42} y={-223} r={12} />
+      </g></g>
+    </g>
+    {[60, 105, 150].map((z, i) => (
+      <g style={st(dv(0, 8 + i * 9, 0))}>
+        <g class="d-s"><rect class="d-m" transform={A.pz(z)} x="3" y="3" width="78" height="62" rx="2" /></g>
+      </g>
+    ))}
+    <g style={st(aDrawer)}>
+      <g class="d-s">
+        <rect class="d-o" transform={A.pz(40)} x="4" y="6" width="76" height="60" />
+        <rect class="d-m" transform={A.pz(40)} x="8" y="10" width="68" height="52" />
+        <rect class="d-o" transform={A.px(80)} x="6" y="-40" width="60" height="37" />
+        <rect class="d-o" transform={A.py(66)} x="4" y="-40" width="76" height="37" />
+        <path transform={A.py(66)} d="M28-30h28" />
+      </g>
+    </g>
+    <g data-part="door-gasket" style={st(aGasket)}>
+      <g class="d-s"><g transform={A.py(69)}>
+        <rect class="d-a" x="2" y="-248" width="80" height="246" rx="4" />
+        <rect class="d-m" x="7" y="-243" width="70" height="236" rx="2" />
+      </g></g>
+    </g>
+    <g style={st(aSide)}>
+      <g class="d-s"><g transform={A.px(84)}>
+        <rect class="d-o" y="-250" width="68" height="250" />
+        <rect class="d-r" x="6" y="-244" width="56" height="238" />
+      </g></g>
+    </g>
+    <g data-part="panel-door" style={st(aDoor)}>
+      <g class="d-s">
+        <rect class="d-o" transform={A.pz(250)} y="68" width="84" height="6" />
+        <rect class="d-o" transform={A.px(84)} x="68" y="-250" width="6" height="250" />
+        <g transform={A.py(74)}>
+          <rect class="d-o" y="-250" width="84" height="250" />
+          <rect class="d-r" x="6" y="-244" width="72" height="238" />
+          <rect x="68" y="-196" width="5" height="130" rx="2.5" />
+        </g>
+      </g>
+    </g>
+    <g style={st(aDeck)}>
+      <g class="d-s">
+        <rect class="d-o" transform={A.pz(250)} x="-5" y="-5" width="89" height="73" />
+        <rect class="d-r" transform={A.pz(250)} x="2" y="2" width="75" height="59" />
+      </g>
+    </g>
+    <g data-part="condenser-coil" style={st(aDeck)}>
+      <g class="d-s"><g transform={A.py(6)}>
+        <rect class="d-o" x="42" y="-284" width="38" height="34" rx="2" />
+        <path class="d-r" d="M49-280v26M55-280v26M61-280v26M67-280v26M73-280v26" />
+        <Sym k="coil" x={47} y={-278} w={28} n={4} p={7.3} />
+      </g></g>
+    </g>
+    <g data-part="compressor" style={st(aDeck)}>
+      <g class="d-s">
+        <path class="d-o" d={cyl(kx, ky, 14, 22)} />
+        <ellipse class="d-o" cx={kx} cy={ky - 22} rx="17.1" ry="9.9" />
+        <path class="d-o" d={`M${f(kx - 13)} ${ky - 23}a13 15 0 0 1 26 0`} />
+        <path class="d-a" d={`M${kx} ${ky - 38}v-6l17.4 10 27.7-16v6`} />
+      </g>
+    </g>
+    <P id="compressor" l="Compressor" a={[f(kx - 16), ky - 12]} y={64} d={aDeck} {...pp} />
+    <P id="door-gasket" l="Door|gasket" a={[190, 156]} y={150} d={aGasket} {...pp} />
+    <P id="panel-door" l="Panel|door" a={[200, 300]} y={346} d={aDoor} {...pp} />
+    <P id="condenser-coil" l="Condenser|coil" a={A.pr(80, 6, 268)} y={64} s="r" d={aDeck} {...pp} />
+    <P id="evaporator-fan" l="Evaporator|fan" a={A.pr(54, 0, 223)} y={126} s="r" d={aFan} {...pp} />
+    <P id="evaporator-coil" l="Evaporator|coil" a={A.pr(75, 0, 174)} y={262} s="r" d={aCoil} {...pp} />
+  </svg>
+
+  <svg {...svg} class="diagram is-exploded" data-mode="heat" data-temp="heat" aria-labelledby={`${id}-ht ${id}-hd`}>
+    <title id={`${id}-ht`}>Professional range, exploded view</title>
+    <desc id={`${id}-hd`}>The range is cut away: the oven door is pulled forward, the right side is cut away and the grates and burner caps are lifted off the cooktop. Inside the oven cavity, the convection fan sits on the back wall above the bake element and a rack. Control knobs are drawn off their shafts.</desc>
+    <g aria-hidden="true">
+      <path class="d-r" d={marks} />
+      <text class="d-t" x="2" y="12">FIG. B · Professional range, exploded</text>
+    </g>
+    <g class="d-b">
+      <rect class="d-o" transform={B.py(0)} y="-134" width="140" height="134" />
+      <rect class="d-o" transform={B.px(0)} y="-120" width="80" height="120" />
+      <rect class="d-o" transform={B.pz(0)} width="140" height="80" />
+      <rect class="d-o" transform={B.py(80)} x="-5" y="-120" width="5" height="125" />
+      <rect class="d-o" transform={B.px(140)} x="-5" y="-120" width="5" height="125" />
+      <rect class="d-o" transform={B.py(80)} width="140" height="5" />
+      <rect class="d-o" transform={B.px(140)} width="80" height="5" />
+      <path class="d-r" transform={B.px(0)} d="M4-48h72M4-72h72" />
+      <path class="d-r" transform={B.py(0)} d="M4-48h132M4-72h132" />
+    </g>
+    <g data-part="bake-element" style={st(bBake)}>
+      <g class="d-s"><g transform={B.pz(4)}><Sym k="coil" x={22} y={22} w={96} n={4} p={12} c="d-a" /></g></g>
+    </g>
+    <g data-part="convection-fan" style={st(bFan)}>
+      <g class="d-s"><g transform={B.py(0)}>
+        <circle class="d-o" cx="102" cy="-46" r="18" />
+        <Sym k="fan" x={102} y={-46} r={13} n={5} />
+      </g></g>
+    </g>
+    <g style={st(bRack)}>
+      <g class="d-s"><path class="d-m" transform={B.pz(50)} d="M4 4h132v72h-132zM37 4v72M70 4v72M103 4v72" /></g>
+    </g>
+    <g class="d-b">
+      <rect class="d-o" transform={B.px(140)} y="-120" width="80" height="6" />
+      <rect class="d-o" transform={B.py(80)} y="-120" width="140" height="28" />
+      <rect class="d-o" transform={B.pz(120)} width="140" height="80" />
+      <path class="d-r" transform={B.pz(120)} d="M48 4v72M92 4v72" />
+      {burners.map(([x, y]) => <circle class="d-m" transform={B.pz(120)} cx={x} cy={y} r="12" />)}
+      {knobs.map((x) => <circle class="d-m" transform={B.py(80)} cx={x} cy="-106" r="2" />)}
+    </g>
+    <g data-part="control-knob" style={st(bKnob)}>
+      <g class="d-s"><g transform={B.py(80)}>
+        {knobs.map((x) => <><circle class="d-o" cx={x} cy="-106" r="7" /><path d={`M${x}-113v5`} /></>)}
+      </g></g>
+    </g>
+    <g data-part="oven-door" style={st(bDoor)}>
+      <g class="d-s">
+        <rect class="d-o" transform={B.pz(92)} y="80" width="140" height="6" />
+        <rect class="d-o" transform={B.px(140)} x="80" y="-92" width="6" height="92" />
+        <g transform={B.py(86)}>
+          <rect class="d-o" y="-92" width="140" height="92" />
+          <rect x="26" y="-64" width="88" height="42" rx="3" />
+          <rect x="15" y="-84" width="110" height="5" rx="2.5" />
+        </g>
+      </g>
+    </g>
+    <g data-part="burner-cap" style={st(bCaps)}>
+      <g class="d-s"><g transform={B.pz(122)}>
+        {burners.map(([x, y]) => <><circle class="d-o" cx={x} cy={y} r="8" /><circle class="d-a" cx={x} cy={y} r="4" /></>)}
+      </g></g>
+    </g>
+    <g data-part="grates" style={st(bGrate)}>
+      <g class="d-s"><g transform={B.pz(126)}>
+        {[5, 49, 93].map((x) => <path d={`M${x} 4h42v72h-42zM${x + 21} 4v72M${x} 23h42M${x} 57h42`} />)}
+      </g></g>
+    </g>
+    <P id="burner-cap" l="Burner|cap" a={B.pr(19, 57, 122)} y={172} d={bCaps} {...pp} />
+    <P id="control-knob" l="Control|knob" a={B.pr(11, 80, 106)} y={246} d={bKnob} {...pp} />
+    <P id="oven-door" l="Oven|door" a={B.pr(30, 86, 30)} y={424} d={bDoor} {...pp} />
+    <P id="grates" l="Grates" a={B.pr(135, 4, 126)} y={84} s="r" d={bGrate} {...pp} />
+    <P id="convection-fan" l="Convection|fan" a={B.pr(118, 0, 40)} y={330} s="r" d={bFan} {...pp} />
+    <P id="bake-element" l="Bake|element" a={B.pr(118, 40, 4)} y={430} s="r" d={bBake} {...pp} />
+  </svg>
+</div>

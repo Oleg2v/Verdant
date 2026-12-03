@@ -1,0 +1,5593 @@
+{
+ "meta": {
+  "generated": "2026-12-03",
+  "task": "Verify and complete docs/research/04-keywords.md section 7.5 city fact sheet",
+  "conversions": {
+   "us_gpg": "mg/L as CaCO3 / 17.12",
+   "german_dH": "mg/L / 17.85",
+   "clark_E": "mg/L / 14.25",
+   "mmol_L": "mg/L / 100.09"
+  },
+  "dishwasher_rules": {
+   "bosch_thermador": "US manuals (Bosch SHV78B73UC, Thermador DWHD661EFM) tabulate hardness in Clark degrees (E) and mmol/L: 0-8 H:00, 9-10 H:01, 11-12 H:02, 13-15 H:03, 16-20 H:04, 21-26 H:05, 27-38 H:06, 39-62 H:07. Factory value H:00. Water above 9 E must be softened. Reading a US grains-per-gallon figure against the E column under-sets the machine (e.g. 242 mg/L = 14.1 gpg but 17.0 E -> H:04, not H:03). Settings here use the nearest whole E.",
+   "miele": "Miele G 6830 (US): factory setting 1 gr/gal (1 dH); water above 4 gr/gal (4 dH) needs softening; softener handles up to 73 gr/gal (70 dH); where hardness fluctuates, program the higher value. Settings here round dH up.",
+   "sources": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+   ]
+  },
+  "cec_note": "Official zone = CEC ZIP list (S6). CEC page (S7): \"Where a ZIP code contains more than one climate region, local jurisdictions may, at their discretion, designate a single climate zone within the ZIP code as applying to the entire ZIP code.\" Polygon shares (S8) computed in EPSG:3310. ZIPs 91901-92199 on the CEC list fall in zones 7 (125), 10 (46), 14 (16) and 15 (1: 92004).",
+  "non_zcta_zips_on_cec_list_in_area": {
+   "CZ7": [
+    "92013",
+    "92018",
+    "92023",
+    "92049",
+    "92051",
+    "92052",
+    "92085",
+    "92121",
+    "92145"
+   ],
+   "CZ10": [
+    "92028",
+    "92030",
+    "92033",
+    "92046",
+    "92074",
+    "92079",
+    "92096",
+    "92150",
+    "92198"
+   ],
+   "note": "Mostly PO-box/unique ZIPs; city attribution not verified (USPS not accessible). 92028 (Fallbrook) and 92121 (Sorrento Valley) are ZCTAs outside the target list."
+  },
+  "noaa_stations": {
+   "USC00046377": {
+    "name": "OCEANSIDE MARINA, CA US",
+    "lat": 33.2097,
+    "lon": -117.395,
+    "elev_m": 3.0,
+    "days_ge90_ann": 0.5,
+    "days_ge90_flag": "S",
+    "days_ge90_years": "25",
+    "ann_tmax": 66.1,
+    "ann_tavg": 60.9,
+    "htdd_ann": 1826.9,
+    "cldd_ann": 341.6,
+    "htdd_flag": "S",
+    "cldd_flag": "S",
+    "jul_tmax": 69.9,
+    "jul_tmax_flag": "S",
+    "aug_tmax": 71.3,
+    "aug_tmax_flag": "S",
+    "jan_tmin": 47.2,
+    "jan_tmin_flag": "S",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00046377.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00046377.csv",
+    "mi_to_coast": 0.2,
+    "id": "USC00046377"
+   },
+   "USC00047741": {
+    "name": "SAN DIEGO SEAWORLD, CA US",
+    "lat": 32.7653,
+    "lon": -117.2314,
+    "elev_m": 4.3,
+    "days_ge90_ann": 0.3,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "14",
+    "ann_tmax": 67.4,
+    "ann_tavg": 61.7,
+    "htdd_ann": 1643.1,
+    "cldd_ann": 452.4,
+    "htdd_flag": "E",
+    "cldd_flag": "E",
+    "jul_tmax": 72.2,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 73.8,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 47.1,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047741.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047741.csv",
+    "mi_to_coast": 1.3,
+    "id": "USC00047741"
+   },
+   "USW00023188": {
+    "name": "SAN DIEGO LINDBERGH FLD, CA US",
+    "lat": 32.7336,
+    "lon": -117.1831,
+    "elev_m": 4.6,
+    "days_ge90_ann": 3.0,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "22",
+    "ann_tmax": 70.9,
+    "ann_tavg": 64.7,
+    "htdd_ann": 989.9,
+    "cldd_ann": 893.2,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 75.3,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 77.3,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 50.3,
+    "jan_tmin_flag": "S",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00023188.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00023188.csv",
+    "mi_to_coast": 3.3,
+    "id": "USW00023188"
+   },
+   "USW00003177": {
+    "name": "CARLSBAD PALOMAR AP, CA US",
+    "lat": 33.1281,
+    "lon": -117.2794,
+    "elev_m": 100.0,
+    "days_ge90_ann": 3.0,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "20",
+    "ann_tmax": 69.2,
+    "ann_tavg": 62.5,
+    "htdd_ann": 1509.5,
+    "cldd_ann": 607.3,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 74.2,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 75.8,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 47.8,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+    "mi_to_coast": 2.8,
+    "id": "USW00003177"
+   },
+   "USW00053121": {
+    "name": "OCEANSIDE MUNI AP, CA US",
+    "lat": 33.2194,
+    "lon": -117.3494,
+    "elev_m": 8.5,
+    "days_ge90_ann": 4.7,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "19",
+    "ann_tmax": 71.3,
+    "ann_tavg": 61.0,
+    "htdd_ann": 1959.7,
+    "cldd_ann": 508.7,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 76.5,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 78.3,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 40.5,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00053121.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00053121.csv",
+    "mi_to_coast": 2.7,
+    "id": "USW00053121"
+   },
+   "USW00003131": {
+    "name": "SAN DIEGO MONTGOMERY FLD, CA US",
+    "lat": 32.8158,
+    "lon": -117.1394,
+    "elev_m": 127.1,
+    "days_ge90_ann": 16.0,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "22",
+    "ann_tmax": 73.5,
+    "ann_tavg": 64.1,
+    "htdd_ann": 1320.3,
+    "cldd_ann": 1018.7,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 79.8,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 82.0,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 46.0,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003131.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003131.csv",
+    "mi_to_coast": 7.0,
+    "id": "USW00003131"
+   },
+   "USW00003154": {
+    "name": "CAMP PENDLETON MCAS, CA US",
+    "lat": 33.3,
+    "lon": -117.35,
+    "elev_m": 22.9,
+    "days_ge90_ann": 18.4,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "14",
+    "ann_tmax": 74.6,
+    "ann_tavg": 62.3,
+    "htdd_ann": 1717.7,
+    "cldd_ann": 726.5,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 79.7,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 82.7,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 40.2,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003154.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003154.csv",
+    "mi_to_coast": 5.8,
+    "id": "USW00003154"
+   },
+   "USC00049378": {
+    "name": "VISTA, CA US",
+    "lat": 33.2353,
+    "lon": -117.2322,
+    "elev_m": 131.1,
+    "days_ge90_ann": 18.7,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "19",
+    "ann_tmax": 72.0,
+    "ann_tavg": 62.7,
+    "htdd_ann": 1592.9,
+    "cldd_ann": 786.4,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 78.9,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 80.7,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 45.7,
+    "jan_tmin_flag": "S",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00049378.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00049378.csv",
+    "mi_to_coast": 8.8,
+    "id": "USC00049378"
+   },
+   "USW00093107": {
+    "name": "SAN DIEGO MIRAMAR NAS, CA US",
+    "lat": 32.8667,
+    "lon": -117.1333,
+    "elev_m": 145.4,
+    "days_ge90_ann": 20.4,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "18",
+    "ann_tmax": 73.4,
+    "ann_tavg": 64.2,
+    "htdd_ann": 1310.9,
+    "cldd_ann": 1032.5,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 80.0,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 82.4,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 47.0,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093107.csv",
+    "mi_to_coast": 6.9,
+    "id": "USW00093107"
+   },
+   "USC00047248": {
+    "name": "RANCHO BERNARDO, CA US",
+    "lat": 33.0217,
+    "lon": -117.0814,
+    "elev_m": 210.3,
+    "days_ge90_ann": 21.0,
+    "days_ge90_flag": "E",
+    "days_ge90_years": "7",
+    "ann_tmax": 73.3,
+    "ann_tavg": 63.5,
+    "htdd_ann": 1474.0,
+    "cldd_ann": 924.4,
+    "htdd_flag": "E",
+    "cldd_flag": "E",
+    "jul_tmax": 81.5,
+    "jul_tmax_flag": "E",
+    "aug_tmax": 82.8,
+    "aug_tmax_flag": "E",
+    "jan_tmin": 45.9,
+    "jan_tmin_flag": "E",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+    "mi_to_coast": 11.4,
+    "id": "USC00047248"
+   },
+   "USC00042863": {
+    "name": "ESCONDIDO #2, CA US",
+    "lat": 33.1211,
+    "lon": -117.09,
+    "elev_m": 182.9,
+    "days_ge90_ann": 53.9,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "23",
+    "ann_tmax": 77.3,
+    "ann_tavg": 65.8,
+    "htdd_ann": 1213.5,
+    "cldd_ann": 1517.0,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 87.2,
+    "jul_tmax_flag": "S",
+    "aug_tmax": 89.0,
+    "aug_tmax_flag": "S",
+    "jan_tmin": 44.8,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00042863.csv",
+    "mi_to_coast": 13.1,
+    "id": "USC00042863"
+   },
+   "USC00047228": {
+    "name": "RAMONA FIRE DEPT, CA US",
+    "lat": 33.0114,
+    "lon": -116.9081,
+    "elev_m": 448.1,
+    "days_ge90_ann": 74.9,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "10",
+    "ann_tmax": 77.9,
+    "ann_tavg": 62.4,
+    "htdd_ann": 2036.1,
+    "cldd_ann": 1099.9,
+    "htdd_flag": "E",
+    "cldd_flag": "E",
+    "jul_tmax": 90.3,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 92.3,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 37.9,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047228.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047228.csv",
+    "mi_to_coast": 21.2,
+    "id": "USC00047228"
+   },
+   "USC00047874": {
+    "name": "SAN PASQUAL ANIMAL PK, CA US",
+    "lat": 33.0956,
+    "lon": -116.9975,
+    "elev_m": 128.0,
+    "days_ge90_ann": 78.2,
+    "days_ge90_flag": "R",
+    "days_ge90_years": "15",
+    "ann_tmax": 80.6,
+    "ann_tavg": 65.0,
+    "htdd_ann": 1326.8,
+    "cldd_ann": 1355.9,
+    "htdd_flag": "R",
+    "cldd_flag": "R",
+    "jul_tmax": 89.7,
+    "jul_tmax_flag": "R",
+    "aug_tmax": 92.8,
+    "aug_tmax_flag": "R",
+    "jan_tmin": 39.4,
+    "jan_tmin_flag": "R",
+    "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047874.csv",
+    "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047874.csv",
+    "mi_to_coast": 17.4,
+    "id": "USC00047874"
+   }
+  },
+  "noaa_note": "Completeness flags: S standard (>=24 yrs), R representative (>=10 yrs), E estimated (>=2 yrs, filled from nearby stations). Poway Valley USC00047111 has no temperature normals. CoCoRaHS (US1CASD*) stations are precipitation-only.",
+  "distance_note": "Distances: ZCTA internal point (Census) to TIGER 2024 Pacific coastline, EPSG:3310; station distances great-circle.",
+  "acs_note": "ACS 2020-2024 5-year; MOEs on decade counts are large for small ZCTAs (92091 has 748 units). Rank claims used only where the gap is large.",
+  "usps_note": "USPS ZIP-city lookup could not be run from this environment; ZIP lists rest on Census ZCTAs plus the CEC list.",
+  "sources": {
+   "S1": {
+    "title": "ACS 2020-2024 5-year, table B25035 (median year structure built), table-based summary file",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat"
+   },
+   "S2": {
+    "title": "ACS 2020-2024 5-year, table B25034 (year structure built), table-based summary file",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat"
+   },
+   "S3": {
+    "title": "Census 2020 ZCTA to place relationship file",
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt"
+   },
+   "S4": {
+    "title": "Census TIGERweb 2020 ZCTA polygons (internal points, land area)",
+    "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/7"
+   },
+   "S5": {
+    "title": "Census TIGER/Line 2024 coastline (distance computed in EPSG:3310)",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip"
+   },
+   "S6": {
+    "title": "California Energy Commission, Building Climate Zones by ZIP code (xlsx, 2020-04)",
+    "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx"
+   },
+   "S7": {
+    "title": "CEC Climate Zone Tool, Maps and Information page",
+    "url": "https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/climate-zone-tool-maps-and"
+   },
+   "S8": {
+    "title": "CEC GIS, California Building Climate Zones polygons (item 549017ee96e341d2bbb3dd0c291a9112)",
+    "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112"
+   },
+   "S9": {
+    "title": "City of San Diego DSD Planning GIS, Community Plan boundaries (layer 2)",
+    "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2"
+   },
+   "S10": {
+    "title": "City of San Diego, Black Mountain Ranch Community Plan page (\"The first stage was the 3,690-acre development known as Santaluz\")",
+    "url": "https://www.sandiego.gov/planning/community-plans/black-mountain-ranch"
+   },
+   "W1": {
+    "title": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report (published 2026)",
+    "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf"
+   },
+   "W1b": {
+    "title": "City of San Diego, Water Quality web page (evergreen text; source of doc 04 figure)",
+    "url": "https://www.sandiego.gov/public-utilities/water-quality"
+   },
+   "W2": {
+    "title": "City of Del Mar 2025 CCR, State Water Board eAR viewer (PWS CA3710004)",
+    "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false"
+   },
+   "W2b": {
+    "title": "City of Del Mar CCR page (lists 2024 report) and 2024 report",
+    "url": "https://www.delmar.ca.us/DocumentCenter/View/12477"
+   },
+   "W3": {
+    "title": "Santa Fe Irrigation District, 2025 Water Quality Report",
+    "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web"
+   },
+   "W3b": {
+    "title": "SFID home page banner: \"Serving Solana Beach, and portions of Rancho Santa Fe and Fairbanks Ranch\"",
+    "url": "https://www.sfidwater.org/"
+   },
+   "W4": {
+    "title": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
+    "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000"
+   },
+   "W4b": {
+    "title": "About San Dieguito Water District (Old Encinitas, Leucadia, Cardiff, portions of New Encinitas)",
+    "url": "https://www.encinitasca.gov/government/departments/utilities-sdwd/san-dieguito-water-district/about"
+   },
+   "W5": {
+    "title": "Olivenhain MWD, 2026 CCR (2025 data)",
+    "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf"
+   },
+   "W5b": {
+    "title": "Olivenhain MWD, Potable Water page (dishwasher guidance \"up to about 250 PPM ... approximately 15 GPG\")",
+    "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+   },
+   "W5c": {
+    "title": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+    "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf"
+   },
+   "W6": {
+    "title": "Carlsbad MWD, 2025 Water Quality Report",
+    "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000"
+   },
+   "W6b": {
+    "title": "Carlsbad MWD 2025 CCR, State eAR viewer (PWS CA3710005)",
+    "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710005&Year=2025&isCert=false"
+   },
+   "W6c": {
+    "title": "City of Carlsbad Water page (\"served by three water districts\")",
+    "url": "https://www.carlsbadca.gov/departments/utilities/water"
+   },
+   "W7": {
+    "title": "Vallecitos Water District, 2025 Annual Water Quality Report",
+    "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000"
+   },
+   "W8": {
+    "title": "Vista Irrigation District, 2026 CCR (2025 data)",
+    "url": "https://www.vidwater.org/files/f6d11041c/2026+CCR+English+Web+Version.pdf"
+   },
+   "W8b": {
+    "title": "Vista Irrigation District news release, 25 Mar 2025 (service area)",
+    "url": "https://www.vidwater.org/vista-irrigation-district-looks-to-fill-board-of-directors-vacancy-march-25-2025"
+   },
+   "W9": {
+    "title": "City of Escondido, Water Quality Report (2025 data)",
+    "url": "https://escondido.gov/DocumentCenter/View/9848"
+   },
+   "W9b": {
+    "title": "City of Escondido, Water Quality Report (2024 data)",
+    "url": "https://escondido.gov/DocumentCenter/View/9953"
+   },
+   "W10": {
+    "title": "Rincon del Diablo MWD, 2026 CCR Improvement District 1 (2025 data)",
+    "url": "https://rinconwater.org/2026ccrid1.pdf"
+   },
+   "W10b": {
+    "title": "Rincon del Diablo MWD, 2026 CCR Improvement District A (2025 data)",
+    "url": "https://rinconwater.org/2026ccrida.pdf"
+   },
+   "W11": {
+    "title": "City of Oceanside 2025 CCR, State eAR viewer (PWS CA3710014)",
+    "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710014&Year=2025&isCert=false"
+   },
+   "W12": {
+    "title": "City of Poway 2025 CCR, State eAR viewer (PWS CA3710015)",
+    "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false"
+   },
+   "D1": {
+    "title": "Bosch SHV78B73UC (US) user manual, section 9.1 water hardness table",
+    "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
+   },
+   "D2": {
+    "title": "Thermador DWHD661EFM user manual, water hardness table",
+    "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf"
+   },
+   "D3": {
+    "title": "Miele G 6830/6835 (US) operating instructions, water hardness",
+    "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf"
+   },
+   "D4": {
+    "title": "Miele G 7106 (en-CA, M.-Nr. 11 859 131) operating instructions, hardness table",
+    "url": "https://media.miele.com/downloads/c7/21/00_F61547C6F7151EEDB7BBD8C9070EC721.pdf"
+   },
+   "N1": {
+    "title": "NOAA NCEI U.S. Climate Normals 1991-2020, annual/seasonal and monthly station files (per-station URLs in stations table)",
+    "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/"
+   },
+   "N2": {
+    "title": "NOAA NCEI Normals 1991-2020 documentation (completeness flags S/R/P/E)",
+    "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/doc/Normals_ANN_Documentation_1991-2020.pdf"
+   },
+   "H1": {
+    "title": "Fairbanks Ranch HOA, Safety & Security page",
+    "url": "https://members.thefairbanksranch.com/about/security"
+   },
+   "H2": {
+    "title": "Rancho Santa Fe Association, Standard Conditions handout (adopted 2005, amended 2008)",
+    "url": "https://www.rsfassociation.org/Files/Library/STANDARDCONDITIONHANDOUT2017V2.PDF"
+   },
+   "H3": {
+    "title": "The Crosby, Rules & Regulations and Safety Guidelines (April 2008)",
+    "url": "https://crosbyestate.org/wp-content/uploads/2014/09/Crosby-Rules-Regulations.pdf"
+   },
+   "H4": {
+    "title": "The Crosby Estate, Design Guidelines (revised 04/2013)",
+    "url": "https://crosbyestate.org/wp-content/uploads/2014/09/Crosby-Estate-Architectural-Guidelines.pdf"
+   },
+   "H5": {
+    "title": "Ocean Hills Country Club, Our Amenities page",
+    "url": "https://www.oceanhillscountryclub.com/our-amenities"
+   },
+   "H6": {
+    "title": "San Diego Municipal Code ch. 5 art. 9.5 div. 4 (sections 59.5.0401 sound limits, 59.5.0404 construction noise)",
+    "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf"
+   },
+   "H7": {
+    "title": "San Diego County Code sec. 36.408 hours of operation of construction equipment",
+    "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086"
+   },
+   "H8": {
+    "title": "Santaluz community, Location page (North and South gates)",
+    "url": "https://santaluzcommunity.com/location/"
+   }
+  }
+ },
+ "cities": [
+  {
+   "id": "la-jolla",
+   "page": "La Jolla",
+   "includes": [],
+   "jurisdiction": "City of San Diego community (La Jolla community plan area, 99.5% inside ZCTA 92037) [S9]",
+   "zips": [
+    {
+     "zip": "92037",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 86.3
+     },
+     "mi_center_to_coast": 0.4,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 12.0,
+     "internal_point": [
+      32.8546424,
+      -117.2517716
+     ],
+     "place_land_share_pct": {
+      "San Diego city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1975,
+      "moe": 1,
+      "housing_units": 19688,
+      "pct_pre1980": 65.6,
+      "pct_2000_or_later": 11.9,
+      "pct_by_decade": {
+       "2020+": 0.4,
+       "2010-19": 3.4,
+       "2000-09": 8.1,
+       "1990-99": 8.0,
+       "1980-89": 14.5,
+       "1970-79": 30.2,
+       "1960-69": 14.0,
+       "1950-59": 11.9,
+       "1940-49": 4.2,
+       "<=1939": 5.4
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047741",
+       "name": "SAN DIEGO SEAWORLD, CA US",
+       "mi": 6.3
+      },
+      {
+       "station": "USW00093107",
+       "name": "SAN DIEGO MIRAMAR NAS, CA US",
+       "mi": 6.9
+      },
+      {
+       "station": "USW00003131",
+       "name": "SAN DIEGO MONTGOMERY FLD, CA US",
+       "mi": 7.1
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [],
+   "cpa": {
+    "LA JOLLA": {
+     "acres_cpa": 5719,
+     "zcta_share_pct": {
+      "92037": 99.5
+     },
+     "cec_cz_share_pct": {
+      "7": 99.7
+     },
+     "unassigned_pct": 0.5
+    }
+   },
+   "water": [
+    {
+     "supplier": "City of San Diego Public Utilities Department (Miramar treatment area)",
+     "pws_id": "CA3710020",
+     "serves": "All of La Jolla; CCR map places La Jolla in the band where Miramar and Alvarado treatment areas overlap",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 242,
+     "hardness_mg_L_range": [
+      200,
+      285
+     ],
+     "hardness_gpg_avg": 14.1,
+     "hardness_gpg_range": [
+      11.7,
+      16.6
+     ],
+     "tds_mg_L_avg": 533,
+     "tds_mg_L_range": [
+      474,
+      611
+     ],
+     "sources": [
+      "W1"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 242,
+      "us_gpg": 14.1,
+      "german_dH": 13.6,
+      "clark_E": 17.0,
+      "mmol_L": 2.42,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 285,
+      "us_gpg": 16.6,
+      "german_dH": 16.0,
+      "clark_E": 20.0,
+      "mmol_L": 2.85,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": true
+     },
+     "by_treatment_source": {
+      "Miramar": {
+       "hardness": 242,
+       "range": [
+        200,
+        285
+       ],
+       "tds": 533
+      },
+      "Alvarado": {
+       "hardness": 237,
+       "range": [
+        203,
+        270
+       ],
+       "tds": 532
+      }
+     },
+     "note": "2025 CCR map (p.3) shows Miramar treatment area covering the city north of the SR-52 band; Alvarado plant 2025: 237 ppm (203-270), Otay 243, purchased treated water 145 ppm."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00047741",
+     "name": "SAN DIEGO SEAWORLD, CA US",
+     "lat": 32.7653,
+     "lon": -117.2314,
+     "elev_m": 4.3,
+     "mi_to_coast": 1.3,
+     "days_ge90_ann": 0.3,
+     "days_ge90_flag": "R",
+     "jul_tmax": 72.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 73.8,
+     "htdd_ann": 1643.1,
+     "cldd_ann": 452.4,
+     "cldd_flag": "E",
+     "jan_tmin": 47.1,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047741.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047741.csv",
+     "mi_from_zip_center": 6.3
+    },
+    {
+     "id": "USW00093107",
+     "name": "SAN DIEGO MIRAMAR NAS, CA US",
+     "lat": 32.8667,
+     "lon": -117.1333,
+     "elev_m": 145.4,
+     "mi_to_coast": 6.9,
+     "days_ge90_ann": 20.4,
+     "days_ge90_flag": "R",
+     "jul_tmax": 80.0,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 82.4,
+     "htdd_ann": 1310.9,
+     "cldd_ann": 1032.5,
+     "cldd_flag": "R",
+     "jan_tmin": 47.0,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093107.csv",
+     "mi_from_zip_center": 6.9
+    }
+   ],
+   "access": [
+    {
+     "rule": "City construction-noise hours: work that creates disturbing noise is prohibited 7 p.m.-7 a.m., on Sundays and on listed legal holidays without a noise permit (SDMC 59.5.0404); one-hour average sound limit at a single-family property line 50 dB (7 a.m.-7 p.m.), 45 dB (7-10 p.m.), 40 dB (10 p.m.-7 a.m.) (SDMC 59.5.0401).",
+     "sources": [
+      "H6"
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "text": "The City of San Diego's 2025 water quality report maps La Jolla into the strip where the Miramar and Alvarado treatment-plant service areas overlap; Miramar water averaged 242 ppm total hardness (14.1 grains per gallon) in 2025 and Alvarado water 237 ppm (13.8 gpg).",
+     "sources": [
+      "W1"
+     ]
+    },
+    {
+     "text": "In ZIP 92037, 65.6% of homes were built before 1980 and 5.4% before 1940; the median build year is 1975 (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "text": "The geographic center of 92037 sits 0.4 miles from the Pacific. The nearest NOAA 1991-2020 normals station, SeaWorld (6.3 miles south, 1.3 miles from the coast), averages 0.3 days a year at or above 90 F and a July mean high of 72.2 F.",
+     "sources": [
+      "S4",
+      "S5",
+      "N1"
+     ]
+    },
+    {
+     "text": "At 242 ppm, Bosch's and Thermador's own hardness table (which is in Clark degrees and mmol/L, not US grains) puts the water at setting H:04 and Miele's table at 14 dH; the Bosch and Thermador models checked leave the factory at H:00.",
+     "sources": [
+      "W1",
+      "D1",
+      "D2",
+      "D4"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 hardness '~16 gr/gal (276 ppm), range 16-18 gr/gal (verified)' is outdated: it comes from the evergreen sandiego.gov water-quality text. The 2025 CCR gives Miramar 242 ppm (200-285) = 14.1 gpg (11.7-16.6) and Alvarado 237 ppm (203-270) = 13.8 gpg.",
+    "CZ7 confirmed (official CEC ZIP list)."
+   ],
+   "unverified": [
+    "'Remodelled kitchens with Sub-Zero/Wolf built-ins' and 'condo HOA/elevator rules' have no public dataset behind them; keep as job-log hypotheses only.",
+    "La Jolla Farms or other private enclaves: no published contractor-access rules found."
+   ]
+  },
+  {
+   "id": "carmel-valley",
+   "page": "Carmel Valley",
+   "includes": [
+    "Torrey Hills",
+    "Pacific Highlands Ranch"
+   ],
+   "jurisdiction": "City of San Diego communities [S9]",
+   "zips": [
+    {
+     "zip": "92130",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 100.0
+     },
+     "mi_center_to_coast": 3.3,
+     "mi_nearest_edge_to_coast": 1.1,
+     "land_sq_mi": 18.6,
+     "internal_point": [
+      32.9476156,
+      -117.2058249
+     ],
+     "place_land_share_pct": {
+      "San Diego city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 2001,
+      "moe": 2,
+      "housing_units": 23735,
+      "pct_pre1980": 5.1,
+      "pct_2000_or_later": 52.2,
+      "pct_by_decade": {
+       "2020+": 2.8,
+       "2010-19": 19.7,
+       "2000-09": 29.7,
+       "1990-99": 23.6,
+       "1980-89": 19.2,
+       "1970-79": 3.0,
+       "1960-69": 1.2,
+       "1950-59": 0.6,
+       "1940-49": 0.1,
+       "<=1939": 0.1
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00093107",
+       "name": "SAN DIEGO MIRAMAR NAS, CA US",
+       "mi": 7.0
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 8.8
+      },
+      {
+       "station": "USW00003131",
+       "name": "SAN DIEGO MONTGOMERY FLD, CA US",
+       "mi": 9.9
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [],
+   "cpa": {
+    "CARMEL VALLEY": {
+     "acres_cpa": 4525,
+     "zcta_share_pct": {
+      "92130": 99.9
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.1
+    },
+    "TORREY HILLS": {
+     "acres_cpa": 833,
+     "zcta_share_pct": {
+      "92130": 99.0
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 1.0
+    },
+    "PACIFIC HIGHLANDS RANCH": {
+     "acres_cpa": 2645,
+     "zcta_share_pct": {
+      "92130": 100.0
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.0
+    },
+    "DEL MAR MESA": {
+     "acres_cpa": 2088,
+     "zcta_share_pct": {
+      "92130": 78.0,
+      "92129": 22.0
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.0
+    },
+    "TORREY HIGHLANDS": {
+     "acres_cpa": 1510,
+     "zcta_share_pct": {
+      "92129": 55.6,
+      "92130": 43.2,
+      "92127": 1.2
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.0
+    },
+    "NCFUA SUBAREA II": {
+     "acres_cpa": 849,
+     "zcta_share_pct": {
+      "92130": 68.8,
+      "92014": 31.1
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.1
+    }
+   },
+   "water": [
+    {
+     "supplier": "City of San Diego Public Utilities Department (Miramar treatment area)",
+     "pws_id": "CA3710020",
+     "serves": "All of Carmel Valley, Torrey Hills, Pacific Highlands Ranch (inside the Miramar treatment area on the 2025 CCR map)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 242,
+     "hardness_mg_L_range": [
+      200,
+      285
+     ],
+     "hardness_gpg_avg": 14.1,
+     "hardness_gpg_range": [
+      11.7,
+      16.6
+     ],
+     "tds_mg_L_avg": 533,
+     "tds_mg_L_range": [
+      474,
+      611
+     ],
+     "sources": [
+      "W1"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 242,
+      "us_gpg": 14.1,
+      "german_dH": 13.6,
+      "clark_E": 17.0,
+      "mmol_L": 2.42,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 285,
+      "us_gpg": 16.6,
+      "german_dH": 16.0,
+      "clark_E": 20.0,
+      "mmol_L": 2.85,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": true
+     },
+     "by_treatment_source": {
+      "Miramar": {
+       "hardness": 242,
+       "range": [
+        200,
+        285
+       ],
+       "tds": 533
+      },
+      "Alvarado": {
+       "hardness": 237,
+       "range": [
+        203,
+        270
+       ],
+       "tds": 532
+      }
+     },
+     "note": "2025 CCR map (p.3) shows Miramar treatment area covering the city north of the SR-52 band; Alvarado plant 2025: 237 ppm (203-270), Otay 243, purchased treated water 145 ppm."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USW00093107",
+     "name": "SAN DIEGO MIRAMAR NAS, CA US",
+     "lat": 32.8667,
+     "lon": -117.1333,
+     "elev_m": 145.4,
+     "mi_to_coast": 6.9,
+     "days_ge90_ann": 20.4,
+     "days_ge90_flag": "R",
+     "jul_tmax": 80.0,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 82.4,
+     "htdd_ann": 1310.9,
+     "cldd_ann": 1032.5,
+     "cldd_flag": "R",
+     "jan_tmin": 47.0,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093107.csv",
+     "mi_from_zip_center": 7.0
+    },
+    {
+     "id": "USC00047248",
+     "name": "RANCHO BERNARDO, CA US",
+     "lat": 33.0217,
+     "lon": -117.0814,
+     "elev_m": 210.3,
+     "mi_to_coast": 11.4,
+     "days_ge90_ann": 21.0,
+     "days_ge90_flag": "E",
+     "jul_tmax": 81.5,
+     "jul_tmax_flag": "E",
+     "aug_tmax": 82.8,
+     "htdd_ann": 1474.0,
+     "cldd_ann": 924.4,
+     "cldd_flag": "E",
+     "jan_tmin": 45.9,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+     "mi_from_zip_center": 8.8
+    }
+   ],
+   "access": [
+    {
+     "rule": "City of San Diego noise code applies (see La Jolla entry: SDMC 59.5.0404 and 59.5.0401).",
+     "sources": [
+      "H6"
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "text": "Only 5.1% of homes in ZIP 92130 were built before 1980, the lowest share of the 29 ZIP areas in this study; the median build year is 2001 and 52.2% of homes date from 2000 or later (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "text": "City of San Diego planning maps put 99.9% of the Carmel Valley community plan area, 99.0% of Torrey Hills and 100% of Pacific Highlands Ranch inside ZIP 92130.",
+     "sources": [
+      "S9",
+      "S4"
+     ]
+    },
+    {
+     "text": "The center of 92130 is 3.3 miles from the ocean and its western edge 1.1 miles; the CEC assigns it to climate zone 7, the coastal zone.",
+     "sources": [
+      "S4",
+      "S5",
+      "S6"
+     ]
+    },
+    {
+     "text": "No NOAA 1991-2020 temperature normals station lies within 7 miles of the ZIP center; the nearest, Miramar NAS, records 20.4 days a year at or above 90 F but sits farther inland.",
+     "sources": [
+      "N1"
+     ]
+    },
+    {
+     "text": "Carmel Valley is in the City of San Diego's Miramar treatment-plant area, which averaged 242 ppm hardness (range 200-285) and 533 ppm total dissolved solids in 2025.",
+     "sources": [
+      "W1"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 '~16 gr/gal (verified)' is outdated; 2025 Miramar average is 14.1 gpg (242 ppm).",
+    "CZ7 confirmed."
+   ],
+   "unverified": [
+    "Fairbanks Ranch Country Club (a City of San Diego community plan area) lies partly in 92130 (25.4%); its gate rules were not found separately from Fairbanks Ranch HOA."
+   ]
+  },
+  {
+   "id": "rancho-bernardo",
+   "page": "Rancho Bernardo",
+   "includes": [
+    "4S Ranch",
+    "Carmel Mountain Ranch",
+    "Sabre Springs"
+   ],
+   "jurisdiction": "Rancho Bernardo, Carmel Mountain Ranch, Sabre Springs: City of San Diego communities [S9]. 4S Ranch: unincorporated San Diego County (no 2020 Census place; 47.5% of ZCTA 92127 land is outside any place) [S3].",
+   "zips": [
+    {
+     "zip": "92127",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 76.4,
+      "7": 23.6
+     },
+     "mi_center_to_coast": 9.0,
+     "mi_nearest_edge_to_coast": 5.8,
+     "land_sq_mi": 22.7,
+     "internal_point": [
+      33.0187647,
+      -117.1240976
+     ],
+     "place_land_share_pct": {
+      "San Diego city": 52.4,
+      "Fairbanks Ranch CDP": 0.1
+     },
+     "no_place_land_pct": 47.5,
+     "acs_2020_2024": {
+      "median_year_built": 2003,
+      "moe": 1,
+      "housing_units": 16996,
+      "pct_pre1980": 13.1,
+      "pct_2000_or_later": 62.4,
+      "pct_by_decade": {
+       "2020+": 0.8,
+       "2010-19": 23.7,
+       "2000-09": 37.9,
+       "1990-99": 9.8,
+       "1980-89": 14.7,
+       "1970-79": 10.0,
+       "1960-69": 1.6,
+       "1950-59": 0.8,
+       "1940-49": 0.6,
+       "<=1939": 0.1
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 2.5
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 7.3
+      },
+      {
+       "station": "USC00047874",
+       "name": "SAN PASQUAL ANIMAL PK, CA US",
+       "mi": 9.1
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92128",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 99.1,
+      "7": 0.9
+     },
+     "mi_center_to_coast": 11.6,
+     "mi_nearest_edge_to_coast": 8.7,
+     "land_sq_mi": 11.7,
+     "internal_point": [
+      32.9969673,
+      -117.0729787
+     ],
+     "place_land_share_pct": {
+      "San Diego city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1986,
+      "moe": 1,
+      "housing_units": 21284,
+      "pct_pre1980": 27.0,
+      "pct_2000_or_later": 8.8,
+      "pct_by_decade": {
+       "2020+": 0.3,
+       "2010-19": 0.8,
+       "2000-09": 7.7,
+       "1990-99": 25.1,
+       "1980-89": 39.0,
+       "1970-79": 16.0,
+       "1960-69": 9.3,
+       "1950-59": 1.0,
+       "1940-49": 0.5,
+       "<=1939": 0.4
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 1.8
+      },
+      {
+       "station": "USC00047874",
+       "name": "SAN PASQUAL ANIMAL PK, CA US",
+       "mi": 8.1
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 8.6
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [],
+   "cpa": {
+    "RANCHO BERNARDO": {
+     "acres_cpa": 6583,
+     "zcta_share_pct": {
+      "92128": 61.9,
+      "92127": 38.0
+     },
+     "cec_cz_share_pct": {
+      "10": 100.0
+     },
+     "unassigned_pct": 0.1
+    },
+    "CARMEL MOUNTAIN RANCH": {
+     "acres_cpa": 1523,
+     "zcta_share_pct": {
+      "92128": 100.0
+     },
+     "cec_cz_share_pct": {
+      "10": 100.0
+     },
+     "unassigned_pct": 0.0
+    },
+    "SABRE SPRINGS": {
+     "acres_cpa": 1595,
+     "zcta_share_pct": {
+      "92128": 99.8
+     },
+     "cec_cz_share_pct": {
+      "10": 100.0
+     },
+     "unassigned_pct": 0.2
+    },
+    "BLACK MOUNTAIN RANCH": {
+     "acres_cpa": 5091,
+     "zcta_share_pct": {
+      "92127": 95.9,
+      "92129": 4.1
+     },
+     "cec_cz_share_pct": {
+      "10": 51.9,
+      "7": 48.1
+     },
+     "unassigned_pct": 0.0
+    }
+   },
+   "water": [
+    {
+     "supplier": "City of San Diego Public Utilities Department (Miramar treatment area)",
+     "pws_id": "CA3710020",
+     "serves": "Rancho Bernardo, Carmel Mountain Ranch, Sabre Springs (Miramar treatment area on the 2025 CCR map, including the Rancho Bernardo area north to Lake Hodges)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 242,
+     "hardness_mg_L_range": [
+      200,
+      285
+     ],
+     "hardness_gpg_avg": 14.1,
+     "hardness_gpg_range": [
+      11.7,
+      16.6
+     ],
+     "tds_mg_L_avg": 533,
+     "tds_mg_L_range": [
+      474,
+      611
+     ],
+     "sources": [
+      "W1"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 242,
+      "us_gpg": 14.1,
+      "german_dH": 13.6,
+      "clark_E": 17.0,
+      "mmol_L": 2.42,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 285,
+      "us_gpg": 16.6,
+      "german_dH": 16.0,
+      "clark_E": 20.0,
+      "mmol_L": 2.85,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": true
+     },
+     "by_treatment_source": {
+      "Miramar": {
+       "hardness": 242,
+       "range": [
+        200,
+        285
+       ],
+       "tds": 533
+      },
+      "Alvarado": {
+       "hardness": 237,
+       "range": [
+        203,
+        270
+       ],
+       "tds": 532
+      }
+     },
+     "note": "2025 CCR map (p.3) shows Miramar treatment area covering the city north of the SR-52 band; Alvarado plant 2025: 237 ppm (203-270), Otay 243, purchased treated water 145 ppm."
+    },
+    {
+     "supplier": "Olivenhain Municipal Water District",
+     "pws_id": "CA3710029",
+     "serves": "4S Ranch (OMWD 2025 UWMP lists 4S Ranch in its service area)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 200,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": 11.7,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": 470,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W5",
+      "W5b",
+      "W5c"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 200,
+      "us_gpg": 11.7,
+      "german_dH": 11.2,
+      "clark_E": 14.0,
+      "mmol_L": 2.0,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 12,
+      "near_band_edge": false
+     },
+     "by_treatment_source": {
+      "web_guidance_max": {
+       "mg_L_CaCO3": 250,
+       "us_gpg": 14.6,
+       "german_dH": 14.0,
+       "clark_E": 17.5,
+       "mmol_L": 2.5,
+       "bosch_thermador_setting": "H:04",
+       "miele_set_at_least_dH": 15,
+       "near_band_edge": false
+      }
+     },
+     "note": "2025 CCR reports single values (hardness 200 ppm, TDS 470). OMWD web page tells dishwasher owners hardness \"runs up to about 250 PPM ... approximately 15 GPG\". ~78.07% of 2025 deliveries treated at OMWD David C. McCollom WTP (membrane); rest SDCWA-treated (Twin Oaks, Carlsbad Desal, or Skinner)."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00047248",
+     "name": "RANCHO BERNARDO, CA US",
+     "lat": 33.0217,
+     "lon": -117.0814,
+     "elev_m": 210.3,
+     "mi_to_coast": 11.4,
+     "days_ge90_ann": 21.0,
+     "days_ge90_flag": "E",
+     "jul_tmax": 81.5,
+     "jul_tmax_flag": "E",
+     "aug_tmax": 82.8,
+     "htdd_ann": 1474.0,
+     "cldd_ann": 924.4,
+     "cldd_flag": "E",
+     "jan_tmin": 45.9,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+     "mi_from_zip_center": 1.8
+    },
+    {
+     "id": "USC00042863",
+     "name": "ESCONDIDO #2, CA US",
+     "lat": 33.1211,
+     "lon": -117.09,
+     "elev_m": 182.9,
+     "mi_to_coast": 13.1,
+     "days_ge90_ann": 53.9,
+     "days_ge90_flag": "R",
+     "jul_tmax": 87.2,
+     "jul_tmax_flag": "S",
+     "aug_tmax": 89.0,
+     "htdd_ann": 1213.5,
+     "cldd_ann": 1517.0,
+     "cldd_flag": "R",
+     "jan_tmin": 44.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00042863.csv",
+     "mi_from_zip_center": 8.6
+    }
+   ],
+   "access": [
+    {
+     "rule": "City of San Diego noise code (SDMC 59.5.0401 property-line limits 50/45/40 dB for single-family; 59.5.0404 construction hours). 4S Ranch is unincorporated: County Code 36.408 applies (no construction equipment 7 p.m.-7 a.m., Sundays, six listed holidays).",
+     "sources": [
+      "H6",
+      "H7"
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "text": "The Rancho Bernardo community plan area splits 61.9% into ZIP 92128 and 38.0% into 92127, while Carmel Mountain Ranch (100%) and Sabre Springs (99.8%) lie in 92128.",
+     "sources": [
+      "S9",
+      "S4"
+     ]
+    },
+    {
+     "text": "Water differs inside 92127: 4S Ranch is in Olivenhain MWD's service area (2025 hardness 200 ppm, 11.7 gpg), while Rancho Bernardo, Carmel Mountain Ranch and Sabre Springs receive City of San Diego water from the Miramar plant (242 ppm, 14.1 gpg).",
+     "sources": [
+      "W5c",
+      "W5",
+      "W1"
+     ]
+    },
+    {
+     "text": "NOAA's Rancho Bernardo station, 1.8 miles from the 92128 center and 11.4 miles from the coast, averages 21 days a year at or above 90 F and a July mean high of 81.5 F (1991-2020 normals, flagged as estimated from 7-8 years of data).",
+     "sources": [
+      "N1",
+      "N2"
+     ]
+    },
+    {
+     "text": "In ZIP 92127, 62.4% of homes were built in 2000 or later, including 23.7% in 2010-2019; in 92128, 39.0% date from the 1980s (ACS 2020-2024).",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "text": "Inside the City of San Diego, the noise code caps sound from a single-family lot at a one-hour average of 50 dB from 7 a.m. to 7 p.m., 45 dB until 10 p.m. and 40 dB overnight, measured at the property line; both ZIPs are CEC climate zone 10.",
+     "sources": [
+      "H6",
+      "S6"
+     ]
+    }
+   ],
+   "corrections": [
+    "Confirmed: Rancho Bernardo is City of San Diego water (Miramar area). Correction: 4S Ranch (merged into this page) is Olivenhain MWD, not City of San Diego.",
+    "Doc 04 '~16 gr/gal' is outdated; Miramar 2025 = 14.1 gpg.",
+    "CZ10 confirmed for 92127 and 92128 (official list); note 23.6% of 92127's area is CZ7 on the CEC map."
+   ],
+   "unverified": [
+    "Exact OMWD/City of San Diego boundary inside 92127 not mapped.",
+    "Rancho Bernardo NOAA normals carry completeness flag E (estimated); treat the 21-day figure as indicative."
+   ]
+  },
+  {
+   "id": "rancho-penasquitos",
+   "page": "Rancho Penasquitos",
+   "includes": [],
+   "jurisdiction": "City of San Diego community [S9]",
+   "zips": [
+    {
+     "zip": "92129",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 47.6,
+      "7": 52.4
+     },
+     "mi_center_to_coast": 8.1,
+     "mi_nearest_edge_to_coast": 5.3,
+     "land_sq_mi": 13.1,
+     "internal_point": [
+      32.9635357,
+      -117.126221
+     ],
+     "place_land_share_pct": {
+      "San Diego city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1986,
+      "moe": 1,
+      "housing_units": 19346,
+      "pct_pre1980": 30.0,
+      "pct_2000_or_later": 18.1,
+      "pct_by_decade": {
+       "2020+": 2.2,
+       "2010-19": 3.9,
+       "2000-09": 12.0,
+       "1990-99": 17.5,
+       "1980-89": 34.4,
+       "1970-79": 27.3,
+       "1960-69": 1.8,
+       "1950-59": 0.7,
+       "1940-49": 0.1,
+       "<=1939": 0.0
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 4.8
+      },
+      {
+       "station": "USW00093107",
+       "name": "SAN DIEGO MIRAMAR NAS, CA US",
+       "mi": 6.7
+      },
+      {
+       "station": "USW00003131",
+       "name": "SAN DIEGO MONTGOMERY FLD, CA US",
+       "mi": 10.2
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [],
+   "cpa": {
+    "RANCHO PENASQUITOS": {
+     "acres_cpa": 6456,
+     "zcta_share_pct": {
+      "92129": 99.1,
+      "92128": 0.6
+     },
+     "cec_cz_share_pct": {
+      "10": 59.5,
+      "7": 40.5
+     },
+     "unassigned_pct": 0.3
+    },
+    "TORREY HIGHLANDS": {
+     "acres_cpa": 1510,
+     "zcta_share_pct": {
+      "92129": 55.6,
+      "92130": 43.2,
+      "92127": 1.2
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.0
+    }
+   },
+   "water": [
+    {
+     "supplier": "City of San Diego Public Utilities Department (Miramar treatment area)",
+     "pws_id": "CA3710020",
+     "serves": "All of Rancho Penasquitos (Miramar treatment area on the 2025 CCR map)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 242,
+     "hardness_mg_L_range": [
+      200,
+      285
+     ],
+     "hardness_gpg_avg": 14.1,
+     "hardness_gpg_range": [
+      11.7,
+      16.6
+     ],
+     "tds_mg_L_avg": 533,
+     "tds_mg_L_range": [
+      474,
+      611
+     ],
+     "sources": [
+      "W1"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 242,
+      "us_gpg": 14.1,
+      "german_dH": 13.6,
+      "clark_E": 17.0,
+      "mmol_L": 2.42,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 285,
+      "us_gpg": 16.6,
+      "german_dH": 16.0,
+      "clark_E": 20.0,
+      "mmol_L": 2.85,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": true
+     },
+     "by_treatment_source": {
+      "Miramar": {
+       "hardness": 242,
+       "range": [
+        200,
+        285
+       ],
+       "tds": 533
+      },
+      "Alvarado": {
+       "hardness": 237,
+       "range": [
+        203,
+        270
+       ],
+       "tds": 532
+      }
+     },
+     "note": "2025 CCR map (p.3) shows Miramar treatment area covering the city north of the SR-52 band; Alvarado plant 2025: 237 ppm (203-270), Otay 243, purchased treated water 145 ppm."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00047248",
+     "name": "RANCHO BERNARDO, CA US",
+     "lat": 33.0217,
+     "lon": -117.0814,
+     "elev_m": 210.3,
+     "mi_to_coast": 11.4,
+     "days_ge90_ann": 21.0,
+     "days_ge90_flag": "E",
+     "jul_tmax": 81.5,
+     "jul_tmax_flag": "E",
+     "aug_tmax": 82.8,
+     "htdd_ann": 1474.0,
+     "cldd_ann": 924.4,
+     "cldd_flag": "E",
+     "jan_tmin": 45.9,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+     "mi_from_zip_center": 4.8
+    },
+    {
+     "id": "USW00093107",
+     "name": "SAN DIEGO MIRAMAR NAS, CA US",
+     "lat": 32.8667,
+     "lon": -117.1333,
+     "elev_m": 145.4,
+     "mi_to_coast": 6.9,
+     "days_ge90_ann": 20.4,
+     "days_ge90_flag": "R",
+     "jul_tmax": 80.0,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 82.4,
+     "htdd_ann": 1310.9,
+     "cldd_ann": 1032.5,
+     "cldd_flag": "R",
+     "jan_tmin": 47.0,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093107.csv",
+     "mi_from_zip_center": 6.7
+    }
+   ],
+   "access": [
+    {
+     "rule": "City of San Diego noise code applies (SDMC 59.5.0404, 59.5.0401).",
+     "sources": [
+      "H6"
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "text": "99.1% of the Rancho Penasquitos community plan area lies in ZIP 92129, according to City of San Diego planning GIS.",
+     "sources": [
+      "S9",
+      "S4"
+     ]
+    },
+    {
+     "text": "The CEC's ZIP list assigns 92129 to climate zone 7, yet on the CEC's own zone map 59.5% of the Penasquitos community plan area falls in zone 10; the CEC says that where a ZIP spans zones, local jurisdictions may designate one zone for the whole ZIP.",
+     "sources": [
+      "S6",
+      "S8",
+      "S7",
+      "S9"
+     ]
+    },
+    {
+     "text": "61.7% of homes in 92129 were built between 1970 and 1989 (27.3% in the 1970s, 34.4% in the 1980s); the median build year is 1986 (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "text": "The ZIP center is 8.1 miles from the coast; the nearest NOAA normals station, Rancho Bernardo (4.8 miles), averages 21 days a year at or above 90 F (estimated normals).",
+     "sources": [
+      "S5",
+      "N1"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'City of San Diego PUD (verify)' confirmed.",
+    "Doc 04 CZ 'verify': official CZ7, but polygon split 52.4% CZ7 / 47.6% CZ10 for the ZCTA."
+   ],
+   "unverified": []
+  },
+  {
+   "id": "encinitas",
+   "page": "Encinitas",
+   "includes": [
+    "Leucadia",
+    "Cardiff",
+    "Olivenhain"
+   ],
+   "jurisdiction": "City of Encinitas (92007 is 100% Encinitas; 92024 is 90.0% Encinitas, 1.8% Carlsbad, 1.1% San Marcos) [S3]",
+   "zips": [
+    {
+     "zip": "92024",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 1.9,
+      "7": 95.9
+     },
+     "mi_center_to_coast": 2.5,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 18.0,
+     "internal_point": [
+      33.0568676,
+      -117.2575772
+     ],
+     "place_land_share_pct": {
+      "Encinitas city": 90.0,
+      "Carlsbad city": 1.8,
+      "San Marcos city": 1.1
+     },
+     "no_place_land_pct": 7.1,
+     "acs_2020_2024": {
+      "median_year_built": 1981,
+      "moe": 1,
+      "housing_units": 21511,
+      "pct_pre1980": 47.5,
+      "pct_2000_or_later": 16.4,
+      "pct_by_decade": {
+       "2020+": 0.9,
+       "2010-19": 4.5,
+       "2000-09": 10.9,
+       "1990-99": 8.9,
+       "1980-89": 27.3,
+       "1970-79": 30.3,
+       "1960-69": 6.8,
+       "1950-59": 6.3,
+       "1940-49": 2.3,
+       "<=1939": 1.7
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 5.1
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 10.5
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 10.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92007",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 93.7
+     },
+     "mi_center_to_coast": 0.6,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 2.3,
+     "internal_point": [
+      33.0230461,
+      -117.2755809
+     ],
+     "place_land_share_pct": {
+      "Encinitas city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1977,
+      "moe": 1,
+      "housing_units": 4781,
+      "pct_pre1980": 61.2,
+      "pct_2000_or_later": 12.0,
+      "pct_by_decade": {
+       "2020+": 2.9,
+       "2010-19": 3.4,
+       "2000-09": 5.8,
+       "1990-99": 9.2,
+       "1980-89": 17.5,
+       "1970-79": 34.4,
+       "1960-69": 11.8,
+       "1950-59": 13.4,
+       "1940-49": 0.6,
+       "<=1939": 1.0
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 7.3
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 11.2
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 12.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Encinitas city",
+     "median_year_built": 1980,
+     "moe": 1,
+     "housing_units": 26230,
+     "pct_pre1980": 50.1,
+     "pct_2000_or_later": 15.6,
+     "pct_by_decade": {
+      "2020+": 1.3,
+      "2010-19": 4.3,
+      "2000-09": 10.0,
+      "1990-99": 8.8,
+      "1980-89": 25.5,
+      "1970-79": 31.1,
+      "1960-69": 7.7,
+      "1950-59": 7.6,
+      "1940-49": 2.0,
+      "<=1939": 1.6
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "San Dieguito Water District (R.E. Badger Filtration Plant)",
+     "pws_id": "not looked up",
+     "serves": "Leucadia, Old Encinitas, Cardiff, portions of New Encinitas",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 235,
+     "hardness_mg_L_range": [
+      200,
+      280
+     ],
+     "hardness_gpg_avg": 13.7,
+     "hardness_gpg_range": [
+      11.7,
+      16.4
+     ],
+     "tds_mg_L_avg": 545,
+     "tds_mg_L_range": [
+      490,
+      640
+     ],
+     "sources": [
+      "W4",
+      "W4b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 235,
+      "us_gpg": 13.7,
+      "german_dH": 13.2,
+      "clark_E": 16.5,
+      "mmol_L": 2.35,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 280,
+      "us_gpg": 16.4,
+      "german_dH": 15.7,
+      "clark_E": 19.6,
+      "mmol_L": 2.8,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": false
+     },
+     "note": "Hardness from SDWD 2025 report (Table 3). TDS range in SDWD text was garbled by extraction; 490-640 taken from SFID report for the same Badger plant. SDWD states it has no lead service lines. PWS ID not looked up."
+    },
+    {
+     "supplier": "Olivenhain Municipal Water District",
+     "pws_id": "CA3710029",
+     "serves": "Olivenhain and the parts of New Encinitas not served by SDWD",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 200,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": 11.7,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": 470,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W5",
+      "W5b",
+      "W5c"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 200,
+      "us_gpg": 11.7,
+      "german_dH": 11.2,
+      "clark_E": 14.0,
+      "mmol_L": 2.0,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 12,
+      "near_band_edge": false
+     },
+     "by_treatment_source": {
+      "web_guidance_max": {
+       "mg_L_CaCO3": 250,
+       "us_gpg": 14.6,
+       "german_dH": 14.0,
+       "clark_E": 17.5,
+       "mmol_L": 2.5,
+       "bosch_thermador_setting": "H:04",
+       "miele_set_at_least_dH": 15,
+       "near_band_edge": false
+      }
+     },
+     "note": "2025 CCR reports single values (hardness 200 ppm, TDS 470). OMWD web page tells dishwasher owners hardness \"runs up to about 250 PPM ... approximately 15 GPG\". ~78.07% of 2025 deliveries treated at OMWD David C. McCollom WTP (membrane); rest SDCWA-treated (Twin Oaks, Carlsbad Desal, or Skinner)."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USW00003177",
+     "name": "CARLSBAD PALOMAR AP, CA US",
+     "lat": 33.1281,
+     "lon": -117.2794,
+     "elev_m": 100.0,
+     "mi_to_coast": 2.8,
+     "days_ge90_ann": 3.0,
+     "days_ge90_flag": "R",
+     "jul_tmax": 74.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 75.8,
+     "htdd_ann": 1509.5,
+     "cldd_ann": 607.3,
+     "cldd_flag": "R",
+     "jan_tmin": 47.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+     "mi_from_zip_center": 5.1
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Two water districts split Encinitas: San Dieguito Water District serves Leucadia, Old Encinitas, Cardiff and part of New Encinitas, and Olivenhain MWD serves the rest of the city, including Olivenhain.",
+     "sources": [
+      "W4b",
+      "W5c"
+     ]
+    },
+    {
+     "text": "San Dieguito's water from the R.E. Badger plant averaged 235 ppm hardness in 2025 (13.7 gpg; range 200-280). Olivenhain's 2025 report lists 200 ppm (11.7 gpg), while its website tells dishwasher owners to use values up to about 250 ppm (about 15 gpg).",
+     "sources": [
+      "W4",
+      "W5",
+      "W5b"
+     ]
+    },
+    {
+     "text": "On Bosch and Thermador's published hardness table, Olivenhain's 2025 reported value (200 ppm) maps to setting H:03, while San Dieguito's 2025 average (235 ppm) and Olivenhain's own 250 ppm guidance both map to H:04.",
+     "sources": [
+      "D1",
+      "D2",
+      "W4",
+      "W5",
+      "W5b"
+     ]
+    },
+    {
+     "text": "In Cardiff's ZIP, 92007, 61.2% of homes predate 1980 and the median build year is 1977; the ZIP center is 0.6 miles from the ocean.",
+     "sources": [
+      "S1",
+      "S2",
+      "S5"
+     ]
+    },
+    {
+     "text": "About 78% of the water Olivenhain delivered in 2025 was treated at its own David C. McCollom plant; San Dieguito reports no lead service lines in its system.",
+     "sources": [
+      "W5",
+      "W4"
+     ]
+    }
+   ],
+   "corrections": [
+    "SDWD hardness (doc 04 'verify') = 235 ppm (200-280), 2025.",
+    "OMWD 'up to ~250 ppm (~15 gpg)' is OMWD's web guidance; the 2025 CCR value is 200 ppm (11.7 gpg). 250 ppm = 14.6 gpg.",
+    "CZ7 confirmed for 92007 and 92024."
+   ],
+   "unverified": [
+    "Street-level SDWD/OMWD boundary not mapped; ask the customer which bill they receive."
+   ]
+  },
+  {
+   "id": "del-mar",
+   "page": "Del Mar",
+   "includes": [],
+   "jurisdiction": "City of Del Mar; ZCTA 92014 is 49.5% City of San Diego, 27.2% Del Mar, 7.5% Solana Beach, 15.8% outside any place by land area [S3]",
+   "zips": [
+    {
+     "zip": "92014",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 93.8
+     },
+     "mi_center_to_coast": 1.0,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 6.3,
+     "internal_point": [
+      32.9626138,
+      -117.2505418
+     ],
+     "place_land_share_pct": {
+      "San Diego city": 49.5,
+      "Del Mar city": 27.2,
+      "Solana Beach city": 7.5
+     },
+     "no_place_land_pct": 15.8,
+     "acs_2020_2024": {
+      "median_year_built": 1975,
+      "moe": 2,
+      "housing_units": 6670,
+      "pct_pre1980": 68.0,
+      "pct_2000_or_later": 8.3,
+      "pct_by_decade": {
+       "2020+": 1.2,
+       "2010-19": 3.1,
+       "2000-09": 3.9,
+       "1990-99": 5.5,
+       "1980-89": 18.2,
+       "1970-79": 39.5,
+       "1960-69": 16.5,
+       "1950-59": 5.9,
+       "1940-49": 2.2,
+       "<=1939": 3.9
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00093107",
+       "name": "SAN DIEGO MIRAMAR NAS, CA US",
+       "mi": 9.5
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 10.6
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 11.6
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Del Mar city",
+     "median_year_built": 1971,
+     "moe": 4,
+     "housing_units": 2550,
+     "pct_pre1980": 75.4,
+     "pct_2000_or_later": 9.7,
+     "pct_by_decade": {
+      "2020+": 2.1,
+      "2010-19": 4.7,
+      "2000-09": 2.9,
+      "1990-99": 3.5,
+      "1980-89": 11.4,
+      "1970-79": 28.3,
+      "1960-69": 17.7,
+      "1950-59": 14.5,
+      "1940-49": 5.3,
+      "<=1939": 9.5
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {
+    "TORREY PINES": {
+     "acres_cpa": 2722,
+     "zcta_share_pct": {
+      "92014": 50.5,
+      "92130": 1.3,
+      "92037": 1.0,
+      "92075": 0.5
+     },
+     "cec_cz_share_pct": {
+      "7": 99.6
+     },
+     "unassigned_pct": 46.7
+    },
+    "VIA DE LA VALLE": {
+     "acres_cpa": 133,
+     "zcta_share_pct": {
+      "92014": 100.0
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.0
+    },
+    "NCFUA SUBAREA II": {
+     "acres_cpa": 849,
+     "zcta_share_pct": {
+      "92130": 68.8,
+      "92014": 31.1
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.1
+    }
+   },
+   "water": [
+    {
+     "supplier": "City of Del Mar (treated by City of San Diego at Miramar)",
+     "pws_id": "CA3710004",
+     "serves": "City of Del Mar",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 242,
+     "hardness_mg_L_range": [
+      200,
+      285
+     ],
+     "hardness_gpg_avg": 14.1,
+     "hardness_gpg_range": [
+      11.7,
+      16.6
+     ],
+     "tds_mg_L_avg": 533,
+     "tds_mg_L_range": [
+      474,
+      611
+     ],
+     "sources": [
+      "W2",
+      "W2b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 242,
+      "us_gpg": 14.1,
+      "german_dH": 13.6,
+      "clark_E": 17.0,
+      "mmol_L": 2.42,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 285,
+      "us_gpg": 16.6,
+      "german_dH": 16.0,
+      "clark_E": 20.0,
+      "mmol_L": 2.85,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": true
+     },
+     "note": "\"The City of Del Mar purchases untreated water from the San Diego County Water Authority... The City of San Diego treats the water for the City of Del Mar at the Miramar Water Treatment Plant.\" City CCR page lists only the 2024 report (229 ppm / 13.4 gpg, TDS 526); 2025 report from State eAR. City of San Diego parts of 92014 are on SD PUD water."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USW00093107",
+     "name": "SAN DIEGO MIRAMAR NAS, CA US",
+     "lat": 32.8667,
+     "lon": -117.1333,
+     "elev_m": 145.4,
+     "mi_to_coast": 6.9,
+     "days_ge90_ann": 20.4,
+     "days_ge90_flag": "R",
+     "jul_tmax": 80.0,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 82.4,
+     "htdd_ann": 1310.9,
+     "cldd_ann": 1032.5,
+     "cldd_flag": "R",
+     "jan_tmin": 47.0,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093107.csv",
+     "mi_from_zip_center": 9.5
+    },
+    {
+     "id": "USW00003177",
+     "name": "CARLSBAD PALOMAR AP, CA US",
+     "lat": 33.1281,
+     "lon": -117.2794,
+     "elev_m": 100.0,
+     "mi_to_coast": 2.8,
+     "days_ge90_ann": 3.0,
+     "days_ge90_flag": "R",
+     "jul_tmax": 74.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 75.8,
+     "htdd_ann": 1509.5,
+     "cldd_ann": 607.3,
+     "cldd_flag": "R",
+     "jan_tmin": 47.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+     "mi_from_zip_center": 11.6
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Del Mar buys untreated water from the San Diego County Water Authority and has the City of San Diego treat it at the Miramar plant; Del Mar's 2025 report lists 242 ppm hardness (14.1 gpg; range 200-285) and 533 ppm total dissolved solids.",
+     "sources": [
+      "W2"
+     ]
+    },
+    {
+     "text": "The city of Del Mar has a median build year of 1971 (margin of error +/-4 years) and 75.4% of its homes were built before 1980 (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "text": "ZIP 92014 is only 27.2% Del Mar by land area: 49.5% is City of San Diego land, including half of the Torrey Pines community plan area, and 7.5% is Solana Beach.",
+     "sources": [
+      "S3",
+      "S9"
+     ]
+    },
+    {
+     "text": "The ZIP center is 1.0 mile from the ocean, and no NOAA 1991-2020 temperature normals station lies within 9 miles; the CEC assigns 92014 to climate zone 7.",
+     "sources": [
+      "S5",
+      "N1",
+      "S6"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'City of Del Mar / Santa Fe Irrigation District' is wrong: Del Mar's water is SDCWA raw water treated by the City of San Diego at Miramar; SFID serves Solana Beach, not Del Mar.",
+    "Doc 04 merges Del Mar with Solana Beach; they have different suppliers (Miramar 242 ppm vs Badger 235 ppm).",
+    "CZ7 confirmed."
+   ],
+   "unverified": [
+    "'Small lots and parking' hypothesis not checked against any dataset.",
+    "No published HOA contractor rules found for Del Mar."
+   ]
+  },
+  {
+   "id": "solana-beach",
+   "page": "Solana Beach",
+   "includes": [],
+   "jurisdiction": "City of Solana Beach; ZCTA 92075 is 86.0% Solana Beach, 13.3% Encinitas by land area [S3]",
+   "zips": [
+    {
+     "zip": "92075",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 96.4
+     },
+     "mi_center_to_coast": 0.9,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 3.4,
+     "internal_point": [
+      32.9972485,
+      -117.2605796
+     ],
+     "place_land_share_pct": {
+      "Solana Beach city": 86.0,
+      "Encinitas city": 13.3,
+      "San Diego city": 0.7
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1976,
+      "moe": 1,
+      "housing_units": 6209,
+      "pct_pre1980": 72.7,
+      "pct_2000_or_later": 7.2,
+      "pct_by_decade": {
+       "2020+": 0.7,
+       "2010-19": 4.3,
+       "2000-09": 2.2,
+       "1990-99": 6.4,
+       "1980-89": 13.8,
+       "1970-79": 53.2,
+       "1960-69": 6.2,
+       "1950-59": 10.7,
+       "1940-49": 1.9,
+       "<=1939": 0.7
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 9.1
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 10.5
+      },
+      {
+       "station": "USW00093107",
+       "name": "SAN DIEGO MIRAMAR NAS, CA US",
+       "mi": 11.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Solana Beach city",
+     "median_year_built": 1976,
+     "moe": 1,
+     "housing_units": 6624,
+     "pct_pre1980": 68.8,
+     "pct_2000_or_later": 7.2,
+     "pct_by_decade": {
+      "2020+": 0.6,
+      "2010-19": 4.2,
+      "2000-09": 2.4,
+      "1990-99": 7.5,
+      "1980-89": 16.5,
+      "1970-79": 50.2,
+      "1960-69": 6.0,
+      "1950-59": 10.2,
+      "1940-49": 1.8,
+      "<=1939": 0.7
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "Santa Fe Irrigation District (R.E. Badger Filtration Plant)",
+     "pws_id": "CA3710023",
+     "serves": "Solana Beach (SFID banner); OMWD 2025 UWMP also lists portions of Solana Beach in its service area",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 235,
+     "hardness_mg_L_range": [
+      200,
+      280
+     ],
+     "hardness_gpg_avg": 13.7,
+     "hardness_gpg_range": [
+      11.7,
+      16.4
+     ],
+     "tds_mg_L_avg": 545,
+     "tds_mg_L_range": [
+      490,
+      640
+     ],
+     "sources": [
+      "W3",
+      "W3b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 235,
+      "us_gpg": 13.7,
+      "german_dH": 13.2,
+      "clark_E": 16.5,
+      "mmol_L": 2.35,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 280,
+      "us_gpg": 16.4,
+      "german_dH": 15.7,
+      "clark_E": 19.6,
+      "mmol_L": 2.8,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": false
+     },
+     "note": "Badger plant jointly owned with San Dieguito WD. SFID: Lake Hodges supplies unreliable since 2022 under a Division of Safety of Dams mandate. ~20,000 residents."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USW00003177",
+     "name": "CARLSBAD PALOMAR AP, CA US",
+     "lat": 33.1281,
+     "lon": -117.2794,
+     "elev_m": 100.0,
+     "mi_to_coast": 2.8,
+     "days_ge90_ann": 3.0,
+     "days_ge90_flag": "R",
+     "jul_tmax": 74.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 75.8,
+     "htdd_ann": 1509.5,
+     "cldd_ann": 607.3,
+     "cldd_flag": "R",
+     "jan_tmin": 47.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+     "mi_from_zip_center": 9.1
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Solana Beach is served by Santa Fe Irrigation District, whose 2025 report lists 235 ppm hardness (13.7 gpg; range 200-280) and 545 ppm total dissolved solids from the R.E. Badger plant it co-owns with San Dieguito Water District.",
+     "sources": [
+      "W3",
+      "W3b"
+     ]
+    },
+    {
+     "text": "53.2% of homes in ZIP 92075 were built in the 1970s, far above any other ZIP in this study (the next highest is 39.5%), and 72.7% were built before 1980 (ACS 2020-2024).",
+     "sources": [
+      "S2"
+     ]
+    },
+    {
+     "text": "Santa Fe Irrigation District says its Lake Hodges supply has been unreliable since 2022 because of a California Division of Safety of Dams mandate.",
+     "sources": [
+      "W3"
+     ]
+    },
+    {
+     "text": "The center of 92075 is 0.9 miles from the ocean; the CEC assigns it to climate zone 7.",
+     "sources": [
+      "S5",
+      "S6"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'Del Mar (+ Solana Beach) ... City of Del Mar / SFID' conflates two suppliers: Solana Beach = SFID (plus a small OMWD portion); Del Mar = City of Del Mar/Miramar."
+   ],
+   "unverified": [
+    "OMWD's portion of Solana Beach not mapped."
+   ]
+  },
+  {
+   "id": "rancho-santa-fe",
+   "page": "Rancho Santa Fe",
+   "includes": [
+    "Fairbanks Ranch",
+    "Santaluz (see jurisdiction note)"
+   ],
+   "jurisdiction": "Unincorporated San Diego County. ZCTA 92067: Rancho Santa Fe CDP 30.0%, Fairbanks Ranch CDP 22.6%, City of San Diego 2.8%, outside any place 44.6% of land; 92091 about 99.7% outside any place [S3]. Santaluz is NOT in Rancho Santa Fe: it is the first-stage development of the City of San Diego's Black Mountain Ranch community plan area [S10], which is 95.9% in ZCTA 92127 (CEC zone 10 by ZIP list) [S9, S6].",
+   "zips": [
+    {
+     "zip": "92067",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 17.5,
+      "7": 82.5
+     },
+     "mi_center_to_coast": 5.2,
+     "mi_nearest_edge_to_coast": 2.1,
+     "land_sq_mi": 22.4,
+     "internal_point": [
+      33.0209066,
+      -117.1903454
+     ],
+     "place_land_share_pct": {
+      "Rancho Santa Fe CDP": 30.0,
+      "Fairbanks Ranch CDP": 22.6,
+      "San Diego city": 2.8
+     },
+     "no_place_land_pct": 44.6,
+     "acs_2020_2024": {
+      "median_year_built": 1988,
+      "moe": 3,
+      "housing_units": 3831,
+      "pct_pre1980": 33.8,
+      "pct_2000_or_later": 28.2,
+      "pct_by_decade": {
+       "2020+": 4.4,
+       "2010-19": 5.0,
+       "2000-09": 18.8,
+       "1990-99": 17.1,
+       "1980-89": 20.9,
+       "1970-79": 9.6,
+       "1960-69": 14.0,
+       "1950-59": 4.0,
+       "1940-49": 2.9,
+       "<=1939": 3.3
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 6.3
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 9.0
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 9.0
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92091",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 0.7,
+      "7": 99.3
+     },
+     "mi_center_to_coast": 6.3,
+     "mi_nearest_edge_to_coast": 3.2,
+     "land_sq_mi": 1.3,
+     "internal_point": [
+      33.052389,
+      -117.1828166
+     ],
+     "place_land_share_pct": {
+      "Encinitas city": 0.3
+     },
+     "no_place_land_pct": 99.7,
+     "acs_2020_2024": {
+      "median_year_built": 1987,
+      "moe": 6,
+      "housing_units": 748,
+      "pct_pre1980": 34.6,
+      "pct_2000_or_later": 33.0,
+      "pct_by_decade": {
+       "2020+": 0.0,
+       "2010-19": 13.6,
+       "2000-09": 19.4,
+       "1990-99": 10.0,
+       "1980-89": 22.3,
+       "1970-79": 17.4,
+       "1960-69": 16.3,
+       "1950-59": 0.9,
+       "1940-49": 0.0,
+       "<=1939": 0.0
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 6.2
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 7.2
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 7.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Rancho Santa Fe CDP",
+     "median_year_built": 1977,
+     "moe": 7,
+     "housing_units": 1204,
+     "pct_pre1980": 55.1,
+     "pct_2000_or_later": 15.9,
+     "pct_by_decade": {
+      "2020+": 2.0,
+      "2010-19": 5.4,
+      "2000-09": 8.5,
+      "1990-99": 15.4,
+      "1980-89": 13.5,
+      "1970-79": 18.0,
+      "1960-69": 16.9,
+      "1950-59": 7.8,
+      "1940-49": 9.4,
+      "<=1939": 3.0
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "place": "Fairbanks Ranch CDP",
+     "median_year_built": 1992,
+     "moe": 5,
+     "housing_units": 1164,
+     "pct_pre1980": 6.0,
+     "pct_2000_or_later": 27.1,
+     "pct_by_decade": {
+      "2020+": 3.3,
+      "2010-19": 3.3,
+      "2000-09": 20.6,
+      "1990-99": 28.2,
+      "1980-89": 38.7,
+      "1970-79": 2.1,
+      "1960-69": 0.0,
+      "1950-59": 0.0,
+      "1940-49": 0.0,
+      "<=1939": 3.9
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {
+    "FAIRBANKS RANCH COUNTRY CLUB": {
+     "acres_cpa": 788,
+     "zcta_share_pct": {
+      "92067": 51.9,
+      "92130": 25.4,
+      "92014": 22.7
+     },
+     "cec_cz_share_pct": {
+      "7": 100.0
+     },
+     "unassigned_pct": 0.0
+    },
+    "BLACK MOUNTAIN RANCH": {
+     "acres_cpa": 5091,
+     "zcta_share_pct": {
+      "92127": 95.9,
+      "92129": 4.1
+     },
+     "cec_cz_share_pct": {
+      "10": 51.9,
+      "7": 48.1
+     },
+     "unassigned_pct": 0.0
+    }
+   },
+   "water": [
+    {
+     "supplier": "Santa Fe Irrigation District (R.E. Badger Filtration Plant)",
+     "pws_id": "CA3710023",
+     "serves": "Portions of Rancho Santa Fe and Fairbanks Ranch (SFID banner)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 235,
+     "hardness_mg_L_range": [
+      200,
+      280
+     ],
+     "hardness_gpg_avg": 13.7,
+     "hardness_gpg_range": [
+      11.7,
+      16.4
+     ],
+     "tds_mg_L_avg": 545,
+     "tds_mg_L_range": [
+      490,
+      640
+     ],
+     "sources": [
+      "W3",
+      "W3b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 235,
+      "us_gpg": 13.7,
+      "german_dH": 13.2,
+      "clark_E": 16.5,
+      "mmol_L": 2.35,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 14,
+      "near_band_edge": false
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 280,
+      "us_gpg": 16.4,
+      "german_dH": 15.7,
+      "clark_E": 19.6,
+      "mmol_L": 2.8,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 16,
+      "near_band_edge": false
+     },
+     "note": "Badger plant jointly owned with San Dieguito WD. SFID: Lake Hodges supplies unreliable since 2022 under a Division of Safety of Dams mandate. ~20,000 residents."
+    },
+    {
+     "supplier": "Olivenhain Municipal Water District",
+     "pws_id": "CA3710029",
+     "serves": "All or portions of Rancho Santa Fe, Fairbanks Ranch, Santa Fe Valley, Elfin Forest (OMWD 2025 UWMP)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 200,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": 11.7,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": 470,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W5",
+      "W5b",
+      "W5c"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 200,
+      "us_gpg": 11.7,
+      "german_dH": 11.2,
+      "clark_E": 14.0,
+      "mmol_L": 2.0,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 12,
+      "near_band_edge": false
+     },
+     "by_treatment_source": {
+      "web_guidance_max": {
+       "mg_L_CaCO3": 250,
+       "us_gpg": 14.6,
+       "german_dH": 14.0,
+       "clark_E": 17.5,
+       "mmol_L": 2.5,
+       "bosch_thermador_setting": "H:04",
+       "miele_set_at_least_dH": 15,
+       "near_band_edge": false
+      }
+     },
+     "note": "2025 CCR reports single values (hardness 200 ppm, TDS 470). OMWD web page tells dishwasher owners hardness \"runs up to about 250 PPM ... approximately 15 GPG\". ~78.07% of 2025 deliveries treated at OMWD David C. McCollom WTP (membrane); rest SDCWA-treated (Twin Oaks, Carlsbad Desal, or Skinner)."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00047248",
+     "name": "RANCHO BERNARDO, CA US",
+     "lat": 33.0217,
+     "lon": -117.0814,
+     "elev_m": 210.3,
+     "mi_to_coast": 11.4,
+     "days_ge90_ann": 21.0,
+     "days_ge90_flag": "E",
+     "jul_tmax": 81.5,
+     "jul_tmax_flag": "E",
+     "aug_tmax": 82.8,
+     "htdd_ann": 1474.0,
+     "cldd_ann": 924.4,
+     "cldd_flag": "E",
+     "jan_tmin": 45.9,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+     "mi_from_zip_center": 6.3
+    },
+    {
+     "id": "USW00003177",
+     "name": "CARLSBAD PALOMAR AP, CA US",
+     "lat": 33.1281,
+     "lon": -117.2794,
+     "elev_m": 100.0,
+     "mi_to_coast": 2.8,
+     "days_ge90_ann": 3.0,
+     "days_ge90_flag": "R",
+     "jul_tmax": 74.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 75.8,
+     "htdd_ann": 1509.5,
+     "cldd_ann": 607.3,
+     "cldd_flag": "R",
+     "jan_tmin": 47.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+     "mi_from_zip_center": 9.0
+    }
+   ],
+   "access": [
+    {
+     "rule": "Fairbanks Ranch: two main entrances (North and South Fairbanks Ranch); four other gates residents-only; residents schedule guests and vendors through an online system; private 24-hour armed security.",
+     "sources": [
+      "H1"
+     ]
+    },
+    {
+     "rule": "Rancho Santa Fe Association Standard Conditions (owner and contractor sign before an Association building permit): workers asked \"to respect the limits on the hours of construction\"; \"Any mechanical equipment and refuse containers must be screened from view\"; construction parking may not be a nuisance and not on trails. The specific hours were not found in the October 2023 Regulatory Code text.",
+     "sources": [
+      "H2"
+     ]
+    },
+    {
+     "rule": "The Crosby (gated; marketed as \"The Crosby Estate at Rancho Santa Fe\"; its 2013 guidelines name the County of San Diego as the permitting jurisdiction): nonresidents need a Visitor Pass; gate checks a per-home Authorized Contractor List kept by residents online; construction 7:00 a.m.-6:00 p.m. weekdays, 8:00 a.m.-5:00 p.m. Saturdays, none on Sundays and six holidays; all AC/heating equipment must be screened and sound-insulated, no AC units on roofs or in windows. Documents dated 2008/2013; a later board update relaxing vendor hours appeared in search results but the page now returns 404.",
+     "sources": [
+      "H3",
+      "H4"
+     ]
+    },
+    {
+     "rule": "Santaluz: North and South gates off Camino Del Sur; Santaluz Maintenance Association maintains gatehouses and enforces CC&Rs. No published vendor-hour rules found.",
+     "sources": [
+      "H8"
+     ]
+    },
+    {
+     "rule": "Unincorporated County: Code 36.408 bars operating construction equipment 7 p.m.-7 a.m., on Sundays, and on Jan 1, last Monday in May, July 4, first Monday in September, fourth Thursday in November and Dec 25.",
+     "sources": [
+      "H7"
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "text": "Water around Rancho Santa Fe is split between two agencies: Santa Fe Irrigation District serves portions of Rancho Santa Fe and Fairbanks Ranch (235 ppm hardness in 2025), and Olivenhain MWD serves all or portions of Rancho Santa Fe, Fairbanks Ranch and Santa Fe Valley (200 ppm).",
+     "sources": [
+      "W3b",
+      "W3",
+      "W5c",
+      "W5"
+     ]
+    },
+    {
+     "text": "Fairbanks Ranch is entered through two main gates, North and South, with four further gates for residents only; residents book vendors in advance through the association's online system.",
+     "sources": [
+      "H1"
+     ]
+    },
+    {
+     "text": "Before the Rancho Santa Fe Association issues a building permit, owner and contractor sign standard conditions that require mechanical equipment to be screened from view and ask crews to respect construction-hour limits.",
+     "sources": [
+      "H2"
+     ]
+    },
+    {
+     "text": "Because Rancho Santa Fe is unincorporated, San Diego County Code 36.408 applies: no construction equipment between 7 p.m. and 7 a.m., on Sundays or on six listed holidays.",
+     "sources": [
+      "H7",
+      "S3"
+     ]
+    },
+    {
+     "text": "Housing age differs sharply between the two Census places: the Fairbanks Ranch CDP has a median build year of 1992 (+/-5) with 6.0% of homes built before 1980, against 1977 (+/-7) and 55.1% in the Rancho Santa Fe CDP (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'SFID; parts in OMWD (verify)' confirmed by SFID banner and OMWD UWMP; boundary not mapped.",
+    "Doc 04 CZ 'verify' = CZ7 for both 92067 and 92091 (17.5% of 92067's area is CZ10 on the CEC map).",
+    "Doc 04 lists Santaluz as an RSF gated enclave: Santaluz is in the City of San Diego (Black Mountain Ranch CPA), ZIP 92127, CEC zone 10 by ZIP list. Keep it on this page only as a marketing grouping, or move it to the Rancho Bernardo/4S page."
+   ],
+   "unverified": [
+    "Santaluz potable water supplier not confirmed (City of San Diego or OMWD; not checked against a service-area map).",
+    "RSF Covenant construction hours not located in the current Regulatory Code; a 2011 newspaper report cited 7 a.m.-7 p.m. Monday-Saturday, not used.",
+    "ZIP of The Crosby not verified."
+   ]
+  },
+  {
+   "id": "carlsbad",
+   "page": "Carlsbad",
+   "includes": [],
+   "jurisdiction": "City of Carlsbad (92008, 92009, 92011 essentially all Carlsbad; 92010 includes 0.5% Vista) [S3]",
+   "zips": [
+    {
+     "zip": "92008",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 93.5
+     },
+     "mi_center_to_coast": 1.5,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 10.4,
+     "internal_point": [
+      33.1424801,
+      -117.313444
+     ],
+     "place_land_share_pct": {
+      "Carlsbad city": 99.9,
+      "Oceanside city": 0.1
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1980,
+      "moe": 2,
+      "housing_units": 13056,
+      "pct_pre1980": 50.9,
+      "pct_2000_or_later": 18.1,
+      "pct_by_decade": {
+       "2020+": 1.7,
+       "2010-19": 4.8,
+       "2000-09": 11.7,
+       "1990-99": 7.3,
+       "1980-89": 23.7,
+       "1970-79": 25.0,
+       "1960-69": 13.1,
+       "1950-59": 7.1,
+       "1940-49": 3.8,
+       "<=1939": 1.9
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 2.2
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 5.7
+      },
+      {
+       "station": "USC00046377",
+       "name": "OCEANSIDE MARINA, CA US",
+       "mi": 6.6
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92009",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 100.0
+     },
+     "mi_center_to_coast": 3.9,
+     "mi_nearest_edge_to_coast": 1.9,
+     "land_sq_mi": 12.2,
+     "internal_point": [
+      33.0953394,
+      -117.2457689
+     ],
+     "place_land_share_pct": {
+      "Carlsbad city": 99.5,
+      "Encinitas city": 0.4,
+      "San Marcos city": 0.0
+     },
+     "no_place_land_pct": 0.1,
+     "acs_2020_2024": {
+      "median_year_built": 1991,
+      "moe": 3,
+      "housing_units": 17014,
+      "pct_pre1980": 26.5,
+      "pct_2000_or_later": 39.3,
+      "pct_by_decade": {
+       "2020+": 0.3,
+       "2010-19": 7.9,
+       "2000-09": 31.1,
+       "1990-99": 11.6,
+       "1980-89": 22.6,
+       "1970-79": 21.9,
+       "1960-69": 2.9,
+       "1950-59": 1.0,
+       "1940-49": 0.5,
+       "<=1939": 0.2
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 3.0
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 9.2
+      },
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 9.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92010",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": null,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 100.0
+     },
+     "mi_center_to_coast": 3.9,
+     "mi_nearest_edge_to_coast": 1.8,
+     "land_sq_mi": 8.2,
+     "internal_point": [
+      33.1657167,
+      -117.2809794
+     ],
+     "place_land_share_pct": {
+      "Carlsbad city": 99.5,
+      "Vista city": 0.5,
+      "Oceanside city": 0.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1992,
+      "moe": 8,
+      "housing_units": 7219,
+      "pct_pre1980": 16.8,
+      "pct_2000_or_later": 45.7,
+      "pct_by_decade": {
+       "2020+": 0.7,
+       "2010-19": 22.6,
+       "2000-09": 22.5,
+       "1990-99": 5.2,
+       "1980-89": 32.3,
+       "1970-79": 13.2,
+       "1960-69": 3.1,
+       "1950-59": 0.0,
+       "1940-49": 0.0,
+       "<=1939": 0.4
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 2.6
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 5.4
+      },
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 5.6
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92011",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": null,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 100.0
+     },
+     "mi_center_to_coast": 1.4,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 6.5,
+     "internal_point": [
+      33.106764,
+      -117.2963265
+     ],
+     "place_land_share_pct": {
+      "Carlsbad city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1994,
+      "moe": 2,
+      "housing_units": 10025,
+      "pct_pre1980": 17.1,
+      "pct_2000_or_later": 32.5,
+      "pct_by_decade": {
+       "2020+": 1.2,
+       "2010-19": 7.2,
+       "2000-09": 24.1,
+       "1990-99": 31.3,
+       "1980-89": 19.0,
+       "1970-79": 14.3,
+       "1960-69": 1.6,
+       "1950-59": 0.9,
+       "1940-49": 0.2,
+       "<=1939": 0.3
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 1.8
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 8.4
+      },
+      {
+       "station": "USC00046377",
+       "name": "OCEANSIDE MARINA, CA US",
+       "mi": 9.1
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Carlsbad city",
+     "median_year_built": 1989,
+     "moe": 2,
+     "housing_units": 47314,
+     "pct_pre1980": 29.8,
+     "pct_2000_or_later": 33.0,
+     "pct_by_decade": {
+      "2020+": 0.9,
+      "2010-19": 9.1,
+      "2000-09": 22.9,
+      "1990-99": 13.6,
+      "1980-89": 23.6,
+      "1970-79": 19.8,
+      "1960-69": 5.5,
+      "1950-59": 2.5,
+      "1940-49": 1.3,
+      "<=1939": 0.7
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "Carlsbad Municipal Water District",
+     "pws_id": "CA3710005",
+     "serves": "Most of Carlsbad (city says three districts serve Carlsbad: CMWD, OMWD, Vallecitos WD)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": null,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": null,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": null,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W6",
+      "W6b",
+      "W6c"
+     ],
+     "by_treatment_source": {
+      "Skinner (imported)": {
+       "hardness": 230,
+       "range": [
+        228,
+        232
+       ],
+       "tds": 507,
+       "dishwasher": {
+        "mg_L_CaCO3": 230,
+        "us_gpg": 13.4,
+        "german_dH": 12.9,
+        "clark_E": 16.1,
+        "mmol_L": 2.3,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 13,
+        "near_band_edge": false
+       }
+      },
+      "Carlsbad Desalination Plant": {
+       "hardness": 60.5,
+       "range": [
+        54.4,
+        69.0
+       ],
+       "tds": 239,
+       "dishwasher": {
+        "mg_L_CaCO3": 60.5,
+        "us_gpg": 3.5,
+        "german_dH": 3.4,
+        "clark_E": 4.2,
+        "mmol_L": 0.6,
+        "bosch_thermador_setting": "H:00",
+        "miele_set_at_least_dH": 4,
+        "near_band_edge": false
+       }
+      },
+      "Twin Oaks": {
+       "hardness": null,
+       "tds": 337
+      }
+     },
+     "note": "CMWD \"imports 82%\"; \"Desalination Plant produces 18% of Carlsbad's water\". No blended value published; by source below. Serves more than 90,000 people."
+    },
+    {
+     "supplier": "Olivenhain Municipal Water District",
+     "pws_id": "CA3710029",
+     "serves": "Part of Carlsbad (southeast; boundary not mapped)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 200,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": 11.7,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": 470,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W5",
+      "W5b",
+      "W5c"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 200,
+      "us_gpg": 11.7,
+      "german_dH": 11.2,
+      "clark_E": 14.0,
+      "mmol_L": 2.0,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 12,
+      "near_band_edge": false
+     },
+     "by_treatment_source": {
+      "web_guidance_max": {
+       "mg_L_CaCO3": 250,
+       "us_gpg": 14.6,
+       "german_dH": 14.0,
+       "clark_E": 17.5,
+       "mmol_L": 2.5,
+       "bosch_thermador_setting": "H:04",
+       "miele_set_at_least_dH": 15,
+       "near_band_edge": false
+      }
+     },
+     "note": "2025 CCR reports single values (hardness 200 ppm, TDS 470). OMWD web page tells dishwasher owners hardness \"runs up to about 250 PPM ... approximately 15 GPG\". ~78.07% of 2025 deliveries treated at OMWD David C. McCollom WTP (membrane); rest SDCWA-treated (Twin Oaks, Carlsbad Desal, or Skinner)."
+    },
+    {
+     "supplier": "Vallecitos Water District",
+     "pws_id": "not looked up",
+     "serves": "Part of Carlsbad (boundary not mapped)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": null,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": null,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": null,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W7"
+     ],
+     "note": "See San Marcos entry for by-source values."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USW00003177",
+     "name": "CARLSBAD PALOMAR AP, CA US",
+     "lat": 33.1281,
+     "lon": -117.2794,
+     "elev_m": 100.0,
+     "mi_to_coast": 2.8,
+     "days_ge90_ann": 3.0,
+     "days_ge90_flag": "R",
+     "jul_tmax": 74.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 75.8,
+     "htdd_ann": 1509.5,
+     "cldd_ann": 607.3,
+     "cldd_flag": "R",
+     "jan_tmin": 47.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+     "mi_from_zip_center": 2.2
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Three water districts serve Carlsbad: Carlsbad Municipal Water District, Olivenhain MWD and Vallecitos Water District.",
+     "sources": [
+      "W6c"
+     ]
+    },
+    {
+     "text": "Carlsbad MWD imported 82% of its water in 2025 and the Carlsbad Desalination Plant supplied 18%; the desalinated water averaged 60.5 ppm hardness (3.5 gpg), against 230 ppm (13.4 gpg) for imported water treated at the Skinner plant.",
+     "sources": [
+      "W6"
+     ]
+    },
+    {
+     "text": "On Bosch and Thermador's hardness table, 60.5 ppm needs no softening (H:00) while 230 ppm calls for H:04, so the two ends of Carlsbad's supply need different dishwasher settings.",
+     "sources": [
+      "D1",
+      "D2",
+      "W6"
+     ]
+    },
+    {
+     "text": "ZIPs 92010 and 92011 are missing from the CEC's ZIP-to-climate-zone list; the CEC's zone map puts both entirely in zone 7, as the list does for 92008 and 92009.",
+     "sources": [
+      "S6",
+      "S8"
+     ]
+    },
+    {
+     "text": "NOAA's station at McClellan-Palomar Airport, 2.8 miles from the coast, averages 3.0 days a year at or above 90 F and a July mean high of 74.2 F (1991-2020).",
+     "sources": [
+      "N1"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'CMWD; parts OMWD / VWD (verify)' confirmed by the city's water page.",
+    "CZ7 confirmed for 92008/92009; 92010/92011 not on the CEC list (polygons 100% CZ7)."
+   ],
+   "unverified": [
+    "District boundaries inside Carlsbad not mapped; CMWD customers can receive Skinner, Twin Oaks or desal water and no blended hardness is published."
+   ]
+  },
+  {
+   "id": "poway",
+   "page": "Poway",
+   "includes": [],
+   "jurisdiction": "City of Poway (88.5% of ZCTA 92064 land) [S3]",
+   "zips": [
+    {
+     "zip": "92064",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 100.0
+     },
+     "mi_center_to_coast": 14.8,
+     "mi_nearest_edge_to_coast": 10.3,
+     "land_sq_mi": 42.3,
+     "internal_point": [
+      32.984803,
+      -117.0126818
+     ],
+     "place_land_share_pct": {
+      "Poway city": 88.5,
+      "Santee city": 0.1,
+      "San Diego city": 0.0
+     },
+     "no_place_land_pct": 11.4,
+     "acs_2020_2024": {
+      "median_year_built": 1978,
+      "moe": 2,
+      "housing_units": 16939,
+      "pct_pre1980": 55.6,
+      "pct_2000_or_later": 11.9,
+      "pct_by_decade": {
+       "2020+": 1.3,
+       "2010-19": 2.0,
+       "2000-09": 8.6,
+       "1990-99": 10.8,
+       "1980-89": 21.7,
+       "1970-79": 36.6,
+       "1960-69": 12.1,
+       "1950-59": 5.5,
+       "1940-49": 0.6,
+       "<=1939": 0.8
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 4.7
+      },
+      {
+       "station": "USC00047228",
+       "name": "RAMONA FIRE DEPT, CA US",
+       "mi": 6.3
+      },
+      {
+       "station": "USC00047874",
+       "name": "SAN PASQUAL ANIMAL PK, CA US",
+       "mi": 7.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Poway city",
+     "median_year_built": 1978,
+     "moe": 2,
+     "housing_units": 16936,
+     "pct_pre1980": 55.6,
+     "pct_2000_or_later": 11.8,
+     "pct_by_decade": {
+      "2020+": 1.3,
+      "2010-19": 2.1,
+      "2000-09": 8.5,
+      "1990-99": 10.8,
+      "1980-89": 21.7,
+      "1970-79": 36.6,
+      "1960-69": 12.1,
+      "1950-59": 5.5,
+      "1940-49": 0.6,
+      "<=1939": 0.8
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "City of Poway (Lester J. Berglund WTP)",
+     "pws_id": "CA3710015",
+     "serves": "City of Poway",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 218,
+     "hardness_mg_L_range": [
+      214,
+      223
+     ],
+     "hardness_gpg_avg": 12.7,
+     "hardness_gpg_range": [
+      12.5,
+      13.0
+     ],
+     "tds_mg_L_avg": 485,
+     "tds_mg_L_range": [
+      470,
+      500
+     ],
+     "sources": [
+      "W12"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 218,
+      "us_gpg": 12.7,
+      "german_dH": 12.2,
+      "clark_E": 15.3,
+      "mmol_L": 2.18,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": true
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 223,
+      "us_gpg": 13.0,
+      "german_dH": 12.5,
+      "clark_E": 15.6,
+      "mmol_L": 2.23,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": true
+     },
+     "by_treatment_source": {
+      "Lake Poway": {
+       "hardness": 237,
+       "tds": 560,
+       "dishwasher": {
+        "mg_L_CaCO3": 237,
+        "us_gpg": 13.8,
+        "german_dH": 13.3,
+        "clark_E": 16.6,
+        "mmol_L": 2.37,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 14,
+        "near_band_edge": false
+       }
+      }
+     },
+     "note": "Imported raw water is 99.5% of raw supply; treated at Berglund WTP; Lake Poway storage. Lake Poway: hardness 237, TDS 560."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00047248",
+     "name": "RANCHO BERNARDO, CA US",
+     "lat": 33.0217,
+     "lon": -117.0814,
+     "elev_m": 210.3,
+     "mi_to_coast": 11.4,
+     "days_ge90_ann": 21.0,
+     "days_ge90_flag": "E",
+     "jul_tmax": 81.5,
+     "jul_tmax_flag": "E",
+     "aug_tmax": 82.8,
+     "htdd_ann": 1474.0,
+     "cldd_ann": 924.4,
+     "cldd_flag": "E",
+     "jan_tmin": 45.9,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+     "mi_from_zip_center": 4.7
+    },
+    {
+     "id": "USC00047228",
+     "name": "RAMONA FIRE DEPT, CA US",
+     "lat": 33.0114,
+     "lon": -116.9081,
+     "elev_m": 448.1,
+     "mi_to_coast": 21.2,
+     "days_ge90_ann": 74.9,
+     "days_ge90_flag": "R",
+     "jul_tmax": 90.3,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 92.3,
+     "htdd_ann": 2036.1,
+     "cldd_ann": 1099.9,
+     "cldd_flag": "E",
+     "jan_tmin": 37.9,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047228.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047228.csv",
+     "mi_from_zip_center": 6.3
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Poway's water is 99.5% imported raw water, treated at the city's Lester J. Berglund plant and stored in Lake Poway; in 2025 imported water averaged 218 ppm hardness (214-223) and Lake Poway water 237 ppm.",
+     "sources": [
+      "W12"
+     ]
+    },
+    {
+     "text": "36.6% of homes in ZIP 92064 were built in the 1970s and the median build year is 1978; the City of Poway's figures are similar (1978, 55.6% before 1980) (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "text": "NOAA's Poway Valley station publishes no temperature normals; the nearest stations that do are Rancho Bernardo (4.7 miles, about 21 days a year at or above 90 F, estimated) and Ramona Fire Department (6.3 miles, 74.9 days).",
+     "sources": [
+      "N1"
+     ]
+    },
+    {
+     "text": "ZIP 92064 is CEC climate zone 10, and its center is 14.8 miles from the coast.",
+     "sources": [
+      "S6",
+      "S5"
+     ]
+    }
+   ],
+   "corrections": [
+    "CZ10 confirmed (doc 04 'likely').",
+    "City of Poway supplier confirmed."
+   ],
+   "unverified": [
+    "'Larger lots and garage appliances' hypothesis not checked."
+   ]
+  },
+  {
+   "id": "san-marcos",
+   "page": "San Marcos",
+   "includes": [],
+   "jurisdiction": "City of San Marcos (78.7% of 92078 and 55.9% of 92069 land; Lake San Marcos CDP 10.2% of 92078) [S3]",
+   "zips": [
+    {
+     "zip": "92069",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 100.0
+     },
+     "mi_center_to_coast": 10.6,
+     "mi_nearest_edge_to_coast": 7.4,
+     "land_sq_mi": 18.5,
+     "internal_point": [
+      33.1753026,
+      -117.1576205
+     ],
+     "place_land_share_pct": {
+      "San Marcos city": 55.9
+     },
+     "no_place_land_pct": 44.1,
+     "acs_2020_2024": {
+      "median_year_built": 1987,
+      "moe": 2,
+      "housing_units": 15711,
+      "pct_pre1980": 37.4,
+      "pct_2000_or_later": 30.6,
+      "pct_by_decade": {
+       "2020+": 1.4,
+       "2010-19": 9.2,
+       "2000-09": 20.0,
+       "1990-99": 15.1,
+       "1980-89": 16.9,
+       "1970-79": 29.1,
+       "1960-69": 4.6,
+       "1950-59": 2.5,
+       "1940-49": 0.6,
+       "<=1939": 0.7
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 5.4
+      },
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 6.0
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 7.8
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92078",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 85.3,
+      "7": 14.7
+     },
+     "mi_center_to_coast": 7.9,
+     "mi_nearest_edge_to_coast": 5.2,
+     "land_sq_mi": 16.7,
+     "internal_point": [
+      33.1157086,
+      -117.1811489
+     ],
+     "place_land_share_pct": {
+      "San Marcos city": 78.7,
+      "Lake San Marcos CDP": 10.2,
+      "Harmony Grove CDP": 6.2,
+      "Carlsbad city": 0.1,
+      "Vista city": 0.0
+     },
+     "no_place_land_pct": 4.8,
+     "acs_2020_2024": {
+      "median_year_built": 2000,
+      "moe": 2,
+      "housing_units": 19339,
+      "pct_pre1980": 22.6,
+      "pct_2000_or_later": 49.2,
+      "pct_by_decade": {
+       "2020+": 3.2,
+       "2010-19": 13.4,
+       "2000-09": 32.7,
+       "1990-99": 16.6,
+       "1980-89": 11.6,
+       "1970-79": 12.8,
+       "1960-69": 6.8,
+       "1950-59": 2.2,
+       "1940-49": 0.4,
+       "<=1939": 0.3
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 5.3
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 5.7
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 8.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "San Marcos city",
+     "median_year_built": 1996,
+     "moe": 2,
+     "housing_units": 32557,
+     "pct_pre1980": 27.3,
+     "pct_2000_or_later": 42.9,
+     "pct_by_decade": {
+      "2020+": 2.5,
+      "2010-19": 12.1,
+      "2000-09": 28.3,
+      "1990-99": 16.3,
+      "1980-89": 13.5,
+      "1970-79": 19.7,
+      "1960-69": 4.6,
+      "1950-59": 2.1,
+      "1940-49": 0.5,
+      "<=1939": 0.5
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "Vallecitos Water District",
+     "pws_id": "not looked up",
+     "serves": "Most of San Marcos and Lake San Marcos",
+     "data_year": 2025,
+     "hardness_mg_L_avg": null,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": null,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": null,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W7"
+     ],
+     "by_treatment_source": {
+      "Skinner": {
+       "hardness": 230,
+       "tds": 507,
+       "dishwasher": {
+        "mg_L_CaCO3": 230,
+        "us_gpg": 13.4,
+        "german_dH": 12.9,
+        "clark_E": 16.1,
+        "mmol_L": 2.3,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 13,
+        "near_band_edge": false
+       }
+      },
+      "Carlsbad Desal": {
+       "hardness": 61,
+       "range": [
+        54,
+        69
+       ],
+       "tds": 239,
+       "dishwasher": {
+        "mg_L_CaCO3": 61,
+        "us_gpg": 3.6,
+        "german_dH": 3.4,
+        "clark_E": 4.3,
+        "mmol_L": 0.61,
+        "bosch_thermador_setting": "H:00",
+        "miele_set_at_least_dH": 4,
+        "near_band_edge": false
+       }
+      },
+      "Olivenhain (DCMWTP)": {
+       "hardness": 200,
+       "tds": 470,
+       "dishwasher": {
+        "mg_L_CaCO3": 200,
+        "us_gpg": 11.7,
+        "german_dH": 11.2,
+        "clark_E": 14.0,
+        "mmol_L": 2.0,
+        "bosch_thermador_setting": "H:03",
+        "miele_set_at_least_dH": 12,
+        "near_band_edge": false
+       }
+      },
+      "R.A. Weese": {
+       "hardness": 226,
+       "range": [
+        160,
+        310
+       ],
+       "tds": 574,
+       "dishwasher": {
+        "mg_L_CaCO3": 226,
+        "us_gpg": 13.2,
+        "german_dH": 12.7,
+        "clark_E": 15.9,
+        "mmol_L": 2.26,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 13,
+        "near_band_edge": true
+       },
+       "dishwasher_max": {
+        "mg_L_CaCO3": 310,
+        "us_gpg": 18.1,
+        "german_dH": 17.4,
+        "clark_E": 21.8,
+        "mmol_L": 3.1,
+        "bosch_thermador_setting": "H:05",
+        "miele_set_at_least_dH": 18,
+        "near_band_edge": false
+       }
+      },
+      "Twin Oaks": {
+       "hardness": null,
+       "tds": 337
+      }
+     },
+     "note": "Serves \"a 45-square-mile area that includes San Marcos; Lake San Marcos; portions of Escondido, Carlsbad, and Vista\"; ~100,000 residents; desal water direct since 2016. No blended value published."
+    },
+    {
+     "supplier": "Vista Irrigation District (avg = Escondido-Vista WTP value; range = systemwide)",
+     "pws_id": "not looked up",
+     "serves": "Portions of San Marcos",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 215,
+     "hardness_mg_L_range": [
+      54,
+      310
+     ],
+     "hardness_gpg_avg": 12.6,
+     "hardness_gpg_range": [
+      3.2,
+      18.1
+     ],
+     "tds_mg_L_avg": 527,
+     "tds_mg_L_range": [
+      463,
+      631
+     ],
+     "sources": [
+      "W8",
+      "W8b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 215,
+      "us_gpg": 12.6,
+      "german_dH": 12.0,
+      "clark_E": 15.1,
+      "mmol_L": 2.15,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": true
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 310,
+      "us_gpg": 18.1,
+      "german_dH": 17.4,
+      "clark_E": 21.8,
+      "mmol_L": 3.1,
+      "bosch_thermador_setting": "H:05",
+      "miele_set_at_least_dH": 18,
+      "near_band_edge": false
+     }
+    },
+    {
+     "supplier": "Olivenhain Municipal Water District",
+     "pws_id": "CA3710029",
+     "serves": "Portions of San Marcos (OMWD 2025 UWMP)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 200,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": 11.7,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": 470,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W5",
+      "W5b",
+      "W5c"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 200,
+      "us_gpg": 11.7,
+      "german_dH": 11.2,
+      "clark_E": 14.0,
+      "mmol_L": 2.0,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 12,
+      "near_band_edge": false
+     },
+     "by_treatment_source": {
+      "web_guidance_max": {
+       "mg_L_CaCO3": 250,
+       "us_gpg": 14.6,
+       "german_dH": 14.0,
+       "clark_E": 17.5,
+       "mmol_L": 2.5,
+       "bosch_thermador_setting": "H:04",
+       "miele_set_at_least_dH": 15,
+       "near_band_edge": false
+      }
+     },
+     "note": "2025 CCR reports single values (hardness 200 ppm, TDS 470). OMWD web page tells dishwasher owners hardness \"runs up to about 250 PPM ... approximately 15 GPG\". ~78.07% of 2025 deliveries treated at OMWD David C. McCollom WTP (membrane); rest SDCWA-treated (Twin Oaks, Carlsbad Desal, or Skinner)."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00042863",
+     "name": "ESCONDIDO #2, CA US",
+     "lat": 33.1211,
+     "lon": -117.09,
+     "elev_m": 182.9,
+     "mi_to_coast": 13.1,
+     "days_ge90_ann": 53.9,
+     "days_ge90_flag": "R",
+     "jul_tmax": 87.2,
+     "jul_tmax_flag": "S",
+     "aug_tmax": 89.0,
+     "htdd_ann": 1213.5,
+     "cldd_ann": 1517.0,
+     "cldd_flag": "R",
+     "jan_tmin": 44.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00042863.csv",
+     "mi_from_zip_center": 5.3
+    },
+    {
+     "id": "USW00003177",
+     "name": "CARLSBAD PALOMAR AP, CA US",
+     "lat": 33.1281,
+     "lon": -117.2794,
+     "elev_m": 100.0,
+     "mi_to_coast": 2.8,
+     "days_ge90_ann": 3.0,
+     "days_ge90_flag": "R",
+     "jul_tmax": 74.2,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 75.8,
+     "htdd_ann": 1509.5,
+     "cldd_ann": 607.3,
+     "cldd_flag": "R",
+     "jan_tmin": 47.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+     "mi_from_zip_center": 5.7
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Vallecitos Water District serves most of San Marcos and Lake San Marcos and has received water directly from the Carlsbad desalination plant since 2016; its 2025 report lists hardness by source from 61 ppm (desalinated) to 230 ppm (Skinner), with Weese-plant water ranging up to 310 ppm.",
+     "sources": [
+      "W7"
+     ]
+    },
+    {
+     "text": "Vista Irrigation District and Olivenhain MWD also serve portions of San Marcos, so three districts' reports can apply within one city.",
+     "sources": [
+      "W8b",
+      "W5c"
+     ]
+    },
+    {
+     "text": "ZIP 92078 has a median build year of 2000 and 49.2% of homes built since 2000; in 92069 the median is 1987 (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "text": "San Marcos sits between two very different NOAA stations: Escondido #2, 5.3 miles from the 92078 center, averages 53.9 days a year at or above 90 F, while McClellan-Palomar Airport, 5.7 miles away, averages 3.0 days.",
+     "sources": [
+      "N1"
+     ]
+    },
+    {
+     "text": "Both ZIPs are CEC climate zone 10, though 14.7% of 92078's area falls in zone 7 on the CEC map.",
+     "sources": [
+      "S6",
+      "S8"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'Vallecitos WD (verify)' confirmed as primary; VID and OMWD also serve portions.",
+    "CZ10 confirmed for 92069 and 92078."
+   ],
+   "unverified": [
+    "'Newer housing (San Elijo Hills)': ZIP-level age confirmed for 92078; San Elijo Hills' ZIP not verified."
+   ]
+  },
+  {
+   "id": "escondido",
+   "page": "Escondido",
+   "includes": [],
+   "jurisdiction": "City of Escondido is a minority of each ZCTA by land (92025 35.4%, 92026 22.9%, 92027 20.4%, 92029 28.2%); large unincorporated and City of San Diego (San Pasqual) shares [S3,S9]",
+   "zips": [
+    {
+     "zip": "92025",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 100.0
+     },
+     "mi_center_to_coast": 15.0,
+     "mi_nearest_edge_to_coast": 12.4,
+     "land_sq_mi": 22.4,
+     "internal_point": [
+      33.0760685,
+      -117.0336983
+     ],
+     "place_land_share_pct": {
+      "Escondido city": 35.4,
+      "San Diego city": 23.3,
+      "Poway city": 0.7
+     },
+     "no_place_land_pct": 40.6,
+     "acs_2020_2024": {
+      "median_year_built": 1978,
+      "moe": 2,
+      "housing_units": 17205,
+      "pct_pre1980": 56.1,
+      "pct_2000_or_later": 15.8,
+      "pct_by_decade": {
+       "2020+": 1.2,
+       "2010-19": 8.5,
+       "2000-09": 6.0,
+       "1990-99": 9.0,
+       "1980-89": 19.0,
+       "1970-79": 25.2,
+       "1960-69": 13.3,
+       "1950-59": 10.7,
+       "1940-49": 2.8,
+       "<=1939": 4.0
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047874",
+       "name": "SAN PASQUAL ANIMAL PK, CA US",
+       "mi": 2.5
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 4.5
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 4.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92026",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 100.0
+     },
+     "mi_center_to_coast": 13.3,
+     "mi_nearest_edge_to_coast": 10.9,
+     "land_sq_mi": 36.1,
+     "internal_point": [
+      33.2109665,
+      -117.1249825
+     ],
+     "place_land_share_pct": {
+      "Escondido city": 22.9,
+      "Hidden Meadows CDP": 18.3,
+      "Bonsall CDP": 0.4
+     },
+     "no_place_land_pct": 58.4,
+     "acs_2020_2024": {
+      "median_year_built": 1984,
+      "moe": 2,
+      "housing_units": 19695,
+      "pct_pre1980": 38.2,
+      "pct_2000_or_later": 18.8,
+      "pct_by_decade": {
+       "2020+": 1.4,
+       "2010-19": 5.3,
+       "2000-09": 12.1,
+       "1990-99": 15.5,
+       "1980-89": 27.4,
+       "1970-79": 25.5,
+       "1960-69": 7.0,
+       "1950-59": 3.1,
+       "1940-49": 2.1,
+       "<=1939": 0.6
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 6.4
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 6.5
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 10.6
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92027",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 100.0
+     },
+     "mi_center_to_coast": 19.4,
+     "mi_nearest_edge_to_coast": 14.1,
+     "land_sq_mi": 59.7,
+     "internal_point": [
+      33.1315072,
+      -116.9776975
+     ],
+     "place_land_share_pct": {
+      "Escondido city": 20.4,
+      "San Diego city": 13.8,
+      "Valley Center CDP": 3.8
+     },
+     "no_place_land_pct": 62.0,
+     "acs_2020_2024": {
+      "median_year_built": 1978,
+      "moe": 1,
+      "housing_units": 17623,
+      "pct_pre1980": 55.6,
+      "pct_2000_or_later": 13.8,
+      "pct_by_decade": {
+       "2020+": 0.5,
+       "2010-19": 2.8,
+       "2000-09": 10.4,
+       "1990-99": 10.5,
+       "1980-89": 20.1,
+       "1970-79": 29.3,
+       "1960-69": 17.7,
+       "1950-59": 6.5,
+       "1940-49": 1.4,
+       "<=1939": 0.7
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00047874",
+       "name": "SAN PASQUAL ANIMAL PK, CA US",
+       "mi": 2.7
+      },
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 6.5
+      },
+      {
+       "station": "USC00047228",
+       "name": "RAMONA FIRE DEPT, CA US",
+       "mi": 9.2
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92029",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 10,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 94.9,
+      "7": 5.1
+     },
+     "mi_center_to_coast": 10.3,
+     "mi_nearest_edge_to_coast": 5.7,
+     "land_sq_mi": 22.6,
+     "internal_point": [
+      33.0871094,
+      -117.1251968
+     ],
+     "place_land_share_pct": {
+      "Escondido city": 28.2,
+      "Harmony Grove CDP": 9.1,
+      "Elfin Forest CDP": 9.0,
+      "San Diego city": 4.7,
+      "Del Dios CDP": 1.8,
+      "San Marcos city": 0.8
+     },
+     "no_place_land_pct": 46.4,
+     "acs_2020_2024": {
+      "median_year_built": 1985,
+      "moe": 2,
+      "housing_units": 8066,
+      "pct_pre1980": 34.3,
+      "pct_2000_or_later": 23.9,
+      "pct_by_decade": {
+       "2020+": 1.6,
+       "2010-19": 9.7,
+       "2000-09": 12.6,
+       "1990-99": 12.7,
+       "1980-89": 29.1,
+       "1970-79": 19.2,
+       "1960-69": 6.7,
+       "1950-59": 5.0,
+       "1940-49": 1.4,
+       "<=1939": 2.1
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00042863",
+       "name": "ESCONDIDO #2, CA US",
+       "mi": 3.1
+      },
+      {
+       "station": "USC00047248",
+       "name": "RANCHO BERNARDO, CA US",
+       "mi": 5.2
+      },
+      {
+       "station": "USC00047874",
+       "name": "SAN PASQUAL ANIMAL PK, CA US",
+       "mi": 7.4
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Escondido city",
+     "median_year_built": 1981,
+     "moe": 1,
+     "housing_units": 52239,
+     "pct_pre1980": 46.9,
+     "pct_2000_or_later": 15.8,
+     "pct_by_decade": {
+      "2020+": 1.1,
+      "2010-19": 5.0,
+      "2000-09": 9.8,
+      "1990-99": 12.7,
+      "1980-89": 24.6,
+      "1970-79": 24.7,
+      "1960-69": 11.7,
+      "1950-59": 6.7,
+      "1940-49": 2.1,
+      "<=1939": 1.6
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {
+    "SAN PASQUAL": {
+     "acres_cpa": 10599,
+     "zcta_share_pct": {
+      "92027": 49.4,
+      "92025": 33.6,
+      "92029": 9.1,
+      "92127": 5.2,
+      "92128": 0.9
+     },
+     "cec_cz_share_pct": {
+      "10": 100.0
+     },
+     "unassigned_pct": 1.8
+    }
+   },
+   "water": [
+    {
+     "supplier": "City of Escondido (Escondido-Vista WTP)",
+     "pws_id": "not looked up",
+     "serves": "City of Escondido water service area",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 215,
+     "hardness_mg_L_range": [
+      210,
+      230
+     ],
+     "hardness_gpg_avg": 12.6,
+     "hardness_gpg_range": [
+      12.3,
+      13.4
+     ],
+     "tds_mg_L_avg": 527,
+     "tds_mg_L_range": [
+      463,
+      631
+     ],
+     "sources": [
+      "W9",
+      "W9b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 215,
+      "us_gpg": 12.6,
+      "german_dH": 12.0,
+      "clark_E": 15.1,
+      "mmol_L": 2.15,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": true
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 230,
+      "us_gpg": 13.4,
+      "german_dH": 12.9,
+      "clark_E": 16.1,
+      "mmol_L": 2.3,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": false
+     },
+     "note": "Local Lake Henshaw/Lake Wohlford water plus SDCWA imported water stored in Dixon Lake, treated at the Escondido-Vista WTP. 2024 report: hardness 188 (160-210)."
+    },
+    {
+     "supplier": "Rincon del Diablo MWD, Improvement District 1",
+     "pws_id": "not looked up",
+     "serves": "Parts of Escondido and unincorporated area (ID boundaries not checked)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 230,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": 13.4,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": null,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W10"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 230,
+      "us_gpg": 13.4,
+      "german_dH": 12.9,
+      "clark_E": 16.1,
+      "mmol_L": 2.3,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": false
+     },
+     "note": "100% imported (Skinner/Twin Oaks/Desal). \"Your water hardness average for 2025 was: 230 mg/L or 13.5 grains.\" No blended TDS published; by-source TDS in the report: Skinner 525 (424-635), Twin Oaks 337, Desal 239."
+    },
+    {
+     "supplier": "Rincon del Diablo MWD, Improvement District A",
+     "pws_id": "not looked up",
+     "serves": "Parts of Escondido (ID boundaries not checked)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 215,
+     "hardness_mg_L_range": [
+      210,
+      230
+     ],
+     "hardness_gpg_avg": 12.6,
+     "hardness_gpg_range": [
+      12.3,
+      13.4
+     ],
+     "tds_mg_L_avg": 527,
+     "tds_mg_L_range": [
+      463,
+      631
+     ],
+     "sources": [
+      "W10b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 215,
+      "us_gpg": 12.6,
+      "german_dH": 12.0,
+      "clark_E": 15.1,
+      "mmol_L": 2.15,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": true
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 230,
+      "us_gpg": 13.4,
+      "german_dH": 12.9,
+      "clark_E": 16.1,
+      "mmol_L": 2.3,
+      "bosch_thermador_setting": "H:04",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": false
+     },
+     "note": "Treated at Escondido-Vista WTP; \"215 mg/L or 12.6 grains\"."
+    },
+    {
+     "supplier": "Vista Irrigation District / Vallecitos WD",
+     "pws_id": "see Vista, San Marcos",
+     "serves": "Portions of Escondido",
+     "data_year": 2025,
+     "hardness_mg_L_avg": null,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": null,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": null,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W8b",
+      "W7"
+     ]
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00042863",
+     "name": "ESCONDIDO #2, CA US",
+     "lat": 33.1211,
+     "lon": -117.09,
+     "elev_m": 182.9,
+     "mi_to_coast": 13.1,
+     "days_ge90_ann": 53.9,
+     "days_ge90_flag": "R",
+     "jul_tmax": 87.2,
+     "jul_tmax_flag": "S",
+     "aug_tmax": 89.0,
+     "htdd_ann": 1213.5,
+     "cldd_ann": 1517.0,
+     "cldd_flag": "R",
+     "jan_tmin": 44.8,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00042863.csv",
+     "mi_from_zip_center": 4.5
+    },
+    {
+     "id": "USC00047874",
+     "name": "SAN PASQUAL ANIMAL PK, CA US",
+     "lat": 33.0956,
+     "lon": -116.9975,
+     "elev_m": 128.0,
+     "mi_to_coast": 17.4,
+     "days_ge90_ann": 78.2,
+     "days_ge90_flag": "R",
+     "jul_tmax": 89.7,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 92.8,
+     "htdd_ann": 1326.8,
+     "cldd_ann": 1355.9,
+     "cldd_flag": "R",
+     "jan_tmin": 39.4,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047874.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047874.csv",
+     "mi_from_zip_center": 2.5
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Escondido treats local Lake Henshaw and Lake Wohlford water, plus imported water stored in Dixon Lake, at the Escondido-Vista Water Treatment Plant; hardness averaged 215 ppm in 2025 (210-230), up from 188 ppm (160-210) in 2024.",
+     "sources": [
+      "W9",
+      "W9b"
+     ]
+    },
+    {
+     "text": "Rincon del Diablo MWD runs two systems in the Escondido area: Improvement District 1 is 100% imported water at 230 ppm (13.5 gpg) and Improvement District A receives Escondido-Vista plant water at 215 ppm (12.6 gpg).",
+     "sources": [
+      "W10",
+      "W10b"
+     ]
+    },
+    {
+     "text": "NOAA's Escondido #2 station averages 53.9 days a year at or above 90 F, a July mean high of 87.2 F and 1,517 cooling degree days, about 2.5 times the 607 at McClellan-Palomar Airport near the coast (1991-2020).",
+     "sources": [
+      "N1"
+     ]
+    },
+    {
+     "text": "All four Escondido ZIPs are CEC climate zone 10; the centers of 92025 and 92027 are 15.0 and 19.4 miles from the ocean.",
+     "sources": [
+      "S6",
+      "S5"
+     ]
+    },
+    {
+     "text": "In 92025 and 92027 the median build year is 1978, and 17.7% of 92027 homes date from the 1960s (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'City of Escondido / Rincon del Diablo (verify)' confirmed; also VID and Vallecitos serve portions.",
+    "CZ10 confirmed for all four ZIPs."
+   ],
+   "unverified": [
+    "Valley Center MWD (PWS CA3710026) likely serves unincorporated parts of 92026/92027; not analysed.",
+    "Rincon ID1/IDA street boundaries not checked."
+   ]
+  },
+  {
+   "id": "oceanside",
+   "page": "Oceanside",
+   "includes": [],
+   "jurisdiction": "City of Oceanside (92054 99.3%; 92056, 92057 mostly Oceanside); 92058 is 18.7% Camp Pendleton Mainside CDP, 15.7% Camp Pendleton South CDP, 13.1% Oceanside by land [S3]",
+   "zips": [
+    {
+     "zip": "92054",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 91.0
+     },
+     "mi_center_to_coast": 1.1,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 7.5,
+     "internal_point": [
+      33.1930693,
+      -117.3596758
+     ],
+     "place_land_share_pct": {
+      "Oceanside city": 99.3,
+      "Carlsbad city": 0.7
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1976,
+      "moe": 1,
+      "housing_units": 18472,
+      "pct_pre1980": 60.0,
+      "pct_2000_or_later": 13.9,
+      "pct_by_decade": {
+       "2020+": 0.9,
+       "2010-19": 5.8,
+       "2000-09": 7.1,
+       "1990-99": 7.2,
+       "1980-89": 19.0,
+       "1970-79": 25.1,
+       "1960-69": 13.5,
+       "1950-59": 11.6,
+       "1940-49": 5.4,
+       "<=1939": 4.4
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 1.9
+      },
+      {
+       "station": "USC00046377",
+       "name": "OCEANSIDE MARINA, CA US",
+       "mi": 2.3
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 6.5
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92056",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "7": 100.0
+     },
+     "mi_center_to_coast": 4.3,
+     "mi_nearest_edge_to_coast": 2.2,
+     "land_sq_mi": 12.3,
+     "internal_point": [
+      33.1997047,
+      -117.298353
+     ],
+     "place_land_share_pct": {
+      "Oceanside city": 100.0
+     },
+     "no_place_land_pct": 0.0,
+     "acs_2020_2024": {
+      "median_year_built": 1986,
+      "moe": 2,
+      "housing_units": 20678,
+      "pct_pre1980": 30.4,
+      "pct_2000_or_later": 14.3,
+      "pct_by_decade": {
+       "2020+": 2.0,
+       "2010-19": 4.6,
+       "2000-09": 7.7,
+       "1990-99": 20.4,
+       "1980-89": 34.9,
+       "1970-79": 22.0,
+       "1960-69": 6.5,
+       "1950-59": 1.3,
+       "1940-49": 0.4,
+       "<=1939": 0.3
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 3.2
+      },
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 4.5
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 5.1
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92057",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 5.9,
+      "7": 94.1
+     },
+     "mi_center_to_coast": 7.1,
+     "mi_nearest_edge_to_coast": 3.0,
+     "land_sq_mi": 15.0,
+     "internal_point": [
+      33.2544422,
+      -117.2856931
+     ],
+     "place_land_share_pct": {
+      "Oceanside city": 99.8
+     },
+     "no_place_land_pct": 0.2,
+     "acs_2020_2024": {
+      "median_year_built": 1988,
+      "moe": 1,
+      "housing_units": 19502,
+      "pct_pre1980": 25.4,
+      "pct_2000_or_later": 22.8,
+      "pct_by_decade": {
+       "2020+": 0.5,
+       "2010-19": 5.7,
+       "2000-09": 16.7,
+       "1990-99": 20.6,
+       "1980-89": 31.2,
+       "1970-79": 17.9,
+       "1960-69": 5.9,
+       "1950-59": 0.5,
+       "1940-49": 0.4,
+       "<=1939": 0.6
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 3.4
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 4.4
+      },
+      {
+       "station": "USW00003154",
+       "name": "CAMP PENDLETON MCAS, CA US",
+       "mi": 4.9
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92058",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 1.3,
+      "7": 96.3
+     },
+     "mi_center_to_coast": 4.8,
+     "mi_nearest_edge_to_coast": 0.0,
+     "land_sq_mi": 44.3,
+     "internal_point": [
+      33.2673104,
+      -117.3446449
+     ],
+     "place_land_share_pct": {
+      "Camp Pendleton Mainside CDP": 18.7,
+      "Camp Pendleton South CDP": 15.7,
+      "Oceanside city": 13.1
+     },
+     "no_place_land_pct": 52.5,
+     "acs_2020_2024": {
+      "median_year_built": 1994,
+      "moe": 2,
+      "housing_units": 15565,
+      "pct_pre1980": 27.1,
+      "pct_2000_or_later": 38.0,
+      "pct_by_decade": {
+       "2020+": 0.4,
+       "2010-19": 12.3,
+       "2000-09": 25.3,
+       "1990-99": 20.3,
+       "1980-89": 14.7,
+       "1970-79": 12.0,
+       "1960-69": 6.4,
+       "1950-59": 6.5,
+       "1940-49": 0.9,
+       "<=1939": 1.3
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003154",
+       "name": "CAMP PENDLETON MCAS, CA US",
+       "mi": 2.3
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 3.3
+      },
+      {
+       "station": "USC00046377",
+       "name": "OCEANSIDE MARINA, CA US",
+       "mi": 4.9
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Oceanside city",
+     "median_year_built": 1984,
+     "moe": 2,
+     "housing_units": 66997,
+     "pct_pre1980": 37.9,
+     "pct_2000_or_later": 18.4,
+     "pct_by_decade": {
+      "2020+": 1.0,
+      "2010-19": 5.4,
+      "2000-09": 11.9,
+      "1990-99": 16.2,
+      "1980-89": 27.6,
+      "1970-79": 21.0,
+      "1960-69": 8.5,
+      "1950-59": 4.9,
+      "1940-49": 1.9,
+      "<=1939": 1.7
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "City of Oceanside",
+     "pws_id": "CA3710014",
+     "serves": "City of Oceanside",
+     "data_year": 2025,
+     "hardness_mg_L_avg": null,
+     "hardness_mg_L_range": null,
+     "hardness_gpg_avg": null,
+     "hardness_gpg_range": null,
+     "tds_mg_L_avg": null,
+     "tds_mg_L_range": null,
+     "sources": [
+      "W11"
+     ],
+     "by_treatment_source": {
+      "R.A. Weese": {
+       "hardness": 226,
+       "range": [
+        160,
+        310
+       ],
+       "tds": 574,
+       "dishwasher": {
+        "mg_L_CaCO3": 226,
+        "us_gpg": 13.2,
+        "german_dH": 12.7,
+        "clark_E": 15.9,
+        "mmol_L": 2.26,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 13,
+        "near_band_edge": true
+       },
+       "dishwasher_max": {
+        "mg_L_CaCO3": 310,
+        "us_gpg": 18.1,
+        "german_dH": 17.4,
+        "clark_E": 21.8,
+        "mmol_L": 3.1,
+        "bosch_thermador_setting": "H:05",
+        "miele_set_at_least_dH": 18,
+        "near_band_edge": false
+       }
+      },
+      "Mission Basin GPF": {
+       "hardness": 244,
+       "tds": 457,
+       "dishwasher": {
+        "mg_L_CaCO3": 244,
+        "us_gpg": 14.3,
+        "german_dH": 13.7,
+        "clark_E": 17.1,
+        "mmol_L": 2.44,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 14,
+        "near_band_edge": false
+       }
+      },
+      "SDCWA Skinner": {
+       "hardness": 230,
+       "tds": 507,
+       "dishwasher": {
+        "mg_L_CaCO3": 230,
+        "us_gpg": 13.4,
+        "german_dH": 12.9,
+        "clark_E": 16.1,
+        "mmol_L": 2.3,
+        "bosch_thermador_setting": "H:04",
+        "miele_set_at_least_dH": 13,
+        "near_band_edge": false
+       }
+      },
+      "SDCWA Desal": {
+       "hardness": 61,
+       "tds": 239,
+       "dishwasher": {
+        "mg_L_CaCO3": 61,
+        "us_gpg": 3.6,
+        "german_dH": 3.4,
+        "clark_E": 4.3,
+        "mmol_L": 0.61,
+        "bosch_thermador_setting": "H:00",
+        "miele_set_at_least_dH": 4,
+        "near_band_edge": false
+       }
+      },
+      "SDCWA Twin Oaks": {
+       "hardness": null,
+       "tds": 337
+      }
+     },
+     "note": "~72% imported raw water treated at R.A. Weese WTP; ~18% purchased fully treated from SDCWA (sometimes blended with desal); ~10% Mission Basin brackish groundwater via RO (MBGPF). \"The area south of Oceanside Blvd. usually receives this [SDCWA] fluoridated water.\""
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00046377",
+     "name": "OCEANSIDE MARINA, CA US",
+     "lat": 33.2097,
+     "lon": -117.395,
+     "elev_m": 3.0,
+     "mi_to_coast": 0.2,
+     "days_ge90_ann": 0.5,
+     "days_ge90_flag": "S",
+     "jul_tmax": 69.9,
+     "jul_tmax_flag": "S",
+     "aug_tmax": 71.3,
+     "htdd_ann": 1826.9,
+     "cldd_ann": 341.6,
+     "cldd_flag": "S",
+     "jan_tmin": 47.2,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00046377.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00046377.csv",
+     "mi_from_zip_center": 2.3
+    },
+    {
+     "id": "USW00053121",
+     "name": "OCEANSIDE MUNI AP, CA US",
+     "lat": 33.2194,
+     "lon": -117.3494,
+     "elev_m": 8.5,
+     "mi_to_coast": 2.7,
+     "days_ge90_ann": 4.7,
+     "days_ge90_flag": "R",
+     "jul_tmax": 76.5,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 78.3,
+     "htdd_ann": 1959.7,
+     "cldd_ann": 508.7,
+     "cldd_flag": "R",
+     "jan_tmin": 40.5,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00053121.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00053121.csv",
+     "mi_from_zip_center": 1.9
+    },
+    {
+     "id": "USC00049378",
+     "name": "VISTA, CA US",
+     "lat": 33.2353,
+     "lon": -117.2322,
+     "elev_m": 131.1,
+     "mi_to_coast": 8.8,
+     "days_ge90_ann": 18.7,
+     "days_ge90_flag": "R",
+     "jul_tmax": 78.9,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 80.7,
+     "htdd_ann": 1592.9,
+     "cldd_ann": 786.4,
+     "cldd_flag": "R",
+     "jan_tmin": 45.7,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00049378.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00049378.csv",
+     "mi_from_zip_center": 3.4
+    }
+   ],
+   "access": [
+    {
+     "rule": "Ocean Hills Country Club (55+): entry gate guarded 24 hours a day, seven days a week. No published contractor hours found.",
+     "sources": [
+      "H5"
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "text": "Oceanside draws on three supplies: about 72% is imported raw water treated at the R.A. Weese plant, 18% is bought fully treated from the San Diego County Water Authority, and 10% is brackish Mission Basin groundwater purified by reverse osmosis.",
+     "sources": [
+      "W11"
+     ]
+    },
+    {
+     "text": "The city says the area south of Oceanside Boulevard usually receives the Water Authority's treated water; elsewhere Weese-plant water averaged 226 ppm hardness in 2025 (range 160-310) and Mission Basin water 244 ppm.",
+     "sources": [
+      "W11"
+     ]
+    },
+    {
+     "text": "NOAA's Oceanside Marina station, 0.2 miles from the water, averages 0.5 days a year at or above 90 F and a 69.9 F July mean high, the coolest of the 13 stations checked; the Vista station, 3.4 miles from the 92057 center, averages 18.7 days.",
+     "sources": [
+      "N1",
+      "N2"
+     ]
+    },
+    {
+     "text": "All four Oceanside ZIPs are CEC climate zone 7.",
+     "sources": [
+      "S6"
+     ]
+    },
+    {
+     "text": "In 92054, 60.0% of homes predate 1980 (median 1976); in 92058, about one-third Camp Pendleton land, 38.0% were built in 2000 or later (ACS 2020-2024).",
+     "sources": [
+      "S1",
+      "S2",
+      "S3"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 CZ '7 / 10' is wrong: 92054, 92056, 92057 and 92058 are all CZ7 on the official list.",
+    "City of Oceanside supplier confirmed."
+   ],
+   "unverified": [
+    "Whether Rainbow MWD or VID serve fringe parts of Oceanside ZIPs not checked."
+   ]
+  },
+  {
+   "id": "vista",
+   "page": "Vista",
+   "includes": [],
+   "jurisdiction": "City of Vista (92081 85.5%, 92083 86.5%, 92084 22.1% of land; 92084 also 12.3% Bonsall CDP) [S3]",
+   "zips": [
+    {
+     "zip": "92081",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 9.6,
+      "7": 90.4
+     },
+     "mi_center_to_coast": 5.9,
+     "mi_nearest_edge_to_coast": 4.2,
+     "land_sq_mi": 8.9,
+     "internal_point": [
+      33.1645491,
+      -117.2405496
+     ],
+     "place_land_share_pct": {
+      "Vista city": 85.5,
+      "Carlsbad city": 1.3,
+      "Oceanside city": 0.0
+     },
+     "no_place_land_pct": 13.2,
+     "acs_2020_2024": {
+      "median_year_built": 1988,
+      "moe": 2,
+      "housing_units": 11267,
+      "pct_pre1980": 16.4,
+      "pct_2000_or_later": 15.8,
+      "pct_by_decade": {
+       "2020+": 1.8,
+       "2010-19": 4.2,
+       "2000-09": 9.7,
+       "1990-99": 27.7,
+       "1980-89": 40.1,
+       "1970-79": 7.6,
+       "1960-69": 2.7,
+       "1950-59": 3.7,
+       "1940-49": 1.4,
+       "<=1939": 1.0
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 3.4
+      },
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 4.9
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 7.3
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92083",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 4.8,
+      "7": 95.2
+     },
+     "mi_center_to_coast": 6.6,
+     "mi_nearest_edge_to_coast": 4.2,
+     "land_sq_mi": 5.5,
+     "internal_point": [
+      33.1980901,
+      -117.2483645
+     ],
+     "place_land_share_pct": {
+      "Vista city": 86.5,
+      "Oceanside city": 0.3
+     },
+     "no_place_land_pct": 13.2,
+     "acs_2020_2024": {
+      "median_year_built": 1982,
+      "moe": 2,
+      "housing_units": 12128,
+      "pct_pre1980": 44.9,
+      "pct_2000_or_later": 16.6,
+      "pct_by_decade": {
+       "2020+": 1.1,
+       "2010-19": 9.0,
+       "2000-09": 6.4,
+       "1990-99": 14.6,
+       "1980-89": 24.0,
+       "1970-79": 20.2,
+       "1960-69": 13.6,
+       "1950-59": 8.4,
+       "1940-49": 1.9,
+       "<=1939": 0.7
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 2.7
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 5.2
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 6.0
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    },
+    {
+     "zip": "92084",
+     "zcta_exists_2020": true,
+     "usps_city_name": "not verified (USPS lookup not accessible from this environment)",
+     "cec_climate_zone_official": 7,
+     "cec_cz_polygon_area_share_pct": {
+      "10": 62.3,
+      "7": 37.7
+     },
+     "mi_center_to_coast": 9.9,
+     "mi_nearest_edge_to_coast": 7.0,
+     "land_sq_mi": 28.3,
+     "internal_point": [
+      33.2217717,
+      -117.1997752
+     ],
+     "place_land_share_pct": {
+      "Vista city": 22.1,
+      "Bonsall CDP": 12.3,
+      "San Marcos city": 0.6
+     },
+     "no_place_land_pct": 65.0,
+     "acs_2020_2024": {
+      "median_year_built": 1979,
+      "moe": 2,
+      "housing_units": 16015,
+      "pct_pre1980": 51.9,
+      "pct_2000_or_later": 13.5,
+      "pct_by_decade": {
+       "2020+": 2.0,
+       "2010-19": 5.0,
+       "2000-09": 6.5,
+       "1990-99": 12.8,
+       "1980-89": 21.8,
+       "1970-79": 25.9,
+       "1960-69": 13.0,
+       "1950-59": 7.1,
+       "1940-49": 3.3,
+       "<=1939": 2.6
+      }
+     },
+     "noaa_nearest_temp_normals": [
+      {
+       "station": "USC00049378",
+       "name": "VISTA, CA US",
+       "mi": 2.1
+      },
+      {
+       "station": "USW00003177",
+       "name": "CARLSBAD PALOMAR AP, CA US",
+       "mi": 7.9
+      },
+      {
+       "station": "USW00053121",
+       "name": "OCEANSIDE MUNI AP, CA US",
+       "mi": 8.7
+      }
+     ],
+     "sources": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S8",
+      "N1"
+     ]
+    }
+   ],
+   "places": [
+    {
+     "place": "Vista city",
+     "median_year_built": 1985,
+     "moe": 2,
+     "housing_units": 33536,
+     "pct_pre1980": 37.0,
+     "pct_2000_or_later": 15.2,
+     "pct_by_decade": {
+      "2020+": 1.7,
+      "2010-19": 6.4,
+      "2000-09": 7.1,
+      "1990-99": 19.1,
+      "1980-89": 28.8,
+      "1970-79": 17.8,
+      "1960-69": 9.7,
+      "1950-59": 6.4,
+      "1940-49": 2.1,
+      "<=1939": 1.0
+     },
+     "sources": [
+      "S1",
+      "S2"
+     ]
+    }
+   ],
+   "cpa": {},
+   "water": [
+    {
+     "supplier": "Vista Irrigation District (avg = Escondido-Vista WTP value; range = systemwide)",
+     "pws_id": "not looked up",
+     "serves": "City of Vista and portions of San Marcos, Escondido, Oceanside and unincorporated county (over 132,000 people)",
+     "data_year": 2025,
+     "hardness_mg_L_avg": 215,
+     "hardness_mg_L_range": [
+      54,
+      310
+     ],
+     "hardness_gpg_avg": 12.6,
+     "hardness_gpg_range": [
+      3.2,
+      18.1
+     ],
+     "tds_mg_L_avg": 527,
+     "tds_mg_L_range": [
+      463,
+      631
+     ],
+     "sources": [
+      "W8",
+      "W8b"
+     ],
+     "dishwasher_at_avg": {
+      "mg_L_CaCO3": 215,
+      "us_gpg": 12.6,
+      "german_dH": 12.0,
+      "clark_E": 15.1,
+      "mmol_L": 2.15,
+      "bosch_thermador_setting": "H:03",
+      "miele_set_at_least_dH": 13,
+      "near_band_edge": true
+     },
+     "dishwasher_at_max": {
+      "mg_L_CaCO3": 310,
+      "us_gpg": 18.1,
+      "german_dH": 17.4,
+      "clark_E": 21.8,
+      "mmol_L": 3.1,
+      "bosch_thermador_setting": "H:05",
+      "miele_set_at_least_dH": 18,
+      "near_band_edge": false
+     },
+     "note": "\"hardness of Vista Irrigation District water ranged from 54 - 310 mg/L in 2025 ... 3.2 - 18.1 grains per gallon\"; local Lake Henshaw water treated at Escondido-Vista WTP (215 avg); also Skinner 230, Weese 226, Desal 61. Average shown = EVWTP plant value, not a system blend."
+    }
+   ],
+   "climate": [
+    {
+     "id": "USC00049378",
+     "name": "VISTA, CA US",
+     "lat": 33.2353,
+     "lon": -117.2322,
+     "elev_m": 131.1,
+     "mi_to_coast": 8.8,
+     "days_ge90_ann": 18.7,
+     "days_ge90_flag": "R",
+     "jul_tmax": 78.9,
+     "jul_tmax_flag": "R",
+     "aug_tmax": 80.7,
+     "htdd_ann": 1592.9,
+     "cldd_ann": 786.4,
+     "cldd_flag": "R",
+     "jan_tmin": 45.7,
+     "src_ann": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00049378.csv",
+     "src_mly": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00049378.csv",
+     "mi_from_zip_center": 2.1
+    }
+   ],
+   "access": [],
+   "angles": [
+    {
+     "text": "Vista Irrigation District reports 2025 hardness ranging from 54 to 310 mg/L (3.2 to 18.1 grains per gallon) and flags the range for appliances such as dishwashers.",
+     "sources": [
+      "W8"
+     ]
+    },
+    {
+     "text": "On Bosch and Thermador's hardness table that range runs from H:00 to H:05; Miele's manual says that where hardness fluctuates the machine should be set to the higher value.",
+     "sources": [
+      "D1",
+      "D2",
+      "D3",
+      "W8"
+     ]
+    },
+    {
+     "text": "The district's local supply is Lake Henshaw water treated at the Escondido-Vista plant, which averaged 215 ppm hardness in 2025.",
+     "sources": [
+      "W8"
+     ]
+    },
+    {
+     "text": "All three Vista ZIPs are CEC climate zone 7, even though 62.3% of 92084's area falls in zone 10 on the CEC map.",
+     "sources": [
+      "S6",
+      "S8"
+     ]
+    },
+    {
+     "text": "In 92081, 40.1% of homes were built in the 1980s; NOAA's Vista station, 8.8 miles from the coast, averages 18.7 days a year at or above 90 F (1991-2020).",
+     "sources": [
+      "S2",
+      "N1"
+     ]
+    }
+   ],
+   "corrections": [
+    "Doc 04 'CZ10 (likely)' is wrong: 92081, 92083, 92084 are CZ7 on the official list.",
+    "VID supplier confirmed for the City of Vista."
+   ],
+   "unverified": [
+    "Fringe service by Vallecitos WD (VWD lists portions of Vista) and possibly Rainbow MWD (92084 Bonsall area) not mapped."
+   ]
+  }
+ ]
+}

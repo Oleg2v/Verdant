@@ -1,0 +1,61 @@
+---
+import Shell from "./DiagramShell.astro";
+import P from "./Part.astro";
+import Sym from "./Sym.astro";
+interface Props {
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+---
+
+<Shell machine="dishwasher" fig="FIG. 03" view="Dishwasher, front section" h={440} dim={422} title="Dishwasher: cut-away parts diagram" desc="Front section of a dishwasher with the door removed. Control board and door latch in the top rail, the door gasket around the tub, upper and lower spray arms, the filter and float switch on the tub floor and the heating element around the sump. Under the tub: drain pump, circulation pump and water inlet valve." {...Astro.props}>
+  <g class="d-b">
+    <rect x="110" y="60" width="180" height="330" rx="6" />
+    <path d="M110 86H290M126 390v6h14v-6M260 390v6h14v-6" />
+    <rect x="118" y="92" width="164" height="210" rx="6" />
+    <rect x="118" y="310" width="164" height="74" rx="3" />
+    <path class="d-m" d="M128 166H272M128 166v-16M272 166v-16M146 166v-12M164 166v-12M182 166v-12M218 166v-12M236 166v-12M254 166v-12M128 246H272M128 246v-18M272 246v-18M150 246v-14M172 246v-14M228 246v-14M250 246v-14M200 178v68" />
+    <path class="d-r" d="M240 70h8M254 70h8M268 70h8M184 302v14M216 302v14" />
+  </g>
+  <P id="control-board" l="Control|board" a={[126, 73]} y={64} d={[-10, -12]}>
+    <Sym k="board" x={126} y={66} w={56} h={14} />
+  </P>
+  <P id="door-gasket" l="Door|gasket" a={[122, 136]} y={136} d={[-8, 0]}>
+    <path d="M122 298V102a6 6 0 0 1 6-6h144a6 6 0 0 1 6 6v196" stroke-dasharray="4 3" />
+  </P>
+  <P id="filter" l="Filter" a={[191, 286]} y={236} d={[-4, -14]}>
+    <rect x="190" y="276" width="20" height="20" rx="3" />
+    <path d="M195 276v20M200 276v20M205 276v20M190 286h20M176 296h48" />
+  </P>
+  <P id="float-switch" l="Float|switch" a={[130, 290]} y={296} d={[-14, -6]}>
+    <path d="M128 298v-8a7 7 0 0 1 14 0v8M135 283v-5" />
+  </P>
+  <P id="drain-pump" l="Drain|pump" a={[138, 352]} y={358} d={[-14, 12]}>
+    <Sym k="pump" x={146} y={350} r={9} />
+  </P>
+  <P id="door-latch" l="Door|latch" a={[208, 72]} y={64} s="r" d={[10, -12]}>
+    <rect x="192" y="66" width="16" height="12" rx="2" />
+    <path d="M197 78v5h6v-5" />
+  </P>
+  <P id="spray-arm" l="Spray|arm" a={[238, 181]} y={184} s="r" d={[12, -8]}>
+    <rect x="164" y="178" width="72" height="6" rx="3" />
+    <circle cx="200" cy="181" r="5" />
+    <rect x="146" y="254" width="108" height="7" rx="3.5" />
+    <circle cx="200" cy="257.5" r="6" />
+    <path d="M158 254v-4M178 254v-4M222 254v-4M242 254v-4M176 178v-4M224 178v-4" />
+  </P>
+  <P id="heating-element" l="Heating|element" a={[266, 284]} y={250} s="r" d={[12, -4]}>
+    <path class="d-a" d="M228 290h32a6 6 0 0 0 0-12H140a6 6 0 0 0 0 12h32M172 287v6M228 287v6" />
+  </P>
+  <P id="circulation-pump" l="Circulation|pump" a={[248, 336]} y={326} s="r" d={[12, 10]}>
+    <circle cx="200" cy="340" r="14" />
+    <circle cx="200" cy="340" r="5" />
+    <Sym k="motor" x={232} y={340} w={36} h={20} />
+    <path d="M192 328v-12h16v12" />
+  </P>
+  <P id="inlet-valve" l="Inlet|valve" a={[272, 370]} y={384} s="r" d={[14, 14]}>
+    <Sym k="valve" x={266} y={366} />
+  </P>
+</Shell>

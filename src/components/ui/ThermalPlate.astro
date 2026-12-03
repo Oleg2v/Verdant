@@ -1,0 +1,137 @@
+---
+/**
+ * THERMAL PLATE: the optional tier-2 "wow" behind the hero drawing (doc 06 §7, doc 10 §4.6).
+ * Wrap the drawing; the plate (max 560 x 560 CSS px, centred) paints behind it:
+ *
+ *   <ThermalPlate><HeroDiagram /></ThermalPlate>
+ *
+ * - Before WebGL starts (and forever under reduced motion / Save-Data / no WebGL2) the plate is a
+ *   CSS gradient poster. The canvas is transparent on its first frame and fades the live field in
+ *   over the poster, so nothing shifts and nothing pops.
+ * - Mode: follows the first [data-mode] element inside the slot (HeroDiagram's wrapper), or the
+ *   element matched by `for`, and the window event 'thermal:mode' ({ detail: { mode } }).
+ * - The "Pause motion" button (WCAG 2.2.2) appears only once the live field may run.
+ * - Keep text off the plate: it sits behind the drawing only. Tints are light enough that the
+ *   diagram's ink, graphite and accent callouts keep >= 4.5:1 (measured, see BUILD-NOTES).
+ */
+interface Props {
+  mode?: 'cold' | 'heat' | undefined;
+  /** CSS selector of the element whose data-mode to follow, when the drawing is not slotted. */
+  for?: string | undefined;
+  class?: string | undefined;
+}
+const { mode = 'cold', for: target, class: cls } = Astro.props;
+---
+
+<div class:list={['thermal', cls]} data-thermal-plate data-mode={mode} data-for={target}>
+  <div class="thermal__plate" aria-hidden="true"><canvas></canvas></div>
+  <slot />
+  <button type="button" class="thermal__pause" aria-pressed="false" title="Pause background motion" hidden>
+    <svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path class="i-pause" d="M2 1v8M8 1v8" /><path class="i-play" d="M2.5 1v8L9 5z" /></svg>
+    <span class="thermal__sr">Pause background motion</span>
+  </button>
+</div>
+
+<script>
+  import '../../scripts/webgl/mount';
+</script>
+
+<style>
+  .thermal {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-block-size: 0;
+  }
+  .thermal > :global(*) {
+    grid-area: 1 / 1;
+  }
+  .thermal__plate {
+    z-index: -1;
+    place-self: center;
+    inline-size: min(100%, 560px);
+    aspect-ratio: 1;
+    position: relative;
+    contain: strict;
+    pointer-events: none;
+  }
+  /* Poster: two soft radial fields, cross-faded with the mode (same 600 ms as the shader blend). */
+  .thermal__plate::before,
+  .thermal__plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transition: opacity 600ms var(--ease-mech, ease);
+  }
+  .thermal__plate::before {
+    background:
+      radial-gradient(closest-side at 42% 40%, rgb(156 195 217 / 0.2), transparent 78%),
+      radial-gradient(closest-side, rgb(156 195 217 / 0.14), transparent 92%);
+  }
+  .thermal__plate::after {
+    opacity: 0;
+    background:
+      radial-gradient(closest-side at 50% 64%, rgb(242 174 128 / 0.16), transparent 74%),
+      radial-gradient(closest-side, rgb(242 174 128 / 0.1), transparent 92%);
+  }
+  .thermal[data-mode='heat'] .thermal__plate::before {
+    opacity: 0;
+  }
+  .thermal[data-mode='heat'] .thermal__plate::after {
+    opacity: 1;
+  }
+  .thermal__plate canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .thermal__pause {
+    place-self: end;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--graphite, #4e555b);
+    cursor: pointer;
+  }
+  .thermal__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .thermal__pause[hidden] {
+    display: none;
+  }
+  .thermal__pause:hover,
+  .thermal__pause[aria-pressed='true'] {
+    color: var(--ink, #121518);
+  }
+  .thermal__pause svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .thermal__pause .i-play,
+  .thermal__pause[aria-pressed='true'] .i-pause {
+    display: none;
+  }
+  .thermal__pause[aria-pressed='true'] .i-play {
+    display: inline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thermal__plate::before,
+    .thermal__plate::after {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Shell from "./DiagramShell.astro";
+import P from "./Part.astro";
+import Sym from "./Sym.astro";
+interface Props {
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+---
+
+<Shell machine="oven" fig="FIG. 06" view="Wall oven, front section" h={440} dim={416} title="Oven: cut-away parts diagram" desc="Front section of a wall oven with the door removed. Control board and cooling fan above the cavity. Inside: the door gasket around the opening, broil element at the top, temperature sensor, convection fan on the back wall, bake element at the bottom and, on gas ovens, the igniter. Door hinges at the lower corners." {...Astro.props}>
+  <g class="d-b">
+    <rect x="110" y="66" width="180" height="328" rx="6" />
+    <path d="M110 110H290" />
+    <rect x="124" y="122" width="152" height="234" rx="4" />
+    <path class="d-m" d="M124 212H276M124 268H276M124 208h6M270 208h6M124 264h6M270 264h6M150 374h100M150 381h100M196 82h30v14h-30z" />
+    <path class="d-r" d="M150 351H250" />
+  </g>
+  <P id="control-board" l="Control|board" a={[124, 88]} y={80} d={[-10, -12]}>
+    <Sym k="board" x={124} y={78} w={62} h={20} />
+  </P>
+  <P id="door-gasket" l="Door|gasket" a={[118, 142]} y={142} d={[-8, 0]}>
+    <rect x="118" y="116" width="164" height="246" rx="6" stroke-dasharray="4 3" />
+  </P>
+  <P id="temp-sensor" l="Temp|sensor" a={[132, 164]} y={200} d={[-14, 8]}>
+    <rect x="126" y="162" width="36" height="4" rx="2" />
+    <path d="M126 160v8" />
+  </P>
+  <P id="igniter" l="Igniter" a={[134, 347]} y={352} d={[-14, 10]}>
+    <rect x="132" y="344" width="16" height="6" rx="2" />
+    <path class="d-a" d="M148 347h8" />
+  </P>
+  <P id="cooling-fan" l="Cooling|fan" a={[262, 82]} y={80} s="r" d={[12, -12]}>
+    <Sym k="fan" x={254} y={89} r={11} n={4} />
+  </P>
+  <P id="broil-element" l="Broil|element" a={[267, 136]} y={140} s="r" d={[12, -6]}>
+    <Sym k="coil" x={140} y={132} w={122} n={3} p={8} c="d-a" />
+  </P>
+  <P id="convection-fan" l="Convection|fan" a={[220, 226]} y={222} s="r" d={[12, 0]}>
+    <Sym k="fan" x={200} y={238} r={22} n={5} />
+    <circle class="d-m" cx="200" cy="238" r="28" />
+  </P>
+  <P id="bake-element" l="Bake|element" a={[267, 330]} y={312} s="r" d={[12, 6]}>
+    <Sym k="coil" x={140} y={318} w={122} n={3} p={8} c="d-a" />
+  </P>
+  <P id="door-hinge" l="Door|hinge" a={[284, 372]} y={384} s="r" d={[10, 14]}>
+    <path d="M276 362h8v22h-8zM116 362h8v22h-8z" />
+    <circle cx="280" cy="378" r="2" />
+    <circle cx="120" cy="378" r="2" />
+  </P>
+</Shell>

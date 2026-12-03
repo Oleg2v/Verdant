@@ -1,1 +1,2431 @@
-[]
+[
+  {
+    "id": "refrigerator-not-cooling",
+    "machine": "refrigerator",
+    "slug": "not-cooling",
+    "service": "refrigerator-repair",
+    "label": "Not cooling",
+    "title": "Refrigerator not cooling",
+    "summary": "A warm fridge with a cold freezer usually means air is not moving between the two. Both sections warm points to the condenser side or the compressor start circuit.",
+    "parts": [
+      "evaporator-fan",
+      "condenser-coil",
+      "start-relay"
+    ],
+    "causes": [
+      {
+        "part": "evaporator-fan",
+        "why": "Pushes cold air from the freezer coil into the fresh-food section. Stalled or iced in, the freezer stays cold while the fridge warms."
+      },
+      {
+        "part": "condenser-coil",
+        "why": "Matted with dust or pet hair it cannot shed heat, so both sections drift warm and the compressor runs hot."
+      },
+      {
+        "part": "start-relay",
+        "why": "A failed relay gives a click every few minutes and a compressor that never gets going."
+      }
+    ],
+    "checks": [
+      "Both compartment temperatures against the FDA marks: 40 °F or below in the fridge, 0 °F in the freezer.",
+      "Whether each fan runs, and whether the evaporator is frosted evenly or packed solid with ice.",
+      "The compressor start components and running current, before anyone condemns the compressor."
+    ],
+    "tryFirst": [
+      "Check the set temperature and that demo or showroom mode is not switched on.",
+      "Clear food away from the air vents inside, and make sure both doors close and seal all the way round.",
+      "Unplug it and vacuum the dust off the front or rear grille. Leave anything behind a panel to us."
+    ],
+    "stopIf": [
+      "The fridge has sat above 40 °F for hours: move perishables to a cooler with ice. When in doubt, throw it out.",
+      "It clicks every few minutes and stays warm, or you smell burning: unplug it so the compressor stops trying to start."
+    ],
+    "guideSlug": "refrigerator-not-cooling",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "refrigerator-leaking-water",
+    "machine": "refrigerator",
+    "slug": "leaking-water",
+    "service": "refrigerator-repair",
+    "label": "Leaking water",
+    "title": "Refrigerator leaking water",
+    "summary": "Where the water shows up tells most of the story: inside under the drawers is a blocked defrost drain; on the floor at the back is the water supply side.",
+    "parts": [
+      "evaporator-coil",
+      "water-valve",
+      "ice-maker"
+    ],
+    "causes": [
+      {
+        "part": "evaporator-coil",
+        "why": "Defrost meltwater leaves through a drain under this coil. When the drain blocks or freezes, water runs into the fridge floor."
+      },
+      {
+        "part": "water-valve",
+        "why": "The inlet valve and its fittings feed the ice maker and dispenser. A cracked valve or loose fitting drips at the back."
+      },
+      {
+        "part": "ice-maker",
+        "why": "An overfilling ice maker or a misaligned fill tube puts water, then sheets of ice, in the freezer."
+      }
+    ],
+    "checks": [
+      "The defrost drain and the drain pan underneath.",
+      "The inlet valve, supply line and fittings with the water pressure on.",
+      "Ice maker fill level, and that the cabinet is level so meltwater runs to the drain."
+    ],
+    "tryFirst": [
+      "Note where the water appears: inside under the crisper drawers, or on the floor behind or below.",
+      "If it is at the back, close the shut-off valve on the fridge water line.",
+      "Check the water filter is the right one and fully seated."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "The supply line is spraying or will not stop: close the house shut-off valve."
+    ],
+    "guideSlug": "refrigerator-leaking-water",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "refrigerator-ice-maker-not-working",
+    "machine": "refrigerator",
+    "slug": "ice-maker-not-working",
+    "service": "refrigerator-repair",
+    "label": "Ice maker not working",
+    "title": "Refrigerator ice maker not making ice",
+    "summary": "An ice maker needs three things: a freezer that is cold enough, water that actually arrives, and a module that cycles. We check them in that order.",
+    "parts": [
+      "ice-maker",
+      "water-valve",
+      "thermistor"
+    ],
+    "causes": [
+      {
+        "part": "ice-maker",
+        "why": "The module that fills, senses the freeze and ejects. Worn motors, heaters and sensors stop the cycle."
+      },
+      {
+        "part": "water-valve",
+        "why": "A weak or blocked inlet valve gives small, hollow cubes or none at all."
+      },
+      {
+        "part": "thermistor",
+        "why": "If the freezer reads warmer than it should, most ice makers will not start a harvest."
+      }
+    ],
+    "checks": [
+      "Freezer temperature first: ice makers want it close to 0 °F.",
+      "Water pressure at the valve, and the fill tube for an ice plug.",
+      "The module's own test cycle, and the ice-level sensor or shut-off arm."
+    ],
+    "tryFirst": [
+      "Make sure the ice maker is switched on and the shut-off arm is down and not blocked by a bag or box.",
+      "Replace an old water filter: a clogged one starves the ice maker before the dispenser shows it.",
+      "Check the freezer is set to 0 °F and the door is sealing."
+    ],
+    "stopIf": [
+      "Water is running into the freezer or onto the floor: switch the ice maker off and close its water supply.",
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything."
+    ],
+    "guideSlug": "refrigerator-ice-maker-not-working",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "refrigerator-noisy",
+    "machine": "refrigerator",
+    "slug": "noisy",
+    "service": "refrigerator-repair",
+    "label": "Loud or odd noise",
+    "title": "Refrigerator making a loud noise",
+    "summary": "Where the sound comes from narrows it fast: inside the freezer is the evaporator fan, low at the back is the condenser fan or the compressor.",
+    "parts": [
+      "evaporator-fan",
+      "condenser-fan",
+      "compressor"
+    ],
+    "causes": [
+      {
+        "part": "evaporator-fan",
+        "why": "Chirping, buzzing or a ticking that changes when you open the freezer door: a worn motor or ice touching the blade."
+      },
+      {
+        "part": "condenser-fan",
+        "why": "A rattle or drone from the bottom rear: debris in the blade or a tired bearing."
+      },
+      {
+        "part": "compressor",
+        "why": "A hard knock at start or stop, or a loud steady hum, comes from the compressor or its mounts."
+      }
+    ],
+    "checks": [
+      "Each fan motor by ear and by hand for play and drag.",
+      "Ice build-up around the evaporator fan, which points back to a defrost fault.",
+      "Compressor mounts, tubing that touches the cabinet, and the drain pan."
+    ],
+    "tryFirst": [
+      "Listen for the location: inside the freezer, or low at the back.",
+      "Check it stands level and is not touching the wall or cabinets, and that nothing rattles on top."
+    ],
+    "stopIf": [
+      "Loud buzzing with a burning smell: unplug it.",
+      "Clicking with no cooling: unplug it so the compressor is not trying to start over and over."
+    ],
+    "guideSlug": "refrigerator-noisy",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "refrigerator-freezer-frosting-up",
+    "machine": "refrigerator",
+    "slug": "freezer-frosting-up",
+    "service": "refrigerator-repair",
+    "label": "Freezer frosting up",
+    "title": "Freezer frosting up",
+    "summary": "Snow on the back wall of the freezer means the automatic defrost is not clearing the coil. Frost near the door opening means warm room air is getting in.",
+    "parts": [
+      "defrost-heater",
+      "defrost-thermostat",
+      "door-gasket"
+    ],
+    "causes": [
+      {
+        "part": "defrost-heater",
+        "why": "Melts frost off the evaporator several times a day. If it is open, frost builds until air cannot pass."
+      },
+      {
+        "part": "defrost-thermostat",
+        "why": "Lets the heater run only while the coil is cold. Stuck open, the heater never comes on."
+      },
+      {
+        "part": "door-gasket",
+        "why": "A torn or flattened gasket pulls in humid air, which freezes on the nearest cold surface."
+      }
+    ],
+    "checks": [
+      "Heater and defrost thermostat continuity, with the coil cold.",
+      "Whether the control is starting a defrost cycle at all.",
+      "Gasket seal and door alignment, and the frost pattern on the coil."
+    ],
+    "tryFirst": [
+      "Check nothing is holding the door open, and clean the gasket with warm soapy water.",
+      "A full manual defrost (unplugged, doors open, towels down, food in a cooler) buys time and confirms the cause.",
+      "Never chip at ice with a knife or screwdriver: the tubing behind it punctures easily, and that ends the sealed system."
+    ],
+    "stopIf": [
+      "The fridge section is warming and food is thawing: move the food and book the visit.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "refrigerator-freezer-frosting-up",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "refrigerator-error-code",
+    "machine": "refrigerator",
+    "slug": "error-code",
+    "service": "refrigerator-repair",
+    "label": "Error code",
+    "title": "Refrigerator error code or flashing display",
+    "summary": "A code tells you which circuit the control is unhappy with, not which part to buy. The sensor it names has to be tested before anything is replaced.",
+    "parts": [
+      "control-board",
+      "thermistor"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Stores the code and runs the diagnostic mode. Sometimes it is the fault; more often it is the messenger."
+      },
+      {
+        "part": "thermistor",
+        "why": "Temperature sensors drift or go open circuit and are behind many refrigerator codes."
+      }
+    ],
+    "checks": [
+      "The stored code and the built-in diagnostic mode.",
+      "The named sensor or fan with a meter, at the part and at the board.",
+      "Wiring and connectors between the two, especially through the door hinge."
+    ],
+    "tryFirst": [
+      "Write down the exact code and the model number from the label inside the fridge wall.",
+      "Reset it once: breaker off for five minutes, then on. If the code returns, it is real.",
+      "Check the doors are closing: door-ajar alarms are the most common \"fault\"."
+    ],
+    "stopIf": [
+      "The code comes back and the temperature is rising: move perishables to a cooler.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "refrigerator-error-code",
+    "guidePublished": false,
+    "order": 6,
+    "status": "published"
+  },
+  {
+    "id": "wine-ice-freezer-not-freezing",
+    "machine": "wine-ice",
+    "slug": "freezer-not-freezing",
+    "service": "ice-maker-repair",
+    "label": "Freezer not freezing",
+    "title": "Freezer not freezing or not cold enough",
+    "summary": "A freezer that will not hold 0 °F is usually short of airflow: over the evaporator inside, or over the condenser outside.",
+    "parts": [
+      "evaporator",
+      "condenser-fan",
+      "door-gasket"
+    ],
+    "causes": [
+      {
+        "part": "evaporator",
+        "why": "When defrost fails the coil ices over, air stops moving and the cabinet warms from the top down."
+      },
+      {
+        "part": "condenser-fan",
+        "why": "With a stalled fan or a dust-packed condenser the system cannot reject heat."
+      },
+      {
+        "part": "door-gasket",
+        "why": "A leaking gasket lets in warm, humid air: more frost and longer run times."
+      }
+    ],
+    "checks": [
+      "Cabinet temperature against the 0 °F mark the FDA gives for freezers.",
+      "Frost pattern on the evaporator and the whole defrost circuit.",
+      "Condenser airflow, the fan, and compressor running current."
+    ],
+    "tryFirst": [
+      "Leave space for air to move inside: do not pack it against the back wall or the vents.",
+      "Close the door on a strip of paper. If it slides out freely, the gasket is not sealing there.",
+      "On a built-in, keep the toe-kick grille clear and vacuum the dust off it."
+    ],
+    "stopIf": [
+      "Food is thawing: move it to another freezer or a cooler with ice now.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "wine-ice-freezer-not-freezing",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "wine-ice-wine-cooler-not-cooling",
+    "machine": "wine-ice",
+    "slug": "wine-cooler-not-cooling",
+    "service": "ice-maker-repair",
+    "label": "Wine cooler too warm",
+    "title": "Wine cooler not cooling",
+    "summary": "Most built-in wine units are small compressor refrigerators that depend on front ventilation. Heat that cannot escape is the first suspect.",
+    "parts": [
+      "condenser-fan",
+      "thermistor",
+      "compressor"
+    ],
+    "causes": [
+      {
+        "part": "condenser-fan",
+        "why": "Pulls room air across the condenser. Blocked or stalled, the cabinet creeps up to room temperature."
+      },
+      {
+        "part": "thermistor",
+        "why": "Each zone has a sensor. A drifting one tells the control the wine is cooler than it is."
+      },
+      {
+        "part": "compressor",
+        "why": "A compressor that hums and clicks off, or never starts, usually has a failed start device."
+      }
+    ],
+    "checks": [
+      "Actual bottle-zone temperatures against the set point, zone by zone.",
+      "Ventilation clearance, the condenser and its fan.",
+      "Sensor readings and the compressor start circuit."
+    ],
+    "tryFirst": [
+      "Check the toe-kick grille is not blocked by a rug, a mat or dust.",
+      "Check the door closes on its own and seals, and that the set point was not changed.",
+      "After loading a case of room-temperature bottles, give it a full day before judging."
+    ],
+    "stopIf": [
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off.",
+      "It clicks every few minutes and stays warm: unplug it."
+    ],
+    "guideSlug": "wine-ice-wine-cooler-not-cooling",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "wine-ice-ice-machine-not-making-ice",
+    "machine": "wine-ice",
+    "slug": "ice-machine-not-making-ice",
+    "service": "ice-maker-repair",
+    "label": "Ice machine not making ice",
+    "title": "Undercounter ice machine not making ice",
+    "summary": "Clear-ice machines run water over a cold plate and are sensitive to scale. San Diego water is hard, so mineral build-up is a routine cause here.",
+    "parts": [
+      "water-valve",
+      "ice-maker",
+      "thermistor"
+    ],
+    "causes": [
+      {
+        "part": "water-valve",
+        "why": "No water in the reservoir means no ice. The inlet valve or its screen is often blocked with scale."
+      },
+      {
+        "part": "ice-maker",
+        "why": "The freezing plate, water distributor and cutter grid. Scale on any of them gives thin, slow or no ice."
+      },
+      {
+        "part": "thermistor",
+        "why": "Bin and plate sensors tell the machine when to harvest and when the bin is full. A bad reading stops production."
+      }
+    ],
+    "checks": [
+      "Water supply, inlet valve and the level in the reservoir.",
+      "Scale on the plate and distributor, and the recirculation flow.",
+      "Bin and harvest sensors through a complete freeze and harvest cycle."
+    ],
+    "tryFirst": [
+      "Check it is switched on and the water supply valve is open.",
+      "If the Clean light is on, run the cleaning cycle with the cleaner the maker specifies. Household descalers can damage the plate.",
+      "Replace the water filter if it has one."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "wine-ice-ice-machine-not-making-ice",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "wine-ice-ice-machine-leaking",
+    "machine": "wine-ice",
+    "slug": "ice-machine-leaking",
+    "service": "ice-maker-repair",
+    "label": "Leaking water",
+    "title": "Ice machine leaking water",
+    "summary": "These machines drain meltwater all day. When the drain side fails, the water ends up in the bin or on the floor.",
+    "parts": [
+      "drain-pump",
+      "water-valve"
+    ],
+    "causes": [
+      {
+        "part": "drain-pump",
+        "why": "Lifts meltwater to the house drain. A failed pump or a kinked drain line backs water up into the bin."
+      },
+      {
+        "part": "water-valve",
+        "why": "A valve that does not close fully keeps topping up the reservoir until it overflows."
+      }
+    ],
+    "checks": [
+      "The drain pump, its float and the route of the drain line.",
+      "The inlet valve closing and the reservoir water level.",
+      "The bin drain for slime or scale."
+    ],
+    "tryFirst": [
+      "Switch the machine off and close its water supply.",
+      "Check the drain hose behind it is not kinked or crushed.",
+      "Empty the bin so the meltwater has somewhere to go."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "Water has reached the cabinets or the floor underneath: keep the supply closed and dry it out now."
+    ],
+    "guideSlug": "wine-ice-ice-machine-leaking",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "wine-ice-error-code",
+    "machine": "wine-ice",
+    "slug": "error-code",
+    "service": "ice-maker-repair",
+    "label": "Error code",
+    "title": "Freezer, wine cooler or ice machine error code",
+    "summary": "On these units most codes come down to a temperature sensor, a door left ajar or a long run without reaching temperature.",
+    "parts": [
+      "control-board",
+      "thermistor"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Logs the fault and runs the diagnostic routine."
+      },
+      {
+        "part": "thermistor",
+        "why": "An open or shorted sensor is the single most common code on wine and beverage units."
+      }
+    ],
+    "checks": [
+      "The stored code and the diagnostic mode.",
+      "Sensor resistance against the service chart.",
+      "Door switch, wiring and ventilation."
+    ],
+    "tryFirst": [
+      "Write down the code and the model number.",
+      "Reset it once at the breaker: off for five minutes, then on.",
+      "Check the door closes and the grille is clear."
+    ],
+    "stopIf": [
+      "The code returns and the cabinet is warming: move the contents.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "wine-ice-error-code",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "dishwasher-not-draining",
+    "machine": "dishwasher",
+    "slug": "not-draining",
+    "service": "dishwasher-repair",
+    "label": "Not draining",
+    "title": "Dishwasher not draining",
+    "summary": "Standing water after a cycle is nearly always a blockage somewhere between the filter and the sink drain. The pump itself is the last suspect, not the first.",
+    "parts": [
+      "filter",
+      "drain-pump"
+    ],
+    "causes": [
+      {
+        "part": "filter",
+        "why": "Catches food, labels and broken glass. Packed solid, water cannot reach the drain pump."
+      },
+      {
+        "part": "drain-pump",
+        "why": "Pumps the water out. A seed, a shard of glass or a failed motor stops it."
+      }
+    ],
+    "checks": [
+      "Filter and sump for debris.",
+      "The drain pump: a jammed impeller, and whether it is getting power.",
+      "Drain hose, the air gap at the sink and the disposer inlet."
+    ],
+    "tryFirst": [
+      "Twist out the filter and rinse it under the tap.",
+      "Run the disposer, and clear the air gap (the small chrome cap by the faucet) if water spits from it.",
+      "New disposer? The knockout plug in its dishwasher inlet may still be in place."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "The water level is rising with the machine off: close the supply valve under the sink."
+    ],
+    "guideSlug": "dishwasher-not-draining",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "dishwasher-not-cleaning",
+    "machine": "dishwasher",
+    "slug": "not-cleaning",
+    "service": "dishwasher-repair",
+    "label": "Not cleaning or smells",
+    "title": "Dishwasher not cleaning dishes or smells bad",
+    "summary": "Dirty dishes mean too little water pressure, water that is not hot enough, or detergent that never released. Smells start in the filter.",
+    "parts": [
+      "spray-arm",
+      "filter",
+      "circulation-pump"
+    ],
+    "causes": [
+      {
+        "part": "spray-arm",
+        "why": "Blocked jets or an arm that cannot turn leave whole sections unwashed."
+      },
+      {
+        "part": "filter",
+        "why": "A dirty filter recirculates grit onto the dishes and is the usual source of odor."
+      },
+      {
+        "part": "circulation-pump",
+        "why": "Builds the wash pressure. Weak or noisy, it leaves a gritty film even with clean arms."
+      }
+    ],
+    "checks": [
+      "Wash pressure and the circulation pump.",
+      "Spray arms, jets and the detergent dispenser door.",
+      "Incoming water temperature: most detergents need about 120 °F to work."
+    ],
+    "tryFirst": [
+      "Clean the filter, and clear the spray-arm holes with a toothpick.",
+      "Run the hot tap at the sink until it is hot before you start a cycle.",
+      "Use fresh detergent and rinse aid, and run a dishwasher cleaner through an empty cycle."
+    ],
+    "stopIf": [
+      "A burning-plastic smell: stop the cycle. Once cool, look for something that fell onto the heating element. If nothing is there, leave it off."
+    ],
+    "guideSlug": "dishwasher-not-cleaning",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "dishwasher-leaking",
+    "machine": "dishwasher",
+    "slug": "leaking",
+    "service": "dishwasher-repair",
+    "label": "Leaking",
+    "title": "Dishwasher leaking water",
+    "summary": "We start by finding where it leaves the machine: the door, underneath the tub, or the plumbing connections.",
+    "parts": [
+      "door-gasket",
+      "float-switch",
+      "circulation-pump"
+    ],
+    "causes": [
+      {
+        "part": "door-gasket",
+        "why": "A hardened, torn or dirty gasket lets water past the door, usually at the lower corners."
+      },
+      {
+        "part": "float-switch",
+        "why": "Stops the fill at the right level. Stuck down, the tub overfills and spills over the door lip."
+      },
+      {
+        "part": "circulation-pump",
+        "why": "A worn shaft seal drips under the tub, often only while it is washing."
+      }
+    ],
+    "checks": [
+      "A watched cycle with the kick plate off to see the leak start.",
+      "Water level, the float and the inlet valve closing.",
+      "Pump seals, hoses and clamps under the tub."
+    ],
+    "tryFirst": [
+      "Use dishwasher detergent only. A squirt of dish soap makes enough suds to push water out of the door.",
+      "Wipe the door gasket and the bottom lip of the tub.",
+      "Check a tall item or a dropped utensil is not holding the door or blocking a spray arm."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "Water has reached the floor under the cabinets: switch off the breaker and close the supply valve under the sink."
+    ],
+    "guideSlug": "dishwasher-leaking",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "dishwasher-not-drying",
+    "machine": "dishwasher",
+    "slug": "not-drying",
+    "service": "dishwasher-repair",
+    "label": "Dishes not drying",
+    "title": "Dishwasher not drying dishes",
+    "summary": "Many current dishwashers dry by condensation, with no exposed heater, and depend on rinse aid and a hot final rinse. Others use a heating element or a fan.",
+    "parts": [
+      "heating-element",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "heating-element",
+        "why": "Heats the final rinse and, on some models, the drying air. An open element leaves everything wet and the wash cooler."
+      },
+      {
+        "part": "control-board",
+        "why": "Switches the heater and any vent or fan. A burnt relay means the heater never gets power."
+      }
+    ],
+    "checks": [
+      "Heater resistance and the relay that feeds it.",
+      "The vent or drying fan, on models that have one.",
+      "Rinse-aid dosing and the final rinse temperature."
+    ],
+    "tryFirst": [
+      "Fill the rinse-aid dispenser: condensation drying barely works without it.",
+      "Select heated dry or extra dry, and crack the door open when the cycle ends.",
+      "Expect plastics to stay damp. That part is physics, not a fault."
+    ],
+    "stopIf": [
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "dishwasher-not-drying",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "dishwasher-wont-start",
+    "machine": "dishwasher",
+    "slug": "wont-start",
+    "service": "dishwasher-repair",
+    "label": "Won't start",
+    "title": "Dishwasher won't start",
+    "summary": "No lights at all is a power question. Lights but no start is usually the door latch or a setting.",
+    "parts": [
+      "door-latch",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "door-latch",
+        "why": "Tells the control the door is shut. If it does not register, the cycle will not begin."
+      },
+      {
+        "part": "control-board",
+        "why": "A failed board or touch panel leaves buttons dead or the display blank."
+      }
+    ],
+    "checks": [
+      "Power at the dishwasher junction box.",
+      "The latch and its switch.",
+      "The control, the touch panel and the thermal fuse."
+    ],
+    "tryFirst": [
+      "Check the breaker, and the wall switch by the sink that often controls the dishwasher.",
+      "Make sure Control Lock or Delay Start is not on.",
+      "Close the door firmly until you hear the latch click."
+    ],
+    "stopIf": [
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off.",
+      "The breaker trips again as soon as you reset it: leave it off."
+    ],
+    "guideSlug": "dishwasher-wont-start",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "dishwasher-error-code",
+    "machine": "dishwasher",
+    "slug": "error-code",
+    "service": "dishwasher-repair",
+    "label": "Error code",
+    "title": "Dishwasher error code",
+    "summary": "Dishwasher codes mostly fall into four groups: not filling, not draining, not heating, or water detected in the base. The last one shuts the machine down on purpose.",
+    "parts": [
+      "control-board",
+      "float-switch",
+      "drain-pump"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Reports the code and runs the service test programme."
+      },
+      {
+        "part": "float-switch",
+        "why": "A leak sensor in the base pan stops everything and runs the drain pump when it finds water."
+      },
+      {
+        "part": "drain-pump",
+        "why": "Drain codes point at the pump only after the filter and hose have been ruled out."
+      }
+    ],
+    "checks": [
+      "The code, then the service test programme.",
+      "The base pan for water, and where it came from.",
+      "The fill, drain and heating circuits the code refers to."
+    ],
+    "tryFirst": [
+      "Write down the code and the model number from the edge of the door.",
+      "Clean the filter and check the drain hose is not kinked, then reset at the breaker for five minutes."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "The drain pump runs non-stop with a code showing: there is likely water in the base. Switch off the breaker and close the supply valve."
+    ],
+    "guideSlug": "dishwasher-error-code",
+    "guidePublished": false,
+    "order": 6,
+    "status": "published"
+  },
+  {
+    "id": "washer-not-draining",
+    "machine": "washer",
+    "slug": "not-draining",
+    "service": "washer-repair",
+    "label": "Not draining",
+    "title": "Washer not draining",
+    "summary": "Water left in the drum is a blocked pump filter far more often than a failed pump. Socks, coins and hair ties are the usual finds.",
+    "parts": [
+      "drain-pump",
+      "pressure-sensor"
+    ],
+    "causes": [
+      {
+        "part": "drain-pump",
+        "why": "Pumps the water out. A jammed impeller or an open motor winding leaves the drum full."
+      },
+      {
+        "part": "pressure-sensor",
+        "why": "Tells the control when the drum is empty. A bad reading can end the drain early or never start the spin."
+      }
+    ],
+    "checks": [
+      "The pump filter and impeller.",
+      "Pump motor and whether it is getting power.",
+      "Drain hose and standpipe, then the pressure sensor and its hose."
+    ],
+    "tryFirst": [
+      "Check the drain hose is not kinked, and not pushed so far down the standpipe that it seals.",
+      "On a front-loader, clean the pump filter behind the lower front panel. Have towels and a shallow tray ready, and wait until the water is cool."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "Do not force the door of a front-loader that is full of water."
+    ],
+    "guideSlug": "washer-not-draining",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "washer-not-spinning",
+    "machine": "washer",
+    "slug": "not-spinning",
+    "service": "washer-repair",
+    "label": "Not spinning",
+    "title": "Washer not spinning",
+    "summary": "A washer will not spin until it has drained, locked the lid or door, and balanced the load. Any of the three can hold it back.",
+    "parts": [
+      "lid-lock",
+      "drive-motor",
+      "drain-pump"
+    ],
+    "causes": [
+      {
+        "part": "lid-lock",
+        "why": "The spin is blocked until the lock confirms. A failed lock gives a clicking, blinking machine that will not spin."
+      },
+      {
+        "part": "drive-motor",
+        "why": "The motor, its belt or coupling, or the rotor position sensor on direct-drive machines."
+      },
+      {
+        "part": "drain-pump",
+        "why": "If water is still in the drum, the control will not allow a high-speed spin."
+      }
+    ],
+    "checks": [
+      "Lock operation and whether the drum has fully drained.",
+      "The motor, belt or direct-drive rotor and its sensor.",
+      "Suspension and balance sensing."
+    ],
+    "tryFirst": [
+      "Open it and spread the load out. Wash a single heavy item with a few towels.",
+      "Check it stands level with all four feet firm on the floor."
+    ],
+    "stopIf": [
+      "A burning-rubber smell: stop the cycle and leave it off.",
+      "Loud banging in spin: stop it before it damages the tub."
+    ],
+    "guideSlug": "washer-not-spinning",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "washer-leaking",
+    "machine": "washer",
+    "slug": "leaking",
+    "service": "washer-repair",
+    "label": "Leaking",
+    "title": "Washer leaking water",
+    "summary": "When it leaks matters: during fill is the supply side, during wash is the door boot or tub, during drain is the pump or drain hose.",
+    "parts": [
+      "door-boot",
+      "inlet-valve",
+      "drain-pump"
+    ],
+    "causes": [
+      {
+        "part": "door-boot",
+        "why": "The rubber bellows on a front-loader. Tears at the bottom fold or a trapped sock let water run down the front."
+      },
+      {
+        "part": "inlet-valve",
+        "why": "A valve that seeps when off, or a loose fill hose, leaks at the back even when the washer is idle."
+      },
+      {
+        "part": "drain-pump",
+        "why": "A cracked pump housing or loose clamp leaks only while it drains."
+      }
+    ],
+    "checks": [
+      "A watched fill, wash and drain with the panels off.",
+      "Door boot, hoses, clamps and the pump housing.",
+      "The dispenser and tub for over-sudsing and overfill."
+    ],
+    "tryFirst": [
+      "Check the fill hoses at the wall are snug and their rubber washers are in place.",
+      "Use HE detergent, and less of it: too many suds will push water out of the dispenser and the door.",
+      "Wipe the door boot and check its folds for small items."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "A fill hose has burst: close both taps behind the washer."
+    ],
+    "guideSlug": "washer-leaking",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "washer-noisy",
+    "machine": "washer",
+    "slug": "noisy",
+    "service": "washer-repair",
+    "label": "Banging or shaking",
+    "title": "Washer banging, shaking or very loud",
+    "summary": "A roar that grows with spin speed is the drum bearing. Banging and walking across the floor is suspension or balance.",
+    "parts": [
+      "bearing",
+      "shock-absorber",
+      "drum"
+    ],
+    "causes": [
+      {
+        "part": "bearing",
+        "why": "Worn drum bearings roar like a jet at high spin and let the drum rock in the tub."
+      },
+      {
+        "part": "shock-absorber",
+        "why": "Shocks, springs or suspension rods that have lost their damping let the tub hit the cabinet."
+      },
+      {
+        "part": "drum",
+        "why": "A coin or underwire caught between the drum and tub scrapes on every turn."
+      }
+    ],
+    "checks": [
+      "Turning the drum by hand for roughness and play.",
+      "Shocks, springs or suspension rods.",
+      "Objects between the drum and tub, and levelling."
+    ],
+    "tryFirst": [
+      "Level the washer and lock the feet. On a new install, check the shipping bolts were removed.",
+      "Rebalance the load, and check the drum and door boot for coins."
+    ],
+    "stopIf": [
+      "Grinding, metal on metal, or a drum that sags or wobbles: stop using it. Running on a failed bearing damages the tub."
+    ],
+    "guideSlug": "washer-noisy",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "washer-wont-start",
+    "machine": "washer",
+    "slug": "wont-start",
+    "service": "washer-repair",
+    "label": "Won't start",
+    "title": "Washer won't start or door stays locked",
+    "summary": "A dead washer is a power or control question. One that lights up but will not start is usually the door or lid lock.",
+    "parts": [
+      "lid-lock",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "lid-lock",
+        "why": "If the lock cannot confirm the door is shut and locked, nothing else is allowed to happen."
+      },
+      {
+        "part": "control-board",
+        "why": "A failed board or user panel leaves the buttons unresponsive."
+      }
+    ],
+    "checks": [
+      "Power at the outlet and the machine.",
+      "The lock assembly and its wiring.",
+      "The control and user interface."
+    ],
+    "tryFirst": [
+      "Check the breaker and that the plug is fully in.",
+      "Turn off Child Lock or Control Lock, and close the door firmly.",
+      "Unplug it for a minute to reset the control."
+    ],
+    "stopIf": [
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "washer-wont-start",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "washer-error-code",
+    "machine": "washer",
+    "slug": "error-code",
+    "service": "washer-repair",
+    "label": "Error code",
+    "title": "Washer error code (OE, UE, LE, 4C…)",
+    "summary": "Codes name a circuit. On LG, OE is draining, UE an unbalanced load, LE the motor and IE water fill. On Samsung, 4C is water supply and 5C draining.",
+    "parts": [
+      "control-board",
+      "drain-pump",
+      "inlet-valve"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Shows the code and stores the history a technician can read back."
+      },
+      {
+        "part": "drain-pump",
+        "why": "Drain codes: the pump filter first, then the pump."
+      },
+      {
+        "part": "inlet-valve",
+        "why": "Fill codes: closed taps, blocked valve screens or a failed valve."
+      }
+    ],
+    "checks": [
+      "The code and the stored fault history.",
+      "The circuit it names, tested with a meter at the part.",
+      "The simple causes first: filter, hoses, taps, load."
+    ],
+    "tryFirst": [
+      "Write down the code and the model number from inside the door.",
+      "Drain codes: clean the pump filter. Fill codes: check both taps are open and the hoses are not kinked.",
+      "Unbalanced codes: spread the load out and run a spin."
+    ],
+    "stopIf": [
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "washer-error-code",
+    "guidePublished": false,
+    "order": 6,
+    "status": "published"
+  },
+  {
+    "id": "dryer-not-heating",
+    "machine": "dryer",
+    "slug": "not-heating",
+    "service": "dryer-repair",
+    "label": "Not heating",
+    "title": "Dryer not heating",
+    "summary": "It tumbles but stays cold. On an electric dryer that is an open heating element or a blown thermal fuse; on a gas dryer, the igniter or the gas valve coils.",
+    "parts": [
+      "thermal-fuse",
+      "heating-element",
+      "gas-valve-coils"
+    ],
+    "causes": [
+      {
+        "part": "thermal-fuse",
+        "why": "A one-time safety fuse. It blows when the dryer overheats, which nearly always means a restricted vent."
+      },
+      {
+        "part": "heating-element",
+        "why": "Electric dryers: the coil breaks with age and the dryer runs cold."
+      },
+      {
+        "part": "gas-valve-coils",
+        "why": "Gas dryers: weak coils let the flame light once, then fail to reopen the valve as they warm up."
+      }
+    ],
+    "checks": [
+      "Continuity of the element or igniter, the fuses and the thermostats.",
+      "Electric: both legs of the 240-volt supply. With one leg down, the drum still turns but nothing heats.",
+      "Vent airflow, because a blown fuse is a symptom and the vent is usually the cause."
+    ],
+    "tryFirst": [
+      "Electric: switch the double breaker fully off, then on. Half-tripped breakers look \"on\".",
+      "Clean the lint screen, and check the hose behind the dryer is not crushed.",
+      "Gas: check the supply valve handle is in line with the pipe. Go no further than looking."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "The cabinet or the clothes are too hot to touch, or you smell burning: stop. Lint fires are real."
+    ],
+    "guideSlug": "dryer-not-heating",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "dryer-not-drying",
+    "machine": "dryer",
+    "slug": "not-drying",
+    "service": "dryer-repair",
+    "label": "Takes too long to dry",
+    "title": "Dryer not drying or taking too long",
+    "summary": "Heat without airflow does not dry clothes. Most slow dryers have a vent problem, not a dryer problem.",
+    "parts": [
+      "lint-duct",
+      "high-limit-thermostat"
+    ],
+    "causes": [
+      {
+        "part": "lint-duct",
+        "why": "A long, crushed or lint-packed vent traps moist air in the drum."
+      },
+      {
+        "part": "high-limit-thermostat",
+        "why": "With poor airflow it keeps cutting the heat off early to protect the dryer."
+      }
+    ],
+    "checks": [
+      "Airflow at the exhaust, and the length and condition of the vent run.",
+      "Temperature rise and how the thermostats cycle.",
+      "Blower wheel, drum seals and the moisture sensor bars."
+    ],
+    "tryFirst": [
+      "Clean the lint screen. If you use dryer sheets, wash it with soap and water to remove the film.",
+      "With the dryer running, check the flap on the outside vent hood opens fully.",
+      "Do not overload it, and wipe the two metal sensor strips inside the drum."
+    ],
+    "stopIf": [
+      "The top of the dryer or the laundry is very hot, or you smell burning: stop using it until the vent is cleared.",
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911."
+    ],
+    "guideSlug": "dryer-not-drying",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "dryer-wont-start",
+    "machine": "dryer",
+    "slug": "wont-start",
+    "service": "dryer-repair",
+    "label": "Won't start",
+    "title": "Dryer won't start",
+    "summary": "Press start and nothing happens: the usual suspects are the door switch, a blown thermal fuse or, on many models, a broken belt tripping its safety switch.",
+    "parts": [
+      "door-switch",
+      "thermal-fuse",
+      "belt"
+    ],
+    "causes": [
+      {
+        "part": "door-switch",
+        "why": "The motor cannot run until this switch closes. No click when you shut the door is the clue."
+      },
+      {
+        "part": "thermal-fuse",
+        "why": "On some dryers the fuse cuts the motor circuit, not just the heat."
+      },
+      {
+        "part": "belt",
+        "why": "Many dryers have a switch that stops the motor from starting when the belt has snapped."
+      }
+    ],
+    "checks": [
+      "Power at the outlet and terminal block.",
+      "Door switch, thermal fuse, start switch and belt switch.",
+      "The motor and the control."
+    ],
+    "tryFirst": [
+      "Check the breaker, and that the door closes with a click.",
+      "Turn off Control Lock, then press and hold Start for a few seconds."
+    ],
+    "stopIf": [
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off.",
+      "It hums but the drum does not turn: stop pressing Start. The motor is stalled."
+    ],
+    "guideSlug": "dryer-wont-start",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "dryer-not-spinning",
+    "machine": "dryer",
+    "slug": "not-spinning",
+    "service": "dryer-repair",
+    "label": "Drum not turning",
+    "title": "Dryer drum not spinning",
+    "summary": "If you can hear the motor but the drum sits still, the belt has almost certainly broken or come off.",
+    "parts": [
+      "belt",
+      "idler-pulley",
+      "drum-rollers"
+    ],
+    "causes": [
+      {
+        "part": "belt",
+        "why": "A thin belt wraps the whole drum. When it snaps, the motor runs and the drum does not."
+      },
+      {
+        "part": "idler-pulley",
+        "why": "Keeps tension on the belt. A seized pulley burns through the belt."
+      },
+      {
+        "part": "drum-rollers",
+        "why": "Seized rollers make the drum so hard to turn that the belt slips or breaks."
+      }
+    ],
+    "checks": [
+      "Belt, idler pulley and motor pulley.",
+      "Rollers, glides and the rear bearing for drag.",
+      "Why the belt failed, so the new one lasts."
+    ],
+    "tryFirst": [
+      "With the dryer off, turn the drum by hand. If it spins with no resistance at all, the belt is broken."
+    ],
+    "stopIf": [
+      "A burning-rubber smell: stop using it.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "dryer-not-spinning",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "dryer-noisy",
+    "machine": "dryer",
+    "slug": "noisy",
+    "service": "dryer-repair",
+    "label": "Squealing or thumping",
+    "title": "Dryer squealing, thumping or grinding",
+    "summary": "Dryer noises are wear parts announcing themselves. Caught early it is a small job; left alone, they score the drum.",
+    "parts": [
+      "drum-rollers",
+      "idler-pulley",
+      "belt"
+    ],
+    "causes": [
+      {
+        "part": "drum-rollers",
+        "why": "Flat-spotted rollers thump once per turn; dry ones squeal."
+      },
+      {
+        "part": "idler-pulley",
+        "why": "A high squeal or chirp that comes and goes is usually the idler bearing."
+      },
+      {
+        "part": "belt",
+        "why": "A frayed or hardened belt slaps on every revolution."
+      }
+    ],
+    "checks": [
+      "Rollers, idler, belt and the drum glides or bearing.",
+      "The blower wheel for a loose hub or trapped object.",
+      "The drum seams for anything caught."
+    ],
+    "tryFirst": [
+      "Check the pockets: coins and bra wires in the drum fins are the easy win.",
+      "Check the dryer stands level and is not touching the washer."
+    ],
+    "stopIf": [
+      "Metal scraping on metal: stop using it. A worn-through glide or bearing will cut into the drum."
+    ],
+    "guideSlug": "dryer-noisy",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "dryer-error-code",
+    "machine": "dryer",
+    "slug": "error-code",
+    "service": "dryer-repair",
+    "label": "Error code or flow warning",
+    "title": "Dryer error code or blocked-vent warning",
+    "summary": "The most-searched dryer codes are airflow warnings. On LG, d80 and d90 mean the dryer has measured a heavily restricted exhaust.",
+    "parts": [
+      "lint-duct",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "lint-duct",
+        "why": "Airflow codes are about the vent run in the wall, not a part inside the dryer."
+      },
+      {
+        "part": "control-board",
+        "why": "Reads the sensors and thermistors. Sensor codes need a meter before any part is ordered."
+      }
+    ],
+    "checks": [
+      "Airflow and back-pressure at the exhaust.",
+      "Thermistors and sensors named by the code.",
+      "The stored fault history."
+    ],
+    "tryFirst": [
+      "Clean the lint screen and check the outside vent flap opens.",
+      "Write down the code and the model number from inside the door."
+    ],
+    "stopIf": [
+      "A vent warning with very hot laundry or a burning smell: stop using it until the vent is cleared.",
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911."
+    ],
+    "guideSlug": "dryer-error-code",
+    "guidePublished": false,
+    "order": 6,
+    "status": "published"
+  },
+  {
+    "id": "oven-not-heating",
+    "machine": "oven",
+    "slug": "not-heating",
+    "service": "oven-repair",
+    "label": "Not heating",
+    "title": "Oven not heating",
+    "summary": "Electric: a blistered or broken bake element, or the relay that feeds it. Gas: an igniter that glows but has grown too weak to open the gas valve.",
+    "parts": [
+      "bake-element",
+      "igniter",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "bake-element",
+        "why": "Electric ovens: look for a blister, a split or a section that never glows."
+      },
+      {
+        "part": "igniter",
+        "why": "Gas ovens: the igniter must draw enough current to open the safety valve. A tired one glows and nothing follows."
+      },
+      {
+        "part": "control-board",
+        "why": "The relays that switch the heat live here. A failed relay sends no power to a good element."
+      }
+    ],
+    "checks": [
+      "Element continuity and the voltage reaching it.",
+      "Gas: igniter current against the rating of the valve.",
+      "The temperature sensor and the control relays."
+    ],
+    "tryFirst": [
+      "Electric: switch the double breaker fully off, then on. With one leg down the clock and light work but the oven barely heats.",
+      "Check it is not in Sabbath, demo or delayed-start mode.",
+      "Gas: see whether the cooktop burners light. That tells us if gas is reaching the range."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "An element is sparking or glowing white in one spot: switch off the breaker."
+    ],
+    "guideSlug": "oven-not-heating",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "oven-wrong-temperature",
+    "machine": "oven",
+    "slug": "wrong-temperature",
+    "service": "oven-repair",
+    "label": "Wrong temperature",
+    "title": "Oven temperature off or baking unevenly",
+    "summary": "Every oven swings above and below its set point. The question is whether the average is right, and whether heat is leaking or failing to circulate.",
+    "parts": [
+      "temp-sensor",
+      "door-gasket",
+      "convection-fan"
+    ],
+    "causes": [
+      {
+        "part": "temp-sensor",
+        "why": "The probe at the back of the cavity. As it drifts, the oven runs consistently hot or cold."
+      },
+      {
+        "part": "door-gasket",
+        "why": "A flattened or torn gasket leaks heat at the door: pale fronts, long preheats."
+      },
+      {
+        "part": "convection-fan",
+        "why": "If the fan is not turning, convection modes bake unevenly from rack to rack."
+      }
+    ],
+    "checks": [
+      "Average cavity temperature over several cycles against the set point.",
+      "Sensor resistance against the service chart.",
+      "Door gasket, hinges and the convection fan."
+    ],
+    "tryFirst": [
+      "Put an oven thermometer on the middle rack and read it well after the preheat tone.",
+      "Check the manual for the temperature offset: most ovens let you adjust it yourself.",
+      "Keep foil off the oven floor and the racks. It blocks airflow and can damage the finish."
+    ],
+    "stopIf": [
+      "The door glass is cracked: do not use the oven.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "oven-wrong-temperature",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "oven-door-wont-close",
+    "machine": "oven",
+    "slug": "door-wont-close",
+    "service": "oven-repair",
+    "label": "Door won't close",
+    "title": "Oven door won't close or seal",
+    "summary": "A door that sits open at the top or drops when released is a hinge problem. A door that closes but leaks heat is the gasket.",
+    "parts": [
+      "door-hinge",
+      "door-gasket"
+    ],
+    "causes": [
+      {
+        "part": "door-hinge",
+        "why": "Spring-loaded hinges wear or bend, and the door stops pulling itself shut."
+      },
+      {
+        "part": "door-gasket",
+        "why": "The woven seal around the cavity. Torn or loose, heat escapes around the door."
+      }
+    ],
+    "checks": [
+      "Hinges, hinge receivers and springs.",
+      "Gasket clips and condition.",
+      "Door alignment and glass."
+    ],
+    "tryFirst": [
+      "Check a rack is pushed fully in and nothing sits on the door lip.",
+      "Look along the gasket for a section that has come out of its clips.",
+      "Do not force the door: oven hinges are under strong spring tension."
+    ],
+    "stopIf": [
+      "The door drops or will not stay up: keep clear of it and do not use the oven.",
+      "The door is locked shut after self-clean and will not release once the oven is fully cool: leave it and call."
+    ],
+    "guideSlug": "oven-door-wont-close",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "oven-fan-noise",
+    "machine": "oven",
+    "slug": "fan-noise",
+    "service": "oven-repair",
+    "label": "Fan noise",
+    "title": "Oven fan noisy or will not stop",
+    "summary": "Ovens have up to two fans: a convection fan inside the cavity and a cooling fan for the electronics. The cooling fan normally keeps running after you switch off.",
+    "parts": [
+      "cooling-fan",
+      "convection-fan"
+    ],
+    "causes": [
+      {
+        "part": "cooling-fan",
+        "why": "Protects the controls. A rattle or roar from behind the panel, or a fan that never stops on a cold oven."
+      },
+      {
+        "part": "convection-fan",
+        "why": "Scraping or squealing from the back of the cavity, only in convection modes."
+      }
+    ],
+    "checks": [
+      "Both fan motors and blades.",
+      "The sensor and control logic that switch the cooling fan.",
+      "Anything loose touching the convection blade."
+    ],
+    "tryFirst": [
+      "Let it cool completely: a cooling fan that runs for a while after cooking is normal.",
+      "Listen for which fan it is: inside the cavity, or behind the control panel."
+    ],
+    "stopIf": [
+      "The fan runs on a stone-cold oven and will not stop: switch off the breaker and book a visit.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "oven-fan-noise",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "oven-error-code",
+    "machine": "oven",
+    "slug": "error-code",
+    "service": "oven-repair",
+    "label": "Error code",
+    "title": "Oven error code (F-codes)",
+    "summary": "Most oven F-codes are about two things: the temperature sensor circuit, or a keypad that reads as stuck. Both need a meter, not a guess.",
+    "parts": [
+      "control-board",
+      "temp-sensor"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Raises the code. The board or its keypad is sometimes the fault itself."
+      },
+      {
+        "part": "temp-sensor",
+        "why": "An open or shorted sensor circuit is behind many of the common codes."
+      }
+    ],
+    "checks": [
+      "The code and what the maker defines it as for this model.",
+      "Sensor resistance at the probe and at the board.",
+      "The keypad ribbon and the door lock circuit."
+    ],
+    "tryFirst": [
+      "Write down the code and the model number from the door frame.",
+      "Reset once: breaker off for five minutes. If the code returns, it is real."
+    ],
+    "stopIf": [
+      "The oven heats on its own or will not turn off: switch off the breaker.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "oven-error-code",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "range-burner-wont-light",
+    "machine": "range",
+    "slug": "burner-wont-light",
+    "service": "stove-cooktop-repair",
+    "label": "Burner won't light",
+    "title": "Gas burner won't light",
+    "summary": "Clicking with no flame is usually a wet, dirty or badly seated burner. No clicking at all is the spark circuit.",
+    "parts": [
+      "burner-cap",
+      "igniter",
+      "spark-module"
+    ],
+    "causes": [
+      {
+        "part": "burner-cap",
+        "why": "If the cap is not flat and centred, or its ports are blocked, gas never reaches the spark."
+      },
+      {
+        "part": "igniter",
+        "why": "A cracked or greasy electrode sparks to the wrong place, or not at all."
+      },
+      {
+        "part": "spark-module",
+        "why": "Makes the spark for every burner. When none of them click, look here."
+      }
+    ],
+    "checks": [
+      "Cap and burner head seating and ports.",
+      "The electrode, its wire and the spark module.",
+      "Gas delivery at the burner."
+    ],
+    "tryFirst": [
+      "After a boil-over or cleaning, let the burner dry out completely.",
+      "With everything cool, reseat the cap flat and clear the ports with a dry toothbrush.",
+      "Check the range is plugged in: the spark needs power even on a gas cooktop."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "It hisses without lighting: turn the knob off and let the gas clear. Do not keep clicking."
+    ],
+    "guideSlug": "range-burner-wont-light",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "range-keeps-clicking",
+    "machine": "range",
+    "slug": "keeps-clicking",
+    "service": "stove-cooktop-repair",
+    "label": "Keeps clicking",
+    "title": "Gas stove keeps clicking",
+    "summary": "Clicking that carries on after the flame is lit, or with every knob off, nearly always means moisture or grease in a spark switch.",
+    "parts": [
+      "control-knob",
+      "igniter",
+      "spark-module"
+    ],
+    "causes": [
+      {
+        "part": "control-knob",
+        "why": "A spark switch sits behind each knob. Liquid from a spill or a spray cleaner keeps it closed."
+      },
+      {
+        "part": "igniter",
+        "why": "A wet or dirty electrode cannot sense the flame and keeps sparking."
+      },
+      {
+        "part": "spark-module",
+        "why": "Less often, the module itself fails and fires on its own."
+      }
+    ],
+    "checks": [
+      "Which switch is holding the circuit closed.",
+      "Electrodes, caps and burner heads.",
+      "The spark module."
+    ],
+    "tryFirst": [
+      "Give it time to dry after a spill, and make sure every cap is seated.",
+      "Clean around the knobs with a damp cloth, never a spray."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "It will not stop clicking with all knobs off: unplug the range or switch off its breaker."
+    ],
+    "guideSlug": "range-keeps-clicking",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "range-weak-flame",
+    "machine": "range",
+    "slug": "weak-flame",
+    "service": "stove-cooktop-repair",
+    "label": "Weak or yellow flame",
+    "title": "Weak, yellow or uneven burner flame",
+    "summary": "A healthy flame is steady and blue. Yellow, lifting or lopsided flames mean the gas and air are not mixing properly at that burner.",
+    "parts": [
+      "burner-cap",
+      "gas-valve"
+    ],
+    "causes": [
+      {
+        "part": "burner-cap",
+        "why": "Blocked ports or a tilted cap give a ragged flame with gaps."
+      },
+      {
+        "part": "gas-valve",
+        "why": "The valve, orifice and regulator set how much gas arrives. A wrong orifice after a fuel conversion shows on every burner."
+      }
+    ],
+    "checks": [
+      "Burner heads, ports and cap fit.",
+      "Orifices, air mix and gas pressure.",
+      "Whether the range is set up for the gas it is connected to."
+    ],
+    "tryFirst": [
+      "With everything cool, clean the burner head and ports and reseat the cap."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "Flames stay yellow or leave soot on pans: stop using that burner. Poor combustion makes carbon monoxide.",
+      "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
+    ],
+    "guideSlug": "range-weak-flame",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "range-element-not-heating",
+    "machine": "range",
+    "slug": "element-not-heating",
+    "service": "stove-cooktop-repair",
+    "label": "Element not heating",
+    "title": "Electric burner not heating",
+    "summary": "One dead element is the element itself or the switch behind its knob. Several dead at once is a supply problem.",
+    "parts": [
+      "surface-element",
+      "infinite-switch"
+    ],
+    "causes": [
+      {
+        "part": "surface-element",
+        "why": "Coil and radiant elements burn open with age. Coils also burn their plug-in terminals."
+      },
+      {
+        "part": "infinite-switch",
+        "why": "The switch behind the knob that pulses power to the element. Worn contacts mean no heat."
+      }
+    ],
+    "checks": [
+      "Element continuity and its terminals.",
+      "The switch output under load.",
+      "Supply voltage at the terminal block."
+    ],
+    "tryFirst": [
+      "Coil tops only, and only when cold: swap the element with a same-size working one. If the fault moves, it is the element.",
+      "Check a coil element is pushed fully into its socket.",
+      "Several elements out: switch the double breaker fully off, then on."
+    ],
+    "stopIf": [
+      "The glass cooktop is cracked: switch off the breaker and do not use it.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "range-element-not-heating",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "range-burner-stuck-on-high",
+    "machine": "range",
+    "slug": "burner-stuck-on-high",
+    "service": "stove-cooktop-repair",
+    "label": "Stuck on high",
+    "title": "Burner stuck on high or won't turn off",
+    "summary": "An element that goes full power at every setting has a switch with welded contacts. It is a safety fault, not a nuisance.",
+    "parts": [
+      "infinite-switch",
+      "control-knob"
+    ],
+    "causes": [
+      {
+        "part": "infinite-switch",
+        "why": "Its contacts weld shut and feed the element constantly, whatever the knob says."
+      },
+      {
+        "part": "control-knob",
+        "why": "A cracked knob or stripped shaft can leave the switch on when the knob reads off."
+      }
+    ],
+    "checks": [
+      "The switch for that element.",
+      "Knob, shaft and wiring.",
+      "The element and its limiter for heat damage."
+    ],
+    "tryFirst": [
+      "Nothing to try here: this one is for a technician."
+    ],
+    "stopIf": [
+      "A burner will not turn off: switch off the range breaker now and keep it off.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "range-burner-stuck-on-high",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "range-induction-not-working",
+    "machine": "range",
+    "slug": "induction-not-working",
+    "service": "stove-cooktop-repair",
+    "label": "Induction not detecting pan",
+    "title": "Induction cooktop not heating or not detecting pan",
+    "summary": "Induction only heats cookware a magnet sticks to. Once the pan is ruled out, the fault is in the coil, its sensor or the power board under the glass.",
+    "parts": [
+      "induction-coil",
+      "control-knob"
+    ],
+    "causes": [
+      {
+        "part": "induction-coil",
+        "why": "The coil and its temperature sensor sit under each zone. A failed sensor or coil shuts that zone down."
+      },
+      {
+        "part": "control-knob",
+        "why": "The touch or knob control. Moisture or a lock setting makes it ignore you."
+      }
+    ],
+    "checks": [
+      "The zone coil and sensor.",
+      "The power board and cooling fan for that side.",
+      "The control and any stored codes."
+    ],
+    "tryFirst": [
+      "Hold a magnet to the pan base. If it does not grip firmly, the pan will not work.",
+      "Use a flat pan that matches the zone size, and centre it.",
+      "Turn off Control Lock and wipe the touch panel dry."
+    ],
+    "stopIf": [
+      "The glass is cracked: switch off the breaker and do not use it.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "range-induction-not-working",
+    "guidePublished": false,
+    "order": 6,
+    "status": "published"
+  },
+  {
+    "id": "luxury-not-cooling",
+    "machine": "luxury",
+    "slug": "not-cooling",
+    "service": "luxury-appliance-repair",
+    "label": "Not cooling",
+    "title": "Built-in refrigerator or freezer column not cooling",
+    "summary": "Built-ins breathe through a grille, so the condenser is the first suspect. If airflow is fine we work through fans and sensors before the sealed system.",
+    "parts": [
+      "sealed-system",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "sealed-system",
+        "why": "Compressor, condenser, evaporator and refrigerant charge. A dirty condenser makes all of it work harder."
+      },
+      {
+        "part": "control-board",
+        "why": "Runs the fans, defrost and compressor from its sensor readings, and keeps the fault history."
+      }
+    ],
+    "checks": [
+      "Condenser condition and its fan.",
+      "Evaporator fan, sensors and the stored fault history.",
+      "Sealed-system temperatures and pressures, only once the rest checks out."
+    ],
+    "tryFirst": [
+      "Check the set temperatures, and that Sabbath or showroom mode is off.",
+      "Keep the grille clear. If your manual lists condenser vacuuming as owner care, do it with the unit switched off.",
+      "Check the door closes on its own and the gasket seals."
+    ],
+    "stopIf": [
+      "The fridge has sat above 40 °F for hours: move perishables to a cooler with ice.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "luxury-not-cooling",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "luxury-service-light",
+    "machine": "luxury",
+    "slug": "service-light",
+    "service": "luxury-appliance-repair",
+    "label": "Service light or code",
+    "title": "Built-in refrigerator service light or error code",
+    "summary": "On high-end columns the control logs how long the compressor has been running. Many service indicators trace back to airflow at the condenser.",
+    "parts": [
+      "control-board",
+      "sealed-system"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Holds the code history a technician reads back in diagnostic mode."
+      },
+      {
+        "part": "sealed-system",
+        "why": "Long-run codes mean the system is struggling to reach temperature. The cause has to be found, not cleared."
+      }
+    ],
+    "checks": [
+      "The stored codes and their order.",
+      "Condenser, fans and sensors.",
+      "Sealed-system performance if the codes point there."
+    ],
+    "tryFirst": [
+      "Write down what the display shows and the model and serial from the tag inside.",
+      "Make sure the grille is clear and the doors are closing fully."
+    ],
+    "stopIf": [
+      "The indicator returns and temperatures are rising: move the contents.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "luxury-service-light",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "luxury-ice-maker-not-working",
+    "machine": "luxury",
+    "slug": "ice-maker-not-working",
+    "service": "luxury-appliance-repair",
+    "label": "Ice maker not working",
+    "title": "Built-in ice maker not making ice",
+    "summary": "The same three questions as any ice maker (cold enough, water arriving, module cycling) with tighter access behind custom panels.",
+    "parts": [
+      "ice-maker",
+      "column-freezer"
+    ],
+    "causes": [
+      {
+        "part": "ice-maker",
+        "why": "The module that fills, freezes and ejects."
+      },
+      {
+        "part": "column-freezer",
+        "why": "If the freezer column is warmer than it should be, the ice maker will not cycle."
+      }
+    ],
+    "checks": [
+      "Freezer temperature against 0 °F.",
+      "Water supply, filter, valve and fill tube.",
+      "The ice maker test cycle."
+    ],
+    "tryFirst": [
+      "Check the ice maker is switched on in the control menu.",
+      "Replace the water filter or check the bypass plug is seated.",
+      "Check the bin is fully pushed in."
+    ],
+    "stopIf": [
+      "Water is leaking into the freezer or onto the floor: switch the ice maker off and close its supply.",
+      "Water is near an outlet, the power cord or the controls: switch off the breaker before you touch anything."
+    ],
+    "guideSlug": "luxury-ice-maker-not-working",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "luxury-door-not-sealing",
+    "machine": "luxury",
+    "slug": "door-not-sealing",
+    "service": "luxury-appliance-repair",
+    "label": "Door sagging or not sealing",
+    "title": "Panel door sagging or not sealing",
+    "summary": "Custom panels are heavy and the hinges carry all of it. A door that will not close itself lets in humid coastal air: frost, condensation and long run times follow.",
+    "parts": [
+      "door-hinge",
+      "panel-door"
+    ],
+    "causes": [
+      {
+        "part": "door-hinge",
+        "why": "Hinges wear or drop out of adjustment under the weight of the panel."
+      },
+      {
+        "part": "panel-door",
+        "why": "A panel that has shifted on its brackets rubs the neighbouring door or holds the gasket off the cabinet."
+      }
+    ],
+    "checks": [
+      "Hinge wear, adjustment and closing force.",
+      "Panel mounting and the reveal between doors.",
+      "Gasket contact all the way round."
+    ],
+    "tryFirst": [
+      "Check shelves, bins and drawers are fully seated so nothing holds the door.",
+      "Clean the gasket with warm soapy water.",
+      "Leave hinge adjustment to us: the panel is heavy and the hinge is spring-loaded."
+    ],
+    "stopIf": [
+      "The door drops, scrapes or feels loose on its hinges: stop using it and support it. A falling panel can injure someone."
+    ],
+    "guideSlug": "luxury-door-not-sealing",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "luxury-wine-zone-warm",
+    "machine": "luxury",
+    "slug": "wine-zone-warm",
+    "service": "luxury-appliance-repair",
+    "label": "Wine zone too warm",
+    "title": "Built-in wine column too warm",
+    "summary": "Wine columns hold a narrow band and report every degree of drift. We compare what the bottles actually see with what the display says.",
+    "parts": [
+      "wine-zone",
+      "control-board"
+    ],
+    "causes": [
+      {
+        "part": "wine-zone",
+        "why": "Each zone has its own sensor and airflow. A stalled fan or drifting sensor shows up as one zone off."
+      },
+      {
+        "part": "control-board",
+        "why": "Balances the zones. If every zone is off, start here and at the condenser."
+      }
+    ],
+    "checks": [
+      "Bottle-zone temperatures against each set point.",
+      "Zone fans, sensors and door seal.",
+      "Condenser airflow and the refrigeration side."
+    ],
+    "tryFirst": [
+      "Check the door is closing on its own and the grille is clear.",
+      "After loading many bottles, give it a full day to settle."
+    ],
+    "stopIf": [
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off.",
+      "It is silent and warm with the display on: leave it closed and book a visit."
+    ],
+    "guideSlug": "luxury-wine-zone-warm",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "ac-not-cooling",
+    "machine": "ac",
+    "slug": "not-cooling",
+    "service": "ac-repair",
+    "label": "Running but not cooling",
+    "title": "AC running but not cooling",
+    "summary": "Air is moving but it is not cold. We look at airflow first, then the outdoor unit, then the refrigerant circuit.",
+    "parts": [
+      "capacitor",
+      "condenser-coil",
+      "refrigerant-lines"
+    ],
+    "causes": [
+      {
+        "part": "capacitor",
+        "why": "Starts and runs the compressor and outdoor fan. A weak one is among the most common summer failures."
+      },
+      {
+        "part": "condenser-coil",
+        "why": "Packed with dirt and lint it cannot release heat, and the air indoors warms up."
+      },
+      {
+        "part": "refrigerant-lines",
+        "why": "Refrigerant is not used up. If the charge is low there is a leak, and it needs finding, not topping off."
+      }
+    ],
+    "checks": [
+      "Filter, blower and temperature drop across the indoor coil.",
+      "Capacitor, contactor, fan motor and compressor current outdoors.",
+      "Refrigerant pressures and temperatures. Refrigerant work is regulated under EPA Section 608."
+    ],
+    "tryFirst": [
+      "Set the thermostat to Cool, fan to Auto, a few degrees below room temperature.",
+      "Replace the air filter.",
+      "Clear leaves and clutter at least two feet around the outdoor unit."
+    ],
+    "stopIf": [
+      "The outdoor unit hums but its fan is not turning: switch the system off at the thermostat. Running it like that can destroy the compressor.",
+      "There is ice on the copper lines or the indoor coil: switch to Off with the fan On to thaw it.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "ac-not-cooling",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "ac-not-turning-on",
+    "machine": "ac",
+    "slug": "not-turning-on",
+    "service": "ac-repair",
+    "label": "Won't turn on",
+    "title": "AC won't turn on",
+    "summary": "Nothing happens when the thermostat calls. The fault is usually on the low-voltage side: thermostat, a safety switch or the contactor.",
+    "parts": [
+      "thermostat",
+      "condensate-drain",
+      "contactor"
+    ],
+    "causes": [
+      {
+        "part": "thermostat",
+        "why": "Dead batteries, a wrong mode or lost power mean it never sends the call for cooling."
+      },
+      {
+        "part": "condensate-drain",
+        "why": "When the drain backs up, a float switch shuts the system down on purpose to prevent water damage."
+      },
+      {
+        "part": "contactor",
+        "why": "The relay that switches the outdoor unit on. Pitted contacts or a failed coil leave it silent."
+      }
+    ],
+    "checks": [
+      "Thermostat signal and low-voltage power.",
+      "Drain safety switch, fuses and breakers.",
+      "Contactor, capacitor and the outdoor disconnect."
+    ],
+    "tryFirst": [
+      "Check the thermostat batteries and that it is set to Cool.",
+      "Check both breakers: one for the indoor unit and one for the outdoor unit.",
+      "Look at the drain pan by the indoor unit. Standing water means the float switch has done its job."
+    ],
+    "stopIf": [
+      "A breaker trips again right after a reset: leave it off.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "ac-not-turning-on",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "ac-leaking-water",
+    "machine": "ac",
+    "slug": "leaking-water",
+    "service": "ac-repair",
+    "label": "Leaking water",
+    "title": "AC leaking water inside",
+    "summary": "An air conditioner pulls water out of the air and sends it down a drain line. Water indoors means the drain is blocked or the coil froze and thawed.",
+    "parts": [
+      "condensate-drain",
+      "air-filter",
+      "evaporator-coil"
+    ],
+    "causes": [
+      {
+        "part": "condensate-drain",
+        "why": "Algae and dust block the line and the pan overflows."
+      },
+      {
+        "part": "air-filter",
+        "why": "A clogged filter starves the coil of air, it ices up, and the melt overwhelms the pan."
+      },
+      {
+        "part": "evaporator-coil",
+        "why": "A dirty or iced coil sheds water where the pan cannot catch it."
+      }
+    ],
+    "checks": [
+      "Drain line, trap, pan and float switch.",
+      "Filter, coil condition and airflow.",
+      "Refrigerant charge if the coil has been freezing."
+    ],
+    "tryFirst": [
+      "Switch cooling off so it stops making water.",
+      "Replace the filter.",
+      "If you can reach the outside end of the drain line, check it is not buried or plugged with dirt."
+    ],
+    "stopIf": [
+      "Water is coming through a ceiling or near wiring: switch the system off at the breaker.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "ac-leaking-water",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "ac-frozen",
+    "machine": "ac",
+    "slug": "frozen",
+    "service": "ac-repair",
+    "label": "Frozen or iced up",
+    "title": "AC frozen coil or iced lines",
+    "summary": "Ice means the coil is running too cold: too little air across it, or too little refrigerant in it.",
+    "parts": [
+      "air-filter",
+      "blower-motor",
+      "refrigerant-lines"
+    ],
+    "causes": [
+      {
+        "part": "air-filter",
+        "why": "The most common cause. A blocked filter cuts airflow and the coil drops below freezing."
+      },
+      {
+        "part": "blower-motor",
+        "why": "A weak or failed indoor blower has the same effect with a clean filter."
+      },
+      {
+        "part": "refrigerant-lines",
+        "why": "A low charge from a leak lowers coil pressure until it ices."
+      }
+    ],
+    "checks": [
+      "Airflow: filter, blower speed, coil and ducts.",
+      "Refrigerant pressures once the ice has fully melted.",
+      "A leak search if the charge is low."
+    ],
+    "tryFirst": [
+      "Switch to Off and set the fan to On until all the ice has melted. Expect a few hours.",
+      "Replace the filter and open every supply register and return grille.",
+      "Do not chip the ice off."
+    ],
+    "stopIf": [
+      "It ices again after a full thaw with a clean filter: stop running it. Liquid refrigerant returning to the compressor damages it."
+    ],
+    "guideSlug": "ac-frozen",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "ac-thermostat",
+    "machine": "ac",
+    "slug": "thermostat",
+    "service": "ac-repair",
+    "label": "Thermostat blank or blinking",
+    "title": "Thermostat blank, blinking or not responding",
+    "summary": "A flashing Cool On or a snowflake is usually the thermostat's built-in compressor delay, which clears in a few minutes. A blank screen means it has lost power.",
+    "parts": [
+      "thermostat",
+      "condensate-drain"
+    ],
+    "causes": [
+      {
+        "part": "thermostat",
+        "why": "Batteries, settings, or a failed thermostat."
+      },
+      {
+        "part": "condensate-drain",
+        "why": "On many systems the drain float switch cuts power to the thermostat when the pan fills."
+      }
+    ],
+    "checks": [
+      "Low-voltage power at the thermostat and the air handler.",
+      "The float switch and the control fuse.",
+      "Thermostat wiring and set-up."
+    ],
+    "tryFirst": [
+      "Replace the batteries.",
+      "Wait five minutes after changing a setting before deciding it is not responding.",
+      "Check the indoor unit breaker, and the drain pan for standing water."
+    ],
+    "stopIf": [
+      "The control fuse or breaker fails again after a reset: leave it and call.",
+      "You smell burning or see scorch marks: switch it off at the breaker and leave it off."
+    ],
+    "guideSlug": "ac-thermostat",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "furnace-blowing-cold-air",
+    "machine": "furnace",
+    "slug": "blowing-cold-air",
+    "service": "furnace-repair",
+    "label": "Blowing cold air",
+    "title": "Furnace blowing cold air",
+    "summary": "If the burners light and drop out within seconds, suspect the flame sensor. If it heats, then blows cool while the fan runs on, it is overheating and shutting the burners down.",
+    "parts": [
+      "flame-sensor",
+      "limit-switch",
+      "air-filter"
+    ],
+    "causes": [
+      {
+        "part": "flame-sensor",
+        "why": "Proves the flame is lit. Coated with oxide it cannot, and the control closes the gas valve."
+      },
+      {
+        "part": "limit-switch",
+        "why": "Shuts the burners off when the furnace overheats, while the blower keeps running to cool it."
+      },
+      {
+        "part": "air-filter",
+        "why": "A blocked filter is the usual reason a furnace overheats in the first place."
+      }
+    ],
+    "checks": [
+      "The ignition sequence from call for heat to steady flame.",
+      "Flame signal, temperature rise and limit operation.",
+      "Filter, blower and duct airflow."
+    ],
+    "tryFirst": [
+      "Set the thermostat to Heat with the fan on Auto. Fan On blows room-temperature air between cycles.",
+      "Replace the filter and open the supply registers."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
+    ],
+    "guideSlug": "furnace-blowing-cold-air",
+    "guidePublished": false,
+    "order": 1,
+    "status": "published"
+  },
+  {
+    "id": "furnace-not-turning-on",
+    "machine": "furnace",
+    "slug": "not-turning-on",
+    "service": "furnace-repair",
+    "label": "Won't turn on or ignite",
+    "title": "Furnace won't turn on or ignite",
+    "summary": "A furnace lights in a fixed order: inducer fan, pressure switch, igniter, gas, flame proof. We watch where the sequence stops.",
+    "parts": [
+      "igniter",
+      "inducer-motor",
+      "pressure-switch"
+    ],
+    "causes": [
+      {
+        "part": "igniter",
+        "why": "Hot-surface igniters crack with age. No glow means no flame."
+      },
+      {
+        "part": "inducer-motor",
+        "why": "Clears the heat exchanger before ignition. If it does not run, nothing after it is allowed to."
+      },
+      {
+        "part": "pressure-switch",
+        "why": "Confirms the inducer is moving air. A blocked vent or a split hose keeps it open."
+      }
+    ],
+    "checks": [
+      "Thermostat call and the control board fault code.",
+      "Inducer, pressure switch, igniter and flame sensor in sequence.",
+      "Venting and gas supply."
+    ],
+    "tryFirst": [
+      "Check the thermostat is on Heat with fresh batteries, and the furnace switch (it looks like a light switch) is on.",
+      "Check the breaker and the filter, and that the furnace door panel is fully seated.",
+      "Look through the sight glass and count the flashes of the status light. The legend is on the door."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "Never try to light it by hand or bypass a safety switch."
+    ],
+    "guideSlug": "furnace-not-turning-on",
+    "guidePublished": false,
+    "order": 2,
+    "status": "published"
+  },
+  {
+    "id": "furnace-short-cycling",
+    "machine": "furnace",
+    "slug": "short-cycling",
+    "service": "furnace-repair",
+    "label": "Turns on and off",
+    "title": "Furnace short cycling",
+    "summary": "Short bursts of heat mean a safety is ending the cycle early. Overheating from poor airflow is the usual cause.",
+    "parts": [
+      "air-filter",
+      "limit-switch",
+      "blower-motor"
+    ],
+    "causes": [
+      {
+        "part": "air-filter",
+        "why": "Restricted airflow overheats the heat exchanger within minutes."
+      },
+      {
+        "part": "limit-switch",
+        "why": "Trips to protect the furnace. One that trips repeatedly is reporting a problem, not causing it."
+      },
+      {
+        "part": "blower-motor",
+        "why": "A weak blower or failed capacitor moves too little air to carry the heat away."
+      }
+    ],
+    "checks": [
+      "Temperature rise across the furnace against its rating plate.",
+      "Filter, blower, coil and ducts.",
+      "Flame sensor signal and thermostat placement."
+    ],
+    "tryFirst": [
+      "Replace the filter.",
+      "Open all supply registers and clear furniture and rugs off the return grilles."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
+    ],
+    "guideSlug": "furnace-short-cycling",
+    "guidePublished": false,
+    "order": 3,
+    "status": "published"
+  },
+  {
+    "id": "furnace-noisy",
+    "machine": "furnace",
+    "slug": "noisy",
+    "service": "furnace-repair",
+    "label": "Banging or squealing",
+    "title": "Furnace banging, squealing or rumbling",
+    "summary": "A squeal is a motor bearing. A bang as it lights is delayed ignition: gas building up before it catches. That one should not wait.",
+    "parts": [
+      "blower-motor",
+      "inducer-motor",
+      "burners"
+    ],
+    "causes": [
+      {
+        "part": "blower-motor",
+        "why": "Squealing or grinding from worn bearings, or a thump from a loose wheel."
+      },
+      {
+        "part": "inducer-motor",
+        "why": "A whine or rattle in the first seconds, before the burners light."
+      },
+      {
+        "part": "burners",
+        "why": "Dirty or misaligned burners light late, with a boom."
+      }
+    ],
+    "checks": [
+      "Blower and inducer motors.",
+      "Burners, igniter position and gas pressure.",
+      "Duct expansion noises, which are harmless, against the ones that are not."
+    ],
+    "tryFirst": [
+      "Note when it happens: at start-up, while running, or at shutdown.",
+      "Replace the filter: a starved blower is louder."
+    ],
+    "stopIf": [
+      "A boom or bang as the burners light: switch the furnace off and call.",
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
+    ],
+    "guideSlug": "furnace-noisy",
+    "guidePublished": false,
+    "order": 4,
+    "status": "published"
+  },
+  {
+    "id": "furnace-smell-or-co-alarm",
+    "machine": "furnace",
+    "slug": "smell-or-co-alarm",
+    "service": "furnace-repair",
+    "label": "Smell or CO alarm",
+    "title": "Furnace smell or carbon monoxide alarm",
+    "summary": "A dusty smell on the first run of the season is normal and passes in an hour or so. Any other smell from a furnace is a reason to stop.",
+    "parts": [
+      "heat-exchanger",
+      "burners"
+    ],
+    "causes": [
+      {
+        "part": "heat-exchanger",
+        "why": "Keeps combustion gases apart from the air you breathe. A crack is a safety failure."
+      },
+      {
+        "part": "burners",
+        "why": "Yellow flames or soot mean poor combustion, which produces carbon monoxide."
+      }
+    ],
+    "checks": [
+      "Combustion analysis and a carbon monoxide reading in the supply air.",
+      "Heat exchanger inspection.",
+      "Venting and draft."
+    ],
+    "tryFirst": [
+      "First heat of the season with a dusty smell: open a window and let it run. It should clear.",
+      "Test your carbon monoxide alarms and replace the batteries."
+    ],
+    "stopIf": [
+      "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911.",
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You see soot, scorch marks or yellow flames: switch it off and do not run it again."
+    ],
+    "guideSlug": "furnace-smell-or-co-alarm",
+    "guidePublished": false,
+    "order": 5,
+    "status": "published"
+  },
+  {
+    "id": "furnace-error-code",
+    "machine": "furnace",
+    "slug": "error-code",
+    "service": "furnace-repair",
+    "label": "Blinking light or code",
+    "title": "Furnace blinking light or error code",
+    "summary": "The control board flashes a status light in a pattern. The pattern names the step where the furnace stopped.",
+    "parts": [
+      "control-board",
+      "pressure-switch",
+      "flame-sensor"
+    ],
+    "causes": [
+      {
+        "part": "control-board",
+        "why": "Runs the ignition sequence and flashes the fault."
+      },
+      {
+        "part": "pressure-switch",
+        "why": "Among the most common flash codes: the switch is open or stuck, often from a venting or drain problem."
+      },
+      {
+        "part": "flame-sensor",
+        "why": "Ignition lockout codes often trace back to a weak flame signal."
+      }
+    ],
+    "checks": [
+      "The flash code against the chart for this model.",
+      "The circuit it names, tested live through an ignition cycle.",
+      "Venting, condensate drain and wiring."
+    ],
+    "tryFirst": [
+      "Count the flashes through the sight glass before you switch anything off: a reset can erase the code.",
+      "Then reset once at the furnace switch: off for a minute, back on."
+    ],
+    "stopIf": [
+      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "It locks out again after one reset: leave it off. Repeated resets can let unburnt gas build up."
+    ],
+    "guideSlug": "furnace-error-code",
+    "guidePublished": false,
+    "order": 6,
+    "status": "published"
+  }
+]
