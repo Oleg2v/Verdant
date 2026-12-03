@@ -13,12 +13,13 @@
     "build:preview": "PUBLIC_PREVIEW=1 astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "audit": "node scripts/check-placeholders.mjs && node scripts/check-seo.mjs && node scripts/check-budgets.mjs",
+    "audit": "node scripts/check-placeholders.mjs && node scripts/check-seo.mjs && node scripts/check-budgets.mjs && node scripts/check-page-content.mjs --quiet",
     "lh": "node scripts/lh-batch.mjs",
     "lh:quick": "node scripts/lh-batch.mjs --runs 1",
     "fonts": "python3 scripts/fonts/subset-fonts.py",
     "icons": "node scripts/gen-icons.mjs",
-    "deploy:preview": "PUBLIC_PREVIEW=1 astro build && npm run audit && wrangler deploy"
+    "deploy:preview": "PUBLIC_PREVIEW=1 astro build && npm run audit && wrangler deploy",
+    "content": "node scripts/check-page-content.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

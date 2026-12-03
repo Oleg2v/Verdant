@@ -13,11 +13,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { assertDist, buildMode, htmlPages, visibleText, walk, DIST } from './lib/dist.mjs';
+import { scanClaims, strings, plainOf } from './lib/claims.mjs';
 
 assertDist();
 const mode = buildMode();
 const strict = process.argv.includes('--strict') || mode === 'production';
-const business = JSON.parse(fs.readFileSync(path.resolve('src/content/site/business.json'), 'utf8'));
 
 const PLACEHOLDER_PATTERNS = [
   [/class="[^"]*\bfact-slot\b/g, '.fact-slot element', 'html'],
@@ -30,52 +30,14 @@ const PLACEHOLDER_PATTERNS = [
   [/\(000\)|555-01\d\d/g, 'fake phone number', 'text'],
 ];
 
-/** Context-aware exemptions: return true when the match is fine. */
-const near = (s, i, re, span = 40) => re.test(s.slice(Math.max(0, i - span), i + span));
-// Never allowed, in any mode (task brief, doc 05 §5.1/§5.7, 16 CCR §2751(e)(f)(g), B&P §7027.1).
-const BANNED = [
-  [/\bsame[- ]day\b/gi, '"same-day"'],
-  [/\b24\s*\/\s*7\b|\b24-7\b/gi, '"24/7"'],
-  [/\b(24|twenty[- ]four)[- ]hours?\b/gi, '"24 hours"'],
-  [/\baround[- ]the[- ]clock\b|\bday (and|&) night\b/gi, '"around the clock" / "day and night"'],
-  [/\bbonded\b/gi, '"bonded"'],
-  [/\bfactory[- ](trained|specialists?|authori[sz]ed|certified)\b/gi, '"factory trained/authorized"'],
-  [/\b(100%\s*)?guarantee(d|s)?\b/gi, '"guarantee"'],
-  [/\bbest\b(?! (to|if|way to|left|practice))|#1\b|\bnumber one\b/gi, '"best" / "#1"'],
-  [/\blicensed\b/gi, '"licensed"', (s, i) => near(s, i, /CSLB|BHGS|C-20|contractor/i, 60)],
-  [/\binsured\b/gi, '"insured"', () => business.insured === true],
-  [
-    /\bfree\b(?! of\b)(?!-)/gi,
-    '"free" without its condition',
-    (s, i) => near(s, i, /\bfree (of|from)\b|toll[- ]free|hands[- ]free|frost[- ]free|feel free|lint[- ]free/i, 12),
-  ],
-];
-// Allowed only when true and documented; reported for human review, never auto-failed (negations are legit).
-const REVIEW = [
-  [/\b(certified|authori[sz]ed)\b/gi, 'certified/authorized'],
-  [/\bemergency\b/gi, 'emergency'],
-  [/\bexperts?\b/gi, 'expert (outside the brand name)', (s, i) => near(s, i, /Repair Experts/, 20)],
-];
-
 let fail = 0;
 let placeholderHits = 0;
 const reviewHits = [];
 const banned = (where, text) => {
-  for (const [re, label, ok] of BANNED) {
-    for (const m of text.matchAll(re)) {
-      if (ok?.(text, m.index ?? 0)) continue;
-      const i = m.index ?? 0;
-      console.error(`✖ ${where}: banned claim ${label}: "…${text.slice(Math.max(0, i - 40), i + 30).replace(/\s+/g, ' ')}…"`);
-      fail++;
-    }
-  }
-  for (const [re, label, ok] of REVIEW) {
-    for (const m of text.matchAll(re)) {
-      if (ok?.(text, m.index ?? 0)) continue;
-      const i = m.index ?? 0;
-      reviewHits.push(`${where}: ${label}: "…${text.slice(Math.max(0, i - 50), i + 40).replace(/\s+/g, ' ')}…"`);
-    }
-  }
+  const { fails, reviews } = scanClaims(where, text);
+  for (const f of fails) console.error(`✖ ${f}`);
+  fail += fails.length;
+  reviewHits.push(...reviews);
 };
 
 for (const { file, route } of htmlPages()) {
@@ -101,22 +63,20 @@ for (const f of walk().filter((f) => /\.(txt|xml|json|webmanifest)$/.test(f))) {
   }
 }
 
-// Source content: every display string (keys starting with "_" are editor notes; tokens are stripped).
-const CONTENT = path.resolve('src/content/site');
-const SKIP_KEYS = /^(_|id$|slug$|href$|url$|sourceUrl$|icon$|machine$|part$|kind$|status$|temp$|updatedAt$|e164$|domain$|ref$)/;
+// Source content: every display string in src/content/site/*.json and src/content/pages/**/*.json
+// (keys starting with "_" are editor notes; tokens are stripped).
 let apostrophes = 0;
-const strings = (v, at, out) => {
-  if (typeof v === 'string') out.push([at, v]);
-  else if (Array.isArray(v)) v.forEach((x, i) => strings(x, `${at}[${i}]`, out));
-  else if (v && typeof v === 'object')
-    for (const [k, x] of Object.entries(v)) if (!SKIP_KEYS.test(k)) strings(x, at ? `${at}.${k}` : k, out);
-  return out;
-};
-for (const f of fs.readdirSync(CONTENT).filter((f) => f.endsWith('.json'))) {
-  for (const [at, s] of strings(JSON.parse(fs.readFileSync(path.join(CONTENT, f), 'utf8')), '', [])) {
-    // {{claim:key|TEXT}} only renders TEXT when the owner set the policy to true, so it is attested.
-    const plain = s.replace(/\{\{claim:[^|}]+\|[^}]*\}\}/g, ' ').replace(/\{\{[^}]*\}\}/g, ' ');
-    banned(`${f} ${at}`, plain);
+const contentFiles = (dir) =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? contentFiles(path.join(dir, e.name)) : e.name.endsWith('.json') ? [path.join(dir, e.name)] : [],
+      )
+    : [];
+for (const f of [...contentFiles(path.resolve('src/content/site')), ...contentFiles(path.resolve('src/content/pages'))]) {
+  const rel = path.relative(path.resolve('src/content'), f);
+  for (const [at, s] of strings(JSON.parse(fs.readFileSync(f, 'utf8')), '')) {
+    const plain = plainOf(s);
+    banned(`${rel} ${at}`, plain);
     if (/[A-Za-z]'[A-Za-z]/.test(plain)) apostrophes++;
   }
 }
