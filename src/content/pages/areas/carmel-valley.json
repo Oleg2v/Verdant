@@ -10,7 +10,7 @@
   "h1": "Appliance repair in Carmel Valley",
   "primaryKeyword": "appliance repair carmel valley",
   "eyebrow": "Service area · Carmel Valley 92130",
-  "lead": "We repair refrigerators, washers, dryers, dishwashers and ovens across ZIP 92130: Carmel Valley, Torrey Hills and Pacific Highlands Ranch. Over half the homes here date from 2000 or later, and city water averaged 242 ppm in 2025: H:04 on a Bosch dishwasher.",
+  "lead": "We handle appliance repair in Carmel Valley and the rest of ZIP 92130, including Torrey Hills and Pacific Highlands Ranch. Over half the homes here date from 2000 or later, and city water averaged 242 ppm in 2025: H:04 on a Bosch dishwasher.",
   "temp": "cold",
   "toc": true,
   "sections": [
@@ -111,7 +111,7 @@
         },
         {
           "type": "p",
-          "text": "GE notes that since January 1, 1996, the National Electrical Code has required four-wire connections for dryers, ranges, wall ovens and cooktops. That covers all new construction. In 92130, 52.2% of homes date from 2000 or later. In those homes, a new dryer or range needs a four-wire cord to match the outlet."
+          "text": "GE notes that since January 1, 1996, the National Electrical Code has required four-wire connections for dryers, ranges, wall ovens and cooktops. That rule covers new construction. In 92130, 52.2% of homes date from 2000 or later. If your dryer or range outlet has four slots, the new appliance needs a four-wire cord to match."
         }
       ]
     },
@@ -186,11 +186,11 @@
       "id": "climate",
       "h2": "Climate zone 7, three miles from the beach",
       "eyebrow": "04 / Climate",
-      "intro": "The center of 92130 is 3.3 miles from the ocean, and its western edge is 1.1 miles. The Energy Commission puts all of it in climate zone 7, the coastal zone.",
+      "intro": "The center of 92130 is 3.3 miles from the ocean, and its western edge is 1.1 miles. The Energy Commission puts all of it in climate zone 7.",
       "blocks": [
         {
           "type": "p",
-          "text": "No NOAA 1991–2020 normals station lies within 7 miles of the ZIP center. The nearest, at Miramar, averages 20.4 days a year at 90°F or more, but it sits farther inland. So we don’t quote a heat-day count for Carmel Valley itself."
+          "text": "No NOAA 1991–2020 normals station lies within 7 miles of the ZIP center. So we quote the climate zone, not a heat-day count, for Carmel Valley."
         },
         {
           "type": "h3",
@@ -198,11 +198,18 @@
         },
         {
           "type": "p",
-          "text": "GE explains why garages matter. Below 32°F the compressor oil can thicken and stop circulating; above 110°F it can overheat and break down. GE wants a standard refrigerator in a room between 60°F and 110°F. If your garage drops below 60°F on winter nights, use a garage-ready model."
+          "text": "GE explains why garage temperature matters. Below 32°F, compressor oil can thicken and stop circulating; above 110°F, it can overheat and break down. GE doesn’t recommend a standard refrigerator anywhere colder than 60°F. Its garage-ready top-freezer models are rated for 38°F to 110°F."
+        },
+        {
+          "type": "h3",
+          "text": "AC repair in Carmel Valley",
+          "requires": {
+            "feature": "hvac"
+          }
         },
         {
           "type": "p",
-          "text": "Warm afternoons inland of the coast also work air conditioners hard. Our [air conditioner repair page](/ac-repair/) lists the symptoms we check.",
+          "text": "If your air conditioner struggles on warm afternoons, our [air conditioner repair page](/ac-repair/) covers common AC faults.",
           "requires": {
             "feature": "hvac"
           }
@@ -384,11 +391,6 @@
       "year": "2024"
     },
     {
-      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, San Diego Miramar NAS (USW00093107)",
-      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
-      "year": "2021"
-    },
-    {
       "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
       "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
       "year": "2007"
@@ -428,5 +430,5 @@
     }
   ],
   "author": null,
-  "_notes": "Numbers from doc 14 §5.2 and data/14-city-facts.json (92130 decade shares; pre-1970 rows, 2.0% combined, omitted from the table). ‘29 ZIPs in our local study’ = the 29 ZCTAs in doc 14. 285 ppm = 20.0 °E → still H:04 (band 16–20 °E). Doc 04’s ‘~16 gr/gal’ is outdated per doc 14; the page uses 14.1 gpg. Torrey Hills acreage omitted: Wikipedia says 784 acres, the city GIS polygon is 833. Sorrento Valley: no doc 14 water or ACS line (92121 is outside the study list), so none is given; ‘We serve its homes’ follows areas.json note ‘Residential only’. GE 1996 four-wire rule: GE contentId 22446. GE oil thickening below 32°F / breakdown above 110°F and the 60–110°F install range: contentId 16910; garage-ready models: contentId 000060547."
+  "_notes": "Numbers from doc 14 §5.2 and data/14-city-facts.json (92130 decade shares; pre-1970 rows, 2.0% combined, omitted from the table). ‘29 ZIPs in our local study’ = the 29 ZCTAs in doc 14. 285 ppm = 20.0 °E → still H:04 (band 16–20 °E). Doc 04’s ‘~16 gr/gal’ is outdated per doc 14; the page uses 14.1 gpg. Torrey Hills acreage omitted: Wikipedia says 784 acres, the city GIS polygon is 833. Sorrento Valley: no doc 14 water or ACS line (92121 is outside the study list), so none is given; ‘We serve its homes’ follows areas.json note ‘Residential only’. GE 1996 four-wire rule: GE contentId 22446. GE oil thickening below 32°F / breakdown above 110°F and the 60–110°F install range: contentId 16910; garage-ready models: contentId 000060547. Fact-check 2026-12-03: Miramar 20.4-day figure removed from the climate section (master strategy §6.3: ‘Quote the CZ, not heat days’ for Carmel Valley) and its source dropped. ‘the coastal zone’ label removed (doc 14 §1: not checked against the CEC Joint Appendix). GE wording now follows contentId 16910 (‘do not recommend … below 60°’, ‘exceed 110°’) and 000060547 (garage-ready top-freezer, 38–110°F); the old ‘GE wants … 60°F and 110°F’ paraphrase overstated it. Four-wire paragraph no longer asserts every post-2000 home has a four-wire outlet."
 }

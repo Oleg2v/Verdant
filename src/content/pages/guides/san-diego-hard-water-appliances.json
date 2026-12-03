@@ -1,0 +1,285 @@
+{
+  "id": "san-diego-hard-water-appliances",
+  "family": "guide",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "San Diego Hard Water: Settings for Dishwashers & Ice Makers",
+    "description": "Most San Diego-area water districts report 200 to 242 ppm average hardness (12 to 14 gpg). Find yours and the dishwasher setting to use."
+  },
+  "h1": "San Diego’s hard water and your appliances",
+  "primaryKeyword": "does san diego have hard water",
+  "eyebrow": "Guide · Hard water",
+  "lead": "Yes, San Diego has hard water. Most local water districts reported average hardness of 200 to 242 ppm in 2025, or about 12 to 14 grains per gallon. The U.S. Geological Survey calls anything over 180 mg/L very hard, and Bosch, Thermador and Miele dishwashers leave the factory set for far softer water.",
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "by-district",
+      "h2": "Water hardness by San Diego water district (2025)",
+      "eyebrow": "01 / Your water",
+      "intro": "Find your water supplier on your bill, then read across. Each figure is a 2025 average and range from that supplier’s annual water quality report.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "2025 water hardness by supplier, in parts per million (ppm) and grains per gallon (gpg)",
+          "head": ["Supplier", "Serves", "Average ppm (range)", "Average gpg (range)"],
+          "rows": [
+            ["City of San Diego, Miramar plant", "La Jolla, Carmel Valley, Rancho Bernardo, Rancho Peñasquitos", "242 (200–285)", "14.1 (11.7–16.6)"],
+            ["City of San Diego, Alvarado plant", "Shares part of La Jolla with Miramar", "237 (203–270)", "13.8 (11.9–15.8)"],
+            ["City of Del Mar, treated at Miramar", "Del Mar", "242 (200–285)", "14.1 (11.7–16.6)"],
+            ["Santa Fe Irrigation District", "Solana Beach, parts of Rancho Santa Fe and Fairbanks Ranch", "235 (200–280)", "13.7 (11.7–16.4)"],
+            ["San Dieguito Water District", "Cardiff, Leucadia, Old Encinitas, part of New Encinitas", "235 (200–280)", "13.7 (11.7–16.4)"],
+            ["Olivenhain MWD", "Olivenhain, 4S Ranch, parts of Rancho Santa Fe, Carlsbad and San Marcos", "200 (OMWD advises up to about 250)", "11.7 (OMWD advises about 15)"],
+            ["City of Poway", "Poway", "218 (214–223)", "12.7 (12.5–13.0)"],
+            ["Carlsbad MWD, imported water", "Most of Carlsbad", "230 (228–232)", "13.4 (13.3–13.6)"],
+            ["Carlsbad MWD, desalinated water", "Most of Carlsbad", "60.5 (54.4–69)", "3.5 (3.2–4.0)"],
+            ["Vallecitos Water District", "San Marcos, Lake San Marcos", "By source: 61 desalinated to 230 imported; one source peaks at 310", "3.6 to 13.4; peak 18.1"],
+            ["Vista Irrigation District", "Vista, parts of San Marcos", "215 (54–310)", "12.6 (3.2–18.1)"]
+          ],
+          "source": [
+            { "label": "City of San Diego, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+            { "label": "City of Del Mar, 2025 Consumer Confidence Report (State Water Board eAR)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false", "year": "2025" },
+            { "label": "Santa Fe Irrigation District, 2025 Water Quality Report", "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web", "year": "2025" },
+            { "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)", "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000", "year": "2025" },
+            { "label": "Olivenhain MWD, Consumer Confidence Report (2025 data)", "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf", "year": "2025" },
+            { "label": "Olivenhain MWD, Potable Water page (dishwasher guidance)", "url": "https://www.olivenhain.com/your-water-supplies/potable-water/", "year": "2026" },
+            { "label": "City of Poway, 2025 Consumer Confidence Report (State Water Board eAR)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false", "year": "2025" },
+            { "label": "Carlsbad MWD, 2025 Water Quality Report", "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000", "year": "2025" },
+            { "label": "Vallecitos Water District, 2025 Annual Water Quality Report", "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000", "year": "2025" },
+            { "label": "Vista Irrigation District, 2026 Consumer Confidence Report (2025 data)", "url": "https://www.vidwater.org/files/f6d11041c/2026+CCR+English+Web+Version.pdf", "year": "2025" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hardness here is measured as calcium carbonate, so ppm and mg/L mean the same thing. To get grains per gallon, divide ppm by 17.12. The USGS classes water over 180 mg/L as very hard. Every average in the table is above that, except water from the Carlsbad desalination plant.\n\nTwo notes on the table. Olivenhain’s report lists a single value of 200 ppm, but its website tells dishwasher owners to use values up to about 250 ppm. Carlsbad and Vallecitos blend sources and publish no single figure, so hardness at your tap can swing between soft and hard."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Before you open a reservoir or run a descaler",
+          "items": [
+            "Fill a dishwasher’s salt reservoir with dishwasher salt only. Bosch, Miele and Fisher & Paykel all warn that detergent damages the softener.",
+            "Never mix a descaling product with bleach or another cleaner. Use only the descaler your appliance’s maker names.",
+            "Let a steam oven cool before you remove or refill its water tank.",
+            "Unplug a refrigerator or switch off its breaker if your manual says to before you change the water filter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dishwasher-settings",
+      "h2": "Dishwasher hardness settings for San Diego water",
+      "eyebrow": "02 / Dishwashers",
+      "intro": "Most local water calls for H:04 on a Bosch or Thermador and 13 to 16 on a Miele. A Fisher & Paykel DishDrawer with a softener needs setting 1 at most local averages. Bosch, Thermador and Miele all leave the factory set for softer water.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Dishwasher softener setting by supplier, from each maker’s own hardness table",
+          "head": ["Supplier", "Bosch / Thermador", "Miele (°dH, set to the range high)", "Fisher & Paykel (average / high)"],
+          "rows": [
+            ["City of San Diego (Miramar) and Del Mar", "H:04", "16", "1 / 2"],
+            ["Santa Fe Irrigation and San Dieguito", "H:04", "16", "1 / 2"],
+            ["Olivenhain MWD", "H:03; H:04 near 250 ppm", "14", "1 / 1"],
+            ["City of Poway", "H:03", "13", "1 / 1"],
+            ["Carlsbad MWD", "H:04 on imported water; H:00 on desalinated", "13", "1 / 1 imported; 0 desalinated"],
+            ["Vista Irrigation District", "H:03; H:05 at the 310 ppm peak", "18", "1 / 2"],
+            ["Vallecitos Water District", "H:04 on imported water; H:00 on desalinated", "18", "1 / 2 at the peak"]
+          ],
+          "source": [
+            { "label": "Bosch SHV78B73UC dishwasher user manual (US), water hardness table", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+            { "label": "Thermador DWHD661EFM Use and Care Guide, water hardness table", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
+            { "label": "Miele G 6830/6835 Operating Instructions (US), water hardness", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+            { "label": "Fisher & Paykel DishDrawer User Guide, DD24DCTX9 / DD24SCTX9 series (US/CA)", "url": "https://fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw32aab845/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-fr-DD24DCTW9-DD24DCTX9-DD24DCTB9-DD24DCHTX9-DD24SCTW9-DD24SCTX9-DD24SCTB9-DishDrawer-0-592816B-US-CA.pdf", "year": "2024" }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Bosch and Thermador: H:00 to H:07",
+          "id": "bosch-thermador"
+        },
+        {
+          "type": "p",
+          "text": "Bosch and Thermador print their hardness table in Clark degrees, not US grains. Divide ppm by 14.25 to convert. Their bands are 13 to 15 °Clark for H:03, 16 to 20 for H:04 and 21 to 26 for H:05. Both ship at H:00, and Bosch says water above 9 °Clark must be softened to avoid damage.\n\nIn the Bosch 800 Series manual we checked, you hold one button for 3 seconds to open the basic settings. The display then shows H:xx. Step to your value, then hold for 3 seconds again to save. Buttons vary by model, so follow your own manual. See our [Bosch dishwasher page](/brands/bosch/) for its error codes."
+        },
+        {
+          "type": "h3",
+          "text": "Miele: German degrees, set to the higher value",
+          "id": "miele"
+        },
+        {
+          "type": "p",
+          "text": "Miele’s US manual ships the dishwasher at 1 gr/gal and says water above 4 gr/gal needs softening. Its softener handles up to 73 gr/gal. The key instruction for San Diego is this one: where hardness fluctuates, always program the higher value.\n\nThat’s why the table uses each district’s range high, converted at 17.85 ppm per °dH and rounded up. City of San Diego, Del Mar, Santa Fe Irrigation and San Dieguito water all come out at 16. More on Miele’s menus is on our [Miele dishwasher and steam oven page](/brands/miele/)."
+        },
+        {
+          "type": "h3",
+          "text": "Fisher & Paykel DishDrawer: settings 0 to 5",
+          "id": "fisher-paykel"
+        },
+        {
+          "type": "p",
+          "text": "DishDrawer models with a softener read hardness in ppm bands. Setting 1 covers 100 to 250 ppm, and setting 2 covers 250 to 350. The setting shows as Hd0 to Hd5 in the Preferences menu. The salt reservoir holds about 0.8 lb of salt.\n\nModels without a softener need a different approach. Fisher & Paykel warns that hard water can make parts fail over time, and recommends a household water softener in hard water areas."
+        },
+        {
+          "type": "h3",
+          "text": "Salt and detergent rules",
+          "id": "salt"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Use the salt your manual names. Bosch rules out table salt and salt tablets; Fisher & Paykel rules out table salt, rock salt and pellets.",
+            "Add salt just before you run a program. Bosch says spilled salt can corrode the tub if it isn’t rinsed out.",
+            "Before the very first fill, Bosch says to fill the salt dispenser with water.",
+            "Combined detergents with a salt substitute only stand in for salt up to 26 °Clark, per Bosch. Miele’s limit is 22 gr/gal for combination tablets."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice-makers",
+      "h2": "Ice maker scale, water valves and refrigerator filters",
+      "eyebrow": "03 / Ice and water",
+      "intro": "White flakes in melting ice are minerals, not a fault. Whirlpool says they are usually calcium carbonate and normal, especially in hard water areas.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The fix people reach for first can make things worse. Whirlpool strongly recommends against connecting an ice maker to a softened water source. With a whole-house softener, have the refrigerator’s supply line run from an unsoftened pipe."
+        },
+        {
+          "type": "p",
+          "text": "A refrigerator filter won’t take hardness out. GE says its refrigerator filters aren’t rated to reduce total dissolved solids and can’t remove a significant amount of them. Removing dissolved minerals usually takes a reverse osmosis system or a specialty filter.\n\nIf you add reverse osmosis, check the pressure. With an RO system, Whirlpool wants 40 to 60 psi at the refrigerator’s water inlet valve. A normal household supply should run 30 to 120 psi."
+        },
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Check the filter date", "text": "Whirlpool recommends a new refrigerator filter every 6 months, and says a clogged filter can decrease water flow." },
+            { "title": "Clean a built-in ice machine on schedule", "text": "Sub-Zero suggests cleaning its Designer undercounter ice maker every 3 to 6 months, and more often on hard water. Use only the cleaner and sanitizer the maker specifies." },
+            { "title": "Watch the ice output", "text": "If a new filter doesn’t help, make sure the shutoff valve is fully open and the line isn’t kinked, as Whirlpool advises. If flow is still slow, have a technician check the water inlet valve and fill tube." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steam-ovens",
+      "h2": "Steam ovens and descaling in hard water",
+      "eyebrow": "04 / Steam ovens",
+      "temp": "heat",
+      "intro": "A Wolf steam oven needs minerals to work, so don’t feed it distilled, demineralized or filtered water to avoid scale. Descale on the schedule the oven sets instead.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wolf’s convection steam oven guide says the unit needs minerals in the water. It rules out demineralized, filtered and distilled water and asks for fresh, cold tap water. With a whole-house filtration system, Wolf says to use bottled drinking water.\n\nThe oven defaults to hard water, and you set the actual hardness with the test strip provided. Depending on water conditions, Wolf says it may need descaling every 6 to 18 months. It names one product, Durgol Swiss Steamer, and a “Boiler Scaled Up, Please Descale!” message means it’s time."
+        },
+        {
+          "type": "p",
+          "text": "Miele’s US manual for its DGC combi-steam ovens says fault F11 means the drain hoses are blocked, and its first fix is to descale. Settings and water advice for each brand are on our [Wolf steam oven page](/brands/wolf/) and our [Miele brand page](/brands/miele/)."
+        }
+      ]
+    },
+    {
+      "id": "softeners",
+      "h2": "Water softener brine rules and what to check first",
+      "eyebrow": "05 / Softeners",
+      "intro": "A whole-house softener changes every setting above, and California regulates the kind that discharges brine to the sewer.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            { "name": "Dishwashers", "text": "With a household softener, Fisher & Paykel says to use its under-100 ppm setting whatever your area’s hardness. Bosch allows switching its softener off when water is 0 to 8 °Clark." },
+            { "name": "Ice makers", "text": "Keep the refrigerator on unsoftened water. Whirlpool strongly recommends it." },
+            { "name": "Steam ovens", "text": "Wolf says to use bottled drinking water if the house water is filtered. Distilled or demineralized water defeats the oven’s need for minerals." },
+            { "name": "The softener itself", "text": "State law sets rules for self-regenerating softeners that drain to the sewer. Check them before you buy." }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "California’s Health and Safety Code §116785 covers on-site regenerating softeners that discharge to a community sewer. They must regenerate on demand, not on a timer. They also need a third-party salt-efficiency rating. Units installed since 2002 must remove at least 4,000 grains of hardness per pound of salt; the 2000 standard was 3,350."
+        },
+        {
+          "type": "p",
+          "text": "The installer must also fit water-saving devices on fixtures that get softened water. Outdoor hose bibs need a separate line of unsoftened water, with some exceptions. A separate statute, Water Code §13148, lets sewer agencies in some regions restrict or ban these units after a regional board finding. We haven’t found a current San Diego-area ban, but check with your city or sewer agency before installing one."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "When scale has already done damage",
+      "eyebrow": "06 / Next step",
+      "surface": "ink",
+      "intro": "A correct setting prevents new scale. It won’t undo a failed heater, pump or valve.",
+      "blocks": [
+        {
+          "type": "cta",
+          "text": "Dishwasher not heating or draining after years on the wrong setting? Book a diagnosis and get a written estimate.",
+          "label": "Book a diagnosis",
+          "machine": "dishwasher",
+          "source": "guide-hard-water-bottom"
+        },
+        {
+          "type": "p",
+          "text": "See the symptoms on our [dishwasher repair page](/dishwasher-repair/). For how scale and age shorten a machine’s life, read [how long appliances last](/guides/appliance-lifespan/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How hard is San Diego tap water in grains per gallon?",
+      "a": "Most suppliers averaged about 12 to 14 grains per gallon in 2025. The City of San Diego’s Miramar plant averaged 14.1 gpg (242 ppm), with a range of 11.7 to 16.6. Carlsbad’s desalinated water is the soft exception, at about 3.5 gpg."
+    },
+    {
+      "q": "Should I connect my refrigerator to softened water?",
+      "a": "No. Whirlpool strongly recommends against connecting an ice maker to a softened water source. With a whole-house softener, have a plumber run the refrigerator line from an unsoftened pipe."
+    },
+    {
+      "q": "Will a refrigerator water filter remove hardness?",
+      "a": "No. GE says its refrigerator filters aren’t rated to reduce total dissolved solids, the minerals behind hardness. That usually takes a reverse osmosis system or a specialty filter."
+    },
+    {
+      "q": "Are water softeners allowed in San Diego County?",
+      "a": "State law allows them, with conditions. Self-regenerating softeners that drain to the sewer must regenerate on demand and meet a salt-efficiency rating. Sewer agencies can restrict them after a regional board finding. We haven’t found a current San Diego-area ban, but check with yours before you install one."
+    },
+    {
+      "q": "Do I need a whole-house water softener for my dishwasher?",
+      "a": "Not if the dishwasher has its own softener and you keep it set and salted. Miele’s handles water up to 73 gr/gal, and Bosch’s hardness table runs to 62 °Clark. For DishDrawer models without a softener, Fisher & Paykel recommends a household softener in hard water areas."
+    },
+    {
+      "q": "Why does tap water hardness vary from month to month?",
+      "a": "Suppliers blend sources, and the mix shifts. Carlsbad and Vallecitos, for example, mix imported water at about 230 ppm with desalinated water near 61. Miele’s advice covers this: where hardness fluctuates, program the higher value."
+    }
+  ],
+  "related": {
+    "services": ["dishwasher-repair"],
+    "brands": ["bosch", "miele", "wolf"],
+    "areas": [],
+    "guides": ["appliance-lifespan", "repair-or-replace-appliance"]
+  },
+  "sources": [
+    { "label": "City of San Diego, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+    { "label": "City of Del Mar, 2025 Consumer Confidence Report (State Water Board eAR)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false", "year": "2025" },
+    { "label": "Santa Fe Irrigation District, 2025 Water Quality Report", "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web", "year": "2025" },
+    { "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)", "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000", "year": "2025" },
+    { "label": "Olivenhain Municipal Water District, Consumer Confidence Report (2025 data)", "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf", "year": "2025" },
+    { "label": "Olivenhain Municipal Water District, Potable Water page", "url": "https://www.olivenhain.com/your-water-supplies/potable-water/", "year": "2026" },
+    { "label": "City of Poway, 2025 Consumer Confidence Report (State Water Board eAR)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false", "year": "2025" },
+    { "label": "Carlsbad Municipal Water District, 2025 Water Quality Report", "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000", "year": "2025" },
+    { "label": "Vallecitos Water District, 2025 Annual Water Quality Report", "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000", "year": "2025" },
+    { "label": "Vista Irrigation District, 2026 Consumer Confidence Report (2025 data)", "url": "https://www.vidwater.org/files/f6d11041c/2026+CCR+English+Web+Version.pdf", "year": "2025" },
+    { "label": "USGS Water Science School, Hardness of Water", "url": "https://www.usgs.gov/water-science-school/science/hardness-water", "year": "2026" },
+    { "label": "Bosch SHV78B73UC dishwasher user manual (US)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+    { "label": "Thermador DWHD661EFM Use and Care Guide", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
+    { "label": "Miele G 6830/6835 Operating Instructions (US)", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+    { "label": "Fisher & Paykel DishDrawer User Guide, DD24DCTX9 / DD24SCTX9 series (US/CA)", "url": "https://fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw32aab845/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-fr-DD24DCTW9-DD24DCTX9-DD24DCTB9-DD24DCHTX9-DD24SCTW9-DD24SCTX9-DD24SCTB9-DishDrawer-0-592816B-US-CA.pdf", "year": "2024" },
+    { "label": "Whirlpool Product Help, Particles in Water or Cloudy Water (Side-by-Side Refrigerator)", "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Side_By_Side_Refrigerator/Ice_and_Water_Concerns/Water_and_Dispenser_Concerns/Particles_in_Water_-_Cloudy_Water_-_Side_by_Side_Refrigerator", "year": "2026" },
+    { "label": "Whirlpool Product Help, Ensuring Correct Water Pressure", "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Tips_and_Tricks/Ensuring_Correct_Water_Pressure", "year": "2026" },
+    { "label": "GE Appliances, refrigerator water filters and total dissolved solids", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23146", "year": "2026" },
+    { "label": "Sub-Zero, Designer Undercounter Ice Maker (DEU1550I) cleaning instructions", "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/designer-undercounter/designer-undercounter-ice-maker-deu1550i-cleaning-instructions", "year": "2026" },
+    { "label": "Wolf Convection Steam Oven Use & Care Guide", "url": "https://mx.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/wolf/convection-steam-oven-use-and-care-guide.pdf", "year": "2025" },
+    { "label": "Miele DGC 7370/7440/7470 Combi-Steam Ovens, Operating and Installation Instructions (US), faults F11 and F20", "url": "https://media.miele.com/downloads/86/5a/03_C7F138384A9E1EDFA4D7CFFD4F35865A.pdf", "year": "2024" },
+    { "label": "California Health and Safety Code §116785 (residential water softeners)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=116785", "year": "2025" },
+    { "label": "California Water Code §13148 (local limits on residential softeners)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WAT&sectionNum=13148", "year": "2025" }
+  ],
+  "author": null,
+  "_notes": "COPYWRITER guides, 2026-12-03. Hardness numbers from doc 14 (2025 CCRs; gpg = ppm / 17.12; Clark = ppm / 14.25; dH = ppm / 17.85 rounded up). Settings match the bosch, thermador, miele and fisher-paykel brand pages (Miele set to range high per its 'program the higher value' rule; Carlsbad Miele 13 because supply fluctuates between desal and imported, so the higher value applies). Poway max 223 ppm = 15.6 °Clark sits at the H:03/H:04 boundary; table says H:03 as on the Thermador page. Vallecitos peak 310 ppm is the R.A. Weese source; Vista ID peak 310 is systemwide. HSC §116785 / WAT §13148 text read on the california.public.law mirror (leginfo blocks our fetcher). No San Diego-area softener ban verified; copy says check locally. Only one service link (dishwasher-repair) per contract §4.8. FACT-CHECK 2026-12-03: Bosch SHV78B73UC (table, H:00 factory, 9 °E, salt rules, 26 °E combined detergents, 0-8 °E switch-off, 3-second menu), Miele G 6830 (1 gr/gal factory, 4 gr/gal, 73 gr/gal, 'program the higher value', <22 gr/gal combination tablets, display = °d), F&P DishDrawer guide (ppm bands, Hd0-Hd5, 0.8 lb, salt types, detergent damage, 'parts can fail', household softener; NO factory default is stated, so the copy no longer says F&P ships soft), Whirlpool (flakes, softened water, filter 6 months, 30-120 psi, RO 40-60 psi), GE (its own refrigerator filters; TDS), Sub-Zero DEU1550I (3-6 months), Wolf CSO guide (minerals, bottled water, test strip, 6-18 months, Durgol, scale message), HSC 116785 and WAT 13148 (california.public.law text) all re-read. Hardness rows match doc 14 and the bosch/thermador/miele/fisher-paykel brand tables. Miele also accepts 'other pure kitchen salt', so 'special dishwasher salt only' became 'the salt your manual names'. OMWD gpg uses OMWD's own 'approximately 15 GPG'. Replaced the Bosch switch-off FAQ (near-duplicate of /dishwasher-repair/ 'Can I switch off my dishwasher’s water softener?'). Miele F11 now cites the DGC 7370/7440/7470 US manual (F11/F20: drain hoses blocked; descale), because the mieleusa.com support page returns 403 and could not be read. The softener FAQ no longer says 'Yes': no local ban was verified either way."
+}

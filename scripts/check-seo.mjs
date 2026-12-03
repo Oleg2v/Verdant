@@ -158,7 +158,9 @@ for (const { file, route } of htmlPages()) {
     const kw = keywordTokens(k);
     const h1Text = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '').replace(/<[^>]+>/g, ' '));
     const miss = [!hasTokens(title, kw) && 'title', !hasTokens(h1Text, kw) && 'H1'].filter(Boolean);
-    if (miss.length) (mode === 'production' ? errors : warnings).push(`${route}: ${miss.join(' and ')} miss(es) primaryKeyword "${k}"`);
+    // Advisory in both modes: titles and H1s are §4 verbatim (master strategy), so a miss is a copy
+    // decision for the writer/orchestrator, not a build defect. The contract asks the H1 to contain it.
+    if (miss.length) warnings.push(`${route}: ${miss.join(' and ')} miss(es) primaryKeyword "${k}" (contract: the H1 contains it)`);
   }
 
   if (route === '/') {

@@ -1,0 +1,293 @@
+{
+  "id": "accessibility",
+  "family": "legal",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Accessibility Statement | {{brand.short}}",
+    "description": "Our accessibility commitment: the WCAG 2.2 AA standard this site is built to, known limits, and how to reach a person if anything blocks you."
+  },
+  "h1": "Accessibility statement",
+  "eyebrow": "Legal · Accessibility",
+  "lead": "We build this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. If any part of it blocks you, call {{fact:phone.display}} and we will take your repair request by phone. This statement was last reviewed on December 3, 2026.",
+  "toc": true,
+  "sections": [
+    {
+      "id": "our-standard",
+      "h2": "The standard we build to",
+      "eyebrow": "01 / Standard",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "Our target is WCAG 2.2 Level AA. WCAG is the accessibility standard published by the World Wide Web Consortium (W3C). Version 2.2 is a W3C Recommendation, most recently updated on December 12, 2024. Level AA means meeting every Level A and Level AA success criterion.\n\nWe check the site against this standard as we build it. No independent auditor has reviewed it yet. Where we know a part falls short, we say so below, along with another way to get what you need."
+        }
+      ]
+    },
+    {
+      "id": "what-we-built",
+      "h2": "What we built into the site",
+      "eyebrow": "02 / Built in",
+      "intro": "Accessibility is part of the code itself, not an add-on. We don’t use an accessibility overlay or widget.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Structure: each page has landmarks, one main heading and headings in order. A “Skip to content” link is the first thing the Tab key reaches.",
+            "Keyboard: every link, button and form field works with a keyboard. A visible focus ring shows where you are. The booking window is a native dialog, so Esc closes it.",
+            "Color and contrast: we check our text and background color pairs against the WCAG AA contrast ratios. Hot and cold states carry text labels, not color alone.",
+            "High-contrast modes: pages, the booking form and the diagnosis tool keep their outlines and focus rings in Windows contrast themes.",
+            "Motion: if your device asks for reduced motion, we switch off animations and transitions. Reduced motion or data saving also keeps the home page’s heat background still. That background is hidden from screen readers, and a pause button appears whenever it can move.",
+            "Diagrams: each appliance diagram has a text title and description, and the parts it shows are also listed in text.",
+            "Forms: every field has a visible label and the right autocomplete setting. Errors are explained in words next to the field, and focus moves to the first field that needs fixing.",
+            "No puzzles: the booking form has no CAPTCHA puzzle, and it still works with JavaScript turned off."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wcag-22",
+      "h2": "How the site meets the newer WCAG 2.2 requirements",
+      "eyebrow": "03 / WCAG 2.2",
+      "intro": "WCAG 2.2 added six success criteria at Levels A and AA. This table shows how each one applies here.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "WCAG 2.2 success criteria added at Levels A and AA, and how this site handles them",
+          "head": [
+            "Criterion",
+            "Level",
+            "What it asks",
+            "On this site"
+          ],
+          "rows": [
+            [
+              "2.4.11 Focus Not Obscured (Minimum)",
+              "AA",
+              "A focused item is never fully hidden behind other content",
+              "Scroll padding matches the sticky header and the mobile action bar, so neither covers the focused item"
+            ],
+            [
+              "2.5.7 Dragging Movements",
+              "AA",
+              "Anything done by dragging also works with a single tap or click",
+              "Nothing needs dragging. Adding a photo takes one tap or click, which opens your camera or photo library"
+            ],
+            [
+              "2.5.8 Target Size (Minimum)",
+              "AA",
+              "Tap targets are at least 24 by 24 CSS pixels, or spaced apart",
+              "Buttons and form controls are built to at least 24 by 24 pixels, including the text-message checkbox. Main buttons are larger"
+            ],
+            [
+              "3.2.6 Consistent Help",
+              "A",
+              "Help options that repeat across pages stay in the same relative order",
+              "A link to call us sits in the header and in the footer of every page. On phones, the bottom bar keeps Call and Book together"
+            ],
+            [
+              "3.3.7 Redundant Entry",
+              "A",
+              "A process doesn’t make you type the same thing twice",
+              "The booking form keeps your answers when you go back a step and never asks for them again"
+            ],
+            [
+              "3.3.8 Accessible Authentication (Minimum)",
+              "AA",
+              "Logging in needs no memory or puzzle test",
+              "There are no customer accounts or logins, and spam checks use no puzzles"
+            ]
+          ],
+          "source": [
+            {
+              "label": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+              "url": "https://www.w3.org/TR/WCAG22/",
+              "year": "2024"
+            },
+            {
+              "label": "W3C WAI, What’s new in WCAG 2.2",
+              "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-we-test",
+      "h2": "How we check our work",
+      "eyebrow": "04 / Testing",
+      "intro": "We run automated checks on every page, and our launch checklist adds checks by hand, because tools alone miss many problems.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Automated: we run Lighthouse’s accessibility audit, which applies axe-core rules, on every page of the built site.",
+            "Keyboard only: the checklist includes completing the booking form from start to finish without a mouse.",
+            "Screen readers: the checklist includes a pass with VoiceOver on iPhone and NVDA on Windows. We repeat it after major changes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "known-limits",
+      "h2": "Known limitations",
+      "eyebrow": "05 / Limits",
+      "intro": "A few parts of the site are visual by nature or are run by other organizations. Here is each one, with another way to get the same information.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Known limitations and the alternative for each",
+          "head": [
+            "Where",
+            "The limitation",
+            "The alternative"
+          ],
+          "rows": [
+            [
+              "Exploded appliance diagrams",
+              "The drawings are visual",
+              "Each diagram’s parts are listed in text, and every symptom card names the parts it involves"
+            ],
+            [
+              "Service-area map",
+              "The map is visual",
+              "The cities and ZIP codes we cover are listed in text, and the ZIP check answers in words"
+            ],
+            [
+              "Linked manuals and reports",
+              "Manufacturer manuals and public water reports are often PDFs we don’t control",
+              "Call us and we will find and read out the part you need"
+            ],
+            [
+              "Review sites",
+              "Google and Yelp run their own pages",
+              "Call us if you can’t read a review we link to"
+            ],
+            [
+              "Estimates and invoices",
+              "A paper or PDF document may not read well with every screen reader",
+              "Ask us to go through it with you by phone, or to send it as plain text"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-ways",
+      "h2": "Other ways to book or reach us",
+      "eyebrow": "06 / Alternatives",
+      "intro": "You never need the website to get a repair. A phone call does everything the booking form does.",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "Phone: {{fact:phone.display}}. We take your request, check your ZIP code and set up the visit on the call.\n\nTell us when you book if you need anything for the visit. Examples: a phone call instead of the doorbell, or extra time to go through the estimate."
+        },
+        {
+          "type": "legal",
+          "text": "Text: on a phone, tap Text in the action bar at the bottom of the screen to start a message to us.",
+          "requires": {
+            "sms": true
+          }
+        },
+        {
+          "type": "legal",
+          "text": "Email: {{fact:email}}",
+          "requires": {
+            "facts": [
+              "email"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "h2": "Report a barrier",
+      "eyebrow": "07 / Feedback",
+      "intro": "If something on this site doesn’t work for you, tell us. A person reads every report.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Tell us where",
+              "text": "Give the page address, or describe the page, and what you were trying to do."
+            },
+            {
+              "title": "Tell us what happened",
+              "text": "Describe what went wrong. If you use assistive technology, name it and your browser."
+            },
+            {
+              "title": "Get a reply",
+              "text": "We answer, tell you what we will change, and help you finish your task another way in the meantime."
+            }
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "Call {{fact:phone.display}} or write to {{fact:address.full}}."
+        },
+        {
+          "type": "legal",
+          "text": "Email: {{fact:email}}",
+          "requires": {
+            "facts": [
+              "email"
+            ]
+          }
+        },
+        {
+          "type": "legal",
+          "text": "We reply to accessibility reports {{fact:responseTime}}.",
+          "requires": {
+            "facts": [
+              "responseTime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "technical-details",
+      "h2": "Technical details",
+      "eyebrow": "08 / Technical",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "The site is built with HTML, CSS, SVG and WAI-ARIA, with JavaScript for extra features. The core tasks, reading pages and sending a booking request, work without JavaScript.\n\nWe last reviewed this statement against the site on December 3, 2026. We update it when we add a new kind of page or fix a listed limitation. You can read our [privacy policy](/privacy/) and [terms of service](/terms/), or [book a repair online](/book/)."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "W3C, Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "year": "2024"
+    },
+    {
+      "label": "W3C WAI, What’s new in WCAG 2.2",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
+    },
+    {
+      "label": "W3C WAI, Understanding 2.5.8 Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+    },
+    {
+      "label": "W3C WAI, Understanding 2.4.11 Focus Not Obscured (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+    },
+    {
+      "label": "W3C WAI, Developing an accessibility statement",
+      "url": "https://www.w3.org/WAI/planning/statements/"
+    },
+    {
+      "label": "Chrome for Developers, Lighthouse accessibility scoring (axe-core rules)",
+      "url": "https://developer.chrome.com/docs/lighthouse/accessibility/scoring"
+    },
+    {
+      "label": "U.S. Department of Justice, Guidance on web accessibility and the ADA",
+      "url": "https://www.ada.gov/resources/web-guidance/"
+    }
+  ],
+  "_notes": "legal copywriter 2026-12-03; fact-checked and edited 2026-12-03. FACT-CHECK LOG: WCAG 2.2 is a W3C Recommendation dated 12 December 2024 (w3.org/TR/WCAG22 header); the six A/AA criteria new in 2.2 and their levels match w3.org/WAI new-in-22 (2.4.12, 2.4.13 and 3.3.9 are AAA and left out on purpose). Repo checks: skip link first in Base.astro; native <dialog> booking sheet (Esc closes it except while the brand list is open); :focus-visible ring and scroll-padding-top/bottom (base.css); 24 px SMS checkbox; forced-colors styles (Hero, booking.css, diagnose.css, page.css); reduced-motion CSS kills animations and transitions (base.css); WebGL plate off under reduced motion or Save-Data (motion.ts), canvas aria-hidden, pause button shown only when the field may run (ThermalPlate.astro); diagram SVGs carry <title>/<desc> and a parts legend (DiagramShell, Diagram block); Call link in Header and Footer; sticky bar Call/Book, Text only when smsEnabled; no-JS booking form posts to /api/lead (endpoint not built yet: the 'works without JavaScript' sentence needs it live at launch); scripts/lh-batch.mjs runs Lighthouse over every built page. CORRECTED: (a) there is no error summary at the top of the booking form; booking.ts prints inline errors and moves focus to the first invalid field, so the bullet now says that; (b) Save-Data does not stop CSS animations, only the WebGL background, so the motion bullet was split accordingly; (c) the photo 'drop area' is a label that opens the file picker; there is no drag-and-drop; (d) 3.2.6 asks for the same relative order, not the same place; (e) the 'field-service software' for estimates is not a known fact and was removed; (f) the manual tests (keyboard-only booking, VoiceOver + NVDA) are now described as launch-checklist items (master strategy §8.9), not as completed work; the 400% zoom check was not in that checklist and was removed; (g) 'self-assessment completed' became 'last reviewed against the site'. OWNER / COUNSEL MUST CONFIRM BEFORE LAUNCH: (1) Run the keyboard-only and screen-reader passes before production. (2) Conformance claim stays a target plus self-review unless an audit is done. (3) Service commitments the owner must keep: a person reads every report, we answer and say what we will change, visit accommodations, reading manuals aloud, phone walkthroughs or plain-text estimates. Response time prints only through {{fact:responseTime}} (gated). (4) Email and SMS lines are gated; the text line points to the sticky bar because the validator's FACT_KEYS regex rejects keys with digits such as sms.e164. (5) Date in the lead and Technical details = updatedAt; update both together."
+}

@@ -1,0 +1,625 @@
+{
+  "id": "fisher-paykel",
+  "family": "brand",
+  "status": "review",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Fisher & Paykel DishDrawer & Fridge Repair, San Diego",
+    "description": "Fisher & Paykel DishDrawer, refrigerator and range repair in San Diego: drawers that won’t drain or latch, leaks, error codes and cooling faults."
+  },
+  "h1": "Fisher & Paykel repair in San Diego",
+  "primaryKeyword": "fisher and paykel dishwasher repair",
+  "eyebrow": "Brand · Fisher & Paykel · Independent service",
+  "lead": "We repair Fisher & Paykel DishDrawer dishwashers, integrated column refrigerators, and professional ranges and ovens across San Diego. We’re independent of Fisher & Paykel, and you approve a written estimate before any repair begins.",
+  "hero": {
+    "machine": "dishwasher",
+    "highlight": [
+      "spray-arm",
+      "filter"
+    ],
+    "book": {
+      "machine": "dishwasher",
+      "brand": "fisher-paykel",
+      "symptom": null
+    }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "dishdrawers",
+      "h2": "Fisher & Paykel DishDrawer repair",
+      "eyebrow": "01 / DishDrawer",
+      "intro": "Fisher & Paykel dishwasher repair is mostly DishDrawer repair: a drawer that won’t drain, won’t fill, or stops with a code. Each drawer is its own small dishwasher, so on a double model one drawer can fail while the other keeps working.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Recent models include the double DD24DCTX9 and single DD24SCTX9, plus integrated versions such as the DD24DI9 that take a cabinet panel. The DD24DTX6 is an earlier integrated model. Their guides use A codes and F codes, while older models such as the DD24DCX7 use E and U codes."
+        },
+        {
+          "type": "p",
+          "text": "Before you call about a drawer that won’t open, check the locks. Keylock and Childlock both lock every drawer closed, and Autolock locks a drawer 30 seconds after it shuts. Fisher & Paykel also says to press pause and wait for four beeps before opening a drawer mid-wash. More on our [dishwasher repair page](/dishwasher-repair/)."
+        },
+        {
+          "type": "h3",
+          "text": "Cleaning the drain filter"
+        },
+        {
+          "type": "p",
+          "text": "Fisher & Paykel recommends removing and cleaning each drawer’s drain filter and filter plate once a month. Twist the filter counterclockwise and lift it out, wash the mesh in hot soapy water, then twist it back until the arrows line up. On integrated models such as the DD24DTX6, F&P lists a badly fitted filter as one cause of an A3 code."
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "Fisher & Paykel refrigerator repair: integrated columns",
+      "eyebrow": "02 / Refrigeration",
+      "intro": "Fisher & Paykel’s integrated columns, such as the RS2484S and RS3084S, report a fault with four rapid beeps and a code. Write that code down before you book; it shows which system reported the fault.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The door alarm has its own rhythm. It beeps after 60 seconds, then every 30 seconds for 5 minutes. After that it sounds nonstop and the lights go off. Alarm Mute silences it for 20 minutes. A column that alarms with the door shut needs its gasket or door switch checked."
+        },
+        {
+          "type": "p",
+          "text": "Two maintenance jobs matter here. Clean the toe kick grille and filter when you change the water filter, every 6 months. The condenser coils, Fisher & Paykel says, need periodic cleaning by a trained service technician. F&P also says to keep the vents at the base clear by vacuuming the floor in front. See our [refrigerator repair page](/refrigerator-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "ranges",
+      "h2": "Fisher & Paykel range and oven repair",
+      "eyebrow": "03 / Ranges and ovens",
+      "intro": "Professional ranges such as the RDV3-488, RDV3-485GD and RDV3-486GD pair gas burners with an electric oven. Their guide covers ignition faults and self-clean door lock alerts in detail.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To light a burner, push the dial in and turn it to LITE; you should hear clicking. The clicking should stop once the burner lights. If it keeps clicking with a flame, the igniter is dirty or wet. Clean it with a cotton swab dipped in rubbing alcohol once the cooktop is cool and off."
+        },
+        {
+          "type": "p",
+          "text": "If no burner lights at all, check the breaker and listen for gas when you turn a dial. A small pop after turning off an LP burner is normal, the guide says. Built-in wall ovens such as the OB30 series are on our [oven repair page](/oven-repair/), and cooktops on our [stove and cooktop repair page](/stove-cooktop-repair/)."
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Gas smell? Leave first.",
+          "text": "Don’t touch switches or try to light anything. Get out of the house and call SDG&E or 911 once you’re outside."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "Fisher & Paykel error codes",
+      "eyebrow": "04 / Codes",
+      "intro": "These meanings come from Fisher & Paykel’s own user guides and its service manual for older DishDrawers. Integrated DishDrawers may flash a pattern of indicator lights instead of a code; the user guide maps each pattern.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "fisher-paykel",
+          "appliance": "DishDrawer, models ending in 9 or 6",
+          "rows": [
+            {
+              "code": "A1",
+              "meaning": "Water supply fault.",
+              "check": "Make sure the water supply is on. Press power once to stop the beep, again to clear, then resume.",
+              "part": "Inlet valve, if the water is on."
+            },
+            {
+              "code": "A3",
+              "meaning": "The drawer can’t drain. The drain hose or its connection may be blocked or kinked.",
+              "check": "Clean the drain filter and check the hose under the sink for kinks or a clog.",
+              "part": "Drain pump or the drain hose."
+            },
+            {
+              "code": "A6",
+              "meaning": "The spray arm is loose or off its mounting, or water pressure is too low.",
+              "check": "Refit the spray arm so it sits firmly and turns freely.",
+              "part": "Spray arm, or low supply pressure."
+            },
+            {
+              "code": "A7",
+              "meaning": "Too much foam; an auto recovery program is running.",
+              "check": "Let it finish. Check you’re using dishwasher detergent, and wipe up any spilled rinse aid.",
+              "part": "Usually none."
+            },
+            {
+              "code": "A09",
+              "meaning": "The SANITIZE cycle didn’t reach its temperature.",
+              "check": "Make sure the water stayed on and the cycle wasn’t interrupted, then rerun it.",
+              "part": "Heater or temperature sensor, if it repeats."
+            },
+            {
+              "code": "F + number",
+              "meaning": "A technical fault.",
+              "check": "Press power to stop the beep, again to turn it off, wait a few seconds, turn it on.",
+              "part": "Depends on the number."
+            }
+          ],
+          "source": [
+            {
+              "label": "Fisher & Paykel DishDrawer User Guide, DD24DCTX9 / DD24SCTX9 series (US/CA), fault codes",
+              "url": "https://fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw32aab845/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-fr-DD24DCTW9-DD24DCTX9-DD24DCTB9-DD24DCHTX9-DD24SCTW9-DD24SCTX9-DD24SCTB9-DishDrawer-0-592816B-US-CA.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Fisher & Paykel DishDrawer User Guide, DD24DTX6 integrated (US/CA)",
+              "url": "https://www.fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw374312b6/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-DD24DTX6I1-DD24DTX6HI1-DD24STX6I1-DD24STX6HI1-DD24DTX6PX1-DD24STX6PX1-DishDrawer-0-592402B-US-CA.pdf",
+              "year": "2022"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "fisher-paykel",
+          "appliance": "DishDrawer, older models ending in 7",
+          "rows": [
+            {
+              "code": "E1",
+              "meaning": "The flood sensor in the base has been wet for over 20 seconds. The drain pump runs nonstop.",
+              "check": "Turn the drawer off and close the water supply. Look for foam or a lid that didn’t close.",
+              "part": "Lid seal, hoses, inlet valve or motor seals."
+            },
+            {
+              "code": "E2",
+              "meaning": "The controller can’t sense the motor turning.",
+              "check": "Look for a foreign object around the spray arm and filter.",
+              "part": "Motor rotor, sensor or controller."
+            },
+            {
+              "code": "E4",
+              "meaning": "No temperature rise for about 4 hours while heating.",
+              "check": "None beyond a power reset.",
+              "part": "Heating element or temperature sensor."
+            },
+            {
+              "code": "E5",
+              "meaning": "The lid motor is drawing too much current; the lid is jammed up or down.",
+              "check": "Remove anything sticking up that could stop the lid.",
+              "part": "Lid motor or controller."
+            },
+            {
+              "code": "U1",
+              "meaning": "Water supply problem.",
+              "check": "Make sure the water is on. Wipe up spilled rinse aid and use the right detergent.",
+              "part": "Inlet valve or a blocked softener filter."
+            },
+            {
+              "code": "U4 · U6",
+              "meaning": "U4: the other drawer has a fault. U6: spray arm not on its rotor, or pressure too low.",
+              "check": "For U4, check the other drawer’s code. For U6, reseat the spray arm.",
+              "part": "None on the U4 drawer itself."
+            }
+          ],
+          "source": [
+            {
+              "label": "Fisher & Paykel DishDrawer Service Manual, DD607 & DD247 (US models DD24DCX7, DD24DI7), F&P PN 590409 A, issued 11.2011, archive.org copy",
+              "url": "https://archive.org/download/manualsonline-id-055b4614-2087-4be8-ae79-5d26b5a712b3/055b4614-2087-4be8-ae79-5d26b5a712b3.pdf",
+              "year": "2011"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "fisher-paykel",
+          "appliance": "Professional range oven",
+          "rows": [
+            {
+              "code": "A1",
+              "meaning": "The oven has overheated.",
+              "check": "Let it cool. The code clears once it cools and the door unlocks.",
+              "part": "Usually none. A repeat overheat needs a technician’s check."
+            },
+            {
+              "code": "A2",
+              "meaning": "The door wouldn’t lock at the start of self-clean.",
+              "check": "Power off at the wall and back on, wait about 10 seconds, set the clock, then close the door firmly and retry.",
+              "part": "Door lock assembly."
+            },
+            {
+              "code": "A3",
+              "meaning": "The door wouldn’t unlock after self-clean.",
+              "check": "Power off at the wall and back on. Press on the door to help the lock release.",
+              "part": "Door lock assembly."
+            },
+            {
+              "code": "F + number",
+              "meaning": "A technical fault.",
+              "check": "Note the code. Wait for the cooling fans to stop, then switch the power off and call.",
+              "part": "Depends on the number."
+            }
+          ],
+          "source": [
+            {
+              "label": "Fisher & Paykel Professional Range RDV3-488, RDV3-485GD, RDV3-486GD User Guide (US/CA), copy hosted by P.C. Richard & Son",
+              "url": "https://static.pcrichard.com/docs/RDV3488N_Owners-Manual_01.pdf",
+              "year": "2022"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "fisher-paykel",
+          "appliance": "Integrated column refrigerator",
+          "rows": [
+            {
+              "code": "4 rapid beeps + code",
+              "meaning": "A fault has been detected.",
+              "check": "Write down the code shown on the control panel.",
+              "part": "Depends on the code."
+            },
+            {
+              "code": "Beeping door alarm",
+              "meaning": "A door has been open over 60 seconds.",
+              "check": "Close it fully. Look for food or a shelf holding it open.",
+              "part": "Door gasket or door switch, if it alarms while closed."
+            },
+            {
+              "code": "Ticking, gurgling, hissing",
+              "meaning": "Normal sounds: the cooling valve, refrigerant and pressure equalizing.",
+              "check": "None needed.",
+              "part": "None."
+            }
+          ],
+          "source": [
+            {
+              "label": "Fisher & Paykel Integrated Columns RS1884FJ, RS2484FJ, RS3084FJ, RS2484S, RS3084S User Guide (US/CA), copy hosted by P.C. Richard & Son",
+              "url": "https://static.pcrichard.com/docs/RS3084SLK1_Owners-Manual_01.pdf",
+              "year": "2019"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serial-label",
+      "h2": "Where to find the Fisher & Paykel serial label",
+      "eyebrow": "05 / Serial label",
+      "intro": "Fisher & Paykel prints a five-digit product code and a serial number on one label, and its spot depends on the product. A photo of it tells us which series you own.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Fisher & Paykel serial label locations",
+          "head": [
+            "Product",
+            "Label location"
+          ],
+          "rows": [
+            [
+              "Single DishDrawer",
+              "Inside the cabinet, underneath the drawer."
+            ],
+            [
+              "Double DishDrawer",
+              "Inside the cabinet, underneath the top drawer."
+            ],
+            [
+              "Refrigerator",
+              "Inside the cabinet, at the bottom right."
+            ],
+            [
+              "Built-in oven (OB30, OD30, OS30)",
+              "Inside the top oven panel, behind the cavity."
+            ],
+            [
+              "Cooktop",
+              "On the bottom of the basepan."
+            ],
+            [
+              "Professional range (RDV3)",
+              "Marked as item 8, “Serial label,” in the user guide’s feature diagram."
+            ]
+          ],
+          "source": [
+            {
+              "label": "Fisher & Paykel, Serial Number Locations",
+              "url": "https://fisherpaykel.com/on/demandware.static/-/Library-Sites-FisherPaykelSharedLibrary/default/dwc7f52b6d/pdfs/FP_Serial_Number_Locations_2018.pdf",
+              "year": "2018"
+            },
+            {
+              "label": "Fisher & Paykel Professional Range RDV3 User Guide",
+              "url": "https://static.pcrichard.com/docs/RDV3488N_Owners-Manual_01.pdf",
+              "year": "2022"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-water",
+      "h2": "DishDrawer water softener settings for San Diego",
+      "eyebrow": "06 / Hard water",
+      "intro": "Most San Diego-area DishDrawers with a built-in softener belong on setting 1. Fisher & Paykel’s table puts 100 to 250 ppm at setting 1, and most local districts averaged 200 to 242 ppm in 2025.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Only some DishDrawers have a softener. On those, the salt reservoir sits inside the drawer next to the detergent dispenser and holds about 0.8 lb of salt. The setting shows as Hd0 to Hd5 in the preferences menu. Several districts peak above 250 ppm, which F&P’s table puts at setting 2."
+        },
+        {
+          "type": "table",
+          "caption": "2025 water hardness and the Fisher & Paykel softener setting",
+          "head": [
+            "Supplier",
+            "Serves",
+            "Average, ppm",
+            "Setting at average",
+            "2025 high, ppm",
+            "Setting at high"
+          ],
+          "numeric": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "rows": [
+            [
+              "City of San Diego (Miramar)",
+              "La Jolla, Carmel Valley, Rancho Peñasquitos",
+              "242",
+              "1",
+              "285",
+              "2"
+            ],
+            [
+              "City of Del Mar",
+              "Del Mar",
+              "242",
+              "1",
+              "285",
+              "2"
+            ],
+            [
+              "Santa Fe Irrigation District",
+              "Solana Beach, part of Rancho Santa Fe",
+              "235",
+              "1",
+              "280",
+              "2"
+            ],
+            [
+              "San Dieguito Water District",
+              "Leucadia, Old Encinitas",
+              "235",
+              "1",
+              "280",
+              "2"
+            ],
+            [
+              "Olivenhain MWD",
+              "4S Ranch, Olivenhain",
+              "200",
+              "1",
+              "about 250",
+              "1 or 2"
+            ],
+            [
+              "City of Poway",
+              "Poway",
+              "218",
+              "1",
+              "223",
+              "1"
+            ],
+            [
+              "Carlsbad MWD, imported water",
+              "Most of Carlsbad",
+              "230",
+              "1",
+              "232",
+              "1"
+            ],
+            [
+              "Carlsbad MWD, desalinated water",
+              "Most of Carlsbad",
+              "60.5",
+              "0",
+              "69",
+              "0"
+            ],
+            [
+              "Vista Irrigation District",
+              "Parts of San Marcos",
+              "215",
+              "1",
+              "310",
+              "2"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Fisher & Paykel DishDrawer User Guide (DD24DCTX9 series), water hardness scales",
+              "url": "https://fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw32aab845/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-fr-DD24DCTW9-DD24DCTX9-DD24DCTB9-DD24DCHTX9-DD24SCTW9-DD24SCTX9-DD24SCTB9-DishDrawer-0-592816B-US-CA.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+              "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "City of Del Mar 2025 Consumer Confidence Report (State Water Board eAR)",
+              "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false",
+              "year": "2025"
+            },
+            {
+              "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+              "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+              "year": "2025"
+            },
+            {
+              "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
+              "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, 2026 CCR (2025 data) and Potable Water page",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "City of Poway 2025 CCR (State Water Board eAR)",
+              "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false",
+              "year": "2025"
+            },
+            {
+              "label": "Carlsbad MWD, 2025 Water Quality Report",
+              "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+              "year": "2025"
+            },
+            {
+              "label": "Vista Irrigation District, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.vidwater.org/files/f6d11041c/2026+CCR+English+Web+Version.pdf",
+              "year": "2025"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Start at the setting for your average. If glasses still cloud, F&P’s troubleshooting says to raise the rinse aid setting and the detergent dose, plus the softener setting on softener models. With a whole-house softener, use setting 0 whatever your district reports. Without a built-in softener, F&P suggests a household softener, rinse aid at 5, and a regular cleaner or descaler. Our [hard water guide](/guides/san-diego-hard-water-appliances/) covers every district."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Fisher & Paykel repairs",
+      "eyebrow": "07 / Job log",
+      "intro": "Fisher & Paykel repairs from our job log are posted here: the series, the code, and what it took to fix.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "fisher-paykel"
+        },
+        {
+          "type": "p",
+          "text": "Parts are ordered when you approve the estimate. Usual lead time for Fisher & Paykel parts: {{fact:parts.leadTime}}.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "How Fisher & Paykel appliance repair is priced",
+      "eyebrow": "08 / Cost",
+      "intro": "You pay the diagnostic visit, {{fact:pricing.diagnosticFee}}, then the parts and labor on a written estimate, if you choose to go ahead. A few things decide where that estimate lands.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "One drawer or both: on a double DishDrawer, each drawer can fault on its own.",
+            "A clog or a part: F&P ties A3 and A6 to drains and spray arms; E2 or E4 points to a motor or heater.",
+            "Integrated panels: a DishDrawer or column behind cabinet fronts takes longer to reach.",
+            "Columns: condenser cleaning is routine; a sealed-system fault is a far bigger job."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Typical local ranges are on our [appliance repair cost page](/appliance-repair-cost/). If the unit is near the end of its life, our [repair-or-replace guide](/guides/repair-or-replace-appliance/) can help."
+        },
+        {
+          "type": "cta",
+          "text": "DishDrawer, fridge or range acting up? Book a Fisher & Paykel diagnosis and add the model number from the serial label.",
+          "brand": "fisher-paykel",
+          "source": "brand-fisher-paykel-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why won’t my Fisher & Paykel DishDrawer open?",
+      "a": "Check the locks first. Keylock and Childlock both lock every drawer closed, and Autolock locks a drawer 30 seconds after it closes. Turn the lock off, or switch Autolock off in preferences. During a wash, press pause and wait for four beeps first."
+    },
+    {
+      "q": "Can I use one DishDrawer while the other shows a fault?",
+      "a": "Yes. Fisher & Paykel says that if only one drawer of a double model has a fault, the other still works. The faulty drawer’s indicator flashes so you can tell which one it is."
+    },
+    {
+      "q": "What softener setting should a DishDrawer use with a whole-house water softener?",
+      "a": "Setting 0. Fisher & Paykel says to use the setting for water under 100 ppm (6 gpg) whenever a household softener is installed. Your district’s hardness doesn’t change that."
+    },
+    {
+      "q": "Why does my Fisher & Paykel range keep clicking after the burner lights?",
+      "a": "The igniter is dirty or wet. Turn everything off and let the cooktop cool. Clean the igniter with a cotton swab dipped in rubbing alcohol, and make sure the burner parts are dry and seated."
+    },
+    {
+      "q": "Who should clean the condenser on a Fisher & Paykel column refrigerator?",
+      "a": "Fisher & Paykel says a trained service technician should clean the condenser coils periodically. Owners can clean the toe kick grille and filter every 6 months, when they change the water filter."
+    }
+  ],
+  "related": {
+    "services": [
+      "dishwasher-repair",
+      "refrigerator-repair",
+      "oven-repair",
+      "stove-cooktop-repair"
+    ],
+    "brands": [
+      "bosch",
+      "miele",
+      "sub-zero"
+    ],
+    "areas": [
+      "encinitas",
+      "carlsbad",
+      "san-marcos",
+      "del-mar"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "repair-or-replace-appliance"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Fisher & Paykel DishDrawer User Guide, DD24DCTX9 / DD24SCTX9 series (US/CA)",
+      "url": "https://fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw32aab845/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-fr-DD24DCTW9-DD24DCTX9-DD24DCTB9-DD24DCHTX9-DD24SCTW9-DD24SCTX9-DD24SCTB9-DishDrawer-0-592816B-US-CA.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Fisher & Paykel DishDrawer User Guide, DD24DI9 integrated (US/CA)",
+      "url": "https://dam.fisherpaykel.com/KZ3PKN00/at/btrcw6p4frb96ts7jm59ccjc/FP-UserGuide-en-DD24DI9-DD24DHTI9-DD24DTI9-DD24SI9-DD24STI9-DD24SHTI9-DishDrawer-0-592818B-US-CA.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Fisher & Paykel DishDrawer User Guide, DD24DTX6 integrated (US/CA)",
+      "url": "https://www.fisherpaykel.com/on/demandware.static/-/Sites-fpa-master-catalog/default/dw374312b6/GeneralFiles-FisherPaykelUS/FP-UserGuide-en-DD24DTX6I1-DD24DTX6HI1-DD24STX6I1-DD24STX6HI1-DD24DTX6PX1-DD24STX6PX1-DishDrawer-0-592402B-US-CA.pdf",
+      "year": "2022"
+    },
+    {
+      "label": "Fisher & Paykel DishDrawer Service Manual, DD607 & DD247, issued 11.2011 (archive.org copy)",
+      "url": "https://archive.org/download/manualsonline-id-055b4614-2087-4be8-ae79-5d26b5a712b3/055b4614-2087-4be8-ae79-5d26b5a712b3.pdf",
+      "year": "2011"
+    },
+    {
+      "label": "Fisher & Paykel Integrated Columns User Guide (copy hosted by P.C. Richard & Son)",
+      "url": "https://static.pcrichard.com/docs/RS3084SLK1_Owners-Manual_01.pdf",
+      "year": "2019"
+    },
+    {
+      "label": "Fisher & Paykel Professional Range RDV3 User Guide (copy hosted by P.C. Richard & Son)",
+      "url": "https://static.pcrichard.com/docs/RDV3488N_Owners-Manual_01.pdf",
+      "year": "2022"
+    },
+    {
+      "label": "Fisher & Paykel, Serial Number Locations",
+      "url": "https://fisherpaykel.com/on/demandware.static/-/Library-Sites-FisherPaykelSharedLibrary/default/dwc7f52b6d/pdfs/FP_Serial_Number_Locations_2018.pdf",
+      "year": "2018"
+    },
+    {
+      "label": "Olivenhain MWD, Potable Water page (hardness up to about 250 ppm)",
+      "url": "https://www.olivenhain.com/your-water-supplies/potable-water/",
+      "year": "2026"
+    }
+  ],
+  "author": null,
+  "_notes": "Brand page, premium tier, status review: pending owner confirmation (policies.brandsConfirmed). Fact-checked 2026-12-03 against F&P primary documents. DishDrawer A/F codes, locks, filter care (monthly; counterclockwise; arrows), softener table (Hd0-Hd5, 0.8 lb reservoir, setting 0 with a household softener, rinse aid 5) from F&P's own US/CA user guides (fisherpaykel.com, dam.fisherpaykel.com). A3 'filter installed correctly' step appears only in the DD24DTX6 guide, so it is scoped to that model. Older (suffix 7) E/U codes from F&P service manual PN 590409 A (copyright 2010, issued 11.2011; archive.org copy), kept to owner-level checks. Column refrigerator (RS-series) and RDV3 range guides are third-party PDF copies of F&P guides (pcrichard.com); LITE/clicking, cotton swab and rubbing alcohol, LP extinction pop, A1/A2/A3/F alerts and serial label item 8 all checked in that copy. Serial locations from F&P's 2018 PDF (5-digit product code). Hardness rows from docs/research/data/14-city-facts.json mapped to F&P's ppm bands (100-250 = 1, 250-350 = 2). primaryKeyword uses 'and' while the §4 H1 omits 'dishwasher': validator warns; title/H1 kept verbatim from §4."
+}

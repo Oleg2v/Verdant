@@ -1,0 +1,104 @@
+{
+  "id": "brands",
+  "family": "hub",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Brands We Repair in San Diego",
+    "description": "Sub-Zero, Wolf, Thermador, Miele and Viking to Samsung, LG, Whirlpool and GE: the brands we repair in San Diego, with model lines and common faults."
+  },
+  "h1": "Brands we repair",
+  "primaryKeyword": "samsung repair / lg appliance repair / ge appliance repair",
+  "eyebrow": "Brands · Independent service",
+  "lead": "We repair built-in and luxury brands such as Sub-Zero, Wolf, Thermador, Viking, Miele and Dacor, plus Bosch. Everyday brands are covered too, from Samsung repair to LG appliance repair, GE appliance repair and Whirlpool. We’re an independent repair company, so you hire us directly, not through a manufacturer.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "what-the-tiers-mean",
+      "h2": "Luxury, premium and everyday: what the tiers mean",
+      "eyebrow": "Tiers",
+      "intro": "The tiers describe how a machine is built and installed. That changes how a repair is planned, not how carefully it’s done.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Built-in and luxury",
+              "text": "Sub-Zero, Wolf, Thermador, Viking, Miele and Dacor. Many units sit inside the cabinetry, behind custom panels, or come as separate refrigerator and freezer columns. Warranties run long, too. Sub-Zero’s Classic series covers the whole unit for two years and the sealed system for five, then parts only to year 12. Repairs under the full warranty go through Sub-Zero’s own service network."
+            },
+            {
+              "name": "Premium: Bosch",
+              "text": "Bosch dishwashers, refrigerators, ovens, ranges and 24-inch compact washers. Its dishwashers report faults as codes such as E15 and E24, and the [Bosch repair page](/brands/bosch/) pairs each code with a safe check. A code read correctly tells the technician where to start testing."
+            },
+            {
+              "name": "Everyday: Samsung, LG, Whirlpool and GE",
+              "text": "Freestanding refrigerators, washers, dryers, dishwashers and ranges. Many current models show a fault code on the display. The code points the diagnosis in a direction, and a test still has to confirm the failed part. See [Samsung washer and refrigerator repair](/brands/samsung/), [LG refrigerator and laundry repair](/brands/lg/), [Whirlpool washer repair](/brands/whirlpool/) and [GE, Profile and Café repair](/brands/ge/)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Each brand page covers its model lines, common faults, and where the model and serial tag sits. A photo of that tag is the surest way to identify a machine before the visit. For built-ins, start with [Sub-Zero refrigerator repair](/brands/sub-zero/) or [Wolf range and oven repair](/brands/wolf/)."
+        }
+      ]
+    },
+    {
+      "id": "independent-repair",
+      "h2": "What “independent” means for your repair",
+      "eyebrow": "Independence",
+      "intro": "Independent means no manufacturer employs us, directs our work or vouches for us. A brand name on this site tells you what we work on, not who we work for.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "California law bars a business from misrepresenting a connection with, or certification by, another company. State repair-dealer rules also bar claims of manufacturer training or approval unless they’re true. You won’t see them here.",
+            "Federal warranty law generally bars a maker from requiring its own service unless that service is provided free of charge under the warranty. A maker can still refuse to cover damage that an outside repair causes.",
+            "California’s trade standards apply to every registered repair dealer. Repairs follow the maker’s service data where it exists, and safety-related replacement parts must be equivalent to the original."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "More on warranties, parts and what to expect is on our [appliance repair FAQ](/faq/)."
+        },
+        {
+          "type": "cta",
+          "text": "Know the brand and model? Add them when you book, with a photo of the tag if you can.",
+          "label": "Book a repair",
+          "source": "hub-brands-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "Sub-Zero Classic Series Use & Care Guide, Residential Limited Warranty (p. 27)",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Civil Code §1770(a)(2)–(3) (misrepresenting affiliation or certification)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770",
+      "year": "2024"
+    },
+    {
+      "label": "Electronic and Appliance Repair Dealer Regulations, 16 CCR §2741 (trade standards) and §2751(g) (advertising), BHGS",
+      "url": "https://www.bhgs.dca.ca.gov/laws/ear_regs.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "FTC, Businessperson’s Guide to Federal Warranty Law (tie-in sales)",
+      "url": "https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law",
+      "year": "2024"
+    }
+  ],
+  "author": null,
+  "_notes": "Hub intro for /brands/. The template renders the tier indexes first (Built-in & luxury, Premium, Everyday) and closes with the independent-service disclaimer and manufacturer-warranty tip from home.json, so the warranty bullet here gives the legal detail without repeating the tip. Monogram and Fisher & Paykel are status review (owner to confirm), so they are not named in prose. primaryKeyword is §4 verbatim; doc 04 §6.1 secondaries (samsung repair, lg appliance repair, ge appliance repair) are the Everyday anchors and the H3. Fact-checked 2026-12-03: Sub-Zero Classic UCG p.27 (full 2-year; full 5-year sealed system; limited 12-year sealed system, parts only; warranty service by Sub-Zero Factory Certified Service). Removed the claim that Bosch units are 'sized for standard cabinets rather than custom built-ins' (Bosch also sells built-in and panel-ready models). CLRA Civ. Code §1770(a)(2)-(3) wording ('misrepresenting') checked on california.public.law; 16 CCR §2751(g) and §2741(a)-(b) checked in the BHGS regulations PDF; FTC warranty guide checked (tie-in rule; 'free of charge' exception; non-authorized third-party damage may be excluded)."
+}

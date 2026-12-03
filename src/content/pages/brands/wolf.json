@@ -10,7 +10,7 @@
   "h1": "Wolf oven, range and cooktop repair in San Diego",
   "primaryKeyword": "wolf oven repair",
   "eyebrow": "Brand · Wolf · Independent service",
-  "lead": "We repair Wolf wall ovens, steam ovens, dual-fuel and gas ranges, rangetops, cooktops and warming drawers across San Diego. We work independently of Wolf, and every repair starts with a written diagnosis.",
+  "lead": "We handle Wolf oven repair across San Diego, from wall and steam ovens to dual-fuel ranges, rangetops, cooktops and warming drawers. We work independently of Wolf, and every repair starts with a written diagnosis.",
   "hero": {
     "machine": "oven",
     "highlight": [
@@ -94,13 +94,13 @@
         },
         {
           "type": "p",
-          "text": "Some messages look worse than they are. “Do Not Remove Water Tank” only means the boiler is still above 175°F, and it pumps out once the water cools. E78 with F24 points to the drain. Wolf’s fix is to pour water down the drain and clean the drain filter."
+          "text": "Some messages look worse than they are. “Do Not Remove Water Tank” only means the boiler is still above 175°F, and it pumps out once the water cools. For E78 with F24, Wolf’s fix is to pour water down the drain and clean the drain filter."
         }
       ]
     },
     {
       "id": "ranges-cooktops",
-      "h2": "Wolf range, rangetop and cooktop repair",
+      "h2": "Wolf range repair: dual-fuel, gas, rangetops and cooktops",
       "eyebrow": "03 / Ranges and cooktops",
       "intro": "Wolf model codes name the fuel. DF is dual fuel, GR is gas, IR is induction and SRT is a rangetop. CG, CI and CE are gas, induction and electric cooktops.",
       "blocks": [
@@ -142,7 +142,16 @@
         },
         {
           "type": "p",
-          "text": "On legacy dual-fuel ranges, ERR OC in the oven selector window means the range lost contact with the oven controller. Wolf’s fix is owner-level. Turn the breaker off, pull the selector knob, then clean and dry the contacts on its stem. Push it back firmly and restore power.\n\nInduction tops are a different job. There are no flames, but there are coils, a generator and a glass top. Wolf’s residential warranty lists induction generators among the parts it covers for five years. Burners, igniters and induction work all fall under our [stove and cooktop repair](/stove-cooktop-repair/) service."
+          "text": "On legacy dual-fuel ranges, ERR OC in the oven selector window means the range lost contact with the oven controller. Wolf’s fix is owner-level. Turn the breaker off, pull the selector knob, then clean and dry the contacts on its stem. Push it back firmly and restore power."
+        },
+        {
+          "type": "h3",
+          "text": "Wolf induction cooktop and range repair",
+          "id": "wolf-induction"
+        },
+        {
+          "type": "p",
+          "text": "Induction tops are a different job. There are no flames, but there are coils, a generator and a glass top. Wolf’s residential warranty lists induction generators among the parts it covers for five years. Burners, igniters and induction work all fall under our [stove and cooktop repair](/stove-cooktop-repair/) service."
         }
       ]
     },
@@ -150,11 +159,11 @@
       "id": "warming-drawers",
       "h2": "Wolf warming drawer repair",
       "eyebrow": "04 / Warming drawers",
-      "intro": "Wolf warming drawers carry WWD model numbers, and the drawer has to come out to read its tag.",
+      "intro": "Wolf warming drawers carry WWD model numbers. Open the drawer to read its serial tag.",
       "blocks": [
         {
           "type": "p",
-          "text": "Inside, a warming drawer is mostly a heating element, a temperature sensor, the controls and the drawer slides. When it stops warming, check the breaker and the setting first; then the element and sensor get tested. The serial tag sits on the left front floor of the inner cabinet. Built-in suite work is part of our [luxury appliance repair](/luxury-appliance-repair/) service."
+          "text": "Inside, a warming drawer is mostly a heating element, a temperature sensor, the controls and the drawer slides. When it stops warming, check the breaker and the setting first; then the element and sensor get tested. Built-in suite work is part of our [luxury appliance repair](/luxury-appliance-repair/) service."
         }
       ]
     },
@@ -202,7 +211,7 @@
             {
               "code": "6120",
               "meaning": "Control network (CAN) fault on newer E Series ovens.",
-              "check": "If it doesn’t come back, Wolf says no action is needed.",
+              "check": "Breaker off for 30 seconds, then retest. If it doesn’t come back, Wolf says no action is needed.",
               "part": "Control board or harness, if it repeats"
             },
             {
@@ -268,32 +277,32 @@
             {
               "code": "E49 (F10)",
               "meaning": "A touch key is jammed, moisture is on the control, or the element or relay board has failed.",
-              "check": "Wipe the control panel dry. Book service if the code returns.",
+              "check": "Breaker off for 30 seconds, then retest. Book service if the code returns.",
               "part": "Control panel or relay board"
             },
             {
               "code": "E33 (F12)",
               "meaning": "Processor fault, moisture on the relay board, or a shorted power-unit temperature sensor.",
-              "check": "Book service.",
+              "check": "Breaker off for 30 seconds, then retest. Book service if the code returns.",
               "part": "Relay board or temperature sensor"
             },
             {
               "code": "E48 (F8)",
               "meaning": "A relay is stuck, or the relay board or its supply plug has failed.",
-              "check": "Book service.",
+              "check": "Breaker off for 30 seconds, then retest. Book service if the code returns.",
               "part": "Relay board"
             },
             {
               "code": "E98",
               "meaning": "Operating system issue.",
-              "check": "Book service.",
+              "check": "Breaker off for 30 seconds, then retest. Book service if the code returns.",
               "part": "Control electronics"
             },
             {
               "code": "E78 with F24",
-              "meaning": "Wolf’s fix points to the drain.",
-              "check": "Pour water down the drain and clean the drain filter.",
-              "part": "Drain filter; drain pump if it persists"
+              "meaning": "No cause listed; Wolf’s fix is at the drain.",
+              "check": "Wolf’s fix is to pour water down the drain and clean the drain filter.",
+              "part": "Drain filter; diagnosed on site if it returns"
             },
             {
               "code": "Boiler Scaled Up, Please Descale!",
@@ -385,7 +394,7 @@
               "Bottom of the control panel, far right"
             ],
             [
-              "Induction cooktop",
+              "Cooktops",
               "Bottom of the cooktop"
             ],
             [
@@ -402,7 +411,7 @@
             ],
             [
               "Warming drawer",
-              "Left front floor of the inner cabinet"
+              "Left front floor of the inner cabinet; on WD30, back of the drawer front plate"
             ]
           ],
           "source": [
@@ -410,12 +419,17 @@
               "label": "Wolf, Serial tag locations",
               "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-serial-tag-locations",
               "year": "2026"
+            },
+            {
+              "label": "Wolf, Gas product with the wrong gas type",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-gas-product-with-the-wrong-gas-type",
+              "year": "2026"
             }
           ]
         },
         {
           "type": "p",
-          "text": "Model numbers end with useful letters. On a range or rangetop, G means griddle, C charbroiler and F French top, and -LP marks a propane model. That suffix matters, because burner orifices differ between natural gas and propane."
+          "text": "Model numbers end with useful letters. On a range or rangetop, G means griddle, C charbroiler and F French top. A propane model shows -LP after the model number on the tag; natural gas shows nothing. A properly converted unit carries a conversion tag near the serial tag. Wolf says to stop using any gas product running on the wrong gas type."
         }
       ]
     },
@@ -440,7 +454,7 @@
         },
         {
           "type": "p",
-          "text": "During Wolf’s five-year parts coverage, an independent servicer can’t supply a covered burner, element, control board or induction generator. That part has to come from Wolf. Labor is yours either way after year two."
+          "text": "During Wolf’s five-year parts coverage, a covered burner, element, control board or induction generator must come from Wolf. With an independent servicer, the owner contacts Wolf for the part, and Wolf won’t repay parts bought elsewhere. Labor is yours either way after year two."
         }
       ]
     },
@@ -486,11 +500,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "In [La Jolla](/service-areas/la-jolla/), [Del Mar](/service-areas/del-mar/) and [Carmel Valley](/service-areas/carmel-valley/), tap water comes from the City of San Diego at 242 ppm hardness on average. That’s the mineral content a Wolf steam oven expects, as long as the hardness setting matches. Enter it from the test strip once, and the descale reminder follows your real water. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) has the numbers by supplier."
+          "text": "In [Del Mar](/service-areas/del-mar/) and [Carmel Valley](/service-areas/carmel-valley/), tap water comes from the City of San Diego’s Miramar plant, at 242 ppm hardness in 2025. [La Jolla](/service-areas/la-jolla/) also draws on Alvarado, at 237 ppm. Wolf asks for tap water in its steam oven and times the descale reminder from the hardness you enter. Set it from the test strip once, and the reminder follows your real water. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) has the numbers by supplier."
         },
         {
           "type": "p",
-          "text": "[Rancho Santa Fe](/service-areas/rancho-santa-fe/) is served by the Santa Fe Irrigation District at 235 ppm or Olivenhain at 200 ppm. Homes there with whole-house filtration should fill the steam oven with bottled drinking water, as Wolf directs. Gated neighborhoods have their own vendor rules: Fairbanks Ranch schedules service visits online, and The Crosby issues visitor passes. Put the gate details in your booking notes."
+          "text": "[Rancho Santa Fe](/service-areas/rancho-santa-fe/) is served by the Santa Fe Irrigation District at 235 ppm or Olivenhain at 200 ppm. Homes there with whole-house filtration should fill the steam oven with bottled drinking water, as Wolf directs. Gated neighborhoods have their own vendor rules. Fairbanks Ranch residents book vendor visits through the association’s online system, and The Crosby requires a visitor pass for nonresidents. Put the gate details in your booking notes."
         }
       ]
     }
@@ -581,6 +595,11 @@
       "year": "2026"
     },
     {
+      "label": "Wolf, Gas product with the wrong gas type",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-gas-product-with-the-wrong-gas-type",
+      "year": "2026"
+    },
+    {
       "label": "City of San Diego, 2025 Annual Drinking Water Quality Report",
       "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
       "year": "2025"
@@ -607,5 +626,5 @@
     }
   ],
   "author": null,
-  "_notes": "Luxury brand page. Codes verified 2026-12-03 on subzero-wolf.com answer pages (4910, 4A10, 4021, 3311, 3222, 6120, 6020/6030, CSO E49/E33/E48/E98, legacy DF ERR OC) and in the E Series and CSO use and care guides (E78/F24, descale messages, water rules). E49 owner step combines Wolf's 'moisture on the control' cause with the generic breaker reset; tech reviewer to confirm. Warranty terms from the E Series guide (full 2-year; limited 5-year parts; non-certified service must source parts from Wolf). Microwave drawers deliberately omitted: brands.json does not list Wolf microwaves as a serviced product. Hardness from doc 14. Owner to confirm: convection steam ovens, speed ovens and induction are serviced."
+  "_notes": "Luxury brand page. Fact-checked 2026-12-03 against subzero-wolf.com answer pages and use-and-care guides (see sources). Codes: 4910, 4A10, 4021, 3311, 3222, 6120, 6020/6030 and legacy DF ERR OC from Wolf answer pages; CSO E49/E33/E48/E98 owner step is Wolf's own (breaker off 30 s, retest, then service); E78/F24, descale and tank messages from the CSO guide, which gives no cause for E78/F24. Tag locations from Wolf's serial tag page (warming drawer: drawer open; WD30 on the drawer front plate). Gas type: -LP suffix, conversion tag and 'discontinue use on wrong gas' from Wolf's wrong-gas-type answer page; the earlier orifice sentence was removed as unsourced. Warranty: E Series guide (full 2-year; limited 5-year parts; with non-certified service the owner gets parts from Wolf and is not reimbursed for parts bought elsewhere). Local: City of SD 2025 Miramar 242 ppm (Del Mar, Carmel Valley), Alvarado 237 (La Jolla overlap), SFID 235, OMWD 200 (doc 14); Fairbanks Ranch online vendor booking and Crosby visitor passes per doc 14. Microwave drawers omitted: brands.json does not list Wolf microwaves. Owner to confirm: convection steam ovens, speed ovens and induction are serviced."
 }

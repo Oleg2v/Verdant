@@ -10,7 +10,7 @@
   "h1": "Thermador repair in San Diego",
   "primaryKeyword": "thermador dishwasher repair",
   "eyebrow": "Brand · Thermador · Independent service",
-  "lead": "We repair Thermador dishwashers, wall ovens, Pro Grand and Pro Harmony ranges, cooktops and Freedom refrigeration columns across San Diego. We’re an independent repair company, and you get a written diagnosis and estimate before any work starts.",
+  "lead": "We do Thermador dishwasher repair and Thermador oven repair across San Diego, plus Pro Grand and Pro Harmony ranges, cooktops and Freedom refrigeration columns. We’re an independent repair company, and nothing is repaired until you approve a written estimate.",
   "hero": {
     "machine": "dishwasher",
     "highlight": [
@@ -30,7 +30,7 @@
       "id": "dishwashers",
       "h2": "Thermador dishwasher repair: Star Sapphire, Sapphire and Emerald",
       "eyebrow": "01 / Dishwashers",
-      "intro": "Most Thermador dishwasher calls are drain faults, a tripped leak sensor or limescale, and each shows its own code. The lines include Star Sapphire (DWHD870WFM), Sapphire (DWHD770WFM) and Emerald (the DWHD560 family).",
+      "intro": "Thermador dishwashers report drain faults, a tripped leak sensor and limescale, each with its own code. The lines include Star Sapphire (DWHD870WFM), Sapphire (DWHD770WFM) and Emerald (the DWHD560 family).",
       "blocks": [
         {
           "type": "p",
@@ -46,15 +46,15 @@
       "id": "ovens",
       "h2": "Thermador oven repair: Masterpiece and Professional wall ovens",
       "eyebrow": "02 / Wall ovens",
-      "intro": "Thermador oven repair usually starts with the code on the display. Masterpiece wall ovens have model numbers starting ME or MED, like the MED302WS. Professional ovens start PO or POD, like the POD302W, and the PODS301W is the Professional steam oven.",
+      "intro": "Thermador oven repair starts with the code on the display, if there is one. Masterpiece wall ovens have model numbers starting ME or MED, like the MED302WS. Professional ovens start PO or POD, like the POD302W, and the PODS301W is the Professional steam oven.",
       "blocks": [
         {
           "type": "p",
-          "text": "When an “E” and a number appear and the control beeps, Thermador’s manuals call it a fault code. Write the full number down before you reset anything. It tells us which circuit tripped: a sensor, the door lock, a cooling fan or the control board."
+          "text": "When an “E” and a number appear and the control beeps, Thermador’s manuals call it a fault code. Write the full number down before you reset anything. It points to the part that reported the fault, such as a sensor, the door lock, a cooling fan or the control board."
         },
         {
           "type": "p",
-          "text": "No heat and no code is the other common call. On electric ovens that is often a bake or broil element, or a temperature sensor reading wrong. Some fan noise is normal: Thermador notes the cooling fan runs after the oven is off until it cools. See our [oven repair page](/oven-repair/) for how we test elements and sensors."
+          "text": "If an electric oven won’t heat and shows no code, we test the bake and broil elements and the temperature sensor first. Some fan noise is normal: Thermador notes the cooling fan runs after the oven is off until it cools. See our [oven repair page](/oven-repair/) for how we test elements and sensors."
         }
       ]
     },
@@ -62,7 +62,7 @@
       "id": "ranges",
       "h2": "Thermador range, rangetop and cooktop repair",
       "eyebrow": "03 / Ranges and cooktops",
-      "intro": "Thermador ranges come in two pro-style lines. Pro Grand includes the 48-inch PRD48WDSGU and 60-inch PRD606WESG; Pro Harmony comes in 30 and 36 inches. Most range calls are ignition problems on the STAR burners.",
+      "intro": "Thermador ranges come in two pro-style lines. Pro Grand includes the 48-inch PRD48WDSGU and 60-inch PRD606WESG; Pro Harmony comes in 30 and 36 inches. Both use STAR burners.",
       "blocks": [
         {
           "type": "p",
@@ -70,7 +70,7 @@
         },
         {
           "type": "p",
-          "text": "When a burner won’t light, the Pro Grand manual lists three owner causes. Look for debris between igniter and burner, wet burner parts, or a cap that isn’t seated. Clicking that persists after those checks points to an igniter, the spark module or a switch. Gas and induction cooktops are on our [stove and cooktop repair page](/stove-cooktop-repair/)."
+          "text": "When a burner won’t light, the Pro Grand manual lists three owner causes. Look for debris between igniter and burner, wet burner parts, or a cap that isn’t seated. A burner that still won’t light after those checks points to an igniter, the spark module or a switch. Gas and induction cooktops are on our [stove and cooktop repair page](/stove-cooktop-repair/)."
         },
         {
           "type": "callout",
@@ -84,11 +84,11 @@
       "id": "refrigeration",
       "h2": "Thermador refrigerator repair: Freedom columns",
       "eyebrow": "04 / Refrigeration",
-      "intro": "Thermador’s Freedom columns are built-in, panel-ready units sold as separate pieces. Refrigerator columns run from 23 to 36 inches wide (T23IR905SP to T36IR905SP). Freezer columns (T18IF, T30IF) and wine columns (T18IW905SP, T24IW905SP) pair with them.",
+      "intro": "Thermador’s Freedom columns are built-in, panel-ready units sold as separate pieces. Refrigerator columns run from 23 to 36 inches wide (T23IR905SP to T36IR905SP). Freezer columns run from 18 to 36 (T18IF905SP to T36IF905SP), and wine columns come in 18 and 24 (T18IW905SP, T24IW905SP).",
       "blocks": [
         {
           "type": "p",
-          "text": "A warm column is the usual call. Each column is its own appliance, so a freezer fault doesn’t warm the refrigerator beside it, which narrows things fast. We check the door seal and airflow first, then fans, sensors and defrost, before anyone mentions the sealed system."
+          "text": "Each column is its own appliance, so a freezer fault doesn’t warm the refrigerator beside it. That narrows the search fast. We check the door seal and airflow first, then fans, sensors and defrost, before anyone mentions the sealed system."
         },
         {
           "type": "p",
@@ -98,7 +98,7 @@
     },
     {
       "id": "codes",
-      "h2": "Thermador error codes and what they mean",
+      "h2": "Thermador error codes, including dishwasher E15 and E24",
       "eyebrow": "05 / Codes",
       "intro": "These are Thermador’s own code meanings from its manuals and support pages. Each row adds the safe check you can make and the part most likely behind it.",
       "blocks": [
@@ -121,15 +121,15 @@
             },
             {
               "code": "E25 · E:61-02",
-              "meaning": "Drain pump blocked, or its cover loose or missing.",
-              "check": "Lift out the filter, pry the pump cover up with a spoon, clear debris (it can be sharp) and click the cover back.",
+              "meaning": "Drain pump blocked, or its cover loose.",
+              "check": "Switch off power, lift out the filter and scoop out water. Pry the pump cover up with a spoon, clear debris (it can be sharp) and click it back.",
               "part": "Drain pump impeller or motor."
             },
             {
               "code": "E22 · E:92-40",
               "meaning": "Filters soiled or blocked.",
               "check": "Lift out the filter set, rinse it clean and lock it back in place.",
-              "part": "Filter set. Rarely the circulation side of the heat pump."
+              "part": "Filter set; if clean, the drain pump or drain hose."
             },
             {
               "code": "E12 · E:20-60",
@@ -171,7 +171,8 @@
               "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
               "year": "2024"
             }
-          ]
+          ],
+          "caption": "Thermador dishwasher error codes: E15, E24, E25 and newer E:xx-xx codes"
         },
         {
           "type": "codes",
@@ -181,13 +182,13 @@
             {
               "code": "E + number",
               "meaning": "A fault code from the oven’s electronics.",
-              "check": "Follow the display. Press INFO (if fitted) or any key to stop the beep, write the number down and turn the oven off.",
+              "check": "Follow the display. Press INFO (if fitted) to stop the beep, write the number down and turn the oven off.",
               "part": "Depends on the number: temperature sensor, door lock, cooling fan or control board."
             },
             {
               "code": "E0211 · E1601 · E0510",
               "meaning": "Home Connect update error during a software update.",
-              "check": "Not a heating fault. Retry the update through the Home Connect app.",
+              "check": "Not a heating fault. Follow Thermador’s Home Connect update help.",
               "part": "None in most cases."
             },
             {
@@ -197,16 +198,10 @@
               "part": "Igniter, spark module or burner valve."
             },
             {
-              "code": "Clicks after lighting",
-              "meaning": "All igniters spark when any one burner is on. Clicking that won’t stop once lit is not normal.",
-              "check": "Clean the gap between igniter and burner and let parts dry fully.",
-              "part": "Igniter or ignition switch."
-            },
-            {
-              "code": "Flame dies on release",
-              "meaning": "The knob wasn’t held in long enough after ignition.",
-              "check": "Hold the knob in for a few seconds after the burner lights, then let go.",
-              "part": "Flame-sensing parts or the burner valve."
+              "code": "All igniters click",
+              "meaning": "Normal: all igniters spark when any single burner is turned on.",
+              "check": "Don’t touch the burners while they spark.",
+              "part": "None unless a burner won’t light."
             }
           ],
           "source": [
@@ -218,19 +213,19 @@
             {
               "label": "Thermador Professional Series Built-in Oven (PO301W, POD301W) Use and Care Guide",
               "url": "https://media3.bsh-group.com/Documents/8001213470_A.pdf",
-              "year": "2016"
+              "year": "2020"
             },
             {
               "label": "Thermador Pro Grand Dual Fuel Steam and 60-inch Ranges (PRD48W, PRD606WESG) Use and Care Guide",
               "url": "https://media3.bsh-group.com/Documents/8001265299_A.pdf",
-              "year": "2022"
+              "year": "2023"
             }
           ]
         },
         {
           "type": "codes",
           "brand": "thermador",
-          "appliance": "Freedom refrigeration columns",
+          "appliance": "Freedom refrigeration columns (older models)",
           "rows": [
             {
               "code": "Door alarm",
@@ -286,10 +281,6 @@
             [
               "Pro Grand range",
               "Above the main oven, or behind the kick plate."
-            ],
-            [
-              "Professional wall oven (PO, POD)",
-              "Shown in the rating-label diagram in the use and care guide."
             ]
           ],
           "source": [
@@ -301,17 +292,12 @@
             {
               "label": "Thermador ME271/ME301/MED302 Built-in Ovens Use and Care Manual, data plate",
               "url": "https://media3.bsh-group.com/Documents/9000119715_B.pdf",
-              "year": "2012"
+              "year": "2007"
             },
             {
               "label": "Thermador Pro Grand Ranges Use and Care Guide, §16.3",
               "url": "https://media3.bsh-group.com/Documents/8001265299_A.pdf",
-              "year": "2022"
-            },
-            {
-              "label": "Thermador Professional Series Built-in Oven Use and Care Guide, rating label",
-              "url": "https://media3.bsh-group.com/Documents/8001213470_A.pdf",
-              "year": "2016"
+              "year": "2023"
             }
           ]
         },
@@ -325,7 +311,7 @@
       "id": "hard-water",
       "h2": "Thermador dishwasher settings for San Diego water",
       "eyebrow": "07 / Hard water",
-      "intro": "Most San Diego-area Thermador dishwashers belong on H:04, and a few on H:03. They ship at H:00, and Thermador says water above 9 Clark degrees must be softened. Every district below is above that.",
+      "intro": "Most San Diego-area Thermador dishwashers belong on H:04, and a few on H:03. They ship at H:00, and Thermador says water above 9 Clark degrees must be softened. Every district average below is above that; only Carlsbad’s desalinated water falls under it.",
       "blocks": [
         {
           "type": "p",
@@ -442,7 +428,7 @@
         },
         {
           "type": "p",
-          "text": "To change it, hold the settings button for 3 seconds, step to H:0x, then hold 3 seconds to save. On softener models, add special dishwasher salt just before a cycle when the salt light comes on, never tablets or table salt. Carlsbad’s water mix varies, so check your bill. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) covers every district."
+          "text": "To change it, hold the settings button for 3 seconds, step to H:0x, then hold 3 seconds to save. On softener models, add special dishwasher salt just before a cycle when the salt light comes on, never tablets or table salt. Carlsbad blends imported and desalinated water, so test your tap water to choose. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) covers every district."
         }
       ]
     },
@@ -473,7 +459,7 @@
     },
     {
       "id": "cost",
-      "h2": "What a Thermador repair costs",
+      "h2": "What Thermador appliance repair costs",
       "eyebrow": "09 / Cost",
       "intro": "A Thermador repair costs the diagnostic visit plus the parts and labor on your written estimate, and you approve that number before we start. The diagnostic visit is {{fact:pricing.diagnosticFee}}.",
       "blocks": [
@@ -493,6 +479,12 @@
         {
           "type": "p",
           "text": "For typical ranges by repair type, see our [appliance repair cost guide](/appliance-repair-cost/). If the unit is old and the part is large, the [repair-or-replace guide](/guides/repair-or-replace-appliance/) walks through the 50/50 rule."
+        },
+        {
+          "type": "cta",
+          "text": "Thermador showing a code, not heating or not drying? Book a diagnosis and add the model number from the tag.",
+          "brand": "thermador",
+          "source": "brand-thermador-bottom"
         }
       ]
     },
@@ -500,11 +492,11 @@
       "id": "coastal",
       "h2": "Thermador kitchens in coastal San Diego",
       "eyebrow": "10 / Local",
-      "intro": "Much of our Thermador work is in the coastal ZIPs, where homes are often older than the appliances inside them.",
+      "intro": "In San Diego’s coastal ZIPs, many homes are decades older than the Thermador appliances inside them.",
       "blocks": [
         {
           "type": "p",
-          "text": "In [La Jolla](/service-areas/la-jolla/), the median home in 92037 was built in 1975, and 65.6% predate 1980. [Del Mar’s](/service-areas/del-mar/) 92014 is similar: median 1975, 68.0% before 1980. There, the gas stub, 240-volt circuit and water valve often date from the house. So a low-voltage code or weak ignition gets a supply check first."
+          "text": "In [La Jolla](/service-areas/la-jolla/), the median home in 92037 was built in 1975, and 65.6% predate 1980. [Del Mar’s](/service-areas/del-mar/) 92014 is similar: median 1975, 68.0% before 1980. There, the gas stub, 240-volt circuit and water valve may date from the house. So a low-voltage code or weak ignition gets a supply check first."
         },
         {
           "type": "p",
@@ -516,19 +508,19 @@
   "faq": [
     {
       "q": "Is Thermador made by Bosch?",
-      "a": "Both brands belong to BSH Home Appliances. Thermador’s own manuals say the appliance is made by BSH Home Appliances Corporation of Huntington Beach, California. We repair both; see our [Bosch repair page](/brands/bosch/)."
+      "a": "Both are BSH Home Appliances brands. Current Thermador manuals carry BSH Home Appliances Corporation’s copyright and its Irvine, California address, and BSH provides the limited warranty. We repair both; see our [Bosch repair page](/brands/bosch/)."
     },
     {
       "q": "Why do all the igniters click when I light one Thermador burner?",
-      "a": "That’s normal. Thermador’s range manual says all igniters spark when any single burner is turned on. The clicking should stop once the burner lights. If it keeps clicking after the flame is lit, clean and dry the igniter and burner, then book a diagnosis if it continues."
+      "a": "That’s normal. Thermador’s Pro Grand manual says all igniters spark when any single burner is turned on, so don’t touch the burners while they spark. If a burner won’t light, the manual points to debris between igniter and burner, wet parts or a misplaced cap."
     },
     {
       "q": "Does a Thermador dishwasher need salt in San Diego?",
-      "a": "If your model has a water softening system, yes. Thermador says water above 9 Clark degrees must be softened, and local districts run from about 14 to 17. Set the hardness to H:03 or H:04 and refill salt when the salt light comes on."
+      "a": "If your model has a water softening system, yes. Thermador says water above 9 Clark degrees must be softened, and most local district averages run about 14 to 17. Set the hardness to H:03 or H:04 and refill salt when the salt light comes on."
     },
     {
       "q": "Can I recalibrate a Thermador oven that runs hot or cold?",
-      "a": "On many models, yes. The Pro Grand manual lists an oven temperature offset from −35°F to +35°F in the basic settings, for food you want lighter or darker. It warns against judging the oven with a home thermometer, because the temperature cycles. A large error or an E code usually means the sensor or control needs testing."
+      "a": "On a Pro Grand range, yes. The Pro Grand manual lists an oven temperature offset from −35°F to +35°F in the basic settings, for food you want lighter or darker. It warns against judging the oven with a home thermometer, because the temperature cycles. A large error or an E code usually means the sensor or control needs testing."
     },
     {
       "q": "How long is the Thermador manufacturer’s warranty?",
@@ -570,14 +562,14 @@
       "year": "2024"
     },
     {
-      "label": "Thermador Pro Grand Ranges Use and Care Guide (PRD48W, PRD606WESG)",
+      "label": "Thermador Pro Grand Ranges Use and Care Guide (PRD48W, PRD606WESG), BSH Home Appliances Corporation, Irvine, CA",
       "url": "https://media3.bsh-group.com/Documents/8001265299_A.pdf",
-      "year": "2022"
+      "year": "2023"
     },
     {
       "label": "Thermador ME271/ME301/MED302 Built-in Ovens Use and Care Manual",
       "url": "https://media3.bsh-group.com/Documents/9000119715_B.pdf",
-      "year": "2012"
+      "year": "2007"
     },
     {
       "label": "Thermador, Emerald Dishwasher 24'' Masterpiece DWHD560CFM product page",
@@ -617,7 +609,7 @@
     {
       "label": "Thermador Professional Series Built-in Steam Oven PODS301W Use and Care Guide",
       "url": "https://media3.bsh-group.com/Documents/9001396412_A.pdf",
-      "year": "2020"
+      "year": "2018"
     },
     {
       "label": "Thermador service assistance, T24IR905SP Freedom refrigerator column",
@@ -656,5 +648,5 @@
     }
   ],
   "author": null,
-  "_notes": "Brand page, luxury tier. Codes verified 2026-12-03 against thermador.com / thermador.ca support pages and BSH-hosted manuals (DWHD661EFM, PO301W, Pro Grand PRD48W/PRD606, ME/MED). Model numbers checked on thermador.com service-assistance pages. Refrigeration column messages and self-test come from an older T24IR manual copy (ManualsDir); confirm against a 905-series manual. Hardness rows from docs/research/data/14-city-facts.json converted with Thermador's Clark table. No CTA block: the validator reads cta.source as a Source[] (see templateRequests); the hero Book CTA is prefilled with brand thermador."
+  "_notes": "Brand page, luxury tier. Fact-checked 2026-12-03 against thermador.com / thermador.ca support pages and BSH-hosted manuals (DWHD661EFM 2024, PO301W/POD301W 2020, Pro Grand PRD48W/PRD606 2023, PODS301W 2018, ME/MED 2007; years from each manual's copyright line). Model numbers checked on thermador.com service-assistance pages (T23IR-T36IR, T18IF-T36IF, T18IW/T24IW, DWHD560CPR, POD302W, MED302WS, PRD304WHU, PRD366WHU, PRD48WDSGU, PRD606WESG). Removed: the Huntington Beach maker address (current manuals give Irvine), 'clicking should stop once lit' and 'flame dies on release' (not in the Pro Grand manual), the PO/POD rating-label row (no location given), frequency claims about our calls and work. Refrigeration column messages and self-test come from an older T24IR manual copy (ManualsDir); confirm against a 905-series manual. Hardness rows from docs/research/data/14-city-facts.json converted with Thermador's Clark table (16-20 °E = H:04; 13-15 = H:03). CTA block present (cta.source is an attribution id)."
 }

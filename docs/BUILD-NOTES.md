@@ -271,3 +271,76 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
   - the diagnostic fee (rendered on the home page; enforced when the page renders, not at build start).
   - `brand.confirmed: true` and every `policies.*` value (true or false);
   - with `smsEnabled: true`, `sms.maxPerRequest`.
+
+---
+
+## 7. Page templates (TEMPLATES)
+
+Every page in `docs/PAGE-CONTENT-CONTRACT.md` §1 renders from its JSON. The template layer owns the frame, the layout, the gates and the schema. Writers own only the JSON.
+
+### 7.1 Map
+
+| Piece | Where | Notes |
+|---|---|---|
+| Collection | `src/content.config.ts` `pages` | Glob over `src/content/pages/**/*.json`, id `<folder>/<file>`. `looseObject` schemas; contract §5 extensions included. |
+| Gated getters | `src/lib/pages.ts` | `getPages(family?)` / `getPage(family, id)` apply `status` (published everywhere, `review` in preview only, `draft` never), `requires`, and "the entity exists" (services / brands / areas collections). Also: `routeOf`, `builtRoutes()`, `areaIndexable(id)`, `noindexReason(route)`, `linker()`, `HUB_DEFAULTS`. |
+| Routes | `src/pages/[slug].astro` (service, cost, misc, legal), `brands/[brand].astro`, `service-areas/[area].astro`, `guides/[guide].astro`, the four hub `index.astro` | `getStaticPaths` comes from the getters, so a route exists only when its JSON is live. Hubs always build (`HubView`, with `HUB_DEFAULTS` when there is no `hubs/<id>.json`). |
+| Frame | `src/components/page/PageLayout.astro` | Breadcrumbs, the family hero (the H1 is the LCP; CTA pair with `data-hero-ctas`; Book prefill via `data-book`), the aside (figure / brand plate / spec sheet / TOC), and the late CSS link after the hero. |
+| Page / hub view | `PageView.astro`, `HubView.astro`, `model.ts` | Build sections, numbering, FAQ, related, sources, brand disclaimer and JSON-LD from one view model. |
+| Blocks | `Block.astro` → `blocks/*.astro` | One component per contract §3 block. `Text.astro` renders copy tokens and links through the linker. |
+
+### 7.2 Gates (production)
+
+- **Area index gate.** `areaIndexable(id)` is true only when there is a live page JSON, `ownerConfirmed: true` on the `areas.json` entry, and at least one published job in the city or its sub-areas (`src/content/site/jobs.json`, exported by the admin). Without `jobs.json`, every city page is noindex.
+- **What noindex means here:**
+  - `Head.astro` writes the robots meta.
+  - `site:build-mode` (build:done) collects every noindex route into `NOINDEX`. It runs before the sitemap integration's build:done, so the sitemap filter drops those routes (plus `/thanks/`, `/404/`, `/og/`, `/admin/`, `/api/`).
+  - `redirectsFile()` keeps canonical forms for built routes. A legacy path whose target is not built, or is noindex, falls back to its hub with a **302** (for example `/la-jolla` → `/service-areas/`).
+- **Links degrade to text.** `linker()` returns null for a route that is not built, and in production for one that is noindex. `Text.astro`, `LinkCards`, `Related`, the footer, `ServiceArea` and `llms.txt` all render such a target as plain text, or drop it.
+- **Guides nav and hub.**
+  - "Guides" joins the header only once 3 or more guides are live (`GUIDES_IN_NAV` in `src/lib/site.ts`).
+  - `/guides/` is noindex while no guide is live.
+  - `/thanks/` is always noindex and out of the sitemap.
+- **Schema.**
+  - One node set per family: Service (service, brand topic, area topic), Article (guide and cost; `datePublished` is `publishedAt ?? updatedAt`), CollectionPage + ItemList (hubs), AboutPage and ContactPage, City/Place with Wikipedia `sameAs` (areas), BreadcrumbList on every page below home, and FAQPage for visible questions only.
+  - Unknown facts are omitted. Never AggregateRating or Review.
+
+### 7.3 CSS
+
+- **Two layers.** Critical CSS is the inline layout CSS plus component-scoped styles. `src/styles/page.css` is the late sheet: it imports `sections.css` and is linked in the body after the hero.
+- **Budgets.** Measured on the preview build: critical CSS 5.8–6.2 KB and late CSS 7.9 KB (zstd), against 15 KB each.
+- **Gotchas found while building:**
+  - Put `container-type: inline-size` on a wrapper (`.pg-fig__plate`, `.b-map`…), never on the `<svg>`. Containment on a replaced element drops its aspect ratio, which shows up as a 300×150 diagram.
+  - Grid items that hold a nowrap row, like the mobile TOC, need `min-width: 0`. Without it the page scrolls sideways.
+  - `table` blocks with 3 or more columns, and all `codes` tables, stack into labelled cards when their container is under 36rem wide. The visually hidden `thead` keeps the headers for assistive tech, and the labels use `content: attr(data-label) / ''`.
+  - Code cells use `overflow-wrap: break-word`, not `anywhere`. `anywhere` lets auto table layout crush the column to one character.
+- **Motion** lives only inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. The forced-colors rules sit at the end of `page.css`.
+
+### 7.4 Checks
+
+- `scripts/check-page-content.mjs` validates the contract §5 extensions (`publishedAt`, `spec`, `faq[].group`, `cta.label`, `codes.caption`). Sources inside `spec` are part of the URL check. Fixed bug: a string `cta.source` was being treated as an array of sources.
+- `scripts/check-seo.mjs` now also checks these:
+  - every page below home has a visible `nav[aria-label=Breadcrumb]` and a BreadcrumbList;
+  - every FAQPage question is visible on the page;
+  - in production, the sitemap lists no noindex page;
+  - each page's `primaryKeyword` appears in its title and H1. This one is advisory in both modes, because titles and H1s are master strategy §4 verbatim.
+- `scripts/check-budgets.mjs` covers every built page automatically.
+- `scripts/lh-batch.mjs --serve` caches compressed bodies, so restart it after every rebuild. A stale server once served CSS as `text/html`.
+
+### 7.5 Scratch workflow (parallel writers)
+
+- **Snapshot** as in §3.6, then delete every page JSON that fails `node scripts/check-page-content.mjs <file>` (run from the repo root). Writers may be mid-edit.
+- **Fixtures.** A family with no valid file gets a fixture inside the scratch copy only.
+- **Production gate test.** In a second scratch copy, add dummy facts to the scratch `business.json`, then build without `PUBLIC_PREVIEW`. To prove the gate opens, also set `ownerConfirmed: true` on one city and add a one-line scratch `jobs.json`.
+- **Result at hand-off:**
+  - 9 of 10 cities are noindex, out of the sitemap and `llms.txt`, and never linked; the one opened city is indexable and linked.
+  - Guides stays out of the nav with 2 live guides.
+  - `/la-jolla` redirects 302 to `/service-areas/`.
+  - Home is 29.7 KB zstd.
+
+### 7.6 Status at hand-off
+
+- **Lighthouse** (`--runs 1`): 100/100/100/100 on mobile and desktop for one page of every family plus home, 44 page/form combinations. Zero console errors.
+- **LCP:** about 1.05 s on mobile and about 0.28 s on desktop.
+- **Audit and type check:** `astro check` has 0 errors. The preview audit passes.
+- **Known production blocker:** home links to brand pages that are not written yet (Samsung, LG, Whirlpool, GE).

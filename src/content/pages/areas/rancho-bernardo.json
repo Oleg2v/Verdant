@@ -10,7 +10,7 @@
   "h1": "Appliance repair in Rancho Bernardo and 4S Ranch",
   "primaryKeyword": "appliance repair rancho bernardo",
   "eyebrow": "Service area · Rancho Bernardo · 92127 / 92128",
-  "lead": "We fix refrigerators, freezers, washers, dryers, dishwashers and ovens across ZIPs 92127 and 92128. That covers Rancho Bernardo, 4S Ranch, Carmel Mountain Ranch, Sabre Springs and Santaluz. You get a written diagnosis first ({{fact:pricing.diagnosticFee}}) from an independent repair company.",
+  "lead": "We handle appliance repair across ZIPs 92127 and 92128: refrigerators, freezers, washers, dryers, dishwashers and ovens. That covers Rancho Bernardo, 4S Ranch, Carmel Mountain Ranch, Sabre Springs and Santaluz. You get a written diagnosis first ({{fact:pricing.diagnosticFee}}) from an independent repair company.",
   "temp": "heat",
   "toc": true,
   "spec": [
@@ -83,7 +83,7 @@
         },
         {
           "type": "p",
-          "text": "Carmel Mountain Ranch and Sabre Springs sit almost wholly in 92128. 92127 is the split ZIP. Just over half its land (52.4%) is City of San Diego, and nearly all the rest (47.5%) lies outside any city, including 4S Ranch."
+          "text": "Carmel Mountain Ranch and Sabre Springs sit almost wholly in 92128. 92127 is the split ZIP. Just over half its land (52.4%) is City of San Diego, and nearly all the rest (47.4%) lies outside any city, including 4S Ranch."
         },
         {
           "type": "p",
@@ -115,7 +115,7 @@
       "id": "water",
       "h2": "Two water suppliers, two dishwasher settings",
       "eyebrow": "03 / Water",
-      "intro": "Rancho Bernardo, Carmel Mountain Ranch and Sabre Springs drink City of San Diego water treated at the Miramar plant. 4S Ranch is in Olivenhain Municipal Water District, which reported softer water in 2025.",
+      "intro": "Rancho Bernardo, Carmel Mountain Ranch and Sabre Springs drink City of San Diego water treated at the Miramar plant. Olivenhain Municipal Water District serves 4S Ranch and reported softer water in 2025.",
       "blocks": [
         {
           "type": "table",
@@ -151,7 +151,7 @@
               "up to about 250",
               "about 15",
               "H:04",
-              "15"
+              "14"
             ]
           ],
           "source": [
@@ -181,12 +181,17 @@
             {
               "label": "Miele G 6830/6835 operating instructions, water hardness",
               "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf"
+            },
+            {
+              "label": "Olivenhain MWD, 2020 Urban Water Management Plan (service area: portions of Carlsbad, Encinitas, San Diego, San Marcos and Solana Beach; 4S Ranch)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2020-UWMP_FINAL-2.pdf",
+              "year": "2021"
             }
           ]
         },
         {
           "type": "p",
-          "text": "On Miramar water, a Bosch or Thermador with a salt dispenser belongs on H:04, even at the low end of the range. Miele owners should use 16 °d rather than 14, because Miele’s manual says to program the higher value when hardness varies.\n\nIn 4S Ranch, Olivenhain’s own advice points to H:04 rather than the H:03 its report figure suggests. The line between the two suppliers inside 92127 isn’t published by ZIP, so read the supplier off your water bill. Our [Miele dishwasher repair page](/brands/miele/) shows where the setting lives on each model."
+          "text": "On Miramar water, set a Bosch or Thermador with a salt dispenser to H:04. That covers the 242 ppm average and the 285 ppm peak; only readings near the 200 ppm low fall in the H:03 band. Miele owners should use 16 °d rather than 14, because Miele’s manual says to program the higher value when hardness varies.\n\nIn 4S Ranch, Olivenhain’s own advice points to H:04 rather than the H:03 its report figure suggests. The line between the two suppliers inside 92127 isn’t published by ZIP, so read the supplier off your water bill. Our [Miele dishwasher repair page](/brands/miele/) shows where the setting lives on each model."
         }
       ]
     },
@@ -257,7 +262,7 @@
           "items": [
             "Unplug the refrigerator or switch off its breaker first, as Whirlpool directs.",
             "Brush or vacuum gently, and don’t bend the fins or tubing.",
-            "Sub-Zero says to clean its condensers every six to twelve months. Some other models can only be cleaned by a technician."
+            "Sub-Zero says to clean its condensers every six to twelve months, and more often with pets. Whirlpool notes that some models can only be cleaned by a technician."
           ]
         }
       ]
@@ -345,7 +350,7 @@
             [
               "SDMC 59.5.0401",
               "The same City of San Diego areas",
-              "Single-family property-line sound: 50 dB 7 a.m.–7 p.m., 45 dB to 10 p.m., 40 dB overnight"
+              "Single-family property-line sound, one-hour average: 50 dB 7 a.m.–7 p.m., 45 dB to 10 p.m., 40 dB overnight"
             ],
             [
               "County Code 36.408",
@@ -371,6 +376,11 @@
             {
               "label": "Santaluz community, Location",
               "url": "https://santaluzcommunity.com/location/"
+            },
+            {
+              "label": "San Diego County Ordinance 10364 (N.S.), sec. 36.408 as amended",
+              "url": "https://www.sandiegocounty.gov/content/dam/sdc/cob/ordinances/ord10364.pdf",
+              "year": "2014"
             }
           ]
         },
@@ -392,7 +402,7 @@
         },
         {
           "type": "p",
-          "text": "Unincorporated county land in 92127, served by Olivenhain MWD. Its 2025 report gives 200 ppm, and its website gives up to about 250 ppm as the dishwasher figure. Set Bosch and Thermador to H:04 and Miele to 15 °d."
+          "text": "Unincorporated county land in 92127, served by Olivenhain MWD. Its 2025 report gives 200 ppm, and its website gives up to about 250 ppm as the dishwasher figure. Set Bosch and Thermador to H:04 and Miele to 14 °d."
         },
         {
           "type": "h3",
@@ -425,7 +435,7 @@
     },
     {
       "id": "hvac",
-      "h2": "Air conditioning in Rancho Bernardo",
+      "h2": "AC repair in Rancho Bernardo",
       "requires": {
         "feature": "hvac"
       },
@@ -534,6 +544,11 @@
       "year": "2025"
     },
     {
+      "label": "Olivenhain MWD, 2020 Urban Water Management Plan (service area: portions of Carlsbad, Encinitas, San Diego, San Marcos and Solana Beach; 4S Ranch)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2020-UWMP_FINAL-2.pdf",
+      "year": "2021"
+    },
+    {
       "label": "Bosch SHV78B73UC use and care manual",
       "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
     },
@@ -597,6 +612,11 @@
       "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086"
     },
     {
+      "label": "San Diego County Ordinance 10364 (N.S.), sec. 36.408 as amended",
+      "url": "https://www.sandiegocounty.gov/content/dam/sdc/cob/ordinances/ord10364.pdf",
+      "year": "2014"
+    },
+    {
       "label": "Santaluz community, Location",
       "url": "https://santaluzcommunity.com/location/"
     },
@@ -622,5 +642,5 @@
     }
   ],
   "author": null,
-  "_notes": "areas-2 copy, 2026-12-03. Numbers from doc 14 (rancho-bernardo entry). Santaluz is on this page per master strategy §0.3, but areas.json still lists santaluz with parent rancho-santa-fe, so the zips block will not show it here until areas.json is fixed. Santaluz water supplier unverified (doc 14 open item), so the copy sends owners to their bill. Rancho Bernardo NOAA normals carry flag E (estimated); the stat says so. County Code 36.408 wording is from doc 14 [H7] (amlegal blocks scripted access)."
+  "_notes": "areas-2 copy 2026-12-03; fact-checked and edited 2026-12-03 (adversarial review). Re-verified: City of SD 2025 CCR via eAR (Miramar 242, 200–285, 14.1 gpg; map p.3 puts the northern city in the Miramar area), OMWD 2025 CCR via eAR (200), OMWD potable-water page (up to about 250 ppm), OMWD 2020 UWMP (serves all or portions of 4S Ranch and portions of the City of San Diego), NOAA CSVs (RB 21.0 days flag E, July 81.5, Aug 82.8), CEC xlsx (92127/92128 = 10), ACS B25034/B25035 and the Census ZCTA-place file (92127: 52.4% city, 47.4% no place), SDMC 59.5.0401/0404 (7-2026 PDF), County Code 36.408 via Ordinance 10364, Santaluz location page, sandiego.gov Black Mountain Ranch page, GE, KitchenAid, Whirlpool and Sub-Zero support pages. Fixed: 'H:04 even at the low end of the range' was wrong (200 ppm = 14.0 °E = H:03); 47.5% → 47.4%. Santaluz is on this page per master strategy §0.3, but areas.json still lists santaluz with parent rancho-santa-fe. Santaluz water supplier unverified (OMWD's 2020 UWMP map includes City of San Diego land north of SR 56, but no named community), so the copy sends owners to their bill. Miele value at OMWD's ~250 ppm corrected 15 → 14 °d (250 ppm = 14.0 °d; Miele's table maps 15 gr/gal to 14 °d)."
 }

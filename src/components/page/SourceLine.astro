@@ -1,5 +1,9 @@
 ---
-/** Mono source footnote under a table, stat or code list: "Source: <label>, <year> · …" (links rel=noopener). */
+/**
+ * Mono source footnote under a table, stat or code list: "Source: <label>, <year>" (links rel=noopener).
+ * Several sources stack one per line: inline " · " separators stranded on their own lines once long
+ * labels wrapped inside their inline-block tap targets.
+ */
 import type { Source } from '../../lib/pages';
 
 interface Props {
@@ -10,18 +14,31 @@ const { items = [], class: cls } = Astro.props;
 ---
 
 {
-  items.length > 0 && (
+  items.length === 1 && (
     <p class:list={['src', cls]}>
-      {items.length > 1 ? 'Sources: ' : 'Source: '}
-      {items.map((s, i) => (
-        <Fragment>
-          {i > 0 && <span aria-hidden="true"> · </span>}
-          <a href={s.url} rel="noopener">
-            {s.label}
-          </a>
-          {s.year && !s.label.includes(String(s.year)) && `, ${s.year}`}
-        </Fragment>
-      ))}
+      Source:{' '}
+      <a href={items[0]!.url} rel="noopener">
+        {items[0]!.label}
+        {items[0]!.year && !items[0]!.label.includes(String(items[0]!.year)) && `, ${items[0]!.year}`}
+      </a>
     </p>
+  )
+}
+{
+  items.length > 1 && (
+    <div class:list={['src', 'src--list', cls]}>
+      <span>Sources:</span>
+      <ul role="list">
+        {items.map((s) => (
+          <li>
+            {/* The year sits inside the tap target so it never wraps onto a line of its own. */}
+            <a href={s.url} rel="noopener">
+              {s.label}
+              {s.year && !s.label.includes(String(s.year)) && `, ${s.year}`}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

@@ -10,7 +10,7 @@
   "h1": "Oven repair in San Diego",
   "primaryKeyword": "oven repair",
   "eyebrow": "Heat · Ovens · San Diego",
-  "lead": "We repair wall ovens, range ovens, steam and speed ovens, and warming drawers, gas or electric. The technician tests the heating circuit, finds the failed part and puts the price in writing before any repair.",
+  "lead": "Our oven repair covers wall ovens, range ovens, steam and speed ovens, and warming drawers, gas or electric. The technician tests the heating circuit, finds the failed part and puts the price in writing before any repair.",
   "hero": {
     "machine": "oven",
     "highlight": [
@@ -39,42 +39,26 @@
           "items": [
             {
               "symptom": "oven-not-heating",
-              "more": "On many gas ovens the igniter is part of the gas safety circuit. Whirlpool’s service manual describes a hot igniter drawing 2.5 to 3.6 amps, which bends a bimetal arm to open the valve. That is why we measure an igniter’s current instead of judging its glow.",
-              "check": [
-                "Electric oven: switch its double breaker fully off, then back on.",
-                "Gas range: light a cooktop burner. If it lights, gas is reaching the range."
-              ]
+              "more": "On a gas oven the igniter is part of the safety circuit. Whirlpool’s service manual for its Super Capacity 465 ranges gives 2.5 to 3.6 amps through a hot igniter. That current heats a bimetal arm in the gas valve until it bends open, so we measure current instead of judging the glow."
             },
             {
               "symptom": "oven-wrong-temperature",
-              "more": "Many ovens let you correct a steady offset yourself, and the setting survives a power cut. If the oven keeps drifting, we read the sensor. GE’s service manual for one Café range lists about 1,100 ohms at room temperature and 1,650 at 350°F.",
-              "check": [
-                "Average an oven thermometer’s readings over several heating cycles before changing anything.",
-                "Find the temperature adjustment in your owner’s manual."
-              ]
+              "more": "When an offset no longer fixes it, we read the sensor. GE’s service manual for its Café C2S985 range gives about 1,100 ohms at room temperature and 1,650 ohms at 350°F. A drifting sensor shows up on a meter."
             },
             {
               "symptom": "oven-door-wont-close",
-              "more": "After self-clean the door stays latched until the oven cools, which GE says takes 30 to 90 minutes. A door still locked on a cold oven points to the lock motor or its switches. GE ovens flag that circuit as F9 or FC.",
-              "check": [
-                "After self-clean, allow the full cool-down before deciding the lock is stuck.",
-                "Look for gasket sections that have pulled out of their clips."
-              ]
+              "more": "A door that stays locked on a cold oven points to the lock motor, its switches or the control. GE ovens report a fault in that circuit as F9 or FC."
             },
             {
               "symptom": "oven-fan-noise",
-              "more": "GE assigns code F350 to the upper cooling fan on models that have one. So a cooling fan that never starts is a fault too, not only one that roars.",
+              "more": "GE assigns code F350 to the upper cooling fan circuit, or to something blocking that fan, on models that have one. So a cooling fan that never starts is a fault too, not only one that roars.",
               "check": [
                 "Note whether the noise comes only in convection modes or with any heat setting."
               ]
             },
             {
               "symptom": "oven-error-code",
-              "more": "Codes differ by brand and model. On GE ovens, F3 and F4 point to the oven sensor. On Whirlpool ranges, F3 E2 means the oven or warming drawer sensor, or its wiring. The table below lists the codes we checked against each maker’s own support pages.",
-              "check": [
-                "Photograph the code and the model tag before any reset.",
-                "Reset once with the breaker off for at least a minute, as Whirlpool advises. If the code returns, book a diagnosis."
-              ]
+              "more": "Codes differ by brand and model. On GE ovens, F3 and F4 point to the oven sensor. On Whirlpool ranges, F3 E2 means the oven or warming drawer sensor, or its wiring. The table below lists codes checked against each maker’s own support pages."
             }
           ]
         },
@@ -181,7 +165,13 @@
         },
         {
           "type": "p",
-          "text": "A code that points to the supply is a job for an electrician: never rewire a 240-volt oven outlet yourself."
+          "text": "A code that points to the supply is a job for an electrician. Whirlpool warns owners not to rewire a high-voltage connection themselves.",
+          "source": [
+            {
+              "label": "Whirlpool, Error codes for cooking appliances",
+              "url": "https://producthelp.whirlpool.com/Cooking/Wall_Ovens_and_Ranges/Product_Info/Oven_Product_Assistance/Error_Codes_for_Cooking_Appliances"
+            }
+          ]
         },
         {
           "type": "h3",
@@ -199,7 +189,13 @@
         },
         {
           "type": "p",
-          "text": "SDG&E warns against lining a gas oven or range top with aluminum foil: it can interfere with exhaust vents and burner ignition. Never use an oven to heat your home, either."
+          "text": "SDG&E warns against putting aluminum foil in a gas oven or on the range top: it can interfere with exhaust vents and burner ignition. SDG&E also says never to heat your home with an oven or range.",
+          "source": [
+            {
+              "label": "SDG&E, Gas appliance safety",
+              "url": "https://www.sdge.com/safety/gas-safety/gas-appliance-safety"
+            }
+          ]
         },
         {
           "type": "callout",
@@ -228,7 +224,7 @@
         },
         {
           "type": "p",
-          "text": "An oven never holds one steady temperature. The control reads the sensor and cycles the element or igniter around the set point, so a thermometer swings above and below the dial. A fault shows as a swing that is lopsided or never settles."
+          "text": "Heat comes from the bake and broil elements, or from the gas burner and its igniter. The sensor at the back of the cavity reports to the control board, which switches the heat through relays. Most diagnoses follow that chain from sensor to control to relay to heating part, and the fault sits at one link."
         }
       ]
     },
@@ -246,7 +242,7 @@
             },
             {
               "name": "Range ovens: gas, electric and dual-fuel",
-              "text": "The oven below a freestanding or slide-in range. Gas ovens light with a hot-surface igniter; electric and dual-fuel ovens heat with bake and broil elements."
+              "text": "The oven below a freestanding or slide-in range. Most gas ovens light with a hot-surface igniter; electric and dual-fuel ovens heat with bake and broil elements."
             },
             {
               "name": "Convection steam ovens",
@@ -254,7 +250,7 @@
             },
             {
               "name": "Speed ovens",
-              "text": "A convection oven and a microwave in one cavity. The microwave side stores high voltage even when switched off, so its cabinet stays closed until we test it."
+              "text": "A convection oven and a microwave in one cavity. The microwave parts carry high voltage, so opening the outer case is a technician’s job."
             },
             {
               "name": "Warming drawers",
@@ -288,7 +284,7 @@
     },
     {
       "id": "visit-price-warranty",
-      "h2": "How an oven repair visit works, and what it costs",
+      "h2": "Oven repair cost, and how a visit works",
       "eyebrow": "05 / Visit",
       "blocks": [
         {
@@ -356,7 +352,7 @@
         },
         {
           "type": "p",
-          "text": "Ovens suit the [50/50 rule for repair or replace](/guides/repair-or-replace-appliance/) well, because most failures are single wear parts. Igniters, elements, sensors, gaskets and hinges are worth replacing on almost any oven that is otherwise sound. The harder call is a control board on an oven near the end of its range. Built-in wall ovens tilt the math toward repair: a new one must fit the existing cutout, or the cabinetry changes too."
+          "text": "Ovens suit the [50/50 rule for repair or replace](/guides/repair-or-replace-appliance/) well, because most failures are single wear parts. Igniters, elements, sensors, gaskets and hinges are usually worth replacing on an oven that is otherwise sound. The harder call is a control board on an oven near the end of its range. Built-in wall ovens tilt the math toward repair: a new one must fit the existing cutout, or the cabinetry changes too."
         }
       ]
     },
@@ -407,7 +403,7 @@
         },
         {
           "type": "p",
-          "text": "Other local suppliers sit in the same band. In 2025, Poway’s imported water averaged 218 ppm, Santa Fe Irrigation District’s 235 ppm and Olivenhain’s 200 ppm. Carlsbad’s desalinated water is the exception at about 60 ppm, Miele’s level I. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) lists every supplier.",
+          "text": "Other local suppliers sit in the same band. In 2025, Poway’s water averaged 218 ppm, Santa Fe Irrigation District’s 235 ppm and Olivenhain’s 200 ppm. Carlsbad is mixed: its desalinated water averaged about 60 ppm, Miele’s level I, but most of its supply is imported water near 230 ppm. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) lists every supplier.",
           "source": [
             {
               "label": "City of Poway, 2025 Consumer Confidence Report",
@@ -492,15 +488,15 @@
   "faq": [
     {
       "q": "Can I adjust my oven’s temperature myself?",
-      "a": "Often, yes. Many ovens have a temperature offset in the settings menu; GE’s allows up to 35°F either way without changing broil or self-clean. Confirm the error first with an oven thermometer averaged over several cycles. If the oven still drifts after the offset, the sensor or control needs testing."
+      "a": "Often, yes. GE ovens, for example, let you raise or lower the set temperature by up to 35°F from the control menu. The change doesn’t affect broil or self-clean, and it stays set after a power failure. Confirm the error first with an oven thermometer averaged over several cycles. If the oven still drifts after an offset, the sensor or control needs testing."
     },
     {
       "q": "Why is my oven door still locked after self-clean?",
-      "a": "The lock holds until the cavity cools, which GE says takes 30 to 90 minutes after the cycle ends. If the oven is cold and the door stays locked, don’t force it: the lock motor, its switches or the control has a fault."
+      "a": "The lock holds until the cavity cools, which GE says can take 30 to 90 minutes after the cycle ends. If the oven is cold and the door stays locked, don’t force it: the lock motor, its switches or the control has a fault."
     },
     {
-      "q": "Can I use distilled water in a steam oven?",
-      "a": "Not in a Wolf convection steam oven. Wolf says distilled, demineralized and reverse-osmosis water can stop the level sensor from reading, so use tap, filtered or softened water. Other makers set their own rules, so check your manual."
+      "q": "Is it normal for a gas oven to click or make a poof sound?",
+      "a": "Yes, within limits. GE lists a click, and a slight poof, as normal when the gas cycles off and on. A loud boom, or a door that blows open, is delayed ignition: switch the oven off and book a repair. A smell of unburned gas is never normal, so leave the home and call SDG&E or 911 from outside."
     },
     {
       "q": "Should I keep using an oven that shows an error code?",
@@ -535,11 +531,19 @@
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=37804"
     },
     {
+      "label": "GE Appliances, Calibrating the oven using settings and options",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=37808"
+    },
+    {
       "label": "GE Appliances, Self-clean door lock",
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=18190"
     },
     {
-      "label": "GE Café C2S985 technical service manual, oven sensor values",
+      "label": "GE Appliances, Gas range: normal operation vs what requires service",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=22102"
+    },
+    {
+      "label": "GE Café C2S985 technical service manual (manualslib copy), oven sensor values",
       "url": "https://www.manualslib.com/manual/1026361/Ge-C2s985.html?page=63"
     },
     {
@@ -555,7 +559,7 @@
       "url": "https://producthelp.whirlpool.com/Cooking/Wall_Ovens_and_Ranges/Ranges/Error_Codes/Starts_with_F/Starts_with_F3/F3_E2_-_Error_Code_-_Range"
     },
     {
-      "label": "Whirlpool 465 gas range service manual, igniter current",
+      "label": "Whirlpool Super Capacity 465 range service manual (manualslib copy), igniter current",
       "url": "https://www.manualslib.com/manual/192597/Whirlpool-465.html?page=20"
     },
     {
@@ -614,5 +618,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-2 copywriter. Brands linked are published brands.json entries that make ovens (Monogram is status review, so not linked). Every code in the table is from GE contentId 16238 or the Whirlpool help pages cited. The San Diego factor is steam-oven water hardness: master strategy §5.2 says ovens get no local factor without a job log, but steam ovens are a water appliance and every figure is from doc 14 (2025 CCRs) or the maker’s manual; drop the section if the owner does not service steam ovens. Speed ovens and warming drawers are in the meta and types; confirm the owner services both. SDG&E phone number is the utility’s published gas-leak line, not a business fact. Nothing here states a business fact; pricing and warranty come from shared blocks."
+  "_notes": "services-2 copywriter; fact-checked and edited 2026-12-03 by the services editor. Every code in the table is verified against GE contentId 16238 and the Whirlpool help pages cited. GE ±35°F is from contentId 37808 (37804 confirms broil/self-clean unaffected and memory after power failure). Igniter amps and Café sensor ohms come from manufacturer service manuals mirrored on manualslib (labelled). Page `check` items that repeated symptoms.json tryFirst were removed (the card renders both lists together). FAQ ‘Can I use distilled water in a steam oven?’ was dropped: it cannibalised the Wolf brand FAQ ‘What water should go in a Wolf steam oven?’; the Wolf water rule stays in section 07. The San Diego factor (steam-oven hardness) is a deliberate exception to master strategy §5.2 ‘ovens: none without a job log’: every figure is a doc 14 CCR value or a maker’s manual and no failure claim is made; drop the section if the owner does not service steam ovens. Brands linked are published brands.json entries that make ovens (Monogram is status review). SDG&E’s phone number is the utility’s published gas-leak line, not a business fact."
 }

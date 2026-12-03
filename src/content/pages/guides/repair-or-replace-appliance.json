@@ -1,0 +1,298 @@
+{
+  "id": "repair-or-replace-appliance",
+  "family": "guide",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Repair or Replace an Appliance? The 50/50 Rule Explained",
+    "description": "The 50/50 rule, appliance age and parts availability: a simple way to decide whether to repair or replace a fridge, washer, dryer or dishwasher."
+  },
+  "h1": "Repair or replace? Using the 50/50 rule",
+  "primaryKeyword": "50/50 rule repair or replace",
+  "eyebrow": "Guide · Repair or replace",
+  "lead": "The 50/50 rule says to replace an appliance when two things are true. The repair costs more than half the price of a comparable new one, and the machine is past half its expected life. Otherwise, repairing usually pays. The cost half comes from Consumer Reports: don’t spend more than 50 percent of a new product’s price fixing an old one.",
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "the-rule",
+      "h2": "What is the 50/50 rule for appliance repair?",
+      "eyebrow": "01 / The rule",
+      "intro": "The 50/50 rule runs two checks. Does the repair cost more than half the price of a new machine? Is the machine past half its expected life?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Consumer Reports stated the cost half plainly in 2014. “No matter who does the repair, don’t spend more than 50 percent of the cost of a new product on repairing an old one.”\n\nThe age half is a common addition. It matters because an old machine has fewer years left to earn back the money you put into it. A young machine with a big repair can still be a good bet. An old machine with a small repair often is too."
+        },
+        {
+          "type": "table",
+          "caption": "The 50/50 rule as a decision grid",
+          "head": ["Machine’s age", "Repair under half the new price", "Repair over half the new price"],
+          "rows": [
+            ["Under half its expected life", "Repair", "Get a replacement price, then decide"],
+            ["Past half its expected life", "Repair, after weighing energy use and parts supply", "Replace in most cases"]
+          ],
+          "source": [
+            { "label": "Consumer Reports, when to repair and when to replace (press release)", "url": "https://prnewswire.com/news-releases/consumer-reports-offers-insights-on-when-to-repair-and-when-to-replace-239401851.html", "year": "2014" }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Some faults decide for you",
+          "items": [
+            "A smell of gas means leave the house now and call SDG&E or 911 from outside. The repair-or-replace question can wait.",
+            "If a carbon monoxide alarm sounds, get everyone out and call 911.",
+            "Scorched wiring, a melted plug or repeated tripped breakers: stop using the appliance until it’s checked.",
+            "Never open a refrigerant line, a gas valve or a live electrical panel to “see what’s wrong.”"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "h2": "How to run the 50/50 numbers: worked examples",
+      "eyebrow": "02 / Examples",
+      "intro": "You need four numbers. They are the repair quote (R), the installed price of a comparable new machine (N), the machine’s age (A) and its expected life (L).",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Take the repair quote (R)", "text": "Use the written estimate from the diagnosis, parts and labor included. Leave out the diagnostic fee, which you’ve paid either way, but subtract any credit for it." },
+            { "title": "Price a comparable new machine (N)", "text": "Match the size, type and features. Add delivery, installation and haul-away. A built-in may also need cabinet or trim work to fit." },
+            { "title": "Pick an expected life (L)", "text": "Use a published average from the table below. Choose the lower figure if the machine works hard, like a washer in a large household." },
+            { "title": "Compare the two ratios", "text": "Work out R ÷ N and A ÷ L. Both under 0.5 points to repair. Both over 0.5 points to replace. A split result calls for the tie-breakers further down." }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Example 1: a four-year-old washer",
+          "id": "example-washer"
+        },
+        {
+          "type": "p",
+          "text": "The washer is 4 years old, so A = 4. Using the NAHB study’s 10 years, A ÷ L = 0.4. Say the quote comes to a quarter of a new washer’s installed price, so R ÷ N = 0.25. Both ratios are under 0.5, so the repair is the clear choice."
+        },
+        {
+          "type": "h3",
+          "text": "Example 2: a ten-year-old dishwasher",
+          "id": "example-dishwasher"
+        },
+        {
+          "type": "p",
+          "text": "Here the choice of L matters. With NAHB’s 9 years, A ÷ L is about 1.1. With the Department of Energy’s 15.2 years, it’s about 0.66. Either way the machine is past halfway.\n\nIf R ÷ N comes out at 0.6, replace. If it comes out at 0.2, a repair can still make sense. Check first that the tub and racks are sound, since rust there won’t be fixed by a new part."
+        },
+        {
+          "type": "h3",
+          "text": "Example 3: a twelve-year-old built-in refrigerator",
+          "id": "example-built-in"
+        },
+        {
+          "type": "p",
+          "text": "Sub-Zero says exhaustive component testing means its units can handle at least 20 years of everyday use. Taking that claim as L = 20 gives A ÷ L = 0.6, just past halfway. But N is large here: a new built-in, its panels and the install.\n\nIf the repair is 30% of that, the cost test passes easily. A built-in can justify a repair later in life than a freestanding model."
+        }
+      ]
+    },
+    {
+      "id": "age-thresholds",
+      "h2": "Age thresholds by appliance",
+      "eyebrow": "03 / Age",
+      "intro": "The halfway point of an appliance’s expected life is where the age test flips. Published averages differ, so the table shows two of them.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Expected life and the halfway point, in years",
+          "head": ["Appliance", "NAHB 2007 study", "Halfway (NAHB)", "DOE 2024 average", "Halfway (DOE)"],
+          "rows": [
+            ["Dishwasher", "9", "4.5", "15.2", "7.6"],
+            ["Standard refrigerator", "13", "6.5", "14.3", "7.2"],
+            ["Compact refrigerator", "9", "4.5", "8.8", "4.4"],
+            ["Freezer", "11", "5.5", "18.4", "9.2"],
+            ["Clothes washer", "10", "5", "13.4", "6.7"],
+            ["Clothes dryer", "13", "6.5", "14", "7"],
+            ["Electric range or cooking product", "13", "6.5", "16.8", "8.4"],
+            ["Gas range or cooking product", "15", "7.5", "14.5", "7.3"]
+          ],
+          "numeric": [1, 2, 3, 4],
+          "source": [
+            { "label": "NAHB and Bank of America, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" },
+            { "label": "DOE, dishwasher standards, 89 FR 31398", "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-24/html/2024-08212.htm", "year": "2024" },
+            { "label": "DOE, refrigerator and freezer standards, 89 FR 3026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2023-28978.htm", "year": "2024" },
+            { "label": "DOE, clothes washer standards, 89 FR 19026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-15/html/2024-04736.htm", "year": "2024" },
+            { "label": "DOE, clothes dryer standards, 89 FR 18164", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-12/html/2024-04765.htm", "year": "2024" },
+            { "label": "DOE, cooking products standards, 89 FR 11434", "url": "https://www.govinfo.gov/content/pkg/FR-2024-02-14/html/2024-02008.htm", "year": "2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Why two sets of numbers? NAHB’s 2007 figures came from a phone survey of manufacturers, trade groups and researchers. Most of the Department of Energy’s 2024 averages come from survival curves fitted to shipment data and national housing and energy surveys.\n\nNAHB also noted that many appliances are replaced before they wear out, because of changes in styling, technology and taste. So a machine past the NAHB halfway point may still have years left. Our [appliance lifespan guide](/guides/appliance-lifespan/) explains what shortens those years in local homes."
+        }
+      ]
+    },
+    {
+      "id": "washer-dryer",
+      "h2": "Is it worth repairing a washing machine or dryer?",
+      "eyebrow": "04 / Laundry",
+      "intro": "Usually yes, while the machine is short of its halfway point and the fault is a single part. For washers and dryers, that point falls between 5 and 7 years in the table above.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In its 2024 washer and dryer rules, the Department of Energy’s shipment model assumes a repair adds about 5 years of life. That’s a modeling assumption, not a promise. Still, it’s a useful yardstick: ask whether the repair buys enough years to be worth its price."
+        },
+        {
+          "type": "p",
+          "text": "Energy can tip an older washer toward replacement. ENERGY STAR says its washers use about 20% less energy and about 30% less water than regular ones. A front-loader uses about 50% less energy and water than a top-load agitator model. Heating the water makes up about 90% of a washer’s energy use.\n\nFor dryers, ENERGY STAR says heat pump models use around 70% less energy than conventional ones. Still, This Old House notes that belts, thermal fuses and thermostats are relatively inexpensive dryer parts. Those are the repairs most likely to pass the 50% test."
+        },
+        {
+          "type": "p",
+          "text": "A worn drum bearing is the hard case on a front-loader, because the job usually means taking the tub apart. On an older machine, compare that quote with a new washer’s installed price. National repair price ranges are on our [appliance repair cost guide](/appliance-repair-cost/)."
+        }
+      ]
+    },
+    {
+      "id": "dishwasher",
+      "h2": "Repair or replace a dishwasher?",
+      "eyebrow": "05 / Dishwashers",
+      "intro": "Repair a dishwasher with a sound tub and racks and a single failed part. Replace one with a rusted-through tub or several faults at once.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Running costs are low on either side of the decision. ENERGY STAR estimates that a standard-size model carrying its label costs about $50 a year to run. So energy rarely pays for a new one on its own; the repair price and the machine’s condition decide it."
+        },
+        {
+          "type": "p",
+          "text": "Hard water is the local wildcard. Bosch’s own manual says water harder than 9 °Clark must be softened to avoid damage. Most San Diego-area supplies are well above that. A dishwasher that has run for years with its softener set wrong may have scale on its heating parts. Our [hard water guide](/guides/san-diego-hard-water-appliances/) has the right setting for your district."
+        }
+      ]
+    },
+    {
+      "id": "refrigerator",
+      "h2": "Repair or replace a refrigerator?",
+      "eyebrow": "06 / Refrigerators",
+      "temp": "cold",
+      "intro": "Repair a refrigerator when the fault is a fan, a defrost part, a control or a valve and the cabinet is sound. A sealed-system failure on an old freestanding fridge often points to replacement.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Energy weighs more in the refrigerator decision, because a fridge runs year-round. ENERGY STAR says a refrigerator over 15 years old could be costing you about $95 more a year to run. ENERGY STAR models are about 9% more efficient than the federal minimum."
+        },
+        {
+          "type": "p",
+          "text": "To estimate your own savings, use the yellow EnergyGuide label. The FTC requires one on refrigerators, freezers, clothes washers and dishwashers. It shows what a model might cost to run each year.\n\nThe math: subtract the new model’s yearly kWh from the old one’s, then multiply by your electricity rate. Divide the price gap between repair and replacement by that yearly saving. The answer is the payback in years. If the old label is gone, use ENERGY STAR’s rough figure: about $95 a year extra for a fridge over 15 years old."
+        },
+        {
+          "type": "p",
+          "text": "Built-ins change the verdict. A Sub-Zero or other column refrigerator costs far more to replace, and a new one has to fit the same opening. For those, a compressor or sealed-system repair can still pass the cost test. See our [refrigerator repair page](/refrigerator-repair/) and our page on [Sub-Zero built-in refrigerators](/brands/sub-zero/)."
+        }
+      ]
+    },
+    {
+      "id": "oven-range",
+      "h2": "Is it worth repairing an oven or range?",
+      "eyebrow": "07 / Cooking",
+      "temp": "heat",
+      "intro": "Most often, yes. Ranges and ovens are among the longest-lived machines in both sources, so they reach the halfway point later than most.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NAHB put gas ranges at 15 years and electric ranges at 13. The Department of Energy’s 2024 averages are 14.5 years for gas cooking products and 16.8 for electric. A six-year-old range is still young by either measure.\n\nOn a gas range, any fault involving the gas valve or a gas smell is a job for a technician. A failed igniter, element or temperature sensor is a single-part repair, so run the numbers with the written quote."
+        }
+      ]
+    },
+    {
+      "id": "tie-breakers",
+      "h2": "Tie-breakers: parts, condition and safety",
+      "eyebrow": "08 / Tie-breakers",
+      "intro": "When the two halves of the rule disagree, these four questions usually settle it.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            { "name": "Can you still get the part?", "text": "California’s Right to Repair Act took effect July 1, 2024. It covers products made, and sold or used in California, since July 1, 2021. If one wholesales for $100 or more, its maker must offer parts and repair documents for at least 7 years after production ends. Products of $50 to $99.99 get 3 years." },
+            { "name": "Is the rest of the machine sound?", "text": "Rust through the cabinet or tub, a cracked drum or a pattern of failures means the next repair is close behind. One worn part on a clean machine is different." },
+            { "name": "Is there a recall?", "text": "Search the model on the Consumer Product Safety Commission’s recall list. A recall usually comes with a remedy from the maker, such as a repair, a replacement or a refund." },
+            { "name": "Will a new one fit?", "text": "Built-in, panel-ready and stacked machines have to match an opening. A replacement that needs new cabinetry moves the 50/50 line in favor of repair." }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Right to Repair Act has limits. A maker doesn’t have to sell a part it no longer supplies to its own repair network. It can also skip the parts duty by giving the owner an equivalent or better replacement product without charge. Ask your technician whether the part is still listed before you rule a repair out."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Get the repair number before you decide",
+      "eyebrow": "09 / Next step",
+      "surface": "ink",
+      "intro": "The 50/50 rule only works with a real repair quote. A diagnosis gives you R in writing.",
+      "blocks": [
+        {
+          "type": "cta",
+          "text": "Book a diagnosis to get a written repair estimate. Then run the 50/50 numbers with a real figure.",
+          "label": "Book a diagnosis",
+          "source": "guide-repair-replace-bottom"
+        },
+        {
+          "type": "p",
+          "text": "{{claim:policies.repairOnly|We repair appliances and don’t sell new ones, so a replacement earns us nothing.}} For what the visit and typical repairs cost, see [appliance repair costs in San Diego](/appliance-repair-cost/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a 7 year old washing machine worth fixing?",
+      "a": "Often, yes. Seven years is past NAHB’s halfway point of 5 years but close to the Department of Energy’s 6.7. So the repair price decides it: under half the cost of a comparable new washer, repair; over half, compare replacement prices first."
+    },
+    {
+      "q": "Is it cheaper to repair a washing machine or get a new one?",
+      "a": "For a single failed part, repair is usually cheaper. Fixr puts national washer repairs at $150 to $300 (2025), a third-party estimate rather than our price. A new washer adds delivery and installation. A worn drum bearing on an older front-loader is the usual exception, since the job usually means taking the tub apart."
+    },
+    {
+      "q": "Does the diagnostic fee count in the 50/50 math?",
+      "a": "Not as a cost, because you’ve paid it either way by the time you decide. Compare the repair estimate with the installed price of a comparable new machine. If the fee is credited toward the repair, subtract that credit from the repair side."
+    },
+    {
+      "q": "Can I still get parts for an older appliance?",
+      "a": "It depends on when it was made. California’s Right to Repair Act covers products made since July 1, 2021. Makers must offer parts for 3 or 7 years after a model’s last production date, depending on wholesale price. Older models rely on remaining stock."
+    },
+    {
+      "q": "Does a new ENERGY STAR appliance pay for itself?",
+      "a": "Sometimes. Old refrigerators and top-load agitator washers have the most to gain, by ENERGY STAR’s figures. Subtract the new model’s yearly kWh from the old one’s, multiply by your electricity rate, and divide the price gap by that saving. A payback longer than the machine’s expected life means the repair wins."
+    },
+    {
+      "q": "What if the repair is right at the 50 percent line?",
+      "a": "Look at the tie-breakers: parts supply, the machine’s overall condition, energy use and whether a new one fits the space. A clean machine with one worn part leans toward repair. A rusty one with a history of faults leans toward replacement."
+    }
+  ],
+  "related": {
+    "services": ["refrigerator-repair"],
+    "brands": ["sub-zero", "bosch"],
+    "areas": [],
+    "guides": ["appliance-lifespan", "san-diego-hard-water-appliances"]
+  },
+  "sources": [
+    { "label": "Consumer Reports, “Consumer Reports offers insights on when to repair and when to replace” (press release)", "url": "https://prnewswire.com/news-releases/consumer-reports-offers-insights-on-when-to-repair-and-when-to-replace-239401851.html", "year": "2014" },
+    { "label": "National Association of Home Builders and Bank of America, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Dishwashers, 89 FR 31398", "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-24/html/2024-08212.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Refrigerators and Freezers, 89 FR 3026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2023-28978.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Residential Clothes Washers, 89 FR 19026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-15/html/2024-04736.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Consumer Clothes Dryers, 89 FR 18164", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-12/html/2024-04765.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Consumer Conventional Cooking Products, 89 FR 11434", "url": "https://www.govinfo.gov/content/pkg/FR-2024-02-14/html/2024-02008.htm", "year": "2024" },
+    { "label": "ENERGY STAR, Refrigerators", "url": "https://www.energystar.gov/products/refrigerators", "year": "2026" },
+    { "label": "ENERGY STAR, Clothes Washers", "url": "https://www.energystar.gov/products/clothes_washers", "year": "2026" },
+    { "label": "ENERGY STAR, Clothes Dryers", "url": "https://www.energystar.gov/products/clothes_dryers", "year": "2026" },
+    { "label": "ENERGY STAR, Dishwashers", "url": "https://www.energystar.gov/products/dishwashers", "year": "2026" },
+    { "label": "Federal Trade Commission, EnergyGuide Labeling: FAQs for Appliance Manufacturers", "url": "https://www.ftc.gov/business-guidance/resources/energyguide-labeling-faqs-appliance-manufacturers", "year": "2013" },
+    { "label": "California Public Resources Code §42488.2 (Right to Repair Act, SB 244)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PRC&sectionNum=42488.2", "year": "2024" },
+    { "label": "Bureau of Household Goods and Services, SB 244 Industry Advisory", "url": "https://bhgs.dca.ca.gov/forms_pubs/sb_244_industry_advisory_english.pdf", "year": "2024" },
+    { "label": "U.S. Consumer Product Safety Commission, Recalls and Product Safety Warnings", "url": "https://www.cpsc.gov/Recalls", "year": "2026" },
+    { "label": "Sub-Zero, Discover Sub-Zero", "url": "https://www.subzero-wolf.com/refrigeration/discover-sub-zero", "year": "2026" },
+    { "label": "Bosch SHV78B73UC dishwasher user manual (US)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+    { "label": "Fixr, Appliance Repair Cost", "url": "https://www.fixr.com/costs/kitchen-appliance-repair", "year": "2025" },
+    { "label": "This Old House, Appliance Repair Cost", "url": "https://www.thisoldhouse.com/home-finances/reviews/appliance-repair-cost", "year": "2026" }
+  ],
+  "author": null,
+  "_notes": "COPYWRITER guides, 2026-12-03. Worked examples use variables (R, N, A, L), never company prices. Lifespans: NAHB 2007 (survey of manufacturers, trade associations, researchers) and DOE 2024 final rules (average lifetimes from survival functions, AHS/RECS); halfway values are simple halves, rounded to 0.1. DOE 'repair adds about 5 years' is the shipments-model assumption in the washer and dryer rules, labelled as such. SB 244 per BHGS advisory (effective 2024-07-01; products manufactured and sold or used in CA on/after 2021-07-01; $50-$99.99 = 3 years, $100+ = 7 years; exceptions). EnergyGuide: FTC requires labels on clothes washers, refrigerators, freezers, dishwashers (dryers are not labelled). The only dollar figure is Fixr's labelled national washer range (FAQ) and ENERGY STAR running-cost figures. FACT-CHECK 2026-12-03: CR 2014 quote, NAHB table values and telephone-survey method, all five DOE average lifetimes (FR text), the DOE 'repair extends life about 5 years' shipments assumption (washer and dryer rules), every ENERGY STAR figure (fridge 9% / $95 over 15 yrs; washer 20%/30%, front-load 50% vs top-load agitator, 90% water heating; heat pump dryer ~70%; dishwasher $50/yr), FTC EnergyGuide product list, SB 244 (BHGS advisory + PRC 42488.2 text) and Sub-Zero's 20-year wording all re-read on the sources. Lead now states the 50/50 rule by name (primary keyword). Removed the word 'authorized' from the SB 244 limits sentence; fixed 'longest expected lives' (DOE's freezer 18.4 is longer than any range); softened unsourced 'usually/often' claims."
+}

@@ -1,0 +1,365 @@
+{
+  "id": "privacy",
+  "family": "legal",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Privacy Policy | {{brand.short}}",
+    "description": "What we collect when you book or contact us, why, who we share it with, how long we keep it, and how to ask us about your information."
+  },
+  "h1": "Privacy policy",
+  "eyebrow": "Legal · Privacy",
+  "lead": "We collect the details we need to schedule and complete your appliance repair, and we use them for that. We don’t sell your information, and we don’t track you across other websites. Effective date: December 3, 2026.",
+  "toc": true,
+  "sections": [
+    {
+      "id": "summary",
+      "h2": "The short version",
+      "eyebrow": "01 / Summary",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "We collect what you give us when you book, call, text or email, plus the records a California repair company must keep.",
+            "We use it to schedule the visit, diagnose the appliance, write your estimate and invoice, and handle warranty work.",
+            "We don’t sell personal information, and we don’t share it for advertising.",
+            "We set no cookies of our own. The site runs no ad pixels, social-media plugins, chat widgets or session recordings.",
+            "We text you only if you tick the text-message box. Reply STOP at any time.",
+            "You can ask to see, correct or delete your information. Some repair records must be kept for at least three years by law."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who-we-are",
+      "h2": "Who we are and what this policy covers",
+      "eyebrow": "02 / Scope",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "This policy is published by {{fact:brand.legalName}}, doing business as {{brand.name}} (“we”, “us”). Our registered business address is {{fact:address.full}}. We repair household appliances at customers’ homes in {{serviceRegion.long}}.\n\nThe policy covers information we collect through this website, our booking form, phone calls, text messages, email and repair visits. It does not cover other companies’ websites, even when we link to them. Google, Yelp and appliance makers have their own privacy policies."
+        }
+      ]
+    },
+    {
+      "id": "information-we-collect",
+      "h2": "Information we collect",
+      "eyebrow": "03 / Collection",
+      "intro": "We collect contact details, appliance details and job records from you, and basic technical data from your browser. This table lists each category and where it comes from.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Categories of personal information we collect",
+          "head": ["Category", "Examples", "Where it comes from"],
+          "rows": [
+            ["Contact details", "Name, phone number, email address, service address", "You, through the booking form, a call, a text or an email"],
+            ["Appliance and problem details", "Appliance type, brand, symptoms, error codes, your description, ZIP code, preferred time of day", "You, through the booking form or a call"],
+            ["Model-tag photo", "A photo you choose to upload of the appliance’s model and serial label", "You, if you add one"],
+            ["Job records", "Make, model and serial number; the problem you reported; the diagnosis; the written estimate and your approval; parts used; the invoice", "Our technician and you, during the visit"],
+            ["Access notes", "Gate codes, parking details, pets at home", "You, if you choose to give them"],
+            ["Text-message consent", "Whether you ticked the text box, the wording version you saw, the time, and your IP address or the region it points to", "The booking form"],
+            ["Payment records", "Amount, date and payment method", "You and our payment processor"],
+            ["Call and message logs", "Your number, the time and length of calls, and the text of messages", "Our phone and text provider"],
+            ["Technical data", "IP address, browser type, pages requested, the referring site, time of visit", "Your browser, through our web host"],
+            ["Campaign tags", "Link tags such as UTM tags or a Google click ID, when the address you arrived from carries them", "The web address of your visit"]
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "We don’t ask for Social Security numbers, driver’s license numbers, bank account numbers or health information. Please don’t send them to us.\n\nThe site never asks your browser for your location. It also can’t switch on your camera or microphone by itself. If you add a photo, you choose the picture."
+        }
+      ]
+    },
+    {
+      "id": "booking-form",
+      "h2": "What the booking form collects, and why",
+      "eyebrow": "04 / Booking form",
+      "intro": "The booking form asks for four required things: the appliance, your ZIP code, your name and your phone number. Everything else is optional.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Booking form fields and the reason for each",
+          "head": ["Field", "Required?", "Why we ask"],
+          "rows": [
+            ["Appliance", "Yes", "To send a technician who works on that appliance"],
+            ["Brand, symptoms, other details", "No", "To prepare for the diagnosis and look up parts for your model"],
+            ["ZIP code", "Yes", "To check that the home is in our service area"],
+            ["Preferred time of day", "No (preset to flexible)", "To offer a visit window that suits you"],
+            ["Model-tag photo", "No", "To identify the exact model before the visit"],
+            ["Name", "Yes", "To know who we are speaking with"],
+            ["Phone number", "Yes", "To call you and confirm the visit"],
+            ["Email", "No", "To reach you by email if you prefer it"],
+            ["Text-message box", "No (unticked)", "Only if you tick it: texts about this request"]
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "The form also sends the page you booked from and the button that opened it. If the address you arrived from carried campaign tags, the form may send those too. This tells us which pages help people reach us. A hidden field catches spam robots; people never see it.\n\nWith JavaScript on, your browser usually shrinks a model-tag photo and saves a new copy without its hidden data (EXIF), such as GPS location. If your browser can’t read the photo’s format, or JavaScript is off, the original file is sent. To keep location data out of a photo, turn off location tagging in your camera settings before you take it.\n\nWhile you fill in the form, your answers are kept in your browser’s session storage, so the Back button doesn’t lose them. That copy stays on your device, reaches us only when you send the form, and is erased when you close the tab."
+        }
+      ]
+    },
+    {
+      "id": "how-we-use",
+      "h2": "How we use your information",
+      "eyebrow": "05 / Use",
+      "intro": "We use your information to deliver the repair you asked for and to meet our legal duties as a California repair dealer.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "To schedule, confirm and carry out the visit you requested.",
+            "To write the diagnostic-fee notice, written estimate and invoice that California law requires (Business and Professions Code §§9842 and 9844).",
+            "To order parts and to make parts-warranty claims with distributors and manufacturers.",
+            "To contact you about your request by phone or email, and by text only if you opted in.",
+            "To follow up after the repair, including a request for a review.",
+            "To keep the site secure, block spam and fix errors.",
+            "To count visits and measure page speed, in totals that don’t identify you.",
+            "To keep the records a repair dealer must keep, pay taxes and handle disputes."
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "Access notes such as gate codes are used only for your visit. We don’t build marketing profiles, and we don’t use your information for automated decisions about you."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "h2": "Who we share information with",
+      "eyebrow": "06 / Sharing",
+      "intro": "We share personal information only with the kinds of companies and agencies below, and only for the reasons shown.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Categories of third parties that may receive personal information",
+          "head": ["Who", "What they receive", "Why"],
+          "rows": [
+            ["Our web host and security provider, Cloudflare, Inc.", "Technical data from each visit", "To deliver the site, block attacks and count visits"],
+            ["Our phone, text-message and email providers", "Your number or email, call logs and the messages we exchange", "To place our calls and deliver our messages"],
+            ["Our form-handling and customer-records software", "Booking details and job records", "To receive requests and keep job records"],
+            ["Our payment processor", "Payment details", "To take payment"],
+            ["Parts distributors and appliance manufacturers", "Model and serial number; sometimes your name and address", "To order parts and make warranty claims"],
+            ["Our accountants, lawyers and insurers", "What each needs for its task", "Tax, legal advice and claims"],
+            ["Government agencies and courts", "Records the law requires us to produce", "California’s repair-dealer regulator may inspect our records (Business and Professions Code §9847); court orders and subpoenas"],
+            ["A buyer of our business", "Customer and job records", "If the business is sold or merged, under this policy’s terms"]
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "We don’t sell personal information. We don’t share it for cross-context behavioral advertising. We don’t give it to other companies for their own direct marketing."
+        },
+        {
+          "type": "h3",
+          "text": "Mobile numbers and text-message consent",
+          "id": "mobile-information"
+        },
+        {
+          "type": "legal",
+          "text": "No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties."
+        }
+      ]
+    },
+    {
+      "id": "text-messages",
+      "h2": "Text messages",
+      "eyebrow": "07 / Texts",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "We text you only if you tick the unticked text-message box on the booking form. The texts are about that request: scheduling, the technician’s arrival, your estimate and follow-up, including a review request. We don’t send promotional texts.\n\nMessage frequency varies with your request. Message and data rates may apply. Reply STOP to opt out, or HELP for help. Consent to texts is not a condition of any service. The full program terms are in our [text-message terms](/terms/#sms)."
+        },
+        {
+          "type": "legal",
+          "text": "You can expect up to {{fact:sms.maxPerRequest}} messages per request.",
+          "requires": { "sms": true, "facts": ["sms.maxPerRequest"] }
+        },
+        {
+          "type": "legal",
+          "text": "To show that you agreed, we keep a consent record. It holds your name and number, the time, the wording version you saw, and your IP address or the region it points to. Wireless-industry guidelines ask senders to keep these details as proof of consent."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-tracking",
+      "h2": "Cookies, analytics and online tracking",
+      "eyebrow": "08 / Tracking",
+      "intro": "We set no cookies of our own, and we don’t use advertising or cross-site tracking tools.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "No ad pixels, social-media plugins, session recordings or third-party chat widgets run on this site.",
+            "Cloudflare may set a strictly necessary security cookie, such as __cf_bm or cf_clearance, when its bot or attack protection checks a connection.",
+            "We count visits and measure page speed with Cloudflare Web Analytics. Cloudflare says it uses no cookies or local storage for this and doesn’t fingerprint visitors.",
+            "The booking form uses your browser’s session storage, as described above.",
+            "If you pause the moving background on the home page, your browser’s local storage remembers that one setting. It stays on your device.",
+            "When you follow a link to another site, your browser tells that site only our domain name, not the page you were reading."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How we respond to Do Not Track signals",
+          "id": "do-not-track"
+        },
+        {
+          "type": "legal",
+          "text": "Our site works the same way whether or not your browser sends a Do Not Track signal. That is because we don’t collect information about your online activities over time and across other websites, with or without the signal."
+        },
+        {
+          "type": "h3",
+          "text": "Global Privacy Control",
+          "id": "global-privacy-control"
+        },
+        {
+          "type": "legal",
+          "text": "We honor Global Privacy Control. If your browser sends the GPC signal (the Sec-GPC: 1 header), we treat it as an opt-out request. It covers the sale or sharing of personal information from that browser. We don’t sell or share personal information today. If we ever add an advertising tool, it will stay off for browsers that send the signal."
+        },
+        {
+          "type": "h3",
+          "text": "Other parties on our site",
+          "id": "other-parties"
+        },
+        {
+          "type": "legal",
+          "text": "We don’t allow other companies to collect personal information about your activities over time and across different websites through our site. Cloudflare handles every request to deliver and protect the site. For its Web Analytics, Cloudflare states that it does not track individual end users across its customers’ websites."
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "h2": "How long we keep information",
+      "eyebrow": "09 / Retention",
+      "intro": "We keep repair records for at least three years because California law requires it. We keep everything else only as long as it serves the purpose we collected it for.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "How long each kind of record is kept",
+          "head": ["Record", "How long", "Why"],
+          "rows": [
+            ["Invoices, written estimates and approval notes", "At least three years", "Required of repair dealers (Business and Professions Code §§9842 and 9847; California Code of Regulations, title 16, §2764)"],
+            ["Booking requests that don’t lead to a visit", "Until the request is closed, plus the time needed to show how we handled it", "We have no other use for them"],
+            ["Model-tag and appliance photos", "With the job record they belong to", "To support the diagnosis, estimate and warranty"],
+            ["Text-message consent records", "While we text you, then as long as needed to show consent", "Wireless-industry messaging guidelines ask senders to document consent"],
+            ["Text-message opt-outs", "Kept on file", "So we never text that number again by mistake"],
+            ["Site security logs", "Kept by Cloudflare under its own schedule", "To protect the site"],
+            ["Visit and page-speed counts", "Kept by Cloudflare under its own schedule", "We see totals, not individual visitors"]
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "We may keep a record longer if a warranty claim, a dispute or a legal duty requires it. When a record is no longer needed, we delete it or remove the details that identify you."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "h2": "Your privacy rights and choices",
+      "eyebrow": "10 / Your rights",
+      "intro": "You can ask what we hold about you, ask us to fix it, or ask us to delete it. We won’t treat you differently for asking.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Know and access: ask what we hold about you, where it came from, how we use it and who receives it. You can also get a copy.",
+            "Correct: ask us to fix information that is wrong, such as a misspelled name or an old phone number.",
+            "Delete: ask us to delete your information. We will delete what the law lets us delete. Repair records we must keep for three years stay until that period ends.",
+            "Opt out of sale or sharing: we don’t sell or share personal information, and a Global Privacy Control signal is treated as an opt-out.",
+            "Limit sensitive information: we don’t ask for sensitive information such as Social Security or bank account numbers, and we don’t use any for profiling.",
+            "Stop texts: reply STOP to any message, or tell us by phone or email."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How to make a request",
+          "id": "make-a-request"
+        },
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Contact us", "text": "Call {{fact:phone.display}} or write to {{fact:address.full}}. Tell us what you want us to do." },
+            { "title": "Confirm it’s you", "text": "We match the request to our records, such as your name, phone number and service address. We ask only for what we need to do this." },
+            { "title": "Get our answer", "text": "We confirm we received the request, then act on it. If we can’t do all of it, we explain why, for example a record the law makes us keep." }
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "You can also email {{fact:email}}.",
+          "requires": { "facts": ["email"] }
+        },
+        {
+          "type": "legal",
+          "text": "Someone you authorize in writing can make a request for you. We may ask you to confirm the request directly with us."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "h2": "How we protect information",
+      "eyebrow": "11 / Security",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "Every page on this site is served over an encrypted HTTPS connection, and browsers are told to use only HTTPS. A strict content security policy blocks scripts from other websites, apart from Cloudflare’s analytics script. We limit access to job records to the people who need them for your repair.\n\nNo system is perfectly secure. If a breach affects your personal information, we will notify you as California law requires."
+        }
+      ]
+    },
+    {
+      "id": "children",
+      "h2": "Children’s privacy",
+      "eyebrow": "12 / Children",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "This site is for adults arranging repairs in their homes. It is not directed to children under 13, and we don’t knowingly collect their personal information. If you believe a child has sent us information, contact us and we will delete it."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "h2": "Changes to this policy",
+      "eyebrow": "13 / Changes",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "When we change this policy, we post the new version on this page with a new effective date. If a change is material, we also place a notice at the top of this page. If we have your email address, we email you before the change applies to information we already hold.\n\nThis version is effective December 3, 2026."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "h2": "Contact us about privacy",
+      "eyebrow": "14 / Contact",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "{{fact:brand.legalName}}, doing business as {{brand.name}}\n\nMail: {{fact:address.full}}\n\nPhone: {{fact:phone.display}}"
+        },
+        {
+          "type": "legal",
+          "text": "Email: {{fact:email}}",
+          "requires": { "facts": ["email"] }
+        },
+        {
+          "type": "legal",
+          "text": "Our [terms of service](/terms/) explain how visits, estimates and text messages work. Our [accessibility statement](/accessibility/) explains how to reach us if any part of this site doesn’t work for you."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    { "label": "Cal. Bus. & Prof. Code §22575 (California Online Privacy Protection Act)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22575" },
+    { "label": "California Attorney General, Making Your Privacy Practices Public", "url": "https://oag.ca.gov/sites/all/files/agweb/pdfs/cybersecurity/making_your_privacy_practices_public.pdf", "year": "2014" },
+    { "label": "California Attorney General, California Consumer Privacy Act (CCPA)", "url": "https://oag.ca.gov/privacy/ccpa" },
+    { "label": "W3C, Global Privacy Control specification", "url": "https://w3c.github.io/gpc/" },
+    { "label": "Bureau of Household Goods and Services, Electronic and Appliance Repair Dealer Registration Law and Regulations (B&P §§9842, 9844, 9847; 16 CCR §2764)", "url": "https://bhgs.dca.ca.gov/laws/ear_law_book-effective_1-1-24_with_links.pdf", "year": "2024" },
+    { "label": "CTIA, Messaging Principles and Best Practices", "url": "https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf", "year": "2023" },
+    { "label": "Twilio, Error 30932: privacy policy must disclose third-party data sharing", "url": "https://www.twilio.com/docs/api/errors/30932" },
+    { "label": "Cloudflare, Cloudflare cookies", "url": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" },
+    { "label": "Cloudflare, Web Analytics", "url": "https://www.cloudflare.com/web-analytics/" },
+    { "label": "Cloudflare, Web Analytics data origin and collection", "url": "https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/" },
+    { "label": "Cloudflare privacy policy", "url": "https://www.cloudflare.com/privacypolicy/" },
+    { "label": "Cal. Civ. Code §1798.82 (data breach notification)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82" },
+    { "label": "16 CFR Part 312, Children’s Online Privacy Protection Rule", "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312" }
+  ],
+  "_notes": "legal copywriter 2026-12-03; fact-checked and edited 2026-12-03. FACT-CHECK LOG: CalOPPA items checked against B&P §22575(b)(1)-(7) (AB 370 chaptered text). Repair-record retention: B&P §9842 (invoice, at least three years), §9847 (records open to inspection), 16 CCR §2764 (invoice, claim check, estimate records), all read in the BHGS law book PDF. Cloudflare cookies (__cf_bm, cf_clearance, 'strictly necessary') checked on developers.cloudflare.com; Web Analytics 'no cookies or localStorage, no fingerprinting' checked on cloudflare.com/web-analytics; 'does not track individual end users across our customers' Internet properties' is on the Web Analytics data-origin page, so the sentence now names Web Analytics. CSP, HSTS, Referrer-Policy and Permissions-Policy checked in astro.config.mjs and src/lib/headers.mjs. Booking fields, honeypot, sessionStorage and photo handling checked in BookingForm.astro and booking.ts. CTIA Messaging Principles (May 2023) §5.1.2 lists the consent-record fields (timestamp, wording, IP address, number, identity) and §5.1.5 asks senders to keep opt-in and opt-out records. Twilio 30932 / 30924 pages checked. CORRECTED: (a) EXIF: the client strips EXIF only when the browser can decode the image (booking.ts sends the original file otherwise, e.g. HEIC outside Safari) and no server-side stripping exists, so the old 'we strip the same data from photos sent any other way' was removed and the paragraph now says when the original is sent; (b) the form does not send UTM or gclid today, so campaign tags are 'may'; (c) the consent record no longer promises 'region only, not the full IP' (no /api/lead exists; CTIA recommends keeping the IP), it now discloses 'your IP address or the region it points to'; (d) undisclosed localStorage key 'thermal-motion' (src/scripts/webgl/mount.ts, the pause setting) is now disclosed; (e) 'Visit counts: no IP address is stored' was not supported by Cloudflare's pages and was replaced; (f) retention for unbooked requests now states criteria instead of a delete-on-close promise. COUNSEL MUST CONFIRM before launch: (1) CCPA/CPRA applicability (Civ. Code §1798.140(d)); if it applies, add notice at collection, 12-month disclosures and the §7021 timelines. (2) The A2P sentence is Twilio's sample with 'or' for '/' (scripts/check-seo.mjs matches that form). Twilio 30932 also says the policy must not say mobile numbers or opt-in data may be shared; confirm the 'phone, text-message and email providers' row is acceptable to the carrier reviewer. (3) Name the vendors (Quo, form/CRM host, email, payment processor) or keep categories. (4) Facts this page asserts that must match the live build: no own cookies; no ad pixels, social plugins, replay or chat; Cloudflare Web Analytics on (if turned off, delete that bullet, the 'Visit and page-speed counts' row and the CSP exception sentence in Security; if the first-party beacon of strategy §8.8 ships, add it); Turnstile not mentioned (add it if it ships); limited access to job records; the material-change notice and email process; GPC promise. (5) Owner may want fixed retention periods (TCPA claims: 4-year limitation period). (6) Shine the Light (Civ. Code §1798.83) is covered by 'we don't give it to other companies for their own direct marketing'. (7) The effective date appears in the lead and in 'Changes'; keep both equal to updatedAt. (8) Email lines are gated on the email fact because BUILD-NOTES §5 does not list email among the production-blocking facts. (9) If calls are recorded, add a recording notice (Penal Code §632)."
+}

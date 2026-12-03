@@ -1,0 +1,144 @@
+{
+  "id": "contact",
+  "family": "page",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Contact Us | Call, Text or Book Appliance Repair",
+    "description": "Call, text or book online for appliance repair in San Diego and North County. Phone hours, the area we cover and our registered business details."
+  },
+  "h1": "Contact us",
+  "primaryKeyword": "{brand} phone; contact",
+  "eyebrow": "Contact",
+  "lead": "Call {{fact:phone.display}} during phone hours, or [book a repair online](/book/) at any hour. We repair appliances across {{serviceRegion.long}}.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "ways-to-reach-us",
+      "h2": "Call, text, email or book appliance repair online",
+      "eyebrow": "Reach us",
+      "intro": "Call with questions, or book online when you know the appliance and the problem.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phone: {{fact:phone.display}}. Our phone hours are {{fact:hours}}."
+        },
+        {
+          "type": "p",
+          "requires": {
+            "sms": true
+          },
+          "text": "Prefer to text? Send the appliance, the brand and what it’s doing, with a photo of the model tag if you can. Reply STOP to any message to stop texts."
+        },
+        {
+          "type": "p",
+          "requires": {
+            "facts": [
+              "email"
+            ]
+          },
+          "text": "Email: {{fact:email}}. It’s a good way to send photos of the model tag or the problem."
+        },
+        {
+          "type": "p",
+          "text": "Online: the [booking form](/book/) takes requests at any hour. Tell us the appliance, the brand and the problem, and pick a window. Answers about fees, warranty and scheduling are in our [appliance repair FAQ](/faq/)."
+        },
+        {
+          "type": "p",
+          "text": "Whichever way you reach us, you’ll know the diagnostic fee before the technician comes. California requires a repair dealer to quote it before every service call."
+        },
+        {
+          "type": "p",
+          "text": "Following up on a recent repair? Call with your invoice handy. It lists the date, the parts we installed and the work we did."
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Smell gas? Don’t call us first",
+          "text": "Leave the house right away, then call 911 or [SDG&E](https://www.sdge.com/safety/gas-safety) from outside. Book a repair once they say the home is safe."
+        }
+      ]
+    },
+    {
+      "id": "where-we-work",
+      "h2": "Where we work",
+      "eyebrow": "Service area",
+      "intro": "We cover the City of San Diego and coastal North County, inland to Rancho Santa Fe, Poway and San Marcos.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "{{claim:policies.inHomeOnly|Every repair happens at your home, so there’s no shop to visit. }}Check your ZIP code when you book, or see [the cities and neighborhoods we serve](/service-areas/). Near the edge of the area? Call, and we’ll check the route before you book."
+        },
+        {
+          "type": "map"
+        }
+      ]
+    },
+    {
+      "id": "business-details",
+      "h2": "Our registered business details",
+      "eyebrow": "Business details",
+      "intro": "These are the details on our state registration and on every invoice.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Legal name: {{fact:brand.legalName}}",
+            "Registered business address{{claim:policies.inHomeOnly|; service is provided at your home}}: {{fact:address.full}}",
+            "Bureau of Household Goods and Services registration: {{fact:licenses.bhgs}}"
+          ]
+        },
+        {
+          "type": "p",
+          "requires": {
+            "feature": "hvac",
+            "facts": [
+              "licenses.cslb"
+            ]
+          },
+          "text": "Heating and air-conditioning work: CSLB contractor’s license {{fact:licenses.cslb}}, C-20 classification."
+        },
+        {
+          "type": "p",
+          "text": "You can check our registration, or any repair dealer’s, on the Department of Consumer Affairs [license search](https://search.dca.ca.gov/). It shows whether a registration is current and any disciplinary action."
+        },
+        {
+          "type": "p",
+          "requires": {
+            "claims": [
+              "policies.inHomeOnly"
+            ]
+          },
+          "text": "Please don’t bring appliances to that address. The technician comes to you."
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "Electronic and Appliance Repair Dealer Regulations, 16 CCR §2752 (service-call charge quoted before each call), BHGS",
+      "url": "https://www.bhgs.dca.ca.gov/laws/ear_regs.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Department of Consumer Affairs, License Search",
+      "url": "https://search.dca.ca.gov/",
+      "year": "2025"
+    },
+    {
+      "label": "SDG&E, Gas safety",
+      "url": "https://www.sdge.com/safety/gas-safety",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "Phone, hours, email, legal name, address and registration come only from facts. The open-now line, a Text button (smsHref) and structured NAP/hours are template work (see templateRequests); the text paragraph is gated on sms and prints no number because sms.e164 has no display format. Address label per §5.6 ('Registered business address; service is provided at your home'), with the in-home part behind the inHomeOnly claim. Editor pass 2026-12-03: the 'don't bring appliances to that address' line is now gated on policies.inHomeOnly (it asserted that policy ungated); added the §5.6 service-area map (map block, no area = whole coast); added the §2752 fee-quote line so the page stays above 250 visible words when sms, email and HVAC lines are hidden; H2 carries 'book appliance repair' (doc 04 §6.1). DCA search page confirms records show current/expired/disciplinary status. Gas callout checked against SDG&E's gas-safety page."
+}

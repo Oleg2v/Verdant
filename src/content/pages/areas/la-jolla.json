@@ -10,7 +10,7 @@
   "h1": "Appliance repair in La Jolla",
   "primaryKeyword": "appliance repair la jolla",
   "eyebrow": "Service area · La Jolla 92037",
-  "lead": "We repair refrigerators, ranges, wall ovens, dishwashers and laundry across La Jolla’s one ZIP code, 92037, from Bird Rock to La Jolla Shores. City water here averaged 242 ppm hardness in 2025, so a Bosch or Thermador dishwasher belongs on H:04, not its factory H:00.",
+  "lead": "We handle appliance repair in La Jolla across its one ZIP code, 92037: refrigerators, ranges, wall ovens, dishwashers and laundry. City water averaged 242 ppm hardness in 2025, so a Bosch or Thermador dishwasher belongs on H:04, not its factory H:00.",
   "temp": "cold",
   "toc": true,
   "sections": [
@@ -22,14 +22,23 @@
       "blocks": [
         {
           "type": "p",
-          "text": "La Jolla is a community of the City of San Diego, not a separate city, so city water and the city noise code apply. We cover the Village, Bird Rock, the Beach-Barber Tract, Muirlands, La Jolla Shores, La Jolla Heights and La Jolla Farms. Homes climb from the beach toward Mount Soledad, which tops out at 822 feet."
+          "text": "La Jolla is a community of the City of San Diego, not a separate city, so city water and the city noise code apply. We cover the Village, Bird Rock, the Beach-Barber Tract, Muirlands, La Jolla Shores, La Jolla Heights and La Jolla Farms. Homes climb from the beach toward Mount Soledad, whose summit stands 823 feet above sea level."
         },
-        { "type": "zips" },
-        { "type": "map", "area": "la-jolla" },
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "la-jolla"
+        },
         {
           "type": "p",
           "text": "{{fact:serviceRegion.dispatchNote}}",
-          "requires": { "facts": ["serviceRegion.dispatchNote"] }
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
         }
       ]
     },
@@ -46,16 +55,50 @@
         {
           "type": "table",
           "caption": "2025 hardness of the two plants that can serve La Jolla, and the dishwasher setting each one implies",
-          "head": ["Plant", "2025 average", "2025 range", "Bosch / Thermador", "Miele"],
+          "head": [
+            "Plant",
+            "2025 average",
+            "2025 range",
+            "Bosch / Thermador",
+            "Miele"
+          ],
           "rows": [
-            ["Miramar", "242 ppm (14.1 gpg)", "200–285 ppm (11.7–16.6 gpg)", "H:04", "14 °dH; 16 at the top of the range"],
-            ["Alvarado", "237 ppm (13.8 gpg)", "203–270 ppm (11.9–15.8 gpg)", "H:04", "14 °dH; 16 at the top of the range"]
+            [
+              "Miramar",
+              "242 ppm (14.1 gpg)",
+              "200–285 ppm (11.7–16.6 gpg)",
+              "H:04",
+              "14 °dH; 16 at the top of the range"
+            ],
+            [
+              "Alvarado",
+              "237 ppm (13.8 gpg)",
+              "203–270 ppm (11.9–15.8 gpg)",
+              "H:04",
+              "14 °dH; 16 at the top of the range"
+            ]
           ],
           "source": [
-            { "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
-            { "label": "Bosch SHV78B73UC Use and Care Manual, §9.1 water hardness table", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
-            { "label": "Thermador DWHD661EFM Use and Care Guide, water hardness table", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
-            { "label": "Miele G 6830/6835 Operating Instructions, water hardness", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" }
+            {
+              "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+              "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC Use and Care Manual, §9.1 water hardness table",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Thermador DWHD661EFM Use and Care Guide, water hardness table",
+              "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Miele G 6830/6835 Operating Instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+              "year": "2016"
+            }
           ]
         },
         {
@@ -68,7 +111,7 @@
         },
         {
           "type": "p",
-          "text": "A white coating inside the tub or on glasses usually means the setting is too low. Bosch’s manual says that in most cases the softener setting needs to go up. Fill its salt dispenser with special dishwasher salt only, never table salt or tablets. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) lists the setting for every local district."
+          "text": "A white coating inside the tub often means the softener is set too low. For that symptom, Bosch’s manual says that in most cases you need to raise the setting. Fill the salt dispenser with special dishwasher salt only, never table salt or salt tablets. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) explains the units and settings."
         }
       ]
     },
@@ -85,19 +128,37 @@
               "value": "0.4 mi",
               "label": "ZIP center to the Pacific",
               "text": "The nearest edge of 92037 touches the shoreline.",
-              "source": [{ "label": "Census TIGER/Line 2024 coastline, distance from the 2020 ZCTA internal point", "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip", "year": "2024" }]
+              "source": [
+                {
+                  "label": "Census TIGER/Line 2024 coastline, distance from the 2020 ZCTA internal point",
+                  "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+                  "year": "2024"
+                }
+              ]
             },
             {
               "value": "0.3 days",
               "label": "a year at 90°F or hotter",
               "text": "NOAA’s SeaWorld station, 6.3 miles south; its July mean high is 72.2°F.",
-              "source": [{ "label": "NOAA NCEI U.S. Climate Normals 1991–2020, San Diego SeaWorld (USC00047741)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047741.csv", "year": "1991–2020" }]
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, San Diego SeaWorld (USC00047741)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047741.csv",
+                  "year": "1991–2020"
+                }
+              ]
             },
             {
               "value": "47.1°F",
               "label": "January mean low",
               "text": "Same station. Miramar, 6.9 miles inland, averages 20.4 days a year at 90°F or more.",
-              "source": [{ "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly, San Diego SeaWorld (USC00047741)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047741.csv", "year": "1991–2020" }]
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly, San Diego SeaWorld (USC00047741)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047741.csv",
+                  "year": "1991–2020"
+                }
+              ]
             }
           ]
         },
@@ -115,12 +176,21 @@
         },
         {
           "type": "p",
-          "text": "Sub-Zero asks owners to clean the condenser every six to twelve months, more often with pets, without bending the aluminum fins. Outdoors, Carrier notes that salt water can be carried as far as two miles inland. Most of 92037 sits well inside that band, so check outdoor equipment for crust or pitting."
+          "text": "Sub-Zero asks owners to clean the condenser every six to twelve months, more often with pets, without bending the aluminum fins. Outdoors, Carrier notes that salt water can be carried as far as two miles inland. The center of 92037 sits 0.4 miles from the shore, well inside that band."
+        },
+        {
+          "type": "h3",
+          "text": "AC repair in La Jolla",
+          "requires": {
+            "feature": "hvac"
+          }
         },
         {
           "type": "p",
-          "text": "Air conditioners get the worst of it. For an outdoor condenser this close to the water, see our [air conditioner repair page](/ac-repair/).",
-          "requires": { "feature": "hvac" }
+          "text": "Outdoor AC condensers here sit in that salt air. Our [air conditioner repair page](/ac-repair/) covers common AC faults.",
+          "requires": {
+            "feature": "hvac"
+          }
         }
       ]
     },
@@ -133,23 +203,51 @@
         {
           "type": "table",
           "caption": "When La Jolla’s homes were built (ZIP 92037, share of housing units)",
-          "head": ["Built", "Share of homes"],
-          "rows": [
-            ["Before 1940", "5.4%"],
-            ["1940–1959", "16.1%"],
-            ["1960–1979", "44.2%"],
-            ["1980–1999", "22.5%"],
-            ["2000 or later", "11.9%"]
+          "head": [
+            "Built",
+            "Share of homes"
           ],
-          "numeric": [1],
+          "rows": [
+            [
+              "Before 1940",
+              "5.4%"
+            ],
+            [
+              "1940–1959",
+              "16.1%"
+            ],
+            [
+              "1960–1979",
+              "44.2%"
+            ],
+            [
+              "1980–1999",
+              "22.5%"
+            ],
+            [
+              "2000 or later",
+              "11.9%"
+            ]
+          ],
+          "numeric": [
+            1
+          ],
           "source": [
-            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2024" },
-            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2024" }
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2024"
+            }
           ]
         },
         {
           "type": "p",
-          "text": "Census data can’t tell you what’s in a kitchen, and we won’t guess. It does say the house is far older than any appliance in it. What an older house keeps is the hookups: the gas stub, the 240-volt outlet and the water valve may date from the original build."
+          "text": "Census data can’t tell you what’s in a kitchen, and we won’t guess. But in a house built around 1975, the hookups may be original: the gas stub, the 240-volt outlet and the water valve."
         },
         {
           "type": "callout",
@@ -168,12 +266,20 @@
         {
           "type": "list",
           "items": [
-            "[Sub-Zero refrigerator repair](/brands/sub-zero/): indoor units are built for 60–90°F rooms, and the condenser needs cleaning every six to twelve months.",
+            "[Sub-Zero refrigerator repair](/brands/sub-zero/): built-ins, columns, ice makers and service-indicator lights.",
             "[Wolf ranges and ovens](/brands/wolf/): ignition, convection and control faults, with the brand’s own codes on its page.",
             "[Thermador dishwasher and range repair](/brands/thermador/): its dishwashers use the same H:00–H:07 table as Bosch, so H:04 on La Jolla water.",
             "[Miele dishwasher repair](/brands/miele/): Miele suggests noting your water hardness for the service technician. Here that’s 14 °dH, or 16 at the 2025 peak.",
             "[Built-in and luxury appliance repair](/luxury-appliance-repair/): column refrigerators, wine storage and pro cooking suites in one place."
           ]
+        },
+        {
+          "type": "h3",
+          "text": "Oven repair in La Jolla"
+        },
+        {
+          "type": "p",
+          "text": "For a wall oven that won’t heat or a burner that won’t light, start at [oven repair](/oven-repair/) or [stove and cooktop repair](/stove-cooktop-repair/). A gas range may sit on one of those older hookups, so don’t pull it out to look behind it."
         },
         {
           "type": "p",
@@ -196,7 +302,7 @@
         },
         {
           "type": "p",
-          "text": "A repair visit is far quieter than a build. These windows matter when appliance work rides along with a kitchen remodel.\n\nWe found no published contractor rules for La Jolla’s private enclaves, La Jolla Farms included. If your street has a gate or your building books its elevator, note it in the ‘Anything else?’ box when you book."
+          "text": "These limits matter most when appliance work rides along with a kitchen remodel.\n\nWe found no published contractor rules for La Jolla’s private enclaves, La Jolla Farms included. If your street has a gate or your building books its elevator, note it in the ‘Anything else?’ box when you book."
         }
       ]
     },
@@ -208,11 +314,25 @@
         {
           "type": "links",
           "kind": "services",
-          "ids": ["refrigerator-repair", "oven-repair", "stove-cooktop-repair", "dishwasher-repair", "washer-repair", "dryer-repair", "luxury-appliance-repair"],
+          "ids": [
+            "refrigerator-repair",
+            "oven-repair",
+            "stove-cooktop-repair",
+            "dishwasher-repair",
+            "washer-repair",
+            "dryer-repair",
+            "luxury-appliance-repair"
+          ],
           "intro": "Repairs we handle in La Jolla homes"
         },
-        { "type": "jobs", "area": "la-jolla" },
-        { "type": "reviews", "area": "la-jolla" },
+        {
+          "type": "jobs",
+          "area": "la-jolla"
+        },
+        {
+          "type": "reviews",
+          "area": "la-jolla"
+        },
         {
           "type": "cta",
           "text": "Book a diagnosis in La Jolla. Tell us the appliance, the brand and what it’s doing.",
@@ -225,7 +345,7 @@
   "faq": [
     {
       "q": "Which dishwasher hardness setting should I use in La Jolla?",
-      "a": "Use H:04 on a Bosch or Thermador, and 14 °dH on a Miele. City of San Diego water averaged 242 ppm in 2025, which is 17 on the Clark scale those brands use. Miele says to program the higher value when hardness varies; the 2025 peak of 285 ppm is 16 °dH."
+      "a": "Use H:04 on a Bosch or Thermador. City water averaged 242 ppm in 2025, which is 17 on the Clark scale those brands use. On a Miele, use 16 °dH. Miele says to program the higher value when hardness varies, and the 2025 peak of 285 ppm is 16 °dH."
     },
     {
       "q": "Does La Jolla get water from the Miramar or the Alvarado plant?",
@@ -233,36 +353,109 @@
     },
     {
       "q": "Can a Sub-Zero refrigerator go in a La Jolla garage?",
-      "a": "Only an outdoor model is designed for it. Sub-Zero rates its indoor units for 60–90°F. La Jolla almost never hits 90°F. But NOAA’s nearby SeaWorld station averages a January low of 47.1°F, so an unheated garage can be too cold."
+      "a": "Only if the garage stays between 60°F and 90°F. Sub-Zero designs all but its outdoor models for that range. It says no repair can fix a unit that underperforms because the room is outside it. NOAA’s nearby SeaWorld station averages a January low of 47.1°F, so an unheated garage here can run too cold."
     },
     {
       "q": "Why does my dishwasher leave a white film in La Jolla?",
-      "a": "Most often the softener is set too low for 242 ppm water, or the salt dispenser is empty. Bosch’s manual says that in most cases you need to raise the setting. Miele lists the same cause and fix. If the film stays after a few cycles at the right setting, book a diagnosis."
+      "a": "Two common causes are a softener set too low for 242 ppm water and an empty salt dispenser. For a white coating, Bosch’s manual says you need to raise the setting in most cases. Miele also lists low rinse aid. If the film stays after a few cycles at the right setting, book a diagnosis."
     }
   ],
   "related": {
-    "services": ["luxury-appliance-repair", "refrigerator-repair", "dishwasher-repair"],
-    "brands": ["sub-zero", "wolf", "thermador", "miele"],
-    "areas": ["del-mar", "carmel-valley"],
-    "guides": ["san-diego-hard-water-appliances"]
+    "services": [
+      "luxury-appliance-repair",
+      "refrigerator-repair",
+      "dishwasher-repair"
+    ],
+    "brands": [
+      "sub-zero",
+      "wolf",
+      "thermador",
+      "miele"
+    ],
+    "areas": [
+      "del-mar",
+      "carmel-valley"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances"
+    ]
   },
   "sources": [
-    { "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
-    { "label": "Bosch SHV78B73UC Use and Care Manual (hardness table, salt, troubleshooting)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
-    { "label": "Thermador DWHD661EFM Use and Care Guide", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
-    { "label": "Miele G 6830/6835 Operating Instructions", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
-    { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
-    { "label": "NOAA NCEI U.S. Climate Normals 1991–2020 (SeaWorld USC00047741; Miramar USW00093107)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/", "year": "2021" },
-    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/", "year": "2024" },
-    { "label": "City of San Diego DSD Planning GIS, community plan boundaries", "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2", "year": "2026" },
-    { "label": "San Diego Municipal Code ch. 5, art. 9.5, div. 4 (§59.5.0401, §59.5.0404)", "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf" },
-    { "label": "U.S. CPSC, Certain Older Gas Connectors May Be Dangerous (publication 5135)", "url": "https://www.cpsc.gov/s3fs-public/gas.pdf", "year": "2010" },
-    { "label": "GE Appliances, Refrigerator installation location and temperature", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910" },
-    { "label": "Sub-Zero, Indoor unit temperature range for installation", "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/sub-zero-indoor-unit-temperature-range-for-installation" },
-    { "label": "Sub-Zero, Condenser cleaning instructions", "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser" },
-    { "label": "Carrier, Coastal heating and air", "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/" },
-    { "label": "Wikipedia, La Jolla (neighborhoods; Mount Soledad)", "url": "https://en.wikipedia.org/wiki/La_Jolla" }
+    {
+      "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC Use and Care Manual (hardness table, salt, troubleshooting)",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Thermador DWHD661EFM Use and Care Guide",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Miele G 6830/6835 Operating Instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+      "year": "2016"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020 (SeaWorld USC00047741; Miramar USW00093107)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+      "year": "2021"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+      "year": "2024"
+    },
+    {
+      "label": "City of San Diego DSD Planning GIS, community plan boundaries",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2",
+      "year": "2026"
+    },
+    {
+      "label": "San Diego Municipal Code ch. 5, art. 9.5, div. 4 (§59.5.0401, §59.5.0404)",
+      "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "U.S. CPSC, Certain Older Gas Connectors May Be Dangerous (publication 5135)",
+      "url": "https://www.cpsc.gov/s3fs-public/gas.pdf",
+      "year": "2010"
+    },
+    {
+      "label": "GE Appliances, Refrigerator installation location and temperature",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910"
+    },
+    {
+      "label": "Sub-Zero, Indoor unit temperature range for installation",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/sub-zero-indoor-unit-temperature-range-for-installation"
+    },
+    {
+      "label": "Sub-Zero, Condenser cleaning instructions",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser"
+    },
+    {
+      "label": "Carrier, Coastal heating and air",
+      "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/"
+    },
+    {
+      "label": "Wikipedia, La Jolla (neighborhoods)",
+      "url": "https://en.wikipedia.org/wiki/La_Jolla"
+    },
+    {
+      "label": "Wikipedia, Mount Soledad (summit elevation, NGS datasheet DC1849)",
+      "url": "https://en.wikipedia.org/wiki/Mount_Soledad"
+    }
   ],
   "author": null,
-  "_notes": "All local numbers from docs/research/14-city-fact-sheet-verified.md §5.1 and data/14-city-facts.json (W1, S1–S9, N1, H6). Year-built table sums ACS B25034 decades: 1940–59 = 4.2+11.9; 1960–79 = 14.0+30.2; 1980–99 = 14.5+8.0; 2000+ = 8.1+3.4+0.4. Alvarado gpg range = 203/17.12 and 270/17.12. Miele °dH = ppm/17.85 rounded up (Miele G6830 table: 16 °d = 17 gr/gal). Neighborhood names from Wikipedia’s La Jolla article. Do not add ‘La Jolla kitchens are full of Sub-Zero’ or HOA/elevator rules until the job log supports them (doc 14 open items)."
+  "_notes": "All local numbers from docs/research/14-city-fact-sheet-verified.md §5.1 and data/14-city-facts.json (W1, S1–S9, N1, H6). Year-built table sums ACS B25034 decades: 1940–59 = 4.2+11.9; 1960–79 = 14.0+30.2; 1980–99 = 14.5+8.0; 2000+ = 8.1+3.4+0.4. Alvarado gpg range = 203/17.12 and 270/17.12. Miele °dH = ppm/17.85 rounded up (Miele G6830 table: 16 °d = 17 gr/gal). Neighborhood names from Wikipedia’s La Jolla article. Do not add ‘La Jolla kitchens are full of Sub-Zero’ or HOA/elevator rules until the job log supports them (doc 14 open items). Fact-check 2026-12-03: Mount Soledad corrected to 823 ft (Wikipedia/NGS DC1849; was 822). Bosch white-coating wording narrowed to the manual’s ‘White coating is deposited inside the appliance … In most cases you will need to increase the setting’. Sub-Zero garage FAQ now quotes the 60–90°F range and ‘no repairs can correct the product problem’ (Sub-Zero answer page). Removed ‘Most of 92037 sits well inside that band’ (unmeasured) and ‘Air conditioners get the worst of it’ (unsourced)."
 }

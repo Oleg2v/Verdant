@@ -1,0 +1,299 @@
+{
+  "id": "appliance-lifespan",
+  "family": "guide",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "How Long Do Appliances Last? Fridge, Washer, Dishwasher",
+    "description": "Typical lifespans for refrigerators, dishwashers, washers, dryers and ranges, what shortens them in San Diego homes, and when a repair still pays off."
+  },
+  "h1": "How long appliances last, and what shortens their life",
+  "primaryKeyword": "how long do dishwashers last",
+  "eyebrow": "Guide · Lifespans",
+  "lead": "Most full-size appliances last 9 to 18 years, depending on the machine and whose figures you use. Dishwashers last about 9 years in a 2007 home builders’ study and 15.2 years in the Department of Energy’s 2024 analysis. Use, upkeep and local conditions such as hard water and heat decide where yours lands.",
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "published-averages",
+      "h2": "How long do appliances last? The published averages",
+      "eyebrow": "01 / Averages",
+      "intro": "Two credible sources give different answers. The 2007 NAHB study runs lower; the Department of Energy’s 2024 figures mostly run higher.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Typical appliance lifespans, in years, from two sources",
+          "head": ["Appliance", "NAHB 2007 study", "DOE 2024 average"],
+          "rows": [
+            ["Dishwasher", "9", "15.2"],
+            ["Standard refrigerator", "13", "14.3"],
+            ["Compact refrigerator", "9", "8.8"],
+            ["Standalone freezer", "11", "18.4"],
+            ["Compact freezer", "—", "11.3"],
+            ["Clothes washer", "10", "13.4"],
+            ["Clothes dryer, electric or gas", "13", "14"],
+            ["Electric range or cooking product", "13", "16.8"],
+            ["Gas range or cooking product", "15", "14.5"],
+            ["Range hood", "14", "—"],
+            ["Microwave", "9", "—"],
+            ["Garbage disposer", "12", "—"],
+            ["Trash compactor", "6", "—"]
+          ],
+          "numeric": [1, 2],
+          "source": [
+            { "label": "NAHB and Bank of America, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" },
+            { "label": "DOE, dishwasher standards, 89 FR 31398", "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-24/html/2024-08212.htm", "year": "2024" },
+            { "label": "DOE, refrigerator and freezer standards, 89 FR 3026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2023-28978.htm", "year": "2024" },
+            { "label": "DOE, clothes washer standards, 89 FR 19026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-15/html/2024-04736.htm", "year": "2024" },
+            { "label": "DOE, clothes dryer standards, 89 FR 18164", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-12/html/2024-04765.htm", "year": "2024" },
+            { "label": "DOE, cooking products standards, 89 FR 11434", "url": "https://www.govinfo.gov/content/pkg/FR-2024-02-14/html/2024-02008.htm", "year": "2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The NAHB figures came from a 2006 telephone survey of manufacturers, trade associations and researchers. DOE builds most of its averages from survival curves, using shipment data, the American Housing Survey and the Residential Energy Consumption Survey. Neither is a promise for any one machine.\n\nNAHB was frank about the spread. It said a typical appliance’s life “depends to a great extent on the use it receives.” The people it surveyed stressed that a home component’s life is “greatly affected by the quality of maintenance.” Many machines are retired early, too, because styling, technology and tastes change."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Safety comes before age",
+          "items": [
+            "If you smell gas, leave the house and call SDG&E or 911 from outside. Don’t touch switches or appliance controls on the way out.",
+            "If a carbon monoxide alarm goes off, get everyone into fresh air and call 911.",
+            "Unplug an appliance or switch off its breaker before any cleaning job in this guide."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "How long do refrigerators last?",
+      "eyebrow": "02 / Refrigerators",
+      "temp": "cold",
+      "intro": "A standard refrigerator lasts about 13 to 14 years: 13 in the NAHB study and 14.3 in the Department of Energy’s 2024 analysis.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Compact refrigerators run shorter, at about 9 years in both sources. Standalone freezers run longest in DOE’s numbers, at 18.4 years.\n\nBuilt-ins sit in their own class. Sub-Zero says exhaustive testing on every component means its refrigerators can handle at least 20 years of everyday use. That’s the maker’s own claim, not a measured average."
+        },
+        {
+          "type": "p",
+          "text": "A warm refrigerator isn’t always a worn-out one. A failed fan, defrost part, sensor or control board can look like the end, and each is a single-part repair. Age weighs most when the compressor or sealed system fails.\n\nRunning cost is the other half of a fridge’s age. ENERGY STAR estimates that a model older than 15 years may add roughly $95 a year to your power bill. Our [Sub-Zero refrigerator page](/brands/sub-zero/) covers built-in columns and side-by-sides."
+        }
+      ]
+    },
+    {
+      "id": "dishwashers",
+      "h2": "How long do dishwashers last?",
+      "eyebrow": "03 / Dishwashers",
+      "intro": "A dishwasher lasts about 9 years by NAHB’s 2007 estimate and 15.2 years by the Department of Energy’s 2024 average. That gap is the widest of any machine in the table.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Water quality is the local variable. Bosch and Thermador ship their dishwashers at hardness setting H:00, and Miele at 1 grain per gallon. Those settings suit very soft water, and San Diego’s isn’t. Bosch’s manual says water above 9 °Clark must be softened to avoid damage to the machine."
+        },
+        {
+          "type": "p",
+          "text": "So the simplest upkeep for a European dishwasher here is a correct hardness setting and a filled salt reservoir. Use the salt your manual names; Bosch rules out table salt and salt tablets. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) gives the setting for each water district. For drain, heat or leak faults, see [dishwasher repair in San Diego](/dishwasher-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "washers-dryers",
+      "h2": "How long do washers and dryers last?",
+      "eyebrow": "04 / Laundry",
+      "intro": "A washer lasts about 10 years in the NAHB study and 13.4 years in DOE’s 2024 figures. Dryers last a little longer, at 13 and 14 years.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NAHB’s point about use applies most to laundry. A household running a load a day puts wear on a washer far faster than a couple running three loads a week. Two machines of the same age can be in very different shape."
+        },
+        {
+          "type": "p",
+          "text": "For dryers, airflow is the habit that matters. Whirlpool says a clogged exhaust vent slows moist air from leaving the dryer and extends drying time. Longer cycles mean more hours on the motor, belt and heater for every load."
+        }
+      ]
+    },
+    {
+      "id": "ovens-ranges",
+      "h2": "What’s the average lifespan of an oven or range?",
+      "eyebrow": "05 / Cooking",
+      "temp": "heat",
+      "intro": "An oven or range lasts about 13 to 17 years. NAHB gave electric ranges 13 years and gas ranges 15; DOE’s 2024 averages are 16.8 for electric and 14.5 for gas cooking products.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In NAHB’s study, gas ranges had the longest life of any major appliance. It put range hoods at 14 years and microwaves at 9.\n\nA gas smell is never an age question. Leave the house and call SDG&E or 911 from outside, whatever the range’s age."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-factors",
+      "h2": "What shortens appliance life in San Diego homes",
+      "eyebrow": "06 / Local factors",
+      "intro": "Three local conditions work against appliances here: very hard water, salt air near the coast and summer heat in inland garages.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "200–242 ppm",
+              "label": "Average hardness, main local suppliers",
+              "text": "From 2025 water quality reports. USGS classes water over 180 mg/L as very hard.",
+              "source": [
+                { "label": "City of San Diego, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+                { "label": "Olivenhain Municipal Water District, Consumer Confidence Report (2025 data)", "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf", "year": "2025" },
+                { "label": "USGS, Hardness of Water", "url": "https://www.usgs.gov/water-science-school/science/hardness-water", "year": "2026" }
+              ]
+            },
+            {
+              "value": "2 miles",
+              "label": "How far inland salt water can be carried",
+              "text": "Per Carrier, writing about coastal HVAC equipment. Distance, wind and humidity set how fast metal corrodes.",
+              "source": [{ "label": "Carrier, Coastal Heating and Air", "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/", "year": "2026" }]
+            },
+            {
+              "value": "0.3 vs 53.9",
+              "label": "Days a year at 90 °F or hotter",
+              "text": "NOAA’s SeaWorld station on the coast versus Escondido inland, 1991–2020 normals.",
+              "source": [{ "label": "NOAA NCEI, U.S. Climate Normals 1991–2020", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/", "year": "2021" }]
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Hard water: scale wherever water is heated or metered",
+          "id": "hard-water"
+        },
+        {
+          "type": "p",
+          "text": "The main suppliers serving our area report average hardness of 200 to 242 ppm for 2025. Minerals drop out of that water as scale when it’s heated or left to dry. Dishwashers, steam ovens and ice makers all show it. Dishwashers with a built-in softener can handle it, but only when the softener is set and salted."
+        },
+        {
+          "type": "h3",
+          "text": "Salt air near the coast",
+          "id": "salt-air"
+        },
+        {
+          "type": "p",
+          "text": "Carrier notes that salt water can be carried as far as two miles inland. It’s writing about outdoor HVAC units, but the same air reaches outdoor kitchens, garage appliances with the door open and exterior vent hoods. Look for rust spots and pitting on exposed metal, and have them checked before they spread."
+        },
+        {
+          "type": "h3",
+          "text": "Heat in inland garages",
+          "id": "garage-heat"
+        },
+        {
+          "type": "p",
+          "text": "Inland summers are a different climate from the coast. NOAA’s 1991–2020 normals show about 20 days a year at 90 °F or above at Miramar, and 21 at Rancho Bernardo. Escondido averages 53.9 days, while the SeaWorld station averages 0.3.\n\nA second refrigerator or freezer in a hot garage runs longer to hold temperature. Check its manual for the room temperature range it’s designed for. Santa Ana winds can bring hot, dry spells from September to May, according to the National Weather Service."
+        }
+      ]
+    },
+    {
+      "id": "make-it-last",
+      "h2": "Quick checks that help appliances last",
+      "eyebrow": "07 / Upkeep",
+      "intro": "These owner-level checks take minutes and come straight from the makers’ own guidance.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Set the dishwasher’s water hardness", "text": "A Bosch or Thermador left at H:00 isn’t softening San Diego water. Find your district’s number in our hard water guide and change the setting." },
+            { "title": "Keep the softener salted", "text": "Fill the reservoir with the salt your manual names. Bosch says to add salt just before starting a program, because spilled salt can corrode the tub." },
+            { "title": "Replace the refrigerator water filter", "text": "Whirlpool recommends a new filter every 6 months. Write the date on the filter when you fit it." },
+            { "title": "Test the dryer vent", "text": "After 5 to 10 minutes of drying, hold your hand under the outside vent hood. Whirlpool says airflow weaker than a hair dryer on high means the vent needs cleaning." },
+            { "title": "Note the model and the year", "text": "Photograph the model and serial tag and write down the purchase year. Age is half of every repair-or-replace decision." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair-still-pays",
+      "h2": "When a repair still pays off",
+      "eyebrow": "08 / Repair or not",
+      "intro": "A repair pays when it buys years cheaply: one failed part on a sound machine that hasn’t reached half its expected life.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "One way to test it is cost per year of service. DOE’s 2024 laundry rules model a repair as adding roughly five years of use. Divide the repair quote by the years you expect it to buy. Then divide a new machine’s installed price by its expected life. If the repair’s yearly cost is lower, it’s the better buy."
+        },
+        {
+          "type": "p",
+          "text": "Past halfway, a repair can still win. It often does for built-ins, which cost more to replace, and when the fault is a single part. For models made since July 2021, California’s Right to Repair Act also requires makers to offer parts. Our [repair-or-replace guide](/guides/repair-or-replace-appliance/) walks through the 50/50 rule with examples."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Find out what your machine has left",
+      "eyebrow": "09 / Next step",
+      "surface": "ink",
+      "intro": "A diagnosis tells you what failed, what the repair costs and how the rest of the machine looks.",
+      "blocks": [
+        {
+          "type": "cta",
+          "text": "Not sure whether an older appliance is worth fixing? Book a diagnosis and get a written estimate to decide with.",
+          "label": "Book a diagnosis",
+          "source": "guide-lifespan-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long do refrigerators typically last?",
+      "a": "About 13 to 14 years for a standard model: 13 in NAHB’s 2007 study and 14.3 in the Department of Energy’s 2024 analysis. Compact models average about 9 years. Sub-Zero says its built-ins can handle at least 20 years of everyday use."
+    },
+    {
+      "q": "How long do washers and dryers usually last?",
+      "a": "A washer averages 10 years in NAHB’s study and 13.4 in DOE’s 2024 figures. A dryer averages 13 and 14 years. Heavy use shortens both, and a clogged dryer vent stretches every cycle."
+    },
+    {
+      "q": "Which appliance breaks down the most?",
+      "a": "Repair rates vary by product type, brand and model. Consumer Reports tracks them through surveys of its subscribers, and its 2014 report listed the most repair-prone product types and brands. By expected life, NAHB’s shortest-lived appliances are trash compactors at 6 years, then dishwashers, microwaves and compact refrigerators at 9."
+    },
+    {
+      "q": "Do appliances last longer near the coast or inland?",
+      "a": "We haven’t found a published study that compares them. Each area has its own stress. Coastal homes deal with salt air on exposed metal, inland garages see far more days above 90 °F, and both drink hard water."
+    },
+    {
+      "q": "Are newer appliances built to last as long as older ones?",
+      "a": "The data we found doesn’t show a decline. Consumer Reports’ 2014 subscriber survey found repair rates for most products similar to its 2010 survey. DOE’s 2024 averages run longer than NAHB’s 2007 figures, but the methods differ, so the two can’t be compared directly."
+    },
+    {
+      "q": "How long does a freezer last?",
+      "a": "A standalone freezer lasts about 11 years in NAHB’s 2007 study and 18.4 years in the Department of Energy’s 2024 analysis. That DOE figure is the longest of any machine in our table. DOE puts compact freezers at 11.3 years, an estimate scaled from its compact refrigerator figure."
+    }
+  ],
+  "related": {
+    "services": ["dishwasher-repair"],
+    "brands": ["sub-zero", "miele"],
+    "areas": [],
+    "guides": ["repair-or-replace-appliance", "san-diego-hard-water-appliances"]
+  },
+  "sources": [
+    { "label": "National Association of Home Builders and Bank of America, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Dishwashers, 89 FR 31398", "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-24/html/2024-08212.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Refrigerators and Freezers, 89 FR 3026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2023-28978.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Residential Clothes Washers, 89 FR 19026", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-15/html/2024-04736.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Consumer Clothes Dryers, 89 FR 18164", "url": "https://www.govinfo.gov/content/pkg/FR-2024-03-12/html/2024-04765.htm", "year": "2024" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Consumer Conventional Cooking Products, 89 FR 11434", "url": "https://www.govinfo.gov/content/pkg/FR-2024-02-14/html/2024-02008.htm", "year": "2024" },
+    { "label": "Sub-Zero, Discover Sub-Zero", "url": "https://www.subzero-wolf.com/refrigeration/discover-sub-zero", "year": "2026" },
+    { "label": "ENERGY STAR, Refrigerators", "url": "https://www.energystar.gov/products/refrigerators", "year": "2026" },
+    { "label": "Bosch SHV78B73UC dishwasher user manual (US)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+    { "label": "Thermador DWHD661EFM Use and Care Guide", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
+    { "label": "Miele G 6830/6835 Operating Instructions (US)", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+    { "label": "Whirlpool Product Help, AF or “Check Vent” (Dryer)", "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/AF_or_%22Check_Vent%22/AF_or_%22Check_Vent%22_-_Dryer", "year": "2026" },
+    { "label": "Whirlpool Product Help, Particles in Water or Cloudy Water (filter replacement)", "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Side_By_Side_Refrigerator/Ice_and_Water_Concerns/Water_and_Dispenser_Concerns/Particles_in_Water_-_Cloudy_Water_-_Side_by_Side_Refrigerator", "year": "2026" },
+    { "label": "City of San Diego, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+    { "label": "Olivenhain Municipal Water District, Consumer Confidence Report (2025 data)", "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf", "year": "2025" },
+    { "label": "USGS Water Science School, Hardness of Water", "url": "https://www.usgs.gov/water-science-school/science/hardness-water", "year": "2026" },
+    { "label": "Carrier, Coastal Heating and Air", "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/", "year": "2026" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 (SeaWorld, Miramar NAS, Rancho Bernardo, Escondido #2 stations)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/", "year": "2021" },
+    { "label": "National Weather Service, Wind Safety: mountain and valley winds", "url": "https://www.weather.gov/safety/wind-mountain-valley", "year": "2026" },
+    { "label": "Consumer Reports, “Consumer Reports offers insights on when to repair and when to replace” (press release)", "url": "https://prnewswire.com/news-releases/consumer-reports-offers-insights-on-when-to-repair-and-when-to-replace-239401851.html", "year": "2014" },
+    { "label": "California Public Resources Code §42488.2 (Right to Repair Act, SB 244)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PRC&sectionNum=42488.2", "year": "2024" }
+  ],
+  "author": null,
+  "_notes": "COPYWRITER guides, 2026-12-03. Lifespans: NAHB 2007 (telephone survey, summer 2006) and DOE 2024 final rules (average lifetimes from survival functions using AHS and RECS). DOE 'repair adds about 5 years' = shipments-model assumption in the 2024 washer and dryer rules. Local factors from doc 14: hardness (2025 CCRs; 200 OMWD to 242 City of San Diego Miramar), NOAA 1991-2020 normals (Rancho Bernardo flag E, estimated; text says 'about'), Carrier two-mile salt note (as on home), NWS Santa Ana Sep-May (as on home). Doc 14 caution respected: no claim that salt air 'destroys' appliances. Primary keyword 'how long do dishwashers last' is from master §4; the verbatim title says 'Dishwasher' (singular), so the validator may warn. FACT-CHECK 2026-12-03: NAHB table, method (summer 2006 telephone survey) and both quotes re-read in the PDF (the maintenance quote is the interviewees' remark about housing components, now attributed that way); all DOE averages re-read in the FR text (compact freezer 11.3 is DOE's ratio-scaled estimate; cooking lifetimes use AHAM input, hence 'most of its averages'); Sub-Zero, ENERGY STAR $95, Whirlpool vent test and filter interval, Carrier two miles (HVAC context now stated), NWS Santa Ana Sep-May and doc 14 NOAA values verified. Removed unsourced 'most indoor appliances are sheltered' and 'cheapest way to add years'. 'Which appliance breaks down the most?' no longer claims no dataset exists (CR's 2014 release points to its repair-prone lists). 'No published study' became 'we haven't found'. Replaced the hot-garage FAQ (near-duplicate of /refrigerator-repair/ 'Can I keep a refrigerator in a garage in inland San Diego?') with 'How long does a freezer last?' (DOE/NAHB). Lead now carries 'dishwashers last' in the first 100 words."
+}

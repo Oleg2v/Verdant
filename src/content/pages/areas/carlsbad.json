@@ -10,7 +10,7 @@
   "h1": "Appliance repair in Carlsbad",
   "primaryKeyword": "appliance repair carlsbad",
   "eyebrow": "Service area · Carlsbad · 92008–92011",
-  "lead": "We repair refrigerators, washers, dryers, dishwashers, ovens and cooktops in all four Carlsbad ZIP codes: 92008, 92009, 92010 and 92011. Each visit starts with a written diagnosis ({{fact:pricing.diagnosticFee}}), and we are an independent company with no tie to any appliance maker.",
+  "lead": "We handle appliance repair in all four Carlsbad ZIP codes, 92008 to 92011: refrigerators, washers, dryers, dishwashers, ovens and cooktops. Each visit starts with a written diagnosis ({{fact:pricing.diagnosticFee}}), and we are an independent company with no tie to any appliance maker.",
   "temp": "cold",
   "toc": true,
   "spec": [
@@ -84,7 +84,7 @@
         },
         {
           "type": "p",
-          "text": "Each of the four ZIPs is at least 99.5% City of Carlsbad land. Even so, three water districts serve the city, so your water bill, not your ZIP, tells you which row of the water table applies.",
+          "text": "Each ZIP is at least 99.5% City of Carlsbad land, but three water districts serve the city. Your water bill, not your ZIP, tells you which water row applies.",
           "source": [
             {
               "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file",
@@ -123,11 +123,11 @@
       "id": "water",
       "h2": "Carlsbad water: imported, desalinated and three districts",
       "eyebrow": "03 / Water",
-      "intro": "Most Carlsbad homes are on Carlsbad Municipal Water District (PWS CA3710005), and its hardness depends on which source reaches your tap. In 2025 the district imported 82% of its water; the Carlsbad Desalination Plant supplied the other 18%.",
+      "intro": "Most Carlsbad homes are on Carlsbad Municipal Water District (PWS CA3710005), and its hardness depends on which source reaches your tap. Its 2025 report says it imports 82% of its water; the Carlsbad Desalination Plant supplies the other 18%.",
       "blocks": [
         {
           "type": "table",
-          "caption": "Carlsbad water hardness by supplier and source, 2025, with the dishwasher setting each figure calls for",
+          "caption": "Carlsbad water hardness by supplier and source, 2025, with dishwasher settings",
           "head": [
             "Supplier and source",
             "Where",
@@ -138,8 +138,8 @@
           ],
           "rows": [
             [
-              "Carlsbad MWD, imported water (Skinner plant)",
-              "82% of the district’s supply",
+              "Carlsbad MWD, imported water treated at the Skinner plant",
+              "Part of the 82% imported share",
               "230 (228–232)",
               "13.4",
               "H:04",
@@ -156,10 +156,10 @@
             [
               "Olivenhain MWD (PWS CA3710029)",
               "Part of Carlsbad",
-              "200 (single reported value)",
-              "11.7",
-              "H:03",
-              "12"
+              "200 in its report; about 250 in its dishwasher advice",
+              "11.7 to about 15",
+              "H:03; H:04 at 250",
+              "12; 14 at 250"
             ],
             [
               "Vallecitos Water District",
@@ -211,17 +211,21 @@
         },
         {
           "type": "p",
-          "text": "The two Carlsbad MWD sources sit at opposite ends of the scale: imported water is hard and desalinated water is soft. The district publishes no blended figure, so the report can’t tell you which mix reached your dishwasher on a given day.\n\nOlivenhain MWD reports one value, 200 ppm, but its website tells dishwasher owners to expect up to about 250 ppm."
+          "text": "Imported water is hard and desalinated water is soft. Some imported water is treated at the Twin Oaks plant, which has no hardness figure in the report. The district publishes no blended figure, so it can’t tell you which mix reached your dishwasher on a given day.\n\nOlivenhain MWD reports one value, 200 ppm, but its website tells dishwasher owners to use up to about 250 ppm."
         },
         {
           "type": "callout",
           "tone": "note",
-          "title": "Settings use each manual’s own unit",
-          "text": "Bosch and Thermador read hardness in Clark degrees, not US grains, so a grains figure read against their table under-sets the machine. We converted ppm to Clark degrees (÷ 14.25) and to the German degrees Miele displays (÷ 17.85, rounded up).",
+          "title": "Read the right column in the manual",
+          "text": "Bosch and Thermador list hardness in Clark degrees and mmol/L, not US grains. Imported Carlsbad water is 13.4 grains but 16 Clark degrees (2.3 mmol/L): H:04, not H:03. To check a figure, divide ppm by 100 and read the mmol/L column.",
           "source": [
             {
-              "label": "Olivenhain MWD, Potable Water (dishwasher hardness guidance)",
-              "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+              "label": "Bosch SHV78B73UC use and care manual, section 9.1 water hardness table (°E and mmol/L)",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
+            },
+            {
+              "label": "Thermador DWHD661EFM use and care manual, water hardness table",
+              "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf"
             }
           ]
         }
@@ -229,7 +233,7 @@
     },
     {
       "id": "dishwashers",
-      "h2": "Setting a dishwasher when the water source changes",
+      "h2": "Dishwasher repair in Carlsbad: one setting for two water sources",
       "eyebrow": "04 / Local specialism",
       "intro": "In Carlsbad, set the dishwasher for the hard end of your supply, not the soft end. Miele’s manual says that where hardness fluctuates, you should always program the higher value.",
       "blocks": [
@@ -245,8 +249,8 @@
               "text": "On Carlsbad MWD water, set H:04 on a Bosch or Thermador with a salt dispenser, and at least 13 °d on a Miele."
             },
             {
-              "title": "Watch the glasses",
-              "text": "Bosch’s troubleshooting table says a white coating inside the tub usually means the setting should go up."
+              "title": "Watch for white film",
+              "text": "Bosch’s troubleshooting table says a white coating inside the dishwasher usually means the setting should go up."
             },
             {
               "title": "Keep salt in it",
@@ -262,9 +266,9 @@
     },
     {
       "id": "climate",
-      "h2": "Coastal climate: mild summers, cool garage nights",
+      "h2": "Refrigerator repair and Carlsbad’s cool garage nights",
       "eyebrow": "05 / Climate and coast",
-      "intro": "Carlsbad is one of the mildest places we work, so heat is rarely what stops an appliance here. NOAA’s McClellan-Palomar Airport station, 2.8 miles from the coast, averages only 3.0 days a year at 90°F or more.",
+      "intro": "Carlsbad is mild, so summer heat is a smaller risk here than inland. NOAA’s McClellan-Palomar Airport station, 2.8 miles from the coast, averages only 3.0 days a year at 90°F or more.",
       "blocks": [
         {
           "type": "stats",
@@ -300,7 +304,7 @@
             {
               "value": "47.8°F",
               "label": "January mean low at Palomar",
-              "text": "Below the 55°F minimum room temperature KitchenAid gives for its refrigerators.",
+              "text": "Outdoors, that is below the 55°F minimum room temperature KitchenAid gives for its refrigerators.",
               "source": [
                 {
                   "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 monthly, Carlsbad Palomar Airport",
@@ -312,7 +316,7 @@
             {
               "value": "1.4–3.9 mi",
               "label": "ZIP center to the coast",
-              "text": "92011 is closest at 1.4 miles; 92009 and 92010 are farthest at 3.9 miles.",
+              "text": "92011 is closest; 92009 and 92010 are farthest.",
               "source": [
                 {
                   "label": "U.S. Census Bureau, TIGER/Line 2024 coastline and 2020 ZCTAs",
@@ -325,13 +329,13 @@
         },
         {
           "type": "p",
-          "text": "For a garage refrigerator here, the cold end matters more than the hot end. KitchenAid rates its refrigerators for rooms from 55°F to 110°F. GE advises against spots below 60°F and says that at 32°F a refrigerator may not cool at all.\n\nKitchenAid notes that garages often fall outside ideal ranges. If a garage freezer softens in January, say where it stands when you book."
+          "text": "For a garage refrigerator here, the cold end matters more than the hot end. KitchenAid rates its refrigerators for rooms from 55°F to 110°F. GE advises against spots below 60°F and says that at 32°F a refrigerator may not cool at all.\n\nKitchenAid says cold can alter compressor cycling and cause freezer swings or partial thawing. If a garage freezer softens in January, say where it stands when you book."
         }
       ]
     },
     {
       "id": "housing",
-      "h2": "Carlsbad homes by age, ZIP by ZIP",
+      "h2": "Carlsbad homes by age, and what it means for dryer repair",
       "eyebrow": "06 / Housing stock",
       "intro": "Half the homes in 92008 were built before 1980. In the other three ZIPs, the median home dates from the early 1990s, and 92010 has the largest share built since 2000.",
       "blocks": [
@@ -428,16 +432,16 @@
         },
         {
           "type": "p",
-          "text": "The largest ZIP, with 17,014 housing units, centered 3.9 miles inland. Its busiest building decade was 2000 to 2009, with 31.1% of homes."
+          "text": "The largest ZIP, with 17,014 housing units, centered 3.9 miles inland. Its busiest decade was the 2000s, with 31.1% of homes."
         },
         {
           "type": "h3",
-          "text": "92010: the newest homes, and missing from the CEC list",
+          "text": "92010: the most homes built since 2010",
           "id": "zip-92010"
         },
         {
           "type": "p",
-          "text": "22.6% of homes here date from 2010 to 2019. The CEC’s ZIP list leaves 92010 out, but its zone map shows the whole ZIP in zone 7."
+          "text": "22.6% of homes here date from 2010 to 2019, nearly three times the share in any other Carlsbad ZIP."
         },
         {
           "type": "h3",
@@ -454,7 +458,7 @@
       "id": "access",
       "h2": "Arranging a repair visit in Carlsbad",
       "eyebrow": "08 / Access",
-      "intro": "We found no published Carlsbad rule that limits when an in-home appliance repair can happen. Your access details and our booking hours shape the visit.",
+      "intro": "Your access details and our booking hours shape a Carlsbad visit. Put anything we need to know in the booking notes.",
       "blocks": [
         {
           "type": "list",
@@ -473,7 +477,7 @@
     },
     {
       "id": "hvac",
-      "h2": "Air conditioning in Carlsbad",
+      "h2": "AC repair in Carlsbad",
       "requires": {
         "feature": "hvac"
       },
@@ -537,7 +541,7 @@
     },
     {
       "q": "Will a regular refrigerator work in a Carlsbad garage?",
-      "a": "Heat is rarely the problem here: McClellan-Palomar Airport averages 3.0 days a year at 90°F or more. Cold is the bigger risk. January nights there average 47.8°F, and KitchenAid rates its refrigerators for rooms of 55°F to 110°F. It doesn’t recommend standard models for garages that aren’t insulated and climate-controlled."
+      "a": "Heat is rarely the problem: McClellan-Palomar Airport averages 3.0 days a year at 90°F or more. Cold is the bigger risk. January nights there average 47.8°F, and KitchenAid doesn’t recommend standard refrigerators for garages that aren’t insulated and climate-controlled."
     },
     {
       "q": "Do you repair appliances in all four Carlsbad ZIP codes?",
@@ -660,5 +664,5 @@
     }
   ],
   "author": null,
-  "_notes": "areas-2 copy, 2026-12-03. Every number is from docs/research/14 (doc 14 JSON carlsbad entry; Palomar January mean low 47.8°F is jan_tmin in the station record). Manufacturer statements checked on the cited pages 2026-12-03. Sub-area H2s are by ZIP because areas.json has no Carlsbad sub-areas and doc 14 keeps La Costa, Aviara and Bressi Ranch out until the job log supports them. No published Carlsbad construction-hour rule was verified (ecode360 blocks scripted access); the access block therefore states only that none was found. The stray empty 'source' on the climate section is harmless."
+  "_notes": "areas-2 copy 2026-12-03; fact-checked and edited 2026-12-03 (adversarial review). Re-verified against primary sources: Carlsbad MWD 2025 CCR via eAR (Skinner 230, 228–232; desal 60.50, 54.4–69.0; 82% imported treated at Skinner and Twin Oaks; Twin Oaks hardness NA), OMWD 2025 CCR via eAR (200) and OMWD potable-water page (up to about 250 ppm / 15 gpg for appliances), Bosch and Thermador manuals (°E/mmol/L table, 0–8 °E no salt, above 9 °E must be softened, white coating → usually increase setting, H:00 factory), Miele G 6830 (higher value where hardness fluctuates), NOAA CSVs (Palomar 3.0 days R, July 74.2, Jan low 47.8), CEC xlsx (92008/92009 = 7; 92010/92011 absent), ACS B25034/B25035 and the Census ZCTA-place file (all ZIP figures), KitchenAid, GE and Whirlpool support pages. Vallecitos figures rest on doc 14 W7 (vwd.org blocks scripted access) but match the same plants in the Oceanside and Vista ID 2025 CCRs. Removed: the claim that no Carlsbad hours rule exists (Carlsbad Municipal Code 8.48.010 sets construction hours; text not verified). Sub-area H3s are by ZIP because doc 14 keeps La Costa, Aviara and Bressi Ranch out until the job log supports them. Miele value at OMWD's ~250 ppm corrected 15 → 14 °d (250 ppm = 14.0 °d; Miele's table maps 15 gr/gal to 14 °d)."
 }

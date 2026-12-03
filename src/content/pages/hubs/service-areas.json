@@ -1,0 +1,141 @@
+{
+  "id": "service-areas",
+  "family": "hub",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Service Areas: San Diego & North County Appliance Repair",
+    "description": "Where we repair appliances: San Diego, La Jolla, Del Mar, Rancho Santa Fe, Encinitas, Carlsbad, Carmel Valley, Rancho Bernardo, Poway and more."
+  },
+  "h1": "Where we work: San Diego and North County",
+  "primaryKeyword": "appliance repair north county",
+  "eyebrow": "Service area",
+  "lead": "We provide appliance repair across the City of San Diego and North County. That runs up the coast from La Jolla to Carlsbad, and inland to Rancho Santa Fe, Poway and San Marcos. Each city page carries its own water, climate and housing data, with sources.",
+  "temp": "cold",
+  "toc": false,
+  "sections": [
+    {
+      "id": "how-the-area-runs",
+      "h2": "Appliance repair in North County San Diego: how the area runs",
+      "eyebrow": "Coverage",
+      "intro": "The area runs from the coast at La Jolla inland to Poway, whose ZIP code center sits 14.8 miles from the ocean.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Interstate 5 runs up the coast past La Jolla, Del Mar, Encinitas and Carlsbad. Interstate 15 runs inland past Mira Mesa, Scripps Ranch, Rancho Peñasquitos and Rancho Bernardo. State Route 56 links the two, from Carmel Valley to Rancho Peñasquitos."
+        },
+        {
+          "type": "p",
+          "text": "Not sure your street is inside the area? Enter your ZIP code when you [book an appliance repair visit](/book/), or call {{fact:phone.display}}. If we can’t reach you, we’ll tell you so before you book."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-neighborhoods",
+      "h2": "Pacific Beach, Point Loma, Clairemont and other San Diego neighborhoods",
+      "eyebrow": "City of San Diego",
+      "intro": "These City of San Diego neighborhoods have no page of their own: Pacific Beach, Point Loma, Clairemont, University City, Mira Mesa and Scripps Ranch. We serve them the same way.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All six get City of San Diego water. In 2025 the city’s three treatment plants averaged 237 to 243 ppm hardness, or about 14 grains per gallon. That is very hard water, and it leaves scale in dishwashers, ice makers and steam ovens. Our [guide to San Diego’s hard water](/guides/san-diego-hard-water-appliances/) turns the number into a dishwasher setting for common brands."
+        }
+      ]
+    },
+    {
+      "id": "why-each-city-has-a-page",
+      "h2": "Why each city gets its own page",
+      "eyebrow": "Local data",
+      "intro": "Water, heat and the age of the housing change between the coast and the inland valleys. Each city page sets out its own numbers, with sources.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "200–243 ppm",
+              "label": "Tap water hardness",
+              "text": "2025 averages for most of the water behind our city pages run from Olivenhain Municipal Water District (200) to the City of San Diego (237 to 243). The USGS calls anything over 180 ppm very hard. Carlsbad’s desalinated water is the soft exception, at about 61 ppm.",
+              "source": [
+                {
+                  "label": "Olivenhain MWD, Consumer Confidence Report (2025 data)",
+                  "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+                  "year": "2025"
+                },
+                {
+                  "label": "City of San Diego, 2025 Annual Drinking Water Quality Report",
+                  "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+                  "year": "2025"
+                },
+                {
+                  "label": "Carlsbad Municipal Water District, 2025 Water Quality Report",
+                  "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+                  "year": "2025"
+                },
+                {
+                  "label": "USGS, Hardness of Water",
+                  "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+                  "year": "2024"
+                }
+              ]
+            },
+            {
+              "value": "0.3 to 21",
+              "label": "Days a year at 90°F or hotter",
+              "text": "NOAA normals: 0.3 days a year at SeaWorld on the coast, 21 at [Rancho Bernardo](/service-areas/rancho-bernardo/) inland (an estimated normal). Heat makes refrigerators and freezers run longer to hold temperature.",
+              "source": [
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 (annual/seasonal)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+                  "year": "2021"
+                }
+              ]
+            },
+            {
+              "value": "1975 vs 2001",
+              "label": "Median year homes were built",
+              "text": "In [La Jolla](/service-areas/la-jolla/), ZIP 92037, 65.6% of homes predate 1980. In Carmel Valley, ZIP 92130, 52.2% were built in 2000 or later.",
+              "source": [
+                {
+                  "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035 Median Year Structure Built",
+                  "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+                  "year": "2025"
+                },
+                {
+                  "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034 Year Structure Built",
+                  "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+                  "year": "2025"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "U.S. Census Bureau, TIGER/Line 2024 coastline and 2020 ZCTA internal points (coast distance, doc 14)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "California State Route 56 (termini: I-5 in Carmel Valley, I-15 in Rancho Peñasquitos)",
+      "url": "https://en.wikipedia.org/wiki/California_State_Route_56",
+      "year": "2025"
+    },
+    {
+      "label": "City of San Diego, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "Hub intro for /service-areas/. The template renders first: the map with the city pages (coastal/inland, ZIPs, sub-areas), the City of San Diego neighborhood list, and the 'area-edge' section, which already prints serviceRegion.dispatchNote (gated) and the driveTimeRouting claim. Editor pass 2026-12-03 removed this file's copies of both (they printed twice), the prose list of the 10 city pages (the index shows them) and the 'Ten cities have their own page' count (wrong if the area gate holds a page back). SR-56 mileage dropped (secondary source); termini kept. Doc 14 / primary checks: 92064 center 14.8 mi from the coast; City of SD 2025 CCR plant averages Alvarado 237, Miramar 242, Otay 243 ppm (13.8/14.1/14.2 gpg); OMWD 200 ppm; Carlsbad desal 60.5 ppm (Carlsbad MWD 2025 CCR via carlsbad.json); USGS >180 mg/L very hard; NOAA 1991-2020 annual DX90: SeaWorld USC00047741 0.3 (flag R), Rancho Bernardo USC00047248 21.0 (flag E, 7 yrs), both re-read from NCEI CSVs; ACS 92037 median 1975, 65.6% pre-1980; 92130 median 2001, 52.2% 2000+. Boundary cities (Escondido, Oceanside, Vista: status review) are not named in prose. SEO: primary 'appliance repair north county' in the lead; secondaries 'appliance repair north county san diego' and the neighborhood names in H2s."
+}

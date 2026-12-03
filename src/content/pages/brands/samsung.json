@@ -1,0 +1,631 @@
+{
+  "id": "samsung",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Samsung Washer & Refrigerator Repair in San Diego",
+    "description": "Samsung washer, dryer, refrigerator and dishwasher repair in San Diego: 4C, SC and UE codes, ice makers that freeze up, cooling and drain faults."
+  },
+  "h1": "Samsung appliance repair in San Diego",
+  "primaryKeyword": "samsung washer repair",
+  "eyebrow": "Brand · Samsung · Independent service",
+  "lead": "We repair Samsung washers, dryers, refrigerators, dishwashers and ranges across San Diego and North County. Samsung machines report faults as short display codes, so write the code down before you book. As an independent shop, we put the diagnosis and the price in writing before we start.",
+  "hero": {
+    "machine": "washer",
+    "highlight": [
+      "inlet-valve",
+      "drain-pump",
+      "shock-absorber"
+    ],
+    "book": {
+      "machine": "washer",
+      "brand": "samsung",
+      "symptom": null
+    }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "washers",
+      "h2": "Samsung washer repair: front-load, top-load and all-in-one units",
+      "eyebrow": "01 / Washers",
+      "intro": "Samsung washers name their faults on the display: 4C when water won’t come in, SC or 5C when it won’t pump out, and UE when the load is off balance.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Current front-loaders run from the 4.5 cu. ft. WF45T6000AV to the 5.3 cu. ft. Bespoke WF53BB8900AD. Top-loaders include the WA47CG3500AV and the 5.5 cu. ft. WA55CG7100AV. Samsung’s code list also covers older AddWash front-loaders, with a small add-a-garment door, and FlexWash, which puts a second small washer on top."
+        },
+        {
+          "type": "p",
+          "text": "For a 5C or SC drain code, Samsung’s first checks are a kinked or clogged drain hose and the debris filter behind the small cover at the bottom front of a front-loader. If the code comes back after both, the pump or a blockage deeper in the drain path is next. Our [washer repair page](/washer-repair/) covers those faults across brands."
+        },
+        {
+          "type": "p",
+          "text": "Samsung also sells single-cabinet laundry: the ventless Bespoke AI Laundry Combo (WD53DBA900H) and the stacked Bespoke AI Laundry Hub (WH46DBH)."
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "Samsung refrigerator repair: French door, side-by-side and Family Hub",
+      "eyebrow": "02 / Refrigerators",
+      "intro": "A Samsung refrigerator that stops cooling, or an ice maker that frosts over, usually tells you why through a code or the pattern of the frost.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The lineup runs from the 28 cu. ft. four-door RF28R7201SR and the 30 cu. ft. Family Hub RF32CG5900SR to Bespoke four-door models like the RF29BB8600QL with a Beverage Center. Samsung also sells the Bespoke AI RS70H27SDR side-by-side and the RT70F18LASR top-freezer."
+        },
+        {
+          "type": "p",
+          "text": "Samsung traces ice maker frost to warm, moist air reaching the ice compartment: a left door that doesn’t seal, a loose ice bucket seal, an open dispenser flap or long door openings. Its fixes are owner-level. Level the fridge, adjust the doors until the bucket gasket sits flush, and keep vents clear. Samsung warns that a hair dryer used to speed defrosting will damage the refrigerator."
+        },
+        {
+          "type": "p",
+          "text": "Codes 21E and 22E point to the freezer and fridge fans. Frost from an open door or a gasket gap can freeze a fan, Samsung says, so a defrost may clear the code; a fan that still won’t run needs a motor. See our [refrigerator repair](/refrigerator-repair/) and [ice maker repair](/ice-maker-repair/) pages."
+        }
+      ]
+    },
+    {
+      "id": "dryers",
+      "h2": "Samsung dryer repair: heat, airflow and door faults",
+      "eyebrow": "03 / Dryers",
+      "intro": "Samsung’s own code guide names a clogged lint screen or vent as the most common cause of both its temperature codes (tS, tC) and its overheating code (HC).",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Electric models include the 7.5 cu. ft. DVE45T6000W with Sensor Dry and the 7.6 cu. ft. Bespoke DVE53BB8900D; the DVG45T6000W is the gas twin of the 6000 series. On electric dryers, Samsung adds that HC can also mean low voltage, a job for an electrician."
+        },
+        {
+          "type": "p",
+          "text": "Stacked pairs with a multi-control kit have one quirk: adjust the dryer within 5 seconds of turning the washer on, and the washer may show a dryer 9C1 code. Samsung fixes it with a SmartThings software update. Our [dryer repair page](/dryer-repair/) covers vent and heat faults in depth."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Gas dryer and a smell of gas",
+          "text": "Don’t restart the dryer or look for the leak. Leave the home, then call SDG&E or 911 from outside."
+        }
+      ]
+    },
+    {
+      "id": "dishwashers",
+      "h2": "Samsung dishwasher repair: StormWash, AutoRelease and WaterWall",
+      "eyebrow": "04 / Dishwashers",
+      "intro": "Samsung dishwashers flag leaks, drain faults and heater faults with letter codes, and Samsung asks owners to troubleshoot before clearing them.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Current built-ins include the Bespoke DW80B7070US with StormWash+ and Smart Dry at 42 dBA, the DW80CG5450SR with StormWash and an AutoRelease door, and the Bespoke AI DW90F89P0USR at 38 dBA. Older WaterWall models clean with a moving reflector, so a few of their codes mean something different."
+        },
+        {
+          "type": "p",
+          "text": "Samsung says clearing a code without fixing the cause can let the fault return. An LC or LE leak code turns the dishwasher on, and it keeps trying to drain the water away. On WaterWall models the same code can mean a blocked reflector. Our [dishwasher repair page](/dishwasher-repair/) covers leaks and drains."
+        }
+      ]
+    },
+    {
+      "id": "ranges",
+      "h2": "Samsung oven and range repair: slide-ins, Flex Duo and induction",
+      "eyebrow": "05 / Ranges",
+      "intro": "If you own a Samsung slide-in electric range with front knobs, check first whether it’s in Samsung’s knob recall.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Samsung recalled certain slide-in electric ranges with front-mounted knobs, sold in the US from 2013 to 2024, because a person or pet can turn a knob on by accident. Listed models include the NE63T8711SS, NE63T8511SS and NE58K9430SS. Samsung sends knob locks or covers and has begun a Wi-Fi software remedy."
+        },
+        {
+          "type": "p",
+          "text": "Flex Duo ranges split the oven with a removable partition. Start cooking before it’s in, or leave it short of the stop, and the display reads -dE- or -dC-. Induction models show an underlined u when a pan is the wrong size, material or position. Our [oven repair](/oven-repair/) and [cooktop and range repair](/stove-cooktop-repair/) pages cover heating faults."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "Samsung error codes: 4C, SC, UE and what each one means",
+      "eyebrow": "06 / Codes",
+      "intro": "Every code below comes from Samsung’s US support pages. The check column stays at owner level; if the code returns after it, book a diagnosis.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "samsung",
+          "appliance": "Washers",
+          "rows": [
+            {
+              "code": "4C · 4E · nF",
+              "meaning": "Not filling with water",
+              "check": "Open both taps fully, straighten the hoses, power off for one minute, clean the inlet screens",
+              "part": "Inlet valve or inlet screen"
+            },
+            {
+              "code": "4C2 · 4E2",
+              "meaning": "Hot and cold hoses swapped",
+              "check": "Swap the hoses; Samsung says no service is needed",
+              "part": "None"
+            },
+            {
+              "code": "5C · SC · 5E · SE · nd",
+              "meaning": "Not draining",
+              "check": "Straighten the drain hose; on a front-loader, clean the debris filter",
+              "part": "Drain pump or drain hose"
+            },
+            {
+              "code": "UE · Ub · Ur",
+              "meaning": "Load off balance; Ur means it is retrying",
+              "check": "Spread the load evenly and restart",
+              "part": "Suspension or leveling if it repeats"
+            },
+            {
+              "code": "LC · LE · 1E",
+              "meaning": "Water level or leak detected",
+              "check": "Look for leaks at the hoses; run an empty cycle with no detergent",
+              "part": "Hose, door boot or pressure sensor"
+            },
+            {
+              "code": "dC · dE · dS",
+              "meaning": "Door not closed or not locked",
+              "check": "Close the door firmly; make sure no laundry is caught",
+              "part": "Door lock"
+            },
+            {
+              "code": "9C1 · 9C2 · UC",
+              "meaning": "Supply voltage problem",
+              "check": "Use its own outlet and no extension cord",
+              "part": "Outlet or wiring (electrician)"
+            }
+          ],
+          "source": [
+            {
+              "label": "Samsung US, Washing machine information and error codes",
+              "url": "https://www.samsung.com/us/support/answer/ANS00087663/",
+              "year": "2026"
+            },
+            {
+              "label": "Samsung UK, Washer does not fill up or drain",
+              "url": "https://www.samsung.com/uk/support/home-appliances/what-to-do-when-my-washing-machine-does-not-fill-up-or-drain/",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "samsung",
+          "appliance": "Refrigerators",
+          "rows": [
+            {
+              "code": "21E",
+              "meaning": "Freezer fan error: frozen blade or failed motor",
+              "check": "Check the door gaskets seal; don’t overpack the freezer",
+              "part": "Freezer fan motor"
+            },
+            {
+              "code": "22E · 22C",
+              "meaning": "Fridge fan error",
+              "check": "Unplug, leave the doors open a few hours, plug back in",
+              "part": "Fridge fan motor"
+            },
+            {
+              "code": "5E",
+              "meaning": "Fridge defrost sensor error",
+              "check": "No owner step; book service",
+              "part": "Defrost sensor"
+            },
+            {
+              "code": "83E · 85E · 86E",
+              "meaning": "Compressor current, low voltage or power surge",
+              "check": "Turn the breaker off for 60 seconds, then on",
+              "part": "Power supply, then compressor drive"
+            },
+            {
+              "code": "OF OF",
+              "meaning": "Cooling Off (demo) mode",
+              "check": "Hold the top two left buttons 5 to 8 seconds until it chimes",
+              "part": "None"
+            },
+            {
+              "code": "Ice Off blinking",
+              "meaning": "Ice bucket not seated",
+              "check": "Pull the bucket and reseat it",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "Samsung US, Refrigerator error codes",
+              "url": "https://www.samsung.com/us/support/troubleshooting/TSG10007315/",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "samsung",
+          "appliance": "Dryers",
+          "rows": [
+            {
+              "code": "tS · tC · tO · tE",
+              "meaning": "Temperature sensor fault",
+              "check": "Clean the lint screen and the vent run",
+              "part": "Thermistor, or a blocked vent"
+            },
+            {
+              "code": "HC · hE",
+              "meaning": "Dryer running too hot",
+              "check": "Clean the lint screen and vent; on electric models, have the voltage checked",
+              "part": "Vent, then heater circuit"
+            },
+            {
+              "code": "HC2",
+              "meaning": "Gas ignition error",
+              "check": "No owner step; book service",
+              "part": "Igniter or gas valve coils"
+            },
+            {
+              "code": "dC · dE · dF · do",
+              "meaning": "Door open",
+              "check": "Close the door; check nothing is caught in it",
+              "part": "Door switch"
+            },
+            {
+              "code": "9C1 · 9E · 2E",
+              "meaning": "Voltage error",
+              "check": "Check the outlet; stacked pairs may need the SmartThings update",
+              "part": "Outlet or wiring"
+            }
+          ],
+          "source": [
+            {
+              "label": "Samsung US, Dryer error codes",
+              "url": "https://www.samsung.com/us/support/troubleshooting/TSG10001006/",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "samsung",
+          "appliance": "Dishwashers",
+          "rows": [
+            {
+              "code": "LC · LE",
+              "meaning": "Leak sensor detects water",
+              "check": "Let it drain; on WaterWall models, check the reflector isn’t blocked",
+              "part": "Hose, door seal or pump seal"
+            },
+            {
+              "code": "5C · SC · 5E · SE",
+              "meaning": "Not draining",
+              "check": "Clean the filter at the bottom of the tub",
+              "part": "Drain pump or drain hose"
+            },
+            {
+              "code": "4C · 4E",
+              "meaning": "Water pressure or temperature too low",
+              "check": "Make sure the water valve under the sink is fully open",
+              "part": "Inlet valve"
+            },
+            {
+              "code": "1E · IE",
+              "meaning": "WaterWall: clogged filter. Rotary: heater too hot",
+              "check": "WaterWall: clean the fine filter. Rotary: breaker off 30 seconds",
+              "part": "Filter, or heater control"
+            }
+          ],
+          "source": [
+            {
+              "label": "Samsung US, Dishwasher error codes",
+              "url": "https://www.samsung.com/us/support/troubleshooting/TSG10004499/",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "samsung",
+          "appliance": "Ranges and wall ovens",
+          "rows": [
+            {
+              "code": "door",
+              "meaning": "Door not detected as closed",
+              "check": "Press the round plunger switch; it should move freely",
+              "part": "Door plunger switch"
+            },
+            {
+              "code": "-dE- · -dC-",
+              "meaning": "Flex Duo partition missing or not seated",
+              "check": "Push the partition fully into its shelf position",
+              "part": "Partition switch"
+            },
+            {
+              "code": "C-24",
+              "meaning": "Oven heating faster than normal",
+              "check": "Clear anything covering the rear cooktop vent",
+              "part": "Vent blockage"
+            },
+            {
+              "code": "C-F0",
+              "meaning": "Communication error between controls",
+              "check": "Breaker off 30 seconds; some induction models take a SmartThings update",
+              "part": "Control board"
+            },
+            {
+              "code": "u (underlined)",
+              "meaning": "Induction pan not detected",
+              "check": "Center a pan of the right size and material",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "Samsung US, Range or wall oven error codes",
+              "url": "https://www.samsung.com/us/support/troubleshooting/TSG10003529/",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where to find the Samsung model and serial number",
+      "eyebrow": "07 / Model tag",
+      "intro": "Samsung prints both numbers on one label, and its spot depends on the appliance. On a range, the serial number is also what Samsung’s recall checker asks for.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Samsung rating-label locations, with a current model as an example",
+          "head": [
+            "Appliance",
+            "Where the label is",
+            "Example model"
+          ],
+          "rows": [
+            [
+              "Refrigerator",
+              "Inside the fresh-food section on the left wall; a second label sits outside at the bottom left",
+              "RF28R7201SR"
+            ],
+            [
+              "Front-load washer or dryer",
+              "Around the door frame or near the door seal; if not there, on the back",
+              "WF45T6000AV, DVE45T6000W"
+            ],
+            [
+              "Top-load washer",
+              "On the back of the cabinet",
+              "WA55CG7100AV"
+            ],
+            [
+              "Laundry Hub",
+              "Master serial on the front, under either door; a QR code there gives the washer and dryer serials",
+              "WH46DBH500EV"
+            ],
+            [
+              "Dishwasher",
+              "On the door’s inner rim, top or side, or on the inside edge of the tub",
+              "DW80B7070US"
+            ],
+            [
+              "Range or wall oven",
+              "Open the oven door: on the front frame, left or right. Some ranges put it on the left side of the drawer frame",
+              "NE63T8711SS"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Samsung Canada, How to find the model and serial numbers",
+              "url": "https://www.samsung.com/ca/support/home-appliances/find-the-model-and-serial-numbers-for-your-samsung-device/",
+              "year": "2026"
+            },
+            {
+              "label": "Samsung Canada, Model and serial numbers on washers and dryers",
+              "url": "https://www.samsung.com/ca/support/home-appliances/finding-the-model-and-serial-numbers-of-your-samsung-washer-or-dryer/",
+              "year": "2026"
+            },
+            {
+              "label": "Samsung US, Slide-in electric range recall and serial label",
+              "url": "https://www.samsung.com/us/support/range-knob-kit/",
+              "year": "2024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-filter",
+      "h2": "San Diego water and the Samsung refrigerator filter",
+      "eyebrow": "08 / Local note",
+      "intro": "Change a Samsung refrigerator water filter about every six months, and sooner if the dispenser slows down.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Samsung’s filter light runs on a timer of about six months. Samsung calls that a guideline: local water quality and how much you dispense can move it either way. For reference, City of San Diego water averaged 242 ppm hardness in its 2025 report, within a 200 to 285 ppm range."
+        },
+        {
+          "type": "p",
+          "text": "Samsung’s test for a tired filter: dispense water once with the filter in and once without. If the flow changes a lot, replace it even if the light is off, then reset the light. Our [hard-water guide](/guides/san-diego-hard-water-appliances/) covers scale in dishwashers and washers."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Samsung repairs",
+      "eyebrow": "09 / Job log",
+      "intro": "Samsung jobs from our log appear here: model, display code and the failed part.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "samsung"
+        },
+        {
+          "type": "p",
+          "text": "Samsung parts are matched to the full model code on the label, suffix included. Typical lead time once you approve the estimate: {{fact:parts.leadTime}}.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "What a Samsung repair costs",
+      "eyebrow": "10 / Cost",
+      "intro": "A Samsung repair costs a diagnostic visit, {{fact:pricing.diagnosticFee}}, plus the parts and labor on a written estimate you approve.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Clearing versus replacing. A defrost or a cleaned debris filter is labor; a fan motor, drain pump or board is a part.",
+            "Access. Family Hub doors, a Laundry Hub stack and a slide-in range take extra time to reach.",
+            "Recall remedies. Samsung supplies knob locks or covers for a recalled range directly.",
+            "Ordered parts. A part that has to ship means a return visit."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "See typical repair ranges in our [guide to appliance repair costs](/appliance-repair-cost/). For an older Samsung with a sealed-system or board fault, the [repair-or-replace guide](/guides/repair-or-replace-appliance/) helps you decide."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does 4C mean on a Samsung washer?",
+      "a": "The washer isn’t getting enough water. Open both taps fully, straighten the fill hoses, turn the washer off for a minute and clean the inlet screens. Swapped hot and cold hoses show 4C2 instead. A 4C that returns with good water pressure points to the inlet valve."
+    },
+    {
+      "q": "Should I unplug my Samsung refrigerator to clear an error code?",
+      "a": "Not at first. Samsung asks owners not to unplug the fridge or press panel buttons to clear a code unless its guide says to, because a cleared code is harder to diagnose. Write the code down and follow the step for it. OF OF is the exception: it’s Cooling Off mode, turned off from the panel."
+    },
+    {
+      "q": "Why does ice keep building up around my Samsung ice maker?",
+      "a": "Warm, humid air is getting into the ice compartment. Check the left door seal, the ice bucket seal and the dispenser flap, and keep door openings short. Defrost with the doors open, never with a hair dryer. If frost comes back after that, book a diagnosis."
+    },
+    {
+      "q": "Is my Samsung slide-in range part of the knob recall?",
+      "a": "Enter the serial number on Samsung’s recall page to find out. The label is at the top left of the frame behind the oven door, or on the left side of the drawer frame. Samsung handles the remedy itself, not a repair shop."
+    }
+  ],
+  "related": {
+    "services": [
+      "washer-repair",
+      "refrigerator-repair",
+      "dryer-repair",
+      "dishwasher-repair"
+    ],
+    "brands": [
+      "lg",
+      "dacor"
+    ],
+    "areas": [
+      "carmel-valley",
+      "rancho-penasquitos",
+      "san-marcos"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Samsung US, Washing machine information and error codes",
+      "url": "https://www.samsung.com/us/support/answer/ANS00087663/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Refrigerator error codes",
+      "url": "https://www.samsung.com/us/support/troubleshooting/TSG10007315/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, How to reset a Samsung refrigerator",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006926/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Frost or ice buildup in a Samsung refrigerator",
+      "url": "https://www.samsung.com/us/support/troubleshooting/TSG10007222/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Dryer error codes",
+      "url": "https://www.samsung.com/us/support/troubleshooting/TSG10001006/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Dishwasher error codes",
+      "url": "https://www.samsung.com/us/support/troubleshooting/TSG10004499/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Range or wall oven error codes",
+      "url": "https://www.samsung.com/us/support/troubleshooting/TSG10003529/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Slide-in electric range knob recall",
+      "url": "https://www.samsung.com/us/support/range-knob-kit/",
+      "year": "2024"
+    },
+    {
+      "label": "Samsung US, How to replace the refrigerator water filter",
+      "url": "https://www.samsung.com/us/support/answer/ANS10005090/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung Canada, Replace the water filter in your Samsung refrigerator",
+      "url": "https://www.samsung.com/ca/support/home-appliances/replace-the-water-filter-in-your-samsung-refrigerator/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung UK, Washer does not fill up or drain",
+      "url": "https://www.samsung.com/uk/support/home-appliances/what-to-do-when-my-washing-machine-does-not-fill-up-or-drain/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung Canada, How to find the model and serial numbers",
+      "url": "https://www.samsung.com/ca/support/home-appliances/find-the-model-and-serial-numbers-for-your-samsung-device/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, All washers",
+      "url": "https://www.samsung.com/us/home-appliances/washers/all-washers/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, All refrigerators",
+      "url": "https://www.samsung.com/us/home-appliances/refrigerators/all-refrigerators/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, All dryers",
+      "url": "https://www.samsung.com/us/home-appliances/dryers/all-dryers/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, DVE45T6000W electric dryer with Sensor Dry",
+      "url": "https://www.samsung.com/us/home-appliances/dryers/electric/7-5-cu--ft--electric-dryer-with-sensor-dry-in-white-dve45t6000w-a3/",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, All dishwashers",
+      "url": "https://www.samsung.com/us/home-appliances/dishwashers/all-dishwashers/",
+      "year": "2026"
+    },
+    {
+      "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "All codes from Samsung US support pages (fetched 2026-12-03). Model codes verified on samsung.com/us category pages and the range recall model list. Label locations: Samsung Canada guides (North American models) plus the US recall page for ranges. Samsung’s US oven code page lists only codes with owner steps; other codes are left out. Local note uses doc 14 City of San Diego hardness (242 ppm, 200–285). No Samsung phone numbers used; the recall helpline is left out on purpose."
+}

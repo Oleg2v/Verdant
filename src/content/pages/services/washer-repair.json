@@ -10,7 +10,7 @@
   "h1": "Washing machine repair in San Diego",
   "primaryKeyword": "washer repair san diego",
   "eyebrow": "Laundry · Washers · San Diego",
-  "lead": "We repair front-load, top-load and stacked washers in San Diego and North County homes. Most faults trace to the pump filter, the door lock, the suspension or the drum bearing. We test the one your symptom points to and price the fix in writing first.",
+  "lead": "Washer repair in San Diego and North County covers front-load, top-load and stacked machines. Most faults trace to the pump filter, the door lock, the suspension or the drum bearing. We test the part your symptom points to and price the fix in writing first.",
   "hero": {
     "machine": "washer",
     "highlight": [
@@ -39,21 +39,21 @@
           "items": [
             {
               "symptom": "washer-not-draining",
-              "more": "Hose setup matters as much as the pump. Whirlpool’s F9 E1 drain-code page limits the hose to 4.5 inches inside the standpipe. It also keeps the hose no higher than 96 inches. Never seal the hose into the pipe: it needs an air gap.",
+              "more": "Hose setup matters as much as the pump. For Whirlpool’s F9 E1 drain code, the hose may go no more than 4.5 inches into the standpipe. Its highest point may be 96 inches above the washer’s base. The loose fit leaves an air gap that stops the washer from siphoning water out as it fills.",
               "check": [
                 "Watch the standpipe while the washer drains. If it backs up or overflows, the house drain is slow, not the washer."
               ]
             },
             {
               "symptom": "washer-not-spinning",
-              "more": "On an LG, a UE code at the end of a cycle means the load was too unbalanced to spin. The clothes come out too wet. One heavy item, like a bath mat, is hard for any washer to balance.",
+              "more": "On an LG, UE means the load is unbalanced. LG says the washer tries to rebalance it on its own up to three times. UE at the end of a cycle means the clothes are still too wet.",
               "check": [
                 "Run a rinse and spin with the drum empty. If it spins fine, the trouble is likely balance, not the motor."
               ]
             },
             {
               "symptom": "washer-leaking",
-              "more": "Suds can push water out of the door and the dispenser. LG shows SUD when it senses too many suds and adds a suds-removing routine that can take about two hours. Use HE detergent, and no more than the label says for your load.",
+              "more": "On an LG, SUD means the washer has sensed too many suds. It then runs a suds-reducing routine that adds about two hours to the cycle.",
               "check": [
                 "Run a short cycle and stay with it. Note whether water appears during fill, wash or drain."
               ]
@@ -64,11 +64,11 @@
             },
             {
               "symptom": "washer-wont-start",
-              "more": "On an LG, CL means Child Lock is on. LG says to hold the Child Lock button for 3 seconds to clear it. The code dE means the door can’t lock, so look for clothing caught in the door first."
+              "more": "On an LG, CL isn’t a fault: it means Child Lock is on. LG clears it by holding the two buttons above the lock symbol for 3 seconds. dE means the door won’t lock, often because it isn’t fully closed or is out of line."
             },
             {
               "symptom": "washer-error-code",
-              "more": "Not every code is a fault. LG’s tCL is a reminder to run Tub Clean. FE means the washer sensed too much water, which points to the inlet valve, and PE flags the water-level sensor."
+              "more": "Not every code is a fault. LG’s tCL is a reminder to run Tub Clean. FE means the washer is overfilling, usually from a faulty water valve, and PE flags the water-level sensor."
             }
           ]
         },
@@ -79,7 +79,7 @@
         },
         {
           "type": "p",
-          "text": "Slow fill is usually the supply, not the valve. LG’s IE code points to closed taps, kinked hoses or clogged inlet filters, the small screens where the hoses meet the washer. If the taps are open and the screens are clean, the inlet valve is next."
+          "text": "Slow fill usually starts at the supply, not the valve. LG wants 14.5 to 116 psi at the taps. Its IE code points to a tap not fully open, a kinked hose or a clogged inlet filter. That filter is the small screen where each hose meets the washer. If those check out, the inlet valve is next."
         },
         {
           "type": "h3",
@@ -88,7 +88,7 @@
         },
         {
           "type": "p",
-          "text": "A washer that quits partway through is protecting itself. LG shows LE when the motor is overloaded and says to let it rest for 30 minutes before trying again. If it stops at the same point every time, we test the lock, the pressure sensor and the motor circuit."
+          "text": "A washer that quits partway through is often protecting itself. LG shows LE when the motor is overloaded and locked, and says to let it rest for 30 minutes before restarting. If it stops at the same point every time, we test the lock, the pressure sensor and the motor circuit."
         },
         {
           "type": "h3",
@@ -97,7 +97,7 @@
         },
         {
           "type": "p",
-          "text": "Odor is usually residue, not a failed part. Whirlpool’s care steps are to use HE detergent without overdosing, run warm or hot washes sometimes, and leave the door open between loads. If the smell survives all that, check for water sitting in the tub, which points back to the drain."
+          "text": "Odor is usually residue, not a failed part. Whirlpool’s care steps: use HE detergent without overdosing, run a warm or hot wash now and then, and leave the door open between loads. On front-loaders, clean the door seal as the manual directs. If the smell survives all that, check for water sitting in the tub, which points back to the drain."
         }
       ]
     },
@@ -127,14 +127,14 @@
     {
       "id": "types",
       "eyebrow": "03 / Types",
-      "h2": "Washer types we service",
+      "h2": "Washer repair for front-load, top-load and stacked machines",
       "blocks": [
         {
           "type": "types",
           "items": [
             {
               "name": "Front-load",
-              "text": "Sealed by a rubber door boot and locked for the whole cycle. The pump filter behind the lower front panel catches socks, coins and hair ties."
+              "text": "Sealed by a rubber door boot and locked for the whole cycle. Many have a drain pump filter that owners can reach and clean."
             },
             {
               "name": "Top-load agitator and impeller",
@@ -214,20 +214,20 @@
       "id": "san-diego-graywater",
       "eyebrow": "07 / San Diego",
       "h2": "The San Diego factor: laundry-to-landscape graywater",
-      "intro": "Some San Diego homes send washer water to the garden instead of the sewer. In the City of San Diego, a system for one household washer needs no plumbing permit if it meets Information Bulletin 208.",
+      "intro": "Some San Diego homes send washer water to the garden instead of the sewer. In the City of San Diego, Information Bulletin 208 lets a one- or two-family home do this without a permit. The system must serve one washer and meet these rules.",
       "blocks": [
         {
           "type": "list",
           "items": [
             "A clearly labeled, easy-to-reach diverter sends the water either to the yard or to the sewer.",
             "No added pump and no connection to drinking water. The bulletin doesn’t count the washer’s own pump as part of the system.",
-            "The water stays on the property, with no ponding or runoff. At least 2 inches of mulch, rock or soil covers each outlet.",
+            "The water stays on the property, with no ponding or runoff. At least 2 inches of mulch, rock or soil, or a solid shield, covers each outlet.",
             "Water from washing diapers or similarly soiled clothing goes to the sewer."
           ]
         },
         {
           "type": "p",
-          "text": "So the washer’s drain pump does all the work of pushing water out to the yard. If a washer on one of these systems shows a drain code, we check the diverter and the garden line first. Then we test the pump. Rules outside the City of San Diego can differ, so check with your own city."
+          "text": "So the washer’s drain pump does all the work of pushing water out to the yard. On one of these systems, a drain code can come from a clogged diverter or garden line, not just the pump. Rules outside the City of San Diego can differ, so check with your own city."
         }
       ]
     },
@@ -276,19 +276,19 @@
   "faq": [
     {
       "q": "How often should washer fill hoses be replaced?",
-      "a": "Whirlpool says to replace inlet hoses after five years of use, and sooner if they bulge, kink, crack or leak. Mark the date on the new hoses. Use new rubber washers in them, and make sure the old ones aren’t stuck in the valve."
+      "a": "Whirlpool says to replace inlet hoses after five years of use, and sooner if you find bulges, kinks, cuts, wear or leaks. Mark the date on the new hoses. Use new rubber washers in them, and make sure the old ones aren’t stuck on the valve."
     },
     {
       "q": "Should I turn off the water to my washer when I travel?",
-      "a": "Yes. Whirlpool’s instructions say to unplug the washer and turn off its water when it won’t be used for a while. That avoids flooding from a pressure surge. Tape a note to the lid so you remember to turn the water back on."
+      "a": "Yes. Whirlpool says to unplug the washer and turn off its water when it won’t be used for a while. That avoids flooding from a pressure surge. Leave a note on the washer so you remember to turn the water back on."
     },
     {
       "q": "What should I do before moving a front-load washer?",
       "a": "Shut off both taps, drain and disconnect the hoses, and unplug it. Front-loaders also need transport bolts to hold the tub during a move. Whirlpool says not to reuse old bolts, to have new ones fitted by a technician, and to keep the washer upright."
     },
     {
-      "q": "Is it safe to open the washer’s pump filter myself?",
-      "a": "On most front-loaders, yes, once the water has cooled. Switch the washer off and lay down towels and a shallow tray. Open the cap slowly, because it releases the water left in the drum. Never force the door of a washer that is full of water."
+      "q": "How often should I run a washer’s tub clean cycle?",
+      "a": "About once a month, by LG’s guidance; its washers show tCL when one is due. Other brands set their own schedule, so check your manual. A monthly clean plus the care steps above keeps residue and odor down."
     }
   ],
   "related": {
@@ -339,5 +339,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-1 copywriter. Error codes from LG’s US washer code list and Whirlpool’s F9 E1 page. Hose, vacation, care and transport guidance from Whirlpool document W11646252 (rev. C copy hosted by PC Richard; whirlpool.com rev. D returned 503 when checked). San Diego factor from City of San Diego IB 208 (Jan 2025), City of San Diego only. Monogram and Fisher & Paykel not linked (status review). No business facts; pricing and warranty come from shared blocks."
+  "_notes": "services-1 copywriter; fact-checked and edited 2026-12-03. Error codes checked on LG’s US washer code list (UE, SUD, CL, dE, tCL, FE, PE, IE, LE) and Whirlpool’s F9 E1 page. Corrected: LG Child Lock is two buttons held 3 s; F9 E1 height is 96 in above the washer’s base. Hose, vacation, care and transport text verified in Whirlpool W11646252 rev. C (covers front- and top-load models; retailer-hosted copy). IB 208 (Jan 2025) applies only in the City of San Diego, one- or two-family homes, one washer. Pump-filter FAQ replaced: it repeated symptoms.json tryFirst/stopIf text. Monogram and Fisher & Paykel not linked (status review). No business facts."
 }

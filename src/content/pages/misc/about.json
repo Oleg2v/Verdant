@@ -1,0 +1,209 @@
+{
+  "id": "about",
+  "family": "page",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "About Us | Independent San Diego Appliance Repair",
+    "description": "Who we are, who comes to your home and how we work: written estimates, a plain repair-or-replace call, and the registration details behind them."
+  },
+  "h1": "About {{brand.name}}",
+  "primaryKeyword": "{brand}; BHGS registration",
+  "eyebrow": "About us",
+  "lead": "{{brand.name}} is an independent appliance repair company serving {{serviceRegion.long}}, registered with California’s Bureau of Household Goods and Services (BHGS). We test before we quote, quote in writing before we repair, and tell you plainly when a repair isn’t worth making.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "what-we-do",
+      "h2": "What we do, and what we don’t",
+      "eyebrow": "What we do",
+      "intro": "We diagnose and repair the household appliances you already own: refrigerators and freezers, washers and dryers, dishwashers, ovens, ranges, cooktops and built-in suites.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "{{claim:policies.repairOnly|We’re repair-only. We don’t sell appliances or install new ones. }}{{claim:policies.inHomeOnly|We work in your home, on the machine where it’s installed. }}When a repair isn’t worth it, we say so, and what you buy next is up to you. See [everything we repair](/services/)."
+        },
+        {
+          "type": "p",
+          "requires": {
+            "claims": [
+              "policies.repairOnly"
+            ]
+          },
+          "text": "Because we don’t sell appliances, a new machine earns us nothing. That keeps the repair-or-replace call about your appliance: the repair estimate, its age, and whether its parts are still made."
+        },
+        {
+          "type": "p",
+          "requires": {
+            "feature": "hvac",
+            "facts": [
+              "licenses.cslb"
+            ]
+          },
+          "text": "We also repair air conditioners and furnaces. That work falls under contractor law, and we do it under CSLB license {{fact:licenses.cslb}}, in the C-20 heating and air-conditioning classification."
+        },
+        {
+          "type": "p",
+          "text": "We cover the City of San Diego and coastal North County, inland to Rancho Santa Fe, Poway and San Marcos. Our [service area page](/service-areas/) lists every city and neighborhood."
+        },
+        {
+          "type": "p",
+          "text": "We’re independent. No appliance manufacturer employs us or authorizes our work. A brand name on this site tells you what we repair, not who we work for. The [brands we work on](/brands/) range from Sub-Zero and Wolf to Samsung and GE."
+        },
+        {
+          "type": "p",
+          "requires": {
+            "facts": [
+              "foundedYear"
+            ]
+          },
+          "text": "We’ve been repairing appliances since {{fact:foundedYear}}."
+        }
+      ]
+    },
+    {
+      "id": "who-comes",
+      "h2": "Who comes to your home",
+      "eyebrow": "Our team",
+      "intro": "This is who you’ll meet at your door.",
+      "requires": {
+        "facts": [
+          "team.summary"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "{{fact:team.summary}}"
+        },
+        {
+          "type": "p",
+          "text": "Opening a refrigerator’s sealed refrigerant system takes EPA Section 608 certification under federal rules. It’s fair to ask any technician to show the card."
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "h2": "Our BHGS registration, and what it means for you",
+      "eyebrow": "Registration",
+      "intro": "We’re registered with California’s Bureau of Household Goods and Services as an electronic and appliance repair dealer, registration {{fact:licenses.bhgs}}.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "It’s required. California makes it unlawful to act as an appliance repair dealer without a current registration.",
+            "It renews every year. A registration expires no more than 12 months after it’s issued, and changes to the registered details must be reported within 30 days.",
+            "It isn’t a skills test. It holds a dealer to the state’s rules on estimates, invoices, parts and advertising. The bureau can cite and fine, suspend or revoke a dealer who breaks them.",
+            "It gives you somewhere to turn. The bureau takes complaints about registered dealers and can investigate them, though it asks you to contact the business first.",
+            "It goes on your paperwork. Every invoice must show the registration number and name the bureau as the place to go with questions."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You can check any registration, ours included, on the Department of Consumer Affairs [license search](https://search.dca.ca.gov/). It shows whether a registration is current and any disciplinary action. Our legal name is {{fact:brand.legalName}}, and our registered business address is {{fact:address.full}}."
+        }
+      ]
+    },
+    {
+      "id": "how-we-work",
+      "h2": "How we diagnose and quote",
+      "eyebrow": "How we work",
+      "intro": "We test before we quote, and we quote in writing before we repair.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Test, don’t guess",
+              "text": "The technician checks the symptom against the maker’s service data and tests the suspect parts. “Not cooling” can be a fan, a sensor, a defrost part or the sealed system, and only testing tells them apart."
+            },
+            {
+              "title": "Put it in writing",
+              "text": "You get the diagnosis and a written estimate for all parts, labor and the service call. California law requires that estimate before any repair. It can’t be stated as a minimum, and nothing above it can be charged without your consent."
+            },
+            {
+              "title": "Make the repair-or-replace call plainly",
+              "text": "If the repair costs too much for the machine’s age, we tell you before you spend more. Our [repair-or-replace guide](/guides/repair-or-replace-appliance/) shows how to weigh it yourself."
+            },
+            {
+              "title": "Repair, test and hand back the old parts",
+              "text": "We fit what you approved, test the appliance, and give you the replaced parts. The exceptions are parts going back under warranty and parts state rules exempt."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "California also bars a repair company from tying a technician’s pay to the value of the parts replaced. So a part gets replaced because testing shows it failed, not to raise a bill. If a repair turns out to need more than the estimate, we stop and ask before going further. More on fees, warranty and scheduling is on our [appliance repair FAQ](/faq/)."
+        },
+        {
+          "type": "cta",
+          "text": "Tell us the appliance, the brand and what it’s doing. We’ll book the diagnosis and tell you the fee up front.",
+          "label": "Book a diagnosis",
+          "source": "page-about-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "Bureau of Household Goods and Services",
+      "url": "https://bhgs.dca.ca.gov/",
+      "year": "2025"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9840 (registration required)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9840",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §§9831–9833 (issuance, annual expiry, 30-day change notice)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9832",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9841 (grounds for discipline)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9841",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9844 (written estimate)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9843 (return of replaced parts)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9843",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9845 (technician pay and parts)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9845",
+      "year": "2024"
+    },
+    {
+      "label": "Electronic and Appliance Repair Dealer Regulations, 16 CCR §§2722, 2723, 2725, 2741 (BHGS)",
+      "url": "https://www.bhgs.dca.ca.gov/laws/ear_regs.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Department of Consumer Affairs, License Search",
+      "url": "https://search.dca.ca.gov/",
+      "year": "2025"
+    },
+    {
+      "label": "EPA, Section 608 Technician Certification",
+      "url": "https://www.epa.gov/section608/section-608-technician-certification-0",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "No invented history, names, years or headcount. foundedYear and team.summary render only when the owner supplies them; the who-comes section is gated on team.summary. BHGS registration number, legal name and address are required production facts. Registration facts: B&P §9840 (unlawful without registration), §9831 (issued on form and fee unless §480 grounds; no exam), §9832 (expires within 12 months), §9833 (report changes within 30 days), §9841 (discipline). Invoice contents: 16 CCR §2725(b) registration number, §2723 BHGS notice. Diagnosis: 16 CCR §2741 (repairs per O.E.M. service data). HVAC paragraph gated on feature hvac + licenses.cslb. Editor pass 2026-12-03: statutes re-read in the BHGS law book (B&P §9831 issuance on form and fee, §9832(a) expiry within 12 months, §9833 30-day notice of changes to the registration information, §9840, §9841, §9845) and regulations (16 CCR §§2723, 2725(b), 2741(a)); DCA license search page confirms records show 'current, expired, or has been subject to disciplinary action'; BHGS complaint FAQ lists citation and fine, suspension, revocation and probation. The §9845 sentence was reworded so it no longer repeats home.json process.lawNote. H2 and lead now carry 'BHGS registration' (§4 keyword)."
+}

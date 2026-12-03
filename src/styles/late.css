@@ -61,6 +61,13 @@
 .site-footer__cols a:hover {
   text-decoration: underline;
 }
+/* A page not built yet (or held back by the area index gate) prints as plain text: same rhythm, muted. */
+.site-footer__cols li:not(:has(> a)) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--graphite-on-ink);
+}
 .site-footer__brands {
   columns: 2;
   column-gap: var(--gutter);

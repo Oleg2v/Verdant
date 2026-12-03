@@ -161,3 +161,23 @@ Any object (section, block, FAQ item, list item object) may carry `"requires": {
    - Brand pages link to their 2–4 services.
    - Area pages link to services and to 1–2 locally relevant brands.
    - Guides link to 1 service, 1–3 brands, sibling guides and Book.
+
+## 5. Template extensions (additive; TEMPLATES)
+
+All of these are optional. A page without them renders and validates as before. `src/content.config.ts` and `scripts/check-page-content.mjs` accept them.
+
+| Field | Where | Shape | Renders / rule |
+|---|---|---|---|
+| `publishedAt` | top level | `"YYYY-MM-DD"`, not after `updatedAt` | `datePublished` in the Article JSON-LD on guides and the cost page. Default: `updatedAt`. |
+| `spec` | top level, **area pages** | 2–4 cards `[{ value, label, text?, source? }]` | The hero "city spec sheet" (for example hardness, exposure, ZIPs). Every number needs its doc 14 `source`, which is included in the source-URL check. Default: built from `areas.json`. More than 4 cards gives a warning. |
+| `faq[].group` | FAQ items | non-empty string | `/faq/` and long pages: questions are grouped under this mono label, groups in first-seen order. Questions without a group form their own unlabelled group. Give every question a group or none. |
+| `cta.label` | `cta` block | non-empty string | The button text. Default: the home hero Book label (`home.json` `hero.ctas.book.label`). The prefill and `source` rules are unchanged. |
+| `codes.caption` | `codes` block | string | The table caption. Default: "{brand} {appliance}: error codes and indicators". |
+
+Rendering notes writers can rely on:
+
+- `table` blocks with 3 or more columns stack into labelled cards in narrow columns (phones). The card labels come from `head`, so keep head cells plain text, with no tokens.
+- `codes` tables do the same on phones. A long indicator name such as "Service light flashing (BI Classic)" is fine in `code`.
+- `source` lists with more than one item stack one per line. A `year` that is not already in the `label` is appended inside the link.
+- Hubs (`/services/`, `/brands/`, `/service-areas/`, `/guides/`) always build. Without a `hubs/<id>.json` they use the template defaults in `src/lib/pages.ts` (`HUB_DEFAULTS`). With one, its `seo`, `eyebrow`, `h1` and `lead` replace the defaults. The generated index comes first, then its `sections`, `faq` and `sources`.
+- Links to pages that are not built, and in production to built pages that are noindex (area gate, `/thanks/`), render as plain text. Writers may link to any §1 route.

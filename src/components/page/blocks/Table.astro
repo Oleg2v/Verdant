@@ -2,9 +2,10 @@
 /**
  * Spec-sheet table: <caption>, column headers with scope, the first column as row headers, numeric columns
  * right-aligned in tabular figures, a source line under it. Scrolls inside its own focusable region on
- * narrow screens (keyboard reachable, labelled by the caption).
+ * narrow screens (keyboard reachable, labelled by the caption); tables of 3+ columns stack into cards there.
  */
 import Text from '../Text.astro';
+import { plainText } from '../../../lib/copy';
 import SourceLine from '../SourceLine.astro';
 import type { BlockOf } from '../../../lib/pages';
 
@@ -14,9 +15,12 @@ interface Props {
 const { block: b } = Astro.props;
 const uid = `t-${Math.abs([...b.caption].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
 const num = new Set(b.numeric ?? []);
+// Three or more columns stack into labelled cards in narrow containers (page.css); labels come from the head.
+const wide = b.head.length >= 3;
+const labels = b.head.map((h) => plainText(h) ?? undefined);
 ---
 
-<figure class="b-table">
+<figure class:list={['b-table', { 'b-table--wide': wide }]}>
   <div class="b-table__scroll" role="region" aria-labelledby={`${uid}-c`} tabindex="0">
     <table>
       <caption id={`${uid}-c`}><Text text={b.caption} /></caption>
@@ -41,7 +45,7 @@ const num = new Set(b.numeric ?? []);
                     <Text text={c} />
                   </th>
                 ) : (
-                  <td class:list={{ 'is-num tnum': num.has(i) }}>
+                  <td class:list={{ 'is-num tnum': num.has(i) }} data-label={wide ? labels[i] : undefined}>
                     <Text text={c} />
                   </td>
                 ),

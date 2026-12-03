@@ -10,7 +10,7 @@
   "h1": "Appliance repair in Rancho Santa Fe",
   "primaryKeyword": "appliance repair rancho santa fe",
   "eyebrow": "Service area · Rancho Santa Fe 92067 · 92091",
-  "lead": "We repair Sub-Zero, Wolf, Thermador and Miele built-ins, plus laundry and dishwashers, across Rancho Santa Fe’s two ZIPs, 92067 and 92091. Two water districts serve the area, and both point a Bosch or Thermador dishwasher to H:04 in practice.",
+  "lead": "We handle appliance repair in Rancho Santa Fe’s two ZIPs, 92067 and 92091, from Sub-Zero and Wolf built-ins to laundry. Both of its water districts point a Bosch or Thermador dishwasher to H:04: one by its 2025 average, the other by its own guidance.",
   "temp": "cold",
   "toc": true,
   "sections": [
@@ -114,7 +114,7 @@
         },
         {
           "type": "p",
-          "text": "Both districts land on H:04 in practice. Santa Fe Irrigation District gets there by its average. Olivenhain gets there by its advice to use values up to about 250 ppm. If you can’t tell which district you’re on, use H:04."
+          "text": "Santa Fe Irrigation District reaches H:04 by its 2025 average. Olivenhain reaches it through its advice to use values up to about 250 ppm. If you can’t tell which district you’re on, use H:04."
         },
         {
           "type": "p",
@@ -179,7 +179,7 @@
         },
         {
           "type": "p",
-          "text": "No normals station sits inside Rancho Santa Fe, so read it as between those two. Sub-Zero notes that warmer rooms make compressors run longer. It designs indoor units for rooms of 60°F to 90°F; outdoor models are the exception."
+          "text": "No normals station sits inside Rancho Santa Fe, so read it as between those two. Sub-Zero says warmer rooms can make compressors run longer. It designs all but its outdoor models for rooms of 60°F to 90°F."
         },
         {
           "type": "h3",
@@ -187,18 +187,18 @@
         },
         {
           "type": "p",
-          "text": "A detached building that tops 90°F on a summer afternoon is outside that range. Use an outdoor-rated or garage-rated model there, and keep its grille clear of dust and leaves."
+          "text": "A pool house or barn that tops 90°F on summer afternoons is outside that range. A Sub-Zero there should be one of its outdoor models."
         },
         {
           "type": "h3",
-          "text": "AC repair in Rancho Santa Fe",
+          "text": "HVAC and AC repair in Rancho Santa Fe",
           "requires": {
             "feature": "hvac"
           }
         },
         {
           "type": "p",
-          "text": "Inland heat works air conditioners harder too. The Crosby requires AC and heating equipment to be screened and sound-insulated, never on roofs or in windows. See [air conditioner repair](/ac-repair/).",
+          "text": "Inland heat works air conditioners harder too. The Crosby’s design rules require AC and heating equipment to be screened and sound-insulated, and bar AC units from roofs and windows. See [air conditioner repair](/ac-repair/).",
           "requires": {
             "feature": "hvac"
           }
@@ -292,7 +292,7 @@
         },
         {
           "type": "p",
-          "text": "Sub-Zero’s own checklist for a warm unit that runs nonstop is short. Make sure the condenser is clean and the door closes and seals fully. If it still runs warm, book [refrigerator repair](/refrigerator-repair/), or see our [Sub-Zero repair page](/brands/sub-zero/) for model lines."
+          "text": "Sub-Zero’s own checklist for a warm unit that runs nonstop is short. Check that the condenser is clean, the door closes properly and it wasn’t left ajar. If it still runs warm, book [refrigerator repair](/refrigerator-repair/), or see our [Sub-Zero repair page](/brands/sub-zero/) for model lines."
         },
         {
           "type": "h3",
@@ -300,7 +300,7 @@
         },
         {
           "type": "p",
-          "text": "Sub-Zero’s Classic series guide lists a full two-year warranty and a five-year sealed-system warranty. Sub-Zero’s own service network does that work, so call Sub-Zero first in those years. A limited warranty then covers sealed-system parts to year 12. With an independent shop, you request those parts from Sub-Zero yourself."
+          "text": "Sub-Zero’s Classic series guide lists a full two-year warranty and a full five-year sealed-system warranty. Work under those goes through service providers Sub-Zero designates, so call Sub-Zero first in those years. A limited warranty then covers sealed-system parts to year 12. With an independent shop, Sub-Zero says you request those parts from Sub-Zero yourself."
         },
         {
           "type": "p",
@@ -312,7 +312,7 @@
       "id": "fairbanks-ranch",
       "h2": "Fairbanks Ranch",
       "eyebrow": "06 / Sub-area",
-      "intro": "Fairbanks Ranch is on Santa Fe Irrigation District water (235 ppm) or Olivenhain MWD water (200 ppm). That means H:04 or H:03 on Bosch and Thermador.",
+      "intro": "Fairbanks Ranch is on Santa Fe Irrigation District water (235 ppm, H:04) or Olivenhain MWD water (200 ppm). Olivenhain’s report gives H:03; its own 250 ppm guidance gives H:04.",
       "blocks": [
         {
           "type": "p",
@@ -324,7 +324,7 @@
       "id": "santaluz",
       "h2": "Santaluz",
       "eyebrow": "07 / Sub-area",
-      "intro": "Santaluz lies east of Fairbanks Ranch, but it is in the City of San Diego, not Rancho Santa Fe.",
+      "intro": "Santaluz sits minutes from Rancho Santa Fe, but it is in the City of San Diego.",
       "blocks": [
         {
           "type": "p",
@@ -343,12 +343,12 @@
           "items": [
             "San Diego County Code 36.408: no construction equipment from 7 p.m. to 7 a.m. or on Sundays. The same applies on New Year’s Day, Memorial Day, July 4, Labor Day, Thanksgiving and December 25.",
             "Rancho Santa Fe Association: owner and contractor sign standard conditions before an Association building permit. Crews are asked to respect construction-hour limits, and mechanical equipment must be screened from view.",
-            "The Crosby: nonresidents need a visitor pass, and the gate checks a contractor list each resident keeps online. Its published rules allow construction 7 a.m.–6 p.m. on weekdays and 8 a.m.–5 p.m. on Saturdays."
+            "The Crosby: every nonresident needs a visitor pass from the gate. A service provider gets in only if the resident listed them, told the gate ahead, or approves them by phone on arrival. Its 2008 rules allow construction 7 a.m.–6 p.m. on weekdays and 8 a.m.–5 p.m. on Saturdays."
           ]
         },
         {
           "type": "p",
-          "text": "The Crosby’s documents date from 2008 and 2013, so ask the gatehouse about current vendor hours. Whether these hours cover a repair visit is up to each association. Note your gate in the ‘Anything else?’ box when you book."
+          "text": "The Crosby’s documents date from 2008 and 2013, so ask the gatehouse about current vendor hours. These rules are written for construction work. Note your gate in the ‘Anything else?’ box when you book."
         }
       ]
     },
@@ -395,11 +395,11 @@
     },
     {
       "q": "Is Santaluz part of Rancho Santa Fe?",
-      "a": "No. Santaluz is in the City of San Diego, in the Black Mountain Ranch plan area, mostly ZIP 92127. City rules apply there, not county ones. We cover it with Rancho Bernardo."
+      "a": "No. Santaluz is in the City of San Diego, in the Black Mountain Ranch plan area, mostly ZIP 92127. City rules apply there, not county ones. Its local figures are on our Rancho Bernardo page."
     },
     {
       "q": "Does a repair visit in The Crosby need a gate pass?",
-      "a": "Yes. The Crosby’s rules require a visitor pass for nonresidents, and the gate checks a contractor list each resident keeps online. Add us to yours before the visit."
+      "a": "Yes. The Crosby’s rules say every nonresident visitor needs a pass from the gate. Add our visit to your visitor list or tell the gate ahead. Otherwise the gate calls you on arrival, and turns visitors away if you don’t answer."
     }
   ],
   "related": {
@@ -522,7 +522,13 @@
     },
     {
       "label": "San Diego County Code §36.408 (hours of operation of construction equipment)",
-      "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086"
+      "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086",
+      "year": "2014"
+    },
+    {
+      "label": "San Diego County Ordinance No. 10364 (N.S.), text of §36.408 with holiday list",
+      "url": "https://www.sandiegocounty.gov/content/dam/sdc/cob/ordinances/ord10364.pdf",
+      "year": "2014"
     },
     {
       "label": "Rancho Santa Fe Association, Standard Conditions handout",
@@ -566,5 +572,5 @@
     }
   ],
   "author": null,
-  "_notes": "Numbers from doc 14 §5.8 and data/14-city-facts.json. Water split per SFID banner (W3b) and OMWD 2025 UWMP (W5c); no street-level boundary verified, so the page sends readers to their bill. OMWD 250 ppm guidance = 17.5 °E → H:04. Bosch switch-off conditions: SHV78B73UC manual §9.4. Sub-Zero warranty terms: Classic Series UCG (2025 PDF), ‘Full two year’, ‘Full five year sealed system’, ‘Limited twelve year sealed system’; non-certified service → owner contacts Sub-Zero for parts. Fairbanks Ranch HOA page also mentions round-the-clock armed security; omitted (banned phrase, and not ours). Santaluz is in City of SD (S10) and is covered on the Rancho Bernardo page per master strategy §0.3; areas.json lists it under RSF, flagged to the integrator. Crosby ZIP not verified, so no ZIP is given. RSF Covenant construction hours not found in the current Regulatory Code (a 2011 news report is not used)."
+  "_notes": "Numbers from doc 14 §5.8 and data/14-city-facts.json. Water split per SFID banner (W3b) and OMWD 2025 UWMP (W5c); no street-level boundary verified, so the page sends readers to their bill. OMWD 250 ppm guidance = 17.5 °E → H:04. Bosch switch-off conditions: SHV78B73UC manual §9.4. Sub-Zero warranty terms: Classic Series UCG (2025 PDF), ‘Full two year’, ‘Full five year sealed system’, ‘Limited twelve year sealed system’; non-certified service → owner contacts Sub-Zero for parts. Fairbanks Ranch HOA page also mentions round-the-clock armed security; omitted (banned phrase, and not ours). Santaluz is in City of SD (S10) and is covered on the Rancho Bernardo page per master strategy §0.3; areas.json lists it under RSF, flagged to the integrator. Crosby ZIP not verified, so no ZIP is given. RSF Covenant construction hours not found in the current Regulatory Code (a 2011 news report is not used). Fact-check 2026-12-03: Crosby gate wording corrected — the Authorized Contractor List covers residences under construction; other service providers enter via the Permanent Access List, advance notice (gateworksguest/dwellingLive) or a call to the resident (Crosby Rules §1b, §21). County Code 36.408 holiday list checked against Ord. 10364 (2014). Sub-Zero ‘seals fully’ replaced with the guide’s own checklist (condenser clean, door closing properly, door not ajar). ‘Garage-rated model’ advice removed (not a Sub-Zero category). Santaluz ‘east of Fairbanks Ranch’ replaced with the Santaluz site’s ‘minutes from Rancho Santa Fe’. Lead no longer says ‘in practice’."
 }

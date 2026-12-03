@@ -10,7 +10,7 @@
   "h1": "Dishwasher repair in San Diego",
   "primaryKeyword": "dishwasher repair san diego",
   "eyebrow": "Water · Dishwashers · San Diego",
-  "lead": "We repair dishwashers across San Diego and North County, from everyday models to Bosch, Miele, Thermador and panel-ready units. Standing water, dirty dishes, leaks and codes trace to a short list of parts. We find yours and price the fix in writing first.",
+  "lead": "Dishwasher repair in San Diego and North County covers everyday models plus Bosch, Miele, Thermador and panel-ready units. Standing water, dirty dishes, leaks and codes trace to a short list of parts. We find yours and price the fix in writing first.",
   "hero": {
     "machine": "dishwasher",
     "highlight": [
@@ -39,36 +39,33 @@
           "items": [
             {
               "symptom": "dishwasher-not-draining",
-              "more": "On a Bosch, E24 means it isn’t draining properly, most often from a blocked filter. E25 points at the drain pump itself: something is jamming it, or the pump cover under the filter is loose.",
+              "more": "On a Bosch, E24 means it isn’t draining because the drain filter is blocked. E25 means the drain pump is blocked, or the pump cover under the filter is loose or missing.",
               "check": [
-                "Bosch’s fix for E25 is to lift out the filter and the pump cover beneath it, then clear the debris. Wear gloves, because the debris can be sharp."
+                "For E25, Bosch’s steps are to lift out the filter, pry off the pump cover with a spoon, and clear the debris. Switch the dishwasher off first, and take care: Bosch warns some debris may be sharp."
               ]
             },
             {
               "symptom": "dishwasher-not-cleaning",
-              "more": "Hard water makes this worse. Scale narrows the spray-arm jets and leaves a white film. On a model with a built-in softener, check the hardness setting: Bosch and Thermador ship at H:00, the softest setting.",
+              "more": "Hard water makes this worse, because scale narrows the spray-arm jets. On a model with a built-in softener, check the hardness setting first; the table below gives local values.",
               "check": [
                 "Hold a glass to the light after a cycle. A chalky white film points to hard water; gritty specks point to the filter or spray arms."
               ]
             },
             {
               "symptom": "dishwasher-leaking",
-              "more": "Bosch shows E15 when its sensor finds water in the base and the leak protection has switched on. Bosch’s first step is to turn off the water to the dishwasher.",
-              "check": [
-                "Note where the puddle forms. At the door corners, suspect the gasket or suds; under the machine, suspect a pump seal or a hose."
-              ]
+              "more": "Bosch shows E15 when a safety switch finds water in the base and the leak protection has switched on. Bosch’s first step is to turn off the water to the dishwasher."
             },
             {
               "symptom": "dishwasher-not-drying",
-              "more": "Bosch introduced CrystalDry in 2019 on 800 and Benchmark Series models; Bosch says it turns moisture into heat of up to 176 °F. Models without it lean on rinse aid and a hot final rinse, so an empty dispenser can look like a fault."
+              "more": "Bosch launched CrystalDry in 2019 on its 800 and Benchmark Series, a drying system it says turns moisture into heat."
             },
             {
               "symptom": "dishwasher-wont-start",
-              "more": "A Delay Start countdown can look like a dishwasher that won’t start. On panel-ready models the controls sit on the door’s top edge, so check them with the door open."
+              "more": "On panel-ready models the controls sit on the door’s top edge, out of sight when it’s shut. A Delay Start countdown there is easy to miss."
             },
             {
               "symptom": "dishwasher-error-code",
-              "more": "Send us the code and the model number from the door edge. On a Bosch, E24 and E25 are both drain codes but point to different parts, which changes the first test."
+              "more": "Each maker numbers its codes differently. See the code tables for [Bosch dishwashers](/brands/bosch/#codes), [Miele dishwashers](/brands/miele/#codes) and [Whirlpool dishwashers](/brands/whirlpool/#codes)."
             }
           ]
         },
@@ -79,7 +76,7 @@
         },
         {
           "type": "p",
-          "text": "The air gap is the small cap behind the sink that stops drain water from flowing back into the dishwasher. Water spitting from it during a drain means the hose past it is clogged, usually where it joins the disposer. Run the disposer first, then check that hose."
+          "text": "The air gap is the small cap behind the sink that stops drain water from flowing back into the dishwasher. When water spits from it during a drain, the hose between the air gap and the disposer is usually clogged."
         },
         {
           "type": "h3",
@@ -88,7 +85,7 @@
         },
         {
           "type": "p",
-          "text": "In San Diego this is usually minerals, not dirt. Keep rinse aid topped up. If your model has a softener, set it to your water’s hardness and keep it filled with dishwasher salt. A film that stays after that can mean the softener itself needs service."
+          "text": "In San Diego this is usually minerals, not dirt. Hard water leaves calcium behind as each drop dries. If your model has a softener, set it to your water’s hardness and keep it filled with dishwasher salt. Bosch also says a separate rinse aid works better than the rinse aid built into combination tablets."
         }
       ]
     },
@@ -129,7 +126,7 @@
             },
             {
               "name": "Panel-ready and integrated",
-              "text": "Hidden behind a cabinet panel, with the controls on the door’s top edge. We protect the panel and cabinetry while the machine is out."
+              "text": "Hidden behind a cabinet panel, with the controls on the door’s top edge. Repairs under the tub mean sliding the machine out of the cabinet."
             },
             {
               "name": "European-built models",
@@ -148,7 +145,7 @@
         },
         {
           "type": "p",
-          "text": "Most repairs on a panel-ready dishwasher start by sliding it out of the cabinet. The custom panel adds weight to the door, so the door springs and hinges get a check too. When it goes back in, we confirm the panel lines up with the drawers beside it."
+          "text": "Most repairs on a panel-ready dishwasher start by sliding it out of the cabinet. The custom panel adds weight to the door, so a door that drops open or won’t stay up points to the springs or hinges. On reinstall, the panel has to line up with the drawers beside it."
         }
       ]
     },
@@ -219,7 +216,7 @@
       "blocks": [
         {
           "type": "table",
-          "caption": "2025 average hardness and the matching dishwasher softener setting",
+          "caption": "2025 average hardness and the dishwasher softener setting at that average",
           "head": [
             "Water supplier",
             "Areas served",
@@ -261,7 +258,7 @@
               "Most of Carlsbad",
               "230 imported; 60.5 desalinated",
               "H:04 or H:00, by source",
-              "—"
+              "13 or 4, by source"
             ]
           ],
           "source": [
@@ -314,7 +311,7 @@
         },
         {
           "type": "p",
-          "text": "Bosch and Thermador models with a softener ship at H:00. Their manuals say water above 9 Clark degrees, about 128 ppm, must be softened. Miele’s US manual says to program the higher value when hardness varies. Use dishwasher salt only, never table salt. Find your own supplier in [our guide to San Diego hard water](/guides/san-diego-hard-water-appliances/)."
+          "text": "Bosch and Thermador models with a softener ship at H:00. Their manuals say water above 9 Clark degrees, about 128 ppm, must be softened to avoid damage. Miele’s US manual says to program the higher value when hardness varies. City of San Diego water reached 285 ppm in 2025, which is 16 on a Miele. Find your own supplier in [our guide to San Diego hard water](/guides/san-diego-hard-water-appliances/)."
         }
       ]
     },
@@ -363,19 +360,19 @@
   "faq": [
     {
       "q": "What hardness setting should my dishwasher use in San Diego?",
-      "a": "Set it from your supplier’s hardness, not the factory value. On City of San Diego water at 242 ppm, Bosch and Thermador softener models belong at H:04 and Miele at 14. The table above covers other suppliers."
+      "a": "Use your supplier’s hardness, not the factory value. On City of San Diego water, which averaged 242 ppm in 2025, a Bosch or Thermador with a softener belongs at H:04. On a Miele, use 16, because Miele says to program the top of the range when hardness varies. The table above covers other suppliers."
     },
     {
-      "q": "Does a dishwasher need an air gap in California?",
-      "a": "Yes, if it drains into the house drain or a disposer. Section 807.3 of the 2025 California Plumbing Code requires an approved air gap fitting on the discharge side. Its flood-level mark must sit at or above the flood level of the sink."
+      "q": "Can I switch off my dishwasher’s water softener?",
+      "a": "On a Bosch, only in two cases, the manual says: water at 0 to 8 °E, or water up to 26 °E when you use combination detergents with a salt substitute. Bosch still recommends real dishwasher salt from 17 °E, and City of San Diego water averages about 17 °E. A whole-house softener that brings your water down to 0 to 8 °E also lets you switch it off."
     },
     {
       "q": "Can I put regular salt in my dishwasher’s softener?",
-      "a": "No. Bosch says to use only special dishwasher salt, never table salt or salt tablets. Refill it as your manual directs."
+      "a": "No. Bosch says to use only special dishwasher salt, never table salt or salt tablets. Other makers word this differently, so follow your own manual and refill when the salt light comes on."
     },
     {
-      "q": "Why does my dishwasher leave a white film even with new detergent?",
-      "a": "Because the film is usually minerals, not detergent. Hard water leaves calcium behind as each drop dries. Check the softener setting and salt if you have one, and keep rinse aid filled. Film that remains after a few cycles is worth a service check."
+      "q": "How often should I clean my dishwasher filter?",
+      "a": "Bosch says to check its filters for residue after each cycle. Turn the coarse filter counterclockwise to lift out the filter system, rinse it under the tap, and lock it back in place."
     }
   ],
   "related": {
@@ -431,14 +428,9 @@
       "year": "2026"
     },
     {
-      "label": "Bosch Home Appliances, press release: CrystalDry",
+      "label": "Bosch Home Appliances, press release: new dishwashers with CrystalDry (Feb. 19, 2019)",
       "url": "https://www.bosch-home.com/us/press/pressrelease-4481",
       "year": "2019"
-    },
-    {
-      "label": "IAPMO, 2025 California Plumbing Code, Section 807.3 (Domestic Dishwashing Machines)",
-      "url": "https://epubs.iapmo.org/2025/CPC/",
-      "year": "2025"
     },
     {
       "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
@@ -482,5 +474,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-1 copywriter. Hardness values and Bosch/Thermador/Miele settings copied from docs/research/14-city-fact-sheet-verified.md §2–3 (Bosch table is Clark degrees; 9 °E ≈ 128 ppm). Softener settings apply only to models that have a built-in softener. CPC §807.3 is the 2025 CPC, effective Jan 1, 2026. Fisher & Paykel and Monogram not linked (status review). No business facts; pricing and warranty come from shared blocks."
+  "_notes": "services-1 copywriter; fact-checked and edited 2026-12-03. Hardness values and Bosch/Thermador/Miele settings from docs/research/14-city-fact-sheet-verified.md §2–3 (Bosch table is Clark degrees; 9 °E ≈ 128 ppm; Miele °dH = ppm / 17.85, rounded up; Carlsbad Miele values computed the same way). City of SD 242 avg / 285 max rechecked in the 2025 report. Removed: CrystalDry ‘176 °F’ (the release gives no unit), the CPC §807.3 air-gap FAQ (no primary text could be fetched to verify it), the white-film FAQ (repeated the cloudy-glasses H3), and ‘wear gloves’ (Bosch’s E25 page says only that debris may be sharp). Softener settings apply only to models with a built-in softener. Fisher & Paykel and Monogram not linked (status review). No business facts; pricing and warranty come from shared blocks."
 }

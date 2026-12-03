@@ -8,12 +8,12 @@
   },
   "seo": {
     "title": "Furnace & Heater Repair in San Diego",
-    "description": "Furnace and heater repair in San Diego: cold air from vents, ignition lockouts, short cycling and blinking codes. CSLB C-20 contractor, written estimate."
+    "description": "Furnace and heater repair in San Diego: cold air from the vents, ignition lockouts, short cycling and blinking codes. Written estimate before any work."
   },
   "h1": "Furnace and heater repair in San Diego",
   "primaryKeyword": "furnace repair san diego",
   "eyebrow": "Heat · Furnaces · San Diego",
-  "lead": "We repair gas furnaces and heat pumps, and the controls that run them, under CSLB license #{{fact:licenses.cslb}} (C-20).{{claim:policies.repairOnly| We repair the heating system you have; we don’t sell or install new ones.}} Every repair starts with a written diagnosis and estimate.",
+  "lead": "We handle furnace repair in San Diego for gas furnaces and heat pumps, and the controls that run them. We work under CSLB license #{{fact:licenses.cslb}} (C-20).{{claim:policies.repairOnly| We repair the heating system you have; we don’t sell or install new ones.}} Every repair starts with a written diagnosis and estimate.",
   "hero": {
     "machine": "furnace",
     "highlight": [
@@ -32,7 +32,7 @@
   "sections": [
     {
       "id": "common-problems",
-      "h2": "Common furnace problems we repair",
+      "h2": "Common furnace and heater problems we repair",
       "eyebrow": "01 / Problems",
       "intro": "Pick the card that matches what your heater is doing. A furnace that fails usually stops at one step of its start-up, and each card points to the step.",
       "blocks": [
@@ -51,49 +51,30 @@
           "items": [
             {
               "symptom": "furnace-blowing-cold-air",
-              "more": "Some cool air is normal. On the Bryant 912S, for example, the blower keeps running for about 120 seconds after the burners stop. The air cools as the cycle ends. Cold air while the furnace should be heating is the fault.",
-              "check": [
-                "Set the thermostat fan to Auto, not On. On runs the blower between heating cycles.",
-                "Inspect the filter and replace it if it’s clogged."
-              ]
+              "more": "Some cool air is normal. At its factory setting, the Bryant 912S keeps the blower running for 120 seconds after the burners stop. The air cools as the cycle ends. Cold air while the burners should be lit is the fault."
             },
             {
               "symptom": "furnace-not-turning-on",
               "more": "When the flame isn’t proved in time, the control closes the gas valve and tries again. On the Bryant 912S, four failed tries end in an ignition lockout, which clears after three hours or when power is interrupted.",
               "check": [
-                "Confirm the thermostat is set to Heat and above room temperature.",
-                "Check that the furnace’s power switch, which looks like a light switch near the unit, is on.",
-                "If it locks out again after one reset, leave it off and book a visit."
+                "Reset it only once. A second lockout means a real fault, so leave it off and book a visit."
               ]
             },
             {
               "symptom": "furnace-short-cycling",
-              "more": "A furnace needs airflow to carry its heat away. Closed supply vents and return grilles hidden behind furniture or rugs starve it the same way a dirty filter does.",
-              "check": [
-                "Open closed supply vents and clear the return grilles.",
-                "Inspect the filter. ENERGY STAR advises checking it once a month."
-              ]
+              "more": "Overheating takes a toll each time it ends a cycle. ENERGY STAR warns that a dirty filter can damage the equipment and lead to early failure, and advises checking it every month."
             },
             {
               "symptom": "furnace-noisy",
-              "more": "ENERGY STAR’s checklist has a contractor check gas pressure and burner combustion, and notes that a dirty burner makes a furnace run less safely. If you hear a boom at ignition, switch the furnace off and don’t keep cycling it to listen again.",
-              "check": [
-                "Note when the noise happens: at start-up, while running, or after shutdown."
-              ]
+              "more": "Not every sound is a fault. A short whir after the flame goes out is often the inducer clearing the exhaust; on the Bryant 912S that post-purge lasts 15 seconds."
             },
             {
               "symptom": "furnace-smell-or-co-alarm",
-              "more": "California requires a State Fire Marshal-listed carbon monoxide device in homes with a gas heater or appliance, a fireplace or an attached garage. SDG&E recommends one on each floor, checked every year.",
-              "check": [
-                "Test each CO alarm and replace its batteries on the maker’s schedule."
-              ]
+              "more": "California requires a State Fire Marshal-listed carbon monoxide device in homes with a fossil-fuel heater or appliance, a fireplace or an attached garage."
             },
             {
               "symptom": "furnace-error-code",
-              "more": "Write down the flash pattern and photograph the code label inside the furnace door, if it has one, before any reset. A reset or power cut can clear the light we need to read.",
-              "check": [
-                "Count the flashes through the door’s sight glass, if it has one, before switching anything off."
-              ]
+              "more": "Not every flash is a fault. On the Bryant 912S, code 12 flashes during a 90-second blower-only period after power is interrupted during a heat call. After that, a steady light means no fault is detected."
             }
           ]
         }
@@ -103,7 +84,7 @@
       "id": "inside-the-furnace",
       "h2": "Inside a gas furnace: the start-up sequence",
       "eyebrow": "02 / Parts",
-      "intro": "Every gas furnace lights in a fixed order, and a fault stops it at one step. These timings come from the Bryant 912S manual; other models run a similar sequence with their own timings.",
+      "intro": "Every gas furnace starts up in the same sequence of steps, and a fault stops it at one of them. These timings come from the Bryant 912S manual; other models run a similar sequence with their own timings.",
       "blocks": [
         {
           "type": "diagram",
@@ -134,7 +115,7 @@
             },
             {
               "title": "Gas and flame proof",
-              "text": "The gas valve opens and the flame sensor must prove flame within 2 seconds, or the valve closes and the control tries again."
+              "text": "The gas valve opens and the igniter lights the gas. Five seconds later, the flame sensor gets 2 seconds to prove flame, or the valve closes and the control tries again."
             },
             {
               "title": "Blower on",
@@ -142,7 +123,7 @@
             },
             {
               "title": "Shutdown",
-              "text": "When the thermostat is satisfied the gas closes, and the blower runs on to cool the heat exchanger."
+              "text": "When the thermostat is satisfied, the gas valve closes and the inducer runs briefly to clear the exhaust. The blower runs on to cool the heat exchanger."
             }
           ]
         }
@@ -242,7 +223,7 @@
         },
         {
           "type": "p",
-          "text": "Most furnace failures are single parts in the start-up chain, which keeps the [50/50 repair-or-replace rule](/guides/repair-or-replace-appliance/) on the side of repair. The heat exchanger is the exception. If it cracks, the furnace must not run, and on a unit near the end of its life replacement is usually the better call."
+          "text": "Most furnace failures are single parts in the start-up chain, which keeps the [50/50 repair-or-replace rule](/guides/repair-or-replace-appliance/) on the side of repair. The heat exchanger is the exception. A crack can let combustion gases into the air you breathe, so the furnace should stay off until it is checked. On a unit near the end of its life, replacement is often the better call."
         }
       ]
     },
@@ -267,6 +248,11 @@
               "0"
             ],
             [
+              "Escondido",
+              "1,214",
+              "1.8"
+            ],
+            [
               "San Diego Miramar",
               "1,311",
               "0.3"
@@ -285,11 +271,6 @@
               "San Diego SeaWorld",
               "1,643",
               "0.1"
-            ],
-            [
-              "Escondido",
-              "1,214",
-              "1.8"
             ],
             [
               "Chicago O’Hare, for comparison",
@@ -311,15 +292,13 @@
         },
         {
           "type": "p",
-          "text": "Heating degree days measure how much heating a climate needs. Local stations need a sixth to a quarter of Chicago’s, and freezing nights are rare even inland. So a San Diego furnace can sit idle for months. A fault that developed in that time shows up on the first cold night."
+          "text": "Heating degree days measure how much heating a climate needs. Every local station here needs less than a third of Chicago’s, and freezing nights are rare even inland. So a San Diego furnace can sit idle for months. A fault that developed in that time shows up on the first cold night."
         },
         {
           "type": "list",
           "items": [
             "Run the heat for a few minutes in early fall, before you need it, and replace the filter then.",
-            "A dusty smell on that first run is normal and fades. Any other smell is a reason to stop.",
-            "Test your CO alarms while you are at it.",
-            "SDG&E gas customers can schedule a no-cost annual safety check of their gas appliances."
+            "Test your CO alarms while you are at it."
           ]
         }
       ]
@@ -369,11 +348,7 @@
   "faq": [
     {
       "q": "How long should a furnace take to blow warm air after the thermostat calls?",
-      "a": "Usually about a minute. On the Bryant 912S, the inducer pre-purges for 15 seconds and the igniter warms for 17. The blower starts about 25 seconds after the gas opens. Other models differ, but several minutes of silence is worth a call."
-    },
-    {
-      "q": "Is it safe to keep resetting a furnace that locks out?",
-      "a": "One reset is reasonable. A lockout means the furnace tried to light and could not prove a flame, so repeated resets hide a real fault. If it locks out again, leave it off and book a diagnosis. If you smell gas, leave the home and call SDG&E or 911 from outside."
+      "a": "It depends on the model. On the Bryant 912S, the start-up steps above add up to about a minute before the blower starts. Other furnaces list their own timings in the installation manual. If several minutes pass with no warm air, book a check."
     },
     {
       "q": "Where should carbon monoxide alarms go in a home with a gas furnace?",
@@ -385,7 +360,7 @@
     },
     {
       "q": "What should a furnace safety check include?",
-      "a": "ENERGY STAR’s maintenance checklist has a contractor check gas connections, gas pressure, burner combustion and the heat exchanger. Faulty gas connections are a fire and health hazard. SDG&E gas customers can also book a no-cost annual safety check of their gas appliances."
+      "a": "ENERGY STAR’s maintenance checklist has a contractor check gas connections, gas pressure, burner combustion and the heat exchanger. It also checks that the system starts, runs and shuts off properly. A dirty burner or cracked heat exchanger makes a furnace run less safely. If SDG&E supplies your gas, you can also schedule its no-cost annual safety checkup."
     }
   ],
   "related": {
@@ -405,7 +380,7 @@
   },
   "sources": [
     {
-      "label": "Bryant 912S furnace installation, start-up and operating instructions, sequence of operation",
+      "label": "Bryant 912S furnace installation, start-up and operating instructions (manualslib copy), sequence of operation",
       "url": "https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81"
     },
     {
@@ -444,5 +419,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-2 copywriter. HVAC page: requires feature hvac. Title and H1 follow doc 04 §6.8 (“Furnace & Heater Repair in San Diego”); services.json still has “Furnace & Heating Repair in San Diego”, so one of the two needs aligning. License copy uses {{fact:licenses.cslb}}; repair-only wording is a policies.repairOnly claim token. No EPA or NATE claims. Ignition timings are model-specific (Bryant 912S manual) and labelled as such. NOAA HDD and freezing-night values are from the station CSVs (Chicago O’Hare USW00094846 added for comparison). No HVAC brands exist in brands.json, so section 04 has no brand links. Shared process/pricing blocks are appliance-worded (BHGS, B&P §9844); an HVAC variant needs counsel review. Wall furnaces are not mentioned; confirm scope with the owner."
+  "_notes": "services-2 copywriter; fact-checked and edited 2026-12-03 by the services editor. HVAC page: requires feature hvac. Title and H1 follow doc 04 §6.8 (“Furnace & Heater Repair in San Diego”); services.json still has “Furnace & Heating Repair in San Diego”, so one of the two needs aligning. Meta drops “CSLB C-20 contractor” (a credential claim in static text that no fact token can gate). License copy uses {{fact:licenses.cslb}}; repair-only wording is a policies.repairOnly claim token. No EPA or NATE claims. Ignition timings, blower-off delay, post-purge, lockout and status code 12 are model-specific (Bryant 912S manual, p. 81, manualslib mirror) and labelled as such; the old step text wrongly started the 2-second flame proof at valve opening (the manual starts it 5 seconds later). Page `check`/`more` that repeated symptoms.json tryFirst were removed; the lockout-reset FAQ was dropped (it repeated the card and stopIf). NOAA HDD and freezing-night values are from the station CSVs (Chicago O’Hare USW00094846 added for comparison); local HDD are 17–28% of Chicago’s. No HVAC brands exist in brands.json, so section 04 has no brand links. Shared process/pricing blocks are appliance-worded (BHGS, B&P §9844); an HVAC variant needs counsel review. Wall furnaces are not mentioned; confirm scope with the owner."
 }

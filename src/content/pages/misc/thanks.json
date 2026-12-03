@@ -1,0 +1,92 @@
+{
+  "id": "thanks",
+  "family": "page",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Request Received | {{brand.short}}",
+    "description": "Your appliance repair request is in. What happens next, and what to have ready for the technician: the model tag, access notes and gate codes."
+  },
+  "h1": "Thanks, your repair request is in",
+  "eyebrow": "Request received",
+  "lead": "We’ve got your request. Next, we confirm the arrival window and the diagnostic fee with you before the visit.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "what-happens-next",
+      "h2": "What happens next",
+      "eyebrow": "Next steps",
+      "intro": "We confirm the visit, the technician tests the appliance, and you decide on the repair.",
+      "blocks": [
+        {
+          "type": "p",
+          "requires": {
+            "facts": [
+              "responseTime"
+            ]
+          },
+          "text": "We confirm your arrival window {{fact:responseTime}}."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "We confirm the visit",
+              "text": "We contact you to confirm the arrival window and the diagnostic fee. If anything in your request is unclear, we ask then."
+            },
+            {
+              "title": "The technician tests the appliance",
+              "text": "They find the failed part by testing, then give you a written diagnosis and an estimate for all parts and labor."
+            },
+            {
+              "title": "You decide",
+              "text": "Nothing is repaired until you approve the estimate, and nothing above it is charged without your OK."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "have-ready",
+      "h2": "What to have ready before the visit",
+      "eyebrow": "Have ready",
+      "intro": "A few details help the technician bring the right part and get in without delay.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "A photo of the model and serial tag. It’s usually inside the door, on the door frame, behind the kick plate or on the back.",
+            "Access notes: where to park, which entrance to use, and anything about stairs, elevators or pets.",
+            "Gate codes or guard instructions, if you live behind a gate or in a building with controlled entry. Some communities register vendors ahead of time.",
+            "Any error code, written exactly as the display shows it, and roughly when the problem started."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Need to change the time, add a detail or cancel? Call {{fact:phone.display}}. There’s no cancellation fee unless we told you the amount in writing when you booked."
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Before the visit, stop and get help if",
+          "items": [
+            "You smell gas: leave the house and call 911 or [SDG&E](https://www.sdge.com/safety/gas-safety) from outside.",
+            "A carbon monoxide alarm sounds: get everyone outside and call 911.",
+            "The appliance sparks, smokes, leaks onto the floor or trips the breaker: stop using it until the visit."
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [],
+  "author": null,
+  "_notes": "Utility page: noindex and no booking CTAs (template). Not in master §4, so the title, description and H1 are new and unique (owner/SEO to confirm). responseTime is gated. Cancellation line mirrors legal/terms.json §cancellations. Model-tag locations mirror the home FAQ answer. Editor pass 2026-12-03: confirm-the-fee-before-the-visit wording matches 16 CCR §2752 (service-call charge and diagnosis fee quoted before each call); steps match B&P §9844; stop callout matches SDG&E gas-safety and CO pages. No changes needed."
+}

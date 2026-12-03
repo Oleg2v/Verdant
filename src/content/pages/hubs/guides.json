@@ -1,0 +1,105 @@
+{
+  "id": "guides",
+  "family": "hub",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair Guides & Error Codes for Homeowners",
+    "description": "Troubleshooting guides, error codes and cost guides: what you can safely check yourself, what the fault usually is, and when to book a repair."
+  },
+  "h1": "Repair guides, error codes and cost guides",
+  "primaryKeyword": "appliance troubleshooting",
+  "eyebrow": "Guides",
+  "lead": "Our appliance troubleshooting guides help you decide what to do about a broken machine. They cover what you can safely check, what the fault usually is, and whether a repair is worth it. Each one lists its sources and the date it was last updated.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "what-guides-are-for",
+      "h2": "What our appliance troubleshooting guides cover",
+      "eyebrow": "Purpose",
+      "intro": "Each guide answers one question a homeowner faces before calling anyone. None of them asks you to take a machine apart.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "[How San Diego’s hard water affects appliances](/guides/san-diego-hard-water-appliances/): 2025 hardness by water district, and the dishwasher setting to match it.",
+            "[Should you repair or replace an appliance?](/guides/repair-or-replace-appliance/): the 50/50 rule, worked through with the repair estimate and the machine’s age.",
+            "[How long appliances last](/guides/appliance-lifespan/): typical lifespans from published studies, and what shortens them in San Diego homes.",
+            "[What appliance repair costs in San Diego](/appliance-repair-cost/): what drives the price of a visit and of a repair."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error-codes",
+      "h2": "Where to find appliance error codes",
+      "eyebrow": "Error codes",
+      "intro": "Error codes live on our brand pages, checked against each manufacturer’s own manuals and support pages.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A code tells you which system flagged a problem. It doesn’t always tell you which part failed. The brand pages pair each code with a safe check and the part it most often points to. Start with [Bosch dishwasher error codes](/brands/bosch/), [Thermador dishwasher and oven codes](/brands/thermador/), [Miele fault codes](/brands/miele/) or [Wolf oven error codes](/brands/wolf/)."
+        },
+        {
+          "type": "p",
+          "text": "Write the code down exactly as it appears, letters and dashes included. Add it when you book, along with a photo of the model and serial tag."
+        }
+      ]
+    },
+    {
+      "id": "how-guides-are-written",
+      "h2": "How we write and check our guides",
+      "eyebrow": "Method",
+      "intro": "Every guide cites its sources and carries an “Updated” date. If we can’t verify a claim, it doesn’t go in.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Local numbers come from primary sources: water suppliers’ annual quality reports, NOAA climate normals and U.S. Census housing data.",
+            "Error codes, settings and model lines are checked against the manufacturer’s own documentation.",
+            "Checks stay at owner level: unplugging, resetting a tripped breaker, cleaning a filter. We never ask you to open a sealed refrigerant system, a gas valve or live wiring.",
+            "A guide doesn’t replace a diagnosis. One symptom can have several causes, and only testing tells them apart."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Stop and get help first if",
+          "items": [
+            "You smell gas. Leave the house right away, then call 911 or [SDG&E](https://www.sdge.com/safety/gas-safety) from outside.",
+            "A carbon monoxide alarm sounds. Get everyone outside and call 911.",
+            "An appliance sparks, smokes or smells of burning plastic. Stop using it, and switch off its breaker only if you can reach it safely."
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "Checked what you safely can and it’s still not working? Book a diagnosis and tell us what you already tried.",
+          "label": "Book a diagnosis",
+          "source": "hub-guides-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "SDG&E, Gas safety",
+      "url": "https://www.sdge.com/safety/gas-safety",
+      "year": "2025"
+    },
+    {
+      "label": "SDG&E, Carbon monoxide safety",
+      "url": "https://www.sdge.com/safety/gas-safety/carbon-monoxide",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "Hub intro for /guides/. The template renders the live guides and the cost guide first (with Updated dates); links to guides that are not built yet degrade to plain text. Error-code anchors checked 2026-12-03 against the brand pages' codes blocks: bosch (dishwasher, ranges, compact washers, 800 Series fridges), thermador (dishwasher, ovens and ranges, Freedom columns), miele (dishwasher, W1, T1, combi-steam), wolf (E/M Series wall ovens, steam oven, legacy range). Guide blurbs checked against each guide's H2s. Stop callout checked against SDG&E: gas-safety page ('leave the area immediately... From a safe location, call 9-1-1') and carbon-monoxide page ('evacuate and call 911'). The SDG&E phone number is not printed: SDG&E's own pages differ (gas-safety page 1-800-611-7343, CO page 1-800-411-7343)."
+}

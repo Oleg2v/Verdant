@@ -10,7 +10,7 @@
   "h1": "Refrigerator and freezer repair in San Diego",
   "primaryKeyword": "refrigerator repair san diego",
   "eyebrow": "Cold · Fridge & freezer · San Diego",
-  "lead": "We repair refrigerators and freezers across San Diego and coastal North County, from French-door models to built-in columns. The technician tests the fridge, shows you the failed part, and puts the price in writing before any work.",
+  "lead": "Refrigerator repair in San Diego and coastal North County covers every fridge and freezer, from French-door models to built-in columns. The technician tests it, finds the failed part, and puts the price in writing before any work.",
   "hero": {
     "machine": "refrigerator",
     "highlight": [
@@ -31,7 +31,7 @@
       "id": "common-problems",
       "eyebrow": "01 / Problems",
       "h2": "Common refrigerator and freezer problems we fix",
-      "intro": "These are the fridge and freezer faults people search for most, with the parts behind each one and what you can safely check first.",
+      "intro": "The fridge and freezer faults people search for most, with the parts behind each and what you can safely check first.",
       "blocks": [
         {
           "type": "symptoms",
@@ -39,36 +39,36 @@
           "items": [
             {
               "symptom": "refrigerator-not-cooling",
-              "more": "Rule out the display first. A Samsung reading “OF OF” or “O FF” is in Cooling Off (demo) mode, which Samsung says needs no service. A Sub-Zero Classic showing 38° and 0° while running warm may be in Showroom Mode.",
+              "more": "Rule out the display first. A Samsung showing “OF OF” or “O FF” is in Cooling Off (demo) mode: the fridge stops cooling, and Samsung says no service is needed. A Sub-Zero Classic that shows 38° and 0° but runs warm may be in Showroom Mode.",
               "check": [
-                "Put a thermometer in a glass of water on the middle shelf and read it after a few hours. Many displays show the set point, not the actual temperature."
+                "Put an appliance thermometer on the middle shelf and read it the next day. The FDA notes that few refrigerator controls show the actual temperature."
               ]
             },
             {
               "symptom": "refrigerator-leaking-water",
-              "more": "A puddle that shows up only after the dispenser is used points to the supply side. Water under the crisper drawers a day after a defrost points to the drain. Clearing it helps only until it freezes again, so we also find out why it froze.",
+              "more": "Timing adds to the location. A puddle that appears only after you use the dispenser points to the dispenser line or its valve. A drain that clears and then floods again within days has refrozen, so the defrost system needs testing too.",
               "check": [
                 "Lay a dry paper towel under the front edge overnight. Where it gets wet tells us which side to open first."
               ]
             },
             {
               "symptom": "refrigerator-ice-maker-not-working",
-              "more": "After an install or reset, Whirlpool says to allow a full day for the first ice and about three days for full production. Undercounter clear-ice machines are a different design, covered on our [undercounter ice maker repair page](/ice-maker-repair/)."
+              "more": "After a new ice maker is installed, Whirlpool says to allow a full day for the first ice and three days for full production. Standalone clear-ice machines are a different design, covered on our [undercounter ice maker repair page](/ice-maker-repair/)."
             },
             {
               "symptom": "refrigerator-noisy",
-              "more": "A ticking from the freezer that stops after a manual defrost is ice reaching the fan blade. That makes it a defrost fault, and a new fan alone won’t hold."
+              "more": "Record 20 seconds of the noise on your phone, close to where it’s loudest. Note whether it’s constant, follows the compressor, or starts after a door opens. That tells the technician which fan or mount to open first."
             },
             {
               "symptom": "refrigerator-freezer-frosting-up",
-              "more": "LG shows Er FF when ice stops the freezer fan. LG’s fix is a full defrost with both doors open for at least a full day. If the code returns, the defrost system needs testing.",
+              "more": "LG shows Er FF when ice stops the freezer fan, often after an overstuffed freezer or a door left ajar. LG’s fix is to unplug the fridge and leave both doors open for at least a full day. If the code comes back, LG says it may need service.",
               "check": [
-                "Photograph the frost before you defrost. Even frost across the back wall suggests defrost; heavy frost by the door suggests the gasket."
+                "Plan for the defrost to take a while. LG says melting the ice can take about a day in summer and up to three days in winter."
               ]
             },
             {
               "symptom": "refrigerator-error-code",
-              "more": "Many codes are sensor or fan messages, not a verdict on the compressor. Send us the exact code and the model number from the label inside. We can often narrow the part before the visit."
+              "more": "Each brand uses its own codes. See the code tables for [LG refrigerators](/brands/lg/#codes) and [Samsung refrigerators](/brands/samsung/#codes)."
             }
           ]
         },
@@ -79,7 +79,7 @@
         },
         {
           "type": "p",
-          "text": "Slow water usually starts at the filter or the supply. Whirlpool rates its refrigerators for 30 to 120 psi at the connection. It notes that reverse-osmosis systems can cut pressure. Sub-Zero’s Classic guide lists 35 to 120 psi. If pressure and filter check out, a line frozen inside the door is next."
+          "text": "Slow water usually starts at the filter or the supply pressure. Whirlpool rates its refrigerators for 30 to 120 psi at the house supply. Sub-Zero’s Classic guide lists 35 to 120 psi, and says to wait an hour and try again if the dispenser gives nothing. If pressure and filter check out, a line frozen inside the door is next."
         },
         {
           "type": "h3",
@@ -107,7 +107,7 @@
             "condenser-coil",
             "start-relay"
           ],
-          "caption": "Exploded refrigerator. The evaporator coil, its fan and the defrost parts sit behind the freezer’s back panel. The condenser, compressor and start relay live in the machine compartment. That is low at the back on most freestanding fridges, and behind the top grille on a Sub-Zero Classic."
+          "caption": "Exploded refrigerator. The evaporator coil, its fan and the defrost parts sit behind the freezer’s back panel. The condenser, compressor and start relay live in the machine compartment: low at the back on most freestanding fridges, and behind the flip-up top grille on a Sub-Zero Classic."
         },
         {
           "type": "p",
@@ -118,14 +118,14 @@
     {
       "id": "types",
       "eyebrow": "03 / Types",
-      "h2": "Fridge and freezer types we service",
+      "h2": "Fridge and freezer repair: the types we service",
       "blocks": [
         {
           "type": "types",
           "items": [
             {
               "name": "French-door and bottom-freezer",
-              "text": "Cold air climbs a duct from the freezer below, so a stalled evaporator fan or an iced coil warms the top shelves first."
+              "text": "On single-coil models, cold air climbs a duct from the freezer below. A stalled evaporator fan or an iced coil warms the top shelves first."
             },
             {
               "name": "Side-by-side",
@@ -137,11 +137,11 @@
             },
             {
               "name": "Built-in and column refrigeration",
-              "text": "Sub-Zero Classic, Designer and PRO, plus Thermador, Viking and Dacor. Sub-Zero asks for a condenser cleaning every 6 to 12 months on the Classic."
+              "text": "Sub-Zero Classic and Designer, plus Thermador, Viking and Dacor. Sub-Zero asks for a condenser cleaning every 6 to 12 months on the Classic."
             },
             {
               "name": "Panel-ready and counter-depth",
-              "text": "The same parts in a shallower cabinet behind custom panels. We protect the finish and check the airflow clearances."
+              "text": "The same fans, sensors and defrost parts in a shallower cabinet, often behind custom panels that match the kitchen."
             },
             {
               "name": "Upright and chest freezers",
@@ -176,7 +176,7 @@
     {
       "id": "visit-price-warranty",
       "eyebrow": "05 / Visit",
-      "h2": "How a fridge repair visit works, and what it costs",
+      "h2": "Refrigerator repair cost and how a visit works",
       "blocks": [
         {
           "type": "shared",
@@ -203,7 +203,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Repair it when the fault is outside the sealed system. Fans, defrost heaters, thermostats, sensors, relays, valves and gaskets are worth fixing on almost any working fridge. The hard call is a compressor or refrigerant leak on an older freestanding model. There the 50/50 rule usually decides. Replace it if the repair costs more than half a comparable new fridge and it’s past half its expected life. Built-ins change the math, because replacing one often means new panels and cabinetry too."
+          "text": "Repair it when the fault is outside the sealed system. Fans, defrost heaters, sensors, relays, valves and gaskets are worth fixing on almost any working fridge. The hard call is a compressor or refrigerant leak on an older freestanding model, where the 50/50 rule usually decides. Replace it if the repair costs more than half a comparable new fridge and it’s past half its expected life. Built-ins change the math, because replacing one often means new panels and cabinetry too."
         },
         {
           "type": "p",
@@ -215,7 +215,7 @@
       "id": "san-diego-heat",
       "eyebrow": "07 / San Diego",
       "h2": "The San Diego factor: inland garages and summer heat",
-      "intro": "A refrigerator pushes the heat it removes into the room around it. On the coast that room rarely gets hot. Inland, a garage fridge works hardest on summer afternoons.",
+      "intro": "A refrigerator pushes the heat it removes into the room around it. Inland, a garage fridge works hardest on summer afternoons.",
       "blocks": [
         {
           "type": "stats",
@@ -229,6 +229,11 @@
                   "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (USC00047248)",
                   "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
                   "year": "2021"
+                },
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, monthly, Rancho Bernardo (USC00047248)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+                  "year": "2021"
                 }
               ]
             },
@@ -241,17 +246,27 @@
                   "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Escondido #2 (USC00042863)",
                   "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv",
                   "year": "2021"
+                },
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, monthly, Escondido #2 (USC00042863)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00042863.csv",
+                  "year": "2021"
                 }
               ]
             },
             {
               "value": "0.3 days",
               "label": "a year at 90 °F or above at SeaWorld, near the coast",
-              "text": "San Diego’s SeaWorld station, 1.3 miles from the ocean, for contrast.",
+              "text": "The coastal SeaWorld station in San Diego, for contrast. Its July average high is 72.2 °F.",
               "source": [
                 {
                   "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, San Diego SeaWorld (USC00047741)",
                   "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047741.csv",
+                  "year": "2021"
+                },
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, monthly, San Diego SeaWorld (USC00047741)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047741.csv",
                   "year": "2021"
                 }
               ]
@@ -259,7 +274,7 @@
             {
               "value": "55–110 °F",
               "label": "the room range Whirlpool designs its refrigerators for",
-              "text": "Whirlpool doesn’t recommend garages for standard refrigerators unless the space is insulated and climate-controlled.",
+              "text": "Garages often fall outside that range, Whirlpool notes, and summer heat there can overwork the cooling system.",
               "source": [
                 {
                   "label": "Whirlpool Product Help, Proper Location and Environment for a Refrigerator",
@@ -272,7 +287,7 @@
         },
         {
           "type": "p",
-          "text": "Sub-Zero’s guide notes that higher room temperatures make compressors run longer. So a garage fridge in Rancho Bernardo, Poway or San Marcos that struggles on a hot afternoon may not be broken. Clean the condenser and clear the space around it first; if it still runs warm on a mild day, book a diagnosis."
+          "text": "Sub-Zero’s guide notes that higher room temperatures make compressors run longer. So a garage fridge in Rancho Bernardo, Poway or San Marcos that struggles on a hot afternoon may not be broken. Clean the condenser and clear the space around it first. If it still runs warm on a mild day, book a diagnosis."
         }
       ]
     },
@@ -321,15 +336,15 @@
   "faq": [
     {
       "q": "How long is food safe in a refrigerator that has stopped cooling?",
-      "a": "Up to about 4 hours if the door stays closed, according to the CDC. A full freezer holds for about 48 hours and a half-full one for about 24, again with the door shut. After that, or once the fridge has sat above 40 °F, move perishables to a cooler with ice."
+      "a": "Up to about 4 hours with the door kept closed, based on CDC power-outage guidance. A full freezer holds for about 48 hours and a half-full one for about 24. Move perishables to a cooler with ice before then. After 4 hours without cold, CDC says to throw out refrigerated foods like meat, fish, eggs, milk and leftovers."
     },
     {
       "q": "Why is my freezer cold but the fridge section warm?",
-      "a": "Because the fresh-food side gets its cold air from the freezer. When the evaporator fan stalls, or frost blocks the coil behind it, air stops moving between the two. A manual defrost that restores cooling for a few days points to a defrost fault, not a cure. See [refrigerator not cooling](/refrigerator-repair/#not-cooling) for the causes."
+      "a": "Because the fresh-food side gets its cold air from the freezer, so anything that stops that airflow warms the fridge first. A manual defrost that brings cooling back for a few days confirms a defrost fault; it doesn’t cure it. See [refrigerator not cooling](/refrigerator-repair/#not-cooling) for the parts involved."
     },
     {
       "q": "Can I keep a refrigerator in a garage in inland San Diego?",
-      "a": "Check the manual first. Whirlpool designs its refrigerators for rooms between 55 °F and 110 °F and doesn’t recommend uninsulated garages that aren’t climate-controlled. Rancho Bernardo averages 21 days a year at 90 °F or above. Leave the specified clearances and keep the condenser clean."
+      "a": "Check the manual first. Whirlpool doesn’t recommend a garage for a standard refrigerator unless the space is insulated and climate-controlled. If yours must go there, keep the condenser clean and leave the clearances the manual gives. Whirlpool asks for ¼ inch at the sides and top."
     },
     {
       "q": "Is a refrigerator compressor worth replacing?",
@@ -403,7 +418,7 @@
       "year": "2007"
     },
     {
-      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 (annual/seasonal station files)",
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 (annual/seasonal and monthly station files)",
       "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
       "year": "2021"
     },
@@ -414,5 +429,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-1 copywriter. Brands linked are the published brands.json entries that make refrigerators (Monogram and Fisher & Paykel are status review, so not linked). Related ice-maker-repair is status review in services.json; drop it if that page stays preview-only. FDA 40 °F figure also appears in symptoms.json checks. NOAA normals values copied from docs/research/14-city-fact-sheet-verified.md §4. Nothing here states a business fact; pricing and warranty come from shared blocks."
+  "_notes": "services-1 copywriter; fact-checked and edited 2026-12-03. Brands linked are the published brands.json entries that make refrigerators (Monogram and Fisher & Paykel are status review, so not linked). Related ice-maker-repair is status review; it renders as plain text while unbuilt. NOAA values checked against the station CSVs (annual/seasonal for days ≥90 °F, monthly for July highs). Sub-Zero PRO dropped: the cited release names only Classic and Designer. CDC FAQ corrected: after 4 hours CDC says discard, not move to a cooler. Whirlpool first-ice timing is for a new installation (the page does not mention resets). Nothing here states a business fact; pricing and warranty come from shared blocks."
 }

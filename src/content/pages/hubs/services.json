@@ -1,0 +1,139 @@
+{
+  "id": "services",
+  "family": "hub",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair Services in San Diego | What We Fix",
+    "description": "Refrigerators, ice makers, washers, dryers, dishwashers, ovens, cooktops and built-ins: what we repair in San Diego and what every visit includes."
+  },
+  "h1": "What we repair",
+  "primaryKeyword": "appliance repair service",
+  "eyebrow": "Services · San Diego",
+  "lead": "Our appliance repair service covers refrigerators, freezers, ice makers, washers, dryers, dishwashers, ovens, ranges, cooktops and built-in suites across {{serviceRegion.short}}. Every visit works the same way: we test the appliance, tell you in writing what failed, and repair only what you approve.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "every-visit",
+      "h2": "What every appliance repair company owes you in California",
+      "eyebrow": "Every visit",
+      "intro": "Every visit includes a tested diagnosis, a written estimate before any work, and an itemized invoice after it. State rules set that paperwork, whatever the machine.",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The diagnostic fee, quoted before the visit. California requires it in writing before any repair in your home, and the fee must include the technician’s travel.",
+            "A written estimate for all parts, labor and the service call. It can’t be written as a “minimum.” Nothing above it can be charged without your consent, and a phone approval goes on the invoice with the date, time and added cost.",
+            "An itemized invoice. It lists the make, model and serial number, each part and its charge, and the labor. Any used or exchange part is marked as one.",
+            "Any repair warranty in writing. It must say what it covers, parts or labor or both, and who stands behind it."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These rules come from California’s repair-dealer law and the regulations of the [Bureau of Household Goods and Services](https://bhgs.dca.ca.gov/). They apply to every registered repair dealer. For what a visit and a typical repair cost, see our [San Diego appliance repair cost guide](/appliance-repair-cost/)."
+        }
+      ]
+    },
+    {
+      "id": "how-the-groups-differ",
+      "h2": "Appliance service by type: how cold, heat and water machines differ",
+      "eyebrow": "Three groups",
+      "intro": "We sort machines by what they do because each group fails in its own way and gets tested differently.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Cold: moves heat out",
+              "text": "Refrigerators, freezers, ice makers and wine columns. Common faults involve airflow, defrost or a sensor: a stalled evaporator fan, a dusty condenser coil, a burned-out defrost heater. Opening the sealed refrigerant system requires EPA Section 608 technician certification. The stakes are food safety: the FDA’s targets are 40°F or below in the fridge and 0°F in the freezer."
+            },
+            {
+              "name": "Heat: makes heat",
+              "text": "Ovens, ranges, cooktops and dryers, gas or electric. Common failed parts include igniters, bake elements, temperature sensors, thermal fuses and gas valve coils. Gas parts are technician work only. If you smell gas, leave the house and call SDG&E or 911 from outside."
+            },
+            {
+              "name": "Water and built-ins: washes and drains",
+              "text": "Dishwashers and washers fill, wash and drain, so pumps, inlet valves, door latches, lid locks and seals are common failure points. City of San Diego tap water averaged 237 to 243 ppm hardness at its three plants in 2025. That builds scale on heaters and valves. Built-in suites add custom panels and tight cabinet fits."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "requires": {
+            "feature": "hvac",
+            "facts": [
+              "licenses.cslb"
+            ]
+          },
+          "text": "Air conditioners and furnaces sit in the Cold and Heat groups. In California that work falls under the [C-20 heating and air-conditioning contractor classification](https://www.law.cornell.edu/regulations/california/16-CCR-832.20); ours is CSLB license {{fact:licenses.cslb}}."
+        },
+        {
+          "type": "p",
+          "text": "{{claim:policies.repairOnly|We repair appliances; we don’t sell or install them. }}Not sure which group your machine belongs in? Describe what it’s doing when you book, and the technician sorts it out on site."
+        },
+        {
+          "type": "cta",
+          "text": "Tell us the appliance, the brand and what it’s doing. We’ll book the diagnosis and confirm the fee before the visit.",
+          "label": "Book a diagnosis",
+          "source": "hub-services-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "Cal. Bus. & Prof. Code §9844 (written estimate and diagnostic fee)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9842 (invoices)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9842",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §§9842–9844, BHGS law book (effective Jan. 1, 2024)",
+      "url": "https://bhgs.dca.ca.gov/laws/ear_law_book-effective_1-1-24_with_links.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Electronic and Appliance Repair Dealer Regulations, 16 CCR §§2722, 2722.5, 2725, 2736, 2752 (BHGS)",
+      "url": "https://www.bhgs.dca.ca.gov/laws/ear_regs.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "EPA, Section 608 Technician Certification",
+      "url": "https://www.epa.gov/section608/section-608-technician-certification-0",
+      "year": "2025"
+    },
+    {
+      "label": "FDA, Refrigerator Thermometers: Cold Facts about Food Safety",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety",
+      "year": "2024"
+    },
+    {
+      "label": "City of San Diego, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "SDG&E, Gas safety",
+      "url": "https://www.sdge.com/safety/gas-safety",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "Hub intro for /services/. The template renders the three group indexes first (Cold, Heat, Water & built-ins); these sections follow. Fact-checked 2026-12-03 against the BHGS law book and regulations PDFs (2024 ed.): B&P §9842 (invoice, used parts flagged), §9844 (written estimate, fee in writing before an in-home repair); 16 CCR §2722 (estimate includes the service call; no 'minimum' estimate; (a) oral consent logged with date, time and added cost), §2722.5 (diagnosis fee includes travel), §2725 (invoice: make/model/serial, part charges, used/exchange parts), §2736 (guarantee in writing: parts/labor and guarantor), §2752 (fee quoted before each service call). The old-parts item was dropped because the shared process block already says it. City of San Diego hardness: 2025 CCR plant averages Alvarado 237, Miramar 242, Otay 243 ppm. FDA 40°F/0°F verified on the FDA page. C-20 scope: 16 CCR §832.20. SEO: primary 'appliance repair service' in the lead; secondaries 'appliance repair company' and 'appliance service' (doc 04 §6.1) in the H2s."
+}

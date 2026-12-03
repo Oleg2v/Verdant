@@ -1,0 +1,649 @@
+{
+  "id": "whirlpool",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Whirlpool Washer & Appliance Repair in San Diego",
+    "description": "Whirlpool washer, dryer, dishwasher, refrigerator and oven repair in San Diego, including Cabrio and Duet models: drain, spin, heat and cooling faults."
+  },
+  "h1": "Whirlpool appliance repair in San Diego",
+  "primaryKeyword": "whirlpool washer repair",
+  "eyebrow": "Brand · Whirlpool · Independent service",
+  "lead": "We repair Whirlpool washers, dryers, dishwashers, refrigerators and ranges across San Diego and North County. Whirlpool’s own code guides point to the install first for many faults: a drain hose, a closed tap or an outlet. We check those, then put any part and price in writing.",
+  "hero": {
+    "machine": "washer",
+    "highlight": [
+      "drain-pump",
+      "inlet-valve",
+      "lid-lock"
+    ],
+    "book": {
+      "machine": "washer",
+      "brand": "whirlpool",
+      "symptom": null
+    }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "washers",
+      "h2": "Whirlpool washer repair: agitator top-loaders and front-loaders",
+      "eyebrow": "01 / Washers",
+      "intro": "We repair both Whirlpool washer styles, agitator top-loaders and front-loaders, and the drain hose is the first thing we check on either.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Current top-loaders include the 4.7–4.8 cu. ft. WTW5057LW with the 2 in 1 Removable Agitator, and the 5.2–5.3 cu. ft. smart WTW8127LC with a Load & Go dispenser. On the front-load side, the 5.0 cu. ft. WFW6720RU adds the FreshFlow Vent System."
+        },
+        {
+          "type": "p",
+          "text": "Whirlpool sets drain limits for its front-loaders: a standpipe between 39 and 96 inches high, with the U-shaped hose form in place. A drain that runs past eight minutes shows F9 E1. Some front-loaders show F21 or F02 for a long drain instead, and Whirlpool’s fix list is the same: hose, drainpipe, sink and detergent."
+        },
+        {
+          "type": "p",
+          "text": "Fill codes have their own rules. F20 or FH means a water supply problem, and Whirlpool wants both hot and cold hoses connected and open. Even on a cold wash, the washer adds some hot water to hold about 75°F. Whirlpool also names pressure under 10 psi and flood-stop hoses as causes. More on drain and spin faults is on our [washer repair page](/washer-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "dryers",
+      "h2": "Whirlpool dryer repair: airflow, heat and power",
+      "eyebrow": "02 / Dryers",
+      "intro": "On a Whirlpool dryer, AF or F4 E3 means restricted airflow, and the dryer keeps running while the code shows.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Whirlpool lists the causes as a clogged lint screen or vent, a crushed or kinked vent, or a run with too many turns. The 7.4 cu. ft. WED5605MW is a current electric model; its Wrinkle Shield option keeps tumbling for up to 150 minutes after the cycle ends, which is normal."
+        },
+        {
+          "type": "p",
+          "text": "L2 means low or no line voltage, which keeps the heater from turning on while the drum still turns. Whirlpool says it shows only during the first installation. Electric dryers use two household breakers or fuses, so check both. When an F code alternates with an E code, the control has found a fault that needs service. Our [dryer repair page](/dryer-repair/) covers heat and vent problems."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Gas dryers",
+          "text": "If you smell gas near a gas dryer, don’t start it or touch the gas line. Leave the home and call SDG&E or 911 from outside."
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "Whirlpool refrigerator repair: French door and side-by-side",
+      "eyebrow": "03 / Refrigerators",
+      "intro": "A Whirlpool refrigerator with working lights but no cooling may simply be in demo mode, which Whirlpool also calls showroom mode.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Current models include the 36-inch, 25 cu. ft. WRF555SDFZ French door with an exterior water dispenser, the WRX735SDHZ with a refrigerated exterior drawer, and the 25 cu. ft. WRS325SDHZ side-by-side."
+        },
+        {
+          "type": "p",
+          "text": "The exit steps for demo mode vary by control. On some bottom-freezer models you hold two buttons for three seconds, such as FREEZER TEMP and FRIDGE TEMP. Horizontal lines on the temperature display mean cooling is off. Your owner’s manual lists the exact buttons for your model. See our [refrigerator repair page](/refrigerator-repair/) for warm-fridge causes."
+        }
+      ]
+    },
+    {
+      "id": "dishwashers",
+      "h2": "Whirlpool dishwasher repair: reading the Clean light",
+      "eyebrow": "04 / Dishwashers",
+      "intro": "Whirlpool dishwashers without a display flash the Clean light in two groups; count both groups to get the F and E numbers.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Seven flashes, a short pause, then one flash is F7 E1. The whole pattern repeats after a pause of about 5 seconds. Current models include the 24-inch WDT750SAKZ at 47 dBA with a Sensor Cycle; it and the WDTA50SAK family have a third rack."
+        },
+        {
+          "type": "p",
+          "text": "For F9 E1, a long drain, Whirlpool’s checklist is the filter, the drain hose, the disposer and the air gap. If a disposer was just installed, check that its knockout plug was removed. To reset the control, cut power for 30 seconds at the plug or the breaker. Our [dishwasher repair page](/dishwasher-repair/) covers drain and fill faults."
+        }
+      ]
+    },
+    {
+      "id": "ranges",
+      "h2": "Whirlpool oven and range repair: F9 and other display codes",
+      "eyebrow": "05 / Ranges",
+      "intro": "F9 or F9 E0 on a Whirlpool range points first to the power supply, not the oven itself.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Whirlpool says the outlet or the range’s connection may be miswired. Pressing keys during the 10-second power-up delay can also set it. Try a one-minute reset at the breaker. If the range was installed in the last three months or so, Whirlpool says to have an electrician verify the supply."
+        },
+        {
+          "type": "p",
+          "text": "The 5.3 cu. ft. WFE505W0JZ electric range with Frozen Bake is a current model. Several display messages are settings, not faults. LOC is Control Lock, SAB is Sabbath Mode, CAL is calibration and C means Celsius. Heating faults are covered on our [oven repair](/oven-repair/) and [cooktop repair](/stove-cooktop-repair/) pages."
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Don’t rewire a 240-volt range yourself",
+          "text": "Whirlpool warns that a miswired neutral or ground can energize the range’s metal body. Leave the outlet, junction box and terminal block to an electrician."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "Whirlpool error codes: F21, F9 E1, Sud and more",
+      "eyebrow": "06 / Codes",
+      "intro": "Every code here comes from Whirlpool’s Product Help site. Codes differ by model, so check your manual when a code isn’t listed.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "whirlpool",
+          "appliance": "Front-load washers",
+          "rows": [
+            {
+              "code": "F9 E1 · F21 · F02",
+              "meaning": "Drain is taking too long (F9 E1: over 8 minutes)",
+              "check": "Straighten the drain hose; use HE detergent",
+              "part": "Drain pump or blocked hose"
+            },
+            {
+              "code": "F20 · FH",
+              "meaning": "Water supply problem",
+              "check": "Open both taps; check for kinks and clogged inlet screens",
+              "part": "Inlet valve"
+            },
+            {
+              "code": "F8 E1 · LO FL",
+              "meaning": "Low water flow",
+              "check": "Open both taps fully; remove flood-stop devices",
+              "part": "Inlet valve"
+            },
+            {
+              "code": "F5 E2",
+              "meaning": "Door not locking",
+              "check": "Clear anything blocking the door; Pause twice, Power once",
+              "part": "Door lock"
+            },
+            {
+              "code": "F7 E1",
+              "meaning": "Motor speed sensing error",
+              "check": "Make sure shipping bolts are out; don’t overload",
+              "part": "Motor or motor control"
+            },
+            {
+              "code": "Sud · Sd",
+              "meaning": "Too many suds; rinse time extends",
+              "check": "Use HE detergent; avoid no-splash bleach",
+              "part": "None, or a restricted drain"
+            }
+          ],
+          "source": [
+            {
+              "label": "Whirlpool Product Help, Error codes in front load washers",
+              "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Error_Codes_in_Front_Load_Washers",
+              "year": "2026"
+            },
+            {
+              "label": "Whirlpool Product Help, F21 or F02 error code",
+              "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Videos/What_is_an_F21_or_F02_Error_Code_on_a_Front_Load_Washer",
+              "year": "2026"
+            },
+            {
+              "label": "Whirlpool Product Help, F20 or FH error code",
+              "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Videos/What_is_an_F20_or_FH_Error_Code_on_a_Front_Load_Washer",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "whirlpool",
+          "appliance": "Top-load HE washers",
+          "rows": [
+            {
+              "code": "LF · Lo FL · F8 E1",
+              "meaning": "Taking too long to fill",
+              "check": "Open both hot and cold taps completely",
+              "part": "Inlet valve"
+            },
+            {
+              "code": "LdL",
+              "meaning": "Lid won’t lock",
+              "check": "Look for items under the lid; clean detergent off the lock",
+              "part": "Lid lock"
+            },
+            {
+              "code": "LdU",
+              "meaning": "Lid can’t unlock",
+              "check": "Remove anything sitting on the lid",
+              "part": "Lid lock"
+            },
+            {
+              "code": "HC",
+              "meaning": "Hot and cold hoses reversed",
+              "check": "Turn off the water and swap the hoses",
+              "part": "None"
+            },
+            {
+              "code": "Ofb · OL",
+              "meaning": "Load off balance, or too large",
+              "check": "Spread items evenly; remove some items",
+              "part": "Suspension if it repeats"
+            },
+            {
+              "code": "drn",
+              "meaning": "Not draining properly",
+              "check": "Check the drain hose install",
+              "part": "Drain pump or hose"
+            }
+          ],
+          "source": [
+            {
+              "label": "Whirlpool Product Help, Error codes in top load HE washers",
+              "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Error_Codes_in_Top_Load_HE_Washers",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "whirlpool",
+          "appliance": "Dryers",
+          "rows": [
+            {
+              "code": "AF · F4 E3",
+              "meaning": "Restricted airflow",
+              "check": "Clean the lint screen and vent; straighten crushed duct",
+              "part": "Vent run"
+            },
+            {
+              "code": "L2",
+              "meaning": "Low or no line voltage; no heat",
+              "check": "Reset both breakers or replace the fuses",
+              "part": "Supply, cord or heater circuit"
+            },
+            {
+              "code": "F# E# alternating",
+              "meaning": "Control found a fault",
+              "check": "No owner step; book service",
+              "part": "Depends on the code"
+            },
+            {
+              "code": "PF",
+              "meaning": "Power failure mid-cycle",
+              "check": "Touch and hold START to restart",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "Whirlpool Product Help, Error codes in dryers",
+              "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/Error_Codes_in_Dryers",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "whirlpool",
+          "appliance": "Dishwashers",
+          "rows": [
+            {
+              "code": "F9 E1",
+              "meaning": "Long drain; not draining",
+              "check": "Clean the filter; check the hose, disposer plug and air gap",
+              "part": "Drain pump or hose"
+            },
+            {
+              "code": "F8 E4",
+              "meaning": "Water in the drip tray",
+              "check": "Check the water connections and float switch",
+              "part": "Leak source or float switch"
+            },
+            {
+              "code": "F7 E2",
+              "meaning": "Wash motor error",
+              "check": "Power cycle 30 seconds",
+              "part": "Wash motor"
+            },
+            {
+              "code": "F6 E1",
+              "meaning": "User interface or main control error",
+              "check": "Power cycle 30 seconds",
+              "part": "Control or keypad"
+            },
+            {
+              "code": "H20",
+              "meaning": "Not detecting water",
+              "check": "Turn the supply on; check the hose for kinks",
+              "part": "Inlet valve"
+            }
+          ],
+          "source": [
+            {
+              "label": "Whirlpool Product Help, Reading dishwasher error codes",
+              "url": "https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Error_Codes_-_Reading",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "whirlpool",
+          "appliance": "Refrigerators and ranges",
+          "rows": [
+            {
+              "code": "PO (refrigerator)",
+              "meaning": "Power was out; freezer reached 18°F",
+              "check": "Check food, then confirm on the panel",
+              "part": "None"
+            },
+            {
+              "code": "Lines on display (refrigerator)",
+              "meaning": "Cooling off or demo mode",
+              "check": "Exit demo mode per your manual",
+              "part": "None"
+            },
+            {
+              "code": "F9 · F9 E0 (range)",
+              "meaning": "Miswired supply or line noise",
+              "check": "Breaker off one minute; electrician if newly installed",
+              "part": "Supply wiring"
+            }
+          ],
+          "source": [
+            {
+              "label": "Whirlpool Product Help, PO error code",
+              "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Blinking_Lights/PO_Error_Code_-_Refrigerator",
+              "year": "2026"
+            },
+            {
+              "label": "Whirlpool Product Help, Exiting demo or showroom mode",
+              "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Product_Assistance/Demo_Mode_-_Bottom_Freezer_Refrigerator",
+              "year": "2026"
+            },
+            {
+              "label": "Whirlpool Product Help, Error codes for cooking appliances",
+              "url": "https://producthelp.whirlpool.com/Cooking/Wall_Ovens_and_Ranges/Product_Info/Oven_Product_Assistance/Error_Codes_for_Cooking_Appliances",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where Whirlpool puts the model and serial tag",
+      "eyebrow": "07 / Model tag",
+      "intro": "Whirlpool puts the tag where the door or lid hides it, so open the appliance first.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Whirlpool model and serial tag locations",
+          "head": [
+            "Appliance",
+            "Tag location"
+          ],
+          "rows": [
+            [
+              "Front-load washer",
+              "Inside the door, on the rim of the opening"
+            ],
+            [
+              "Top-load washer",
+              "Under the lid, on the tub rim"
+            ],
+            [
+              "Dryer",
+              "Inside the door, on the rim of the opening"
+            ],
+            [
+              "Stacked laundry",
+              "Inside the dryer door"
+            ],
+            [
+              "Built-in dishwasher",
+              "Left side of the tub frame"
+            ],
+            [
+              "Top-freezer, bottom-freezer or French door refrigerator",
+              "Inside the fresh-food section, left wall"
+            ],
+            [
+              "Side-by-side refrigerator",
+              "Inside the fresh-food section, right wall"
+            ],
+            [
+              "Range, gas or electric",
+              "On the oven frame or the storage drawer frame"
+            ],
+            [
+              "Built-in wall oven",
+              "Top of the oven cavity"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Whirlpool Product Help, How to locate the model and serial number",
+              "url": "https://producthelp.whirlpool.com/FAQ/Where_is_my_Model_and_Serial_Number_Located%3F",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-outages",
+      "h2": "After an SDG&E power shutoff: Whirlpool outage codes",
+      "eyebrow": "08 / Local note",
+      "intro": "A Whirlpool that shows a code right after the power returns is often reporting the outage, not a failed part.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SDG&E may turn off power in some areas during strong winds and dry weather to lower wildfire risk. It calls this a Public Safety Power Shutoff. When service returns, check the displays before you book."
+        },
+        {
+          "type": "list",
+          "items": [
+            "PO on a refrigerator: the power was off long enough for the freezer to reach 18°F. Check frozen food, then confirm the code on the panel.",
+            "PF on a range: a power failure. Press Cancel to clear it; some models also need the clock reset.",
+            "PF on a dryer: the cycle stopped when the power dropped. Touch and hold START to restart.",
+            "F9 on a range: line noise during an outage can set it. Reset the breaker for one minute."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SDG&E’s advice during a shutoff is to keep fridge and freezer doors shut and unplug sensitive electronics against surges when power returns. If a code comes back right after a reset, Whirlpool says to schedule service."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Whirlpool repairs",
+      "eyebrow": "09 / Job log",
+      "intro": "Our Whirlpool jobs appear here: the code on the display, the cause we found and the fix.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "whirlpool"
+        },
+        {
+          "type": "p",
+          "text": "A Whirlpool part is matched to the model from the tag, since one product line can use several part versions. If we need to order, lead time is {{fact:parts.leadTime}}.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "Whirlpool repair cost: what changes the price",
+      "eyebrow": "10 / Cost",
+      "intro": "The diagnostic visit is {{fact:pricing.diagnosticFee}}; parts and labor follow on a written estimate that you can approve or decline.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Install fixes. A kinked drain hose, a closed tap or a tripped breaker needs no part at all.",
+            "Single parts. A lid lock, door lock or inlet valve is one part plus labor.",
+            "Motors and controls. A wash motor or main control costs more, and the machine’s age decides whether it’s worth it.",
+            "Electrical supply. An outlet problem behind an F9 or L2 code is work for an electrician."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Typical jobs are explained in our [repair cost guide](/appliance-repair-cost/). If the quote is large and the machine is old, read [should you repair or replace](/guides/repair-or-replace-appliance/) first."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does F21 mean on a Whirlpool front-load washer?",
+      "a": "The washer is taking too long to drain. Straighten the drain hose, clear any clog at the drainpipe or utility sink, and use HE detergent. Then press Pause/Cancel, or unplug the washer for 5 minutes. Some Whirlpool front-loaders show F9 E1 for the same fault."
+    },
+    {
+      "q": "Why does my Whirlpool washer show Sud?",
+      "a": "It has detected too many suds and is adding rinse time to break them down. Use HE detergent in the right amount. Whirlpool adds that “no splash” chlorine bleach can cause extra suds, and so can a restricted drain hose or standpipe."
+    },
+    {
+      "q": "Does a Whirlpool washer need both hot and cold water connected?",
+      "a": "Yes. Whirlpool says the inlet valve needs pressure from both hoses to finish a cycle. On a cold wash, the washer also adds some hot water to hold about 75°F. With one tap off, a front-loader can show F20 or FH."
+    },
+    {
+      "q": "How do I read a flashing Clean light on a Whirlpool dishwasher?",
+      "a": "Count the first group of flashes; that’s the F number. After a pause of 1 to 2 seconds, count the second group; that’s the E number. The pattern repeats after about 5 seconds. Write the code down before you book, since it narrows the fault."
+    }
+  ],
+  "related": {
+    "services": [
+      "washer-repair",
+      "dryer-repair",
+      "dishwasher-repair",
+      "refrigerator-repair"
+    ],
+    "brands": [
+      "lg",
+      "ge"
+    ],
+    "areas": [
+      "encinitas",
+      "san-marcos",
+      "rancho-bernardo"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Whirlpool Product Help, Error codes in front load washers",
+      "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Error_Codes_in_Front_Load_Washers",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, F21 or F02 error code",
+      "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Videos/What_is_an_F21_or_F02_Error_Code_on_a_Front_Load_Washer",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, F20 or FH error code",
+      "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Videos/What_is_an_F20_or_FH_Error_Code_on_a_Front_Load_Washer",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Error codes in top load HE washers",
+      "url": "https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Error_Codes_in_Top_Load_HE_Washers",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Error codes in dryers",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/Error_Codes_in_Dryers",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Reading dishwasher error codes",
+      "url": "https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Error_Codes_-_Reading",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, PO error code",
+      "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Blinking_Lights/PO_Error_Code_-_Refrigerator",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Exiting demo or showroom mode",
+      "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Product_Assistance/Demo_Mode_-_Bottom_Freezer_Refrigerator",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Error codes for cooking appliances",
+      "url": "https://producthelp.whirlpool.com/Cooking/Wall_Ovens_and_Ranges/Product_Info/Oven_Product_Assistance/Error_Codes_for_Cooking_Appliances",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, How to locate the model and serial number",
+      "url": "https://producthelp.whirlpool.com/FAQ/Where_is_my_Model_and_Serial_Number_Located%3F",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WTW5057LW top load washer with 2 in 1 Removable Agitator",
+      "url": "https://www.whirlpool.com/laundry/washers/top-load/p.4.7-4.8-cu.-ft.-top-load-washer-with-2-in-1-removable-agitator.wtw5057lw.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WTW8127LC top load washer",
+      "url": "https://www.whirlpool.com/laundry/washers/top-load/p.5.2-5.3-cu.-ft.-top-load-washer-with-2-in-1-removable-agitator.wtw8127lc.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WFW6720RU front load washer with FreshFlow Vent System",
+      "url": "https://www.whirlpool.com/laundry/washers/front-load/p.5.0-cu.-ft.-smart-front-load-energy-star-washer-with-the-freshflow-vent-system.wfw6720ru.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WED5605MW electric dryer",
+      "url": "https://www.whirlpool.com/laundry/dryers/electric/p.7.4-cu.-ft.-electric-wrinkle-shield-dryer.wed5605mw.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WRF555SDFZ French door refrigerator",
+      "url": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/french-door/p.36-inch-wide-french-door-refrigerator-25-cu.-ft.wrf555sdfz.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WRX735SDHZ French door refrigerator",
+      "url": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/french-door/p.36-inch-wide-french-door-refrigerator-25-cu.-ft.wrx735sdhz.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WRS325SDHZ side-by-side refrigerator",
+      "url": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/side-by-side/p.36-inch-wide-side-by-side-refrigerator-25-cu.-ft.wrs325sdhz.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WDT750SAKZ dishwasher",
+      "url": "https://www.whirlpool.com/kitchen/dishwasher-and-cleaning/dishwashers/built-in-hidden-control-console/p.24-stainless-steel-dishwasher-with-ai-intelligent-wash-47-dba.wdt750sakz.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, 3rd rack dishwashers (WDT750SAK, WDTA50SAK)",
+      "url": "https://www.whirlpool.com/kitchen/dishwasher-and-cleaning/large-capacity.html",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool, WFE505W0JZ electric range with Frozen Bake",
+      "url": "https://www.whirlpool.com/kitchen/cooking/ranges/single-oven-freestanding/p.WFE505W0JZ.html",
+      "year": "2026"
+    },
+    {
+      "label": "SDG&E, Public Safety Power Shutoffs",
+      "url": "https://www.sdge.com/psps",
+      "year": "2026"
+    }
+  ],
+  "author": null,
+  "_notes": "Codes from Whirlpool Product Help pages (re-fetched 2026-12-03). Whirlpool.com product pages returned 403 to direct fetch; model names, capacities and features (Wrinkle Shield 150 minutes, exterior dispenser on WRF555SDFZ) come from whirlpool.com search-result titles and snippets, not a full page read. Duet and Cabrio appear only in the §4 meta; no Whirlpool page fetched here names either line, so the body doesn’t. The 5d spelling of Sd was left out (not on a Whirlpool page). Local note: SDG&E PSPS plus Whirlpool outage codes (PO, PF, F9 line noise)."
+}

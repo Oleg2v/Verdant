@@ -147,6 +147,23 @@ for (const file of files) {
   if (path.basename(path.dirname(file)) !== FOLDER[fam]) err(f, `a ${fam} page belongs in src/content/pages/${FOLDER[fam]}/`);
   if (!['published', 'review', 'draft'].includes(page.status)) err(f, 'status must be published | review | draft');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(page.updatedAt || '')) err(f, 'updatedAt must be YYYY-MM-DD');
+  // Template extensions (contract §5): publishedAt, spec cards, faq group.
+  if (page.publishedAt !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(page.publishedAt)) err(f, 'publishedAt must be YYYY-MM-DD');
+    else if (page.updatedAt && page.publishedAt > page.updatedAt) err(f, 'publishedAt is after updatedAt');
+  }
+  if (page.spec !== undefined) {
+    if (fam !== 'area') warn(f, 'spec cards render on area pages only');
+    if (!Array.isArray(page.spec) || !page.spec.length) err(f, 'spec must be a non-empty array of { value, label, text?, source? }');
+    else {
+      if (page.spec.length > 4) warn(f, `spec has ${page.spec.length} cards (the hero sheet is laid out for 2-4)`);
+      page.spec.forEach((c, i) => {
+        if (c?.value === undefined || c.value === null || c.value === '' || !c?.label) err(f, `spec[${i}]: value and label required`);
+        if (c?.source !== undefined && !Array.isArray(c.source)) err(f, `spec[${i}]: source must be an array of { label, url, year }`);
+      });
+    }
+  }
+  for (const [i, q] of (page.faq || []).entries()) if (q.group !== undefined && (typeof q.group !== 'string' || !q.group.trim())) err(f, `faq[${i}].group must be a non-empty string`);
   const t = page.seo?.title || '', d = page.seo?.description || '';
   if (!t) err(f, 'seo.title missing'); else if (titleLen(t) > 60) err(f, `seo.title ${titleLen(t)} chars (max 60): ${t}`);
   if (!d) err(f, 'seo.description missing'); else if (titleLen(d) > 155) err(f, `seo.description ${titleLen(d)} chars (max 155)`);
@@ -154,7 +171,7 @@ for (const file of files) {
   if (['service', 'brand', 'area', 'guide', 'cost'].includes(fam)) {
     if (!page.primaryKeyword) err(f, 'primaryKeyword missing');
     else {
-      const hay = `${t} ${page.h1}`.toLowerCase();
+      const hay = `${t} ${page.h1}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-‐–—]/g, ' ');
       const miss = page.primaryKeyword.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !['near', 'the', 'and', 'for'].includes(w) && !hay.includes(w));
       if (miss.length) warn(f, `primary keyword words not in title/H1: ${miss.join(', ')}`);
     }
@@ -204,10 +221,13 @@ for (const file of files) {
       }
       if (b.type === 'shared' && !['process', 'pricing', 'warranty'].includes(b.block)) err(f, `${bat}: block must be process | pricing | warranty`);
       if (b.type === 'codes') for (const r of b.rows || []) for (const k of ['code', 'meaning', 'check', 'part']) if (!r[k]) err(f, `${bat}: row ${r.code || '?'} missing ${k}`);
-      for (const k of ['source']) if (b[k] && !Array.isArray(b[k])) err(f, `${bat}: source must be an array of { label, url, year }`);
+      if (b.type === 'codes' && b.caption !== undefined && typeof b.caption !== 'string') err(f, `${bat}: caption must be a string`);
+      if (b.type === 'cta' && b.label !== undefined && (typeof b.label !== 'string' || !b.label.trim())) err(f, `${bat}: label must be a non-empty string`);
+      // cta.source is the booking source id (a string); everywhere else source is a citation array.
+      if (b.type !== 'cta' && b.source && !Array.isArray(b.source)) err(f, `${bat}: source must be an array of { label, url, year }`);
     });
   });
-  for (const s of [...(page.sources || []), ...(page.sections || []).flatMap((s) => (s.blocks || []).flatMap((b) => [...(b.source || []), ...((b.items || []).flatMap?.((x) => (x && x.source) || []) || [])]))])
+  for (const s of [...(page.sources || []), ...(Array.isArray(page.spec) ? page.spec.flatMap((c) => (Array.isArray(c?.source) ? c.source : [])) : []), ...(page.sections || []).flatMap((s) => (s.blocks || []).flatMap((b) => [...(Array.isArray(b.source) ? b.source : []), ...((b.items || []).flatMap?.((x) => (x && Array.isArray(x.source) ? x.source : [])) || [])]))])
     if (!s?.label || !/^https?:\/\//.test(s?.url || '')) err(f, `source needs label + absolute url: ${JSON.stringify(s)}`);
 
   // tokens, links, claims, apostrophes over every display string

@@ -1,0 +1,379 @@
+{
+  "id": "faq",
+  "family": "page",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair FAQ: Fees, Warranty & Scheduling",
+    "description": "Straight answers on diagnostic fees, written estimates, warranty, scheduling, parts and the brands we fix, for San Diego and North County homes."
+  },
+  "h1": "Frequently asked questions",
+  "primaryKeyword": "appliance repair faq",
+  "eyebrow": "FAQ · How we work",
+  "lead": "This appliance repair FAQ gives straight answers about fees, estimates, warranty, scheduling and parts. Much of how a repair visit works is set by California’s rules for appliance repair dealers, and we cite them where they apply.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "in-writing",
+      "h2": "What California requires a repair company to put in writing",
+      "eyebrow": "In writing",
+      "intro": "California’s repair rules give you five protections on every appliance repair visit. Here’s what you get and when.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Your paperwork on an appliance repair visit",
+          "head": [
+            "What you get",
+            "When",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "The diagnostic fee",
+              "Quoted before the visit; in writing before any repair in your home",
+              "B&P §9844; 16 CCR §2752"
+            ],
+            [
+              "A written estimate for all parts, labor and the service call",
+              "Before any repair starts",
+              "B&P §9844; 16 CCR §2722"
+            ],
+            [
+              "Your consent to anything above the estimate",
+              "Before the extra work; phone approvals are logged on the invoice",
+              "B&P §9844; 16 CCR §2722(a)"
+            ],
+            [
+              "An itemized invoice with the make, model and serial number",
+              "After the repair; the dealer keeps a copy for three years",
+              "B&P §9842; 16 CCR §2725"
+            ],
+            [
+              "Your replaced parts",
+              "At the end of the repair, except exempt parts",
+              "B&P §9843; 16 CCR §2765"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Cal. Bus. & Prof. Code §§9842–9844",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844",
+              "year": "2024"
+            },
+            {
+              "label": "Electronic and Appliance Repair Dealer Regulations, 16 CCR §§2722, 2725, 2752, 2765 (BHGS)",
+              "url": "https://www.bhgs.dca.ca.gov/laws/ear_regs.pdf",
+              "year": "2024"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Every appliance repair invoice in California must also name the [Bureau of Household Goods and Services](https://bhgs.dca.ca.gov/consumers/complaint.shtml) as the place to go with questions. The bureau takes complaints about registered repair dealers. Anything not covered below? Call {{fact:phone.display}} or [book a diagnosis online](/book/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "group": "Fees and estimates",
+      "q": "Why do you charge a fee to diagnose the problem?",
+      "a": "Because finding the failed part is real work: a trip to your home, testing with meters and service data, and a written estimate. California lets a repair dealer charge a reasonable fee for that diagnosis. The amount has to be given to you in writing before any repair in your home."
+    },
+    {
+      "group": "Fees and estimates",
+      "q": "Is there a trip charge on top of the diagnostic fee?",
+      "a": "No. State repair rules count all travel for the diagnosis as part of the diagnosis fee. Once a service-call charge is quoted, nothing can be added to it except repairs you approve in a written estimate. {{claim:policies.noTripOrOtherFees|Our quoted visit price is the whole price, with no other mandatory fees. }}Since July 1, 2024, California has also banned advertised prices that leave out mandatory fees, other than government taxes and fees and shipping costs."
+    },
+    {
+      "group": "Fees and estimates",
+      "q": "Can you quote a repair price over the phone?",
+      "a": "We can quote the diagnostic fee, but not the repair. The repair price depends on which part failed, and only testing shows that. California requires a written estimate for all parts and labor before any repair, so the real number comes after the diagnosis. Our [appliance repair cost guide](/appliance-repair-cost/) explains what drives the price of common repairs."
+    },
+    {
+      "group": "Fees and estimates",
+      "q": "Can I approve extra repair work over the phone?",
+      "a": "Yes. If the technician finds more than the estimate covers, nothing extra is done or charged without your consent. A phone approval counts, but the invoice must record it. That means the date and time, who approved it, the number called, the added parts and labor, and the added cost. If you say no, the bill can’t go above the estimate you already approved."
+    },
+    {
+      "group": "Fees and estimates",
+      "q": "How can I pay for a repair?",
+      "a": "We accept {{fact:pricing.paymentMethods}}. Your invoice lists each part, the labor and any other charge separately, so you can see what you’re paying for.",
+      "facts": [
+        "pricing.paymentMethods"
+      ],
+      "requires": {
+        "facts": [
+          "pricing.paymentMethods"
+        ]
+      }
+    },
+    {
+      "group": "Visits and safety",
+      "q": "Do I need to be home during the repair visit?",
+      "a": "It’s best if an adult is there to show the technician the problem and approve the estimate. If no one can be home, ask about it when you book. State rules then require the diagnostic fee to be approved by phone or another way before any work. The estimate also goes to you for approval, and nothing is repaired until you agree."
+    },
+    {
+      "group": "Visits and safety",
+      "q": "How should I get ready for the technician?",
+      "a": "Clear a path to the appliance and some floor space in front of it. Empty a dishwasher or washer if you can. If a refrigerator is warming up, move perishable food to a cooler with ice. Put pets in another room, and tell us about stairs or parking limits when you book."
+    },
+    {
+      "group": "Visits and safety",
+      "q": "What paperwork will I get after a repair?",
+      "a": "You get an itemized invoice. California requires it to show our registration number, the make, model and serial number, and your description of the problem. It lists each part with its charge and the labor, and says if any part is used or exchanged. The dealer must keep a copy for at least three years, so you can ask for one later."
+    },
+    {
+      "group": "Visits and safety",
+      "q": "Do you take appliances away to repair them?",
+      "a": "{{claim:policies.inHomeOnly|No. We repair appliances where they’re installed, in your home.}} The diagnosis, the written estimate and the repair all happen at the appliance, so nothing has to be moved or shipped.",
+      "requires": {
+        "claims": [
+          "policies.inHomeOnly"
+        ]
+      }
+    },
+    {
+      "group": "Visits and safety",
+      "q": "What should I do if I smell gas near an appliance?",
+      "a": "Leave the house right away, then call 911 or [SDG&E](https://www.sdge.com/safety/gas-safety) from outside. Don’t try to find the leak or test the appliance yourself. Book a repair only after the utility or the fire department says the home is safe."
+    },
+    {
+      "group": "Visits and safety",
+      "q": "What should I do if a carbon monoxide alarm goes off?",
+      "a": "Get everyone outside and call 911. Don’t go back in to look for the cause. Once you’re cleared to return, leave gas appliances off until a qualified professional confirms they’re safe. Other warning signs include a yellow, unsteady flame, soot, headaches and nausea."
+    },
+    {
+      "group": "Warranty",
+      "q": "What doesn’t your repair warranty cover?",
+      "a": "Our warranty covers the repair we made, not the rest of the appliance. Exclusions: {{fact:warranty.exclusions}}. Your invoice lists the parts we installed, which is what the parts warranty applies to.",
+      "facts": [
+        "warranty.exclusions"
+      ],
+      "requires": {
+        "facts": [
+          "warranty.exclusions",
+          "warranty.partsDays",
+          "warranty.laborDays"
+        ]
+      }
+    },
+    {
+      "group": "Warranty",
+      "q": "Will an independent repair void my manufacturer’s warranty?",
+      "a": "Not by itself. Federal law generally bars a manufacturer from making warranty coverage depend on using its own service, unless that service is provided free of charge. A maker can still refuse to cover damage an outside repair causes. So while the warranty runs, call the manufacturer first."
+    },
+    {
+      "group": "Warranty",
+      "q": "I have an extended warranty or protection plan. Who should I call?",
+      "a": "Call the plan first. Protection plans, also called service contracts, often send their own repair companies, and a plan may refuse to pay for outside work. If the plan doesn’t cover the problem, book with us like any other visit. In California, the Bureau of Household Goods and Services regulates protection plan businesses."
+    },
+    {
+      "group": "Brands",
+      "q": "Are you a manufacturer’s service agent?",
+      "a": "No. We’re an independent repair company. No manufacturer employs or authorizes us, and we don’t use their logos. You hire us directly, and the estimate and invoice come from us. See [the appliance brands we work on](/brands/)."
+    },
+    {
+      "group": "Brands",
+      "q": "Do you repair older appliances?",
+      "a": "Often, yes. Age alone doesn’t rule out a repair. What decides it is whether the failed part is still made and whether the repair makes sense for the machine’s remaining life. The diagnosis answers both before you pay for a repair. Our guide to [how long appliances last](/guides/appliance-lifespan/) gives typical lifespans."
+    },
+    {
+      "group": "Access",
+      "q": "How does gate access work for a repair visit?",
+      "a": "Each community sets its own rules, so tell us how entry works when you book. Give us the gate code, or the name to leave with the guard. Some communities register vendors ahead of time: Fairbanks Ranch residents schedule vendors online, and The Crosby checks visitors against lists at the gate. Our [Rancho Santa Fe page](/service-areas/rancho-santa-fe/) has more on both."
+    },
+    {
+      "group": "Access",
+      "q": "What should I know before booking a repair in a condo or rental?",
+      "a": "Check two things first. If you rent, ask your landlord before you book: the appliance may belong to them, and they may have their own repair company. In a condo or apartment building, tell us about parking, loading zones, elevator rules and HOA hours for contractors."
+    },
+    {
+      "group": "Scheduling",
+      "q": "How do I book an appliance repair?",
+      "a": "Use our [online booking form](/book/) or call {{fact:phone.display}}. Tell us the appliance, the brand and what it’s doing, and add the model number if you have it. You’ll know the diagnostic fee before the visit is confirmed."
+    },
+    {
+      "group": "Scheduling",
+      "q": "Can I book or ask a question by text message?",
+      "a": "Yes. Text us the appliance, the brand and what it’s doing; a photo of the model tag helps. Reply STOP to any message to stop texts. Our [terms of service](/terms/) explain how we use text messages.",
+      "requires": {
+        "sms": true
+      }
+    },
+    {
+      "group": "Scheduling",
+      "q": "When will you confirm my appointment?",
+      "a": "We confirm your arrival window {{fact:responseTime}}. If anything changes on our side, we contact you as soon as we know and offer a new time.",
+      "facts": [
+        "responseTime"
+      ],
+      "requires": {
+        "facts": [
+          "responseTime"
+        ]
+      }
+    },
+    {
+      "group": "Scheduling",
+      "q": "What are your phone hours?",
+      "a": "Our phone hours are {{fact:hours}}. You can send a booking request online at any hour.",
+      "facts": [
+        "hours"
+      ],
+      "requires": {
+        "facts": [
+          "hours"
+        ]
+      }
+    },
+    {
+      "group": "Scheduling",
+      "q": "How do I reschedule or cancel a visit?",
+      "a": "Call {{fact:phone.display}} as early as you can, so the time can go to someone else. There’s no cancellation fee unless we told you the amount in writing when you booked. Our [booking and cancellation terms](/terms/) have the details."
+    },
+    {
+      "group": "Parts",
+      "q": "Do I get my old parts back?",
+      "a": "Yes, with exceptions set by state rules.{{claim:policies.returnsReplacedParts| We offer them to you at the end of every repair.}} Parts going back to the manufacturer under warranty are exempt. So are rebuildable parts sold on exchange, such as circuit boards, and parts with hazardous materials. You can also waive the return of large parts, such as compressors, condensers and washer tubs, in writing."
+    },
+    {
+      "group": "Parts",
+      "q": "Are technicians paid more for replacing more parts?",
+      "a": "No. California law bars a repair dealer from tying a technician’s pay to the value of the parts replaced. A part should be replaced because testing shows it failed, not because it raises a paycheck."
+    },
+    {
+      "group": "Parts",
+      "q": "Do replacement parts have to match the original?",
+      "a": "For safety-related parts, yes. California’s trade standards require them to be equivalent to the original, and repairs to follow the maker’s service data where it exists. A technician may not bypass a fuse, exceed its rating or defeat an AC interlock circuit. Your invoice must also say if any part is used or exchanged."
+    },
+    {
+      "group": "Parts",
+      "q": "Who is allowed to open a refrigerator’s sealed refrigerant system?",
+      "a": "Only a technician with EPA Section 608 certification. Federal rules require it for anyone who maintains, services or repairs equipment that could release refrigerant. Type I certification covers small appliances such as household refrigerators. EPA doesn’t issue the cards; technicians earn them by passing an EPA-approved test, so it’s fair to ask to see one."
+    },
+    {
+      "group": "Heating and cooling",
+      "q": "How can I check your contractor’s license for heating and cooling work?",
+      "a": "Look up CSLB license {{fact:licenses.cslb}} on the Contractors State License Board’s [license check](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx). It shows whether the license is active, plus any complaint disclosures. Heating and air-conditioning work falls under the C-20 classification.",
+      "facts": [
+        "licenses.cslb"
+      ],
+      "requires": {
+        "feature": "hvac",
+        "facts": [
+          "licenses.cslb"
+        ]
+      }
+    },
+    {
+      "group": "Heating and cooling",
+      "q": "Are heating and AC repair contracts different from appliance estimates?",
+      "a": "Yes. Heating and air-conditioning work falls under California contractor law. A service and repair contract of $750 or less, for work you asked for, must be headed “Service and Repair.” It can carry only one service charge, including any trip charge or inspection fee. No payment is due until the work is done, and the contractor must offer you the replaced parts.",
+      "requires": {
+        "feature": "hvac"
+      }
+    }
+  ],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "Cal. Bus. & Prof. Code §9844 (written estimate, diagnostic fee)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9842 (invoices)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9842",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9843 (return of replaced parts)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9843",
+      "year": "2024"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §9845 (technician pay and parts)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9845",
+      "year": "2024"
+    },
+    {
+      "label": "Electronic and Appliance Repair Dealer Regulations, 16 CCR §§2722, 2722.5, 2722.6, 2723, 2725, 2736, 2741, 2752, 2765 (BHGS)",
+      "url": "https://www.bhgs.dca.ca.gov/laws/ear_regs.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Electronic and Appliance Repair Dealer Registration Law, BHGS law book (effective Jan. 1, 2024)",
+      "url": "https://bhgs.dca.ca.gov/laws/ear_law_book-effective_1-1-24_with_links.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "California Attorney General, Hidden fees (SB 478, Civil Code §1770(a)(29))",
+      "url": "https://oag.ca.gov/hiddenfees",
+      "year": "2024"
+    },
+    {
+      "label": "FTC, Businessperson’s Guide to Federal Warranty Law (tie-in sales)",
+      "url": "https://www.ftc.gov/business-guidance/resources/businesspersons-guide-federal-warranty-law",
+      "year": "2024"
+    },
+    {
+      "label": "Bureau of Household Goods and Services (industries regulated, complaints)",
+      "url": "https://bhgs.dca.ca.gov/",
+      "year": "2025"
+    },
+    {
+      "label": "EPA, Section 608 Technician Certification",
+      "url": "https://www.epa.gov/section608/section-608-technician-certification-0",
+      "year": "2025"
+    },
+    {
+      "label": "SDG&E, Gas safety",
+      "url": "https://www.sdge.com/safety/gas-safety",
+      "year": "2025"
+    },
+    {
+      "label": "SDG&E, Carbon monoxide safety",
+      "url": "https://www.sdge.com/safety/gas-safety/carbon-monoxide",
+      "year": "2025"
+    },
+    {
+      "label": "Fairbanks Ranch Association, Security and vendor access",
+      "url": "https://members.thefairbanksranch.com/about/security",
+      "year": "2025"
+    },
+    {
+      "label": "The Crosby, Rules & Regulations (visitor passes, contractor list)",
+      "url": "https://crosbyestate.org/wp-content/uploads/2014/09/Crosby-Rules-Regulations.pdf",
+      "year": "2014"
+    },
+    {
+      "label": "Cal. Bus. & Prof. Code §7159.10 (service and repair contracts)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7159.10",
+      "year": "2024"
+    },
+    {
+      "label": "CSLB, Check a License (status and complaint disclosure)",
+      "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx",
+      "year": "2025"
+    },
+    {
+      "label": "EPA, Section 608 Technician Certification Requirements",
+      "url": "https://www.epa.gov/section608/section-608-technician-certification-requirements",
+      "year": "2025"
+    },
+    {
+      "label": "16 CCR §832.20, Class C-20 Warm-Air Heating, Ventilating and Air-Conditioning Contractor",
+      "url": "https://www.law.cornell.edu/regulations/california/16-CCR-832.20",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "General business and process questions only; machine-, brand- and city-specific questions live on those pages. No question repeats faqs.json (home pool) or any other page; topics covered by the home FAQ (service-call cost, the diagnostic visit, repair vs replace, warranty length, parts on order, can't be repaired, who comes, checks before booking, information to have ready, hard water, areas served, installs, HVAC yes/no, BHGS registration) are left to it. The three faqs.json items with scope 'global' are meant for this page but no template renders them yet (see templateRequests). Gated items: payment methods, warranty exclusions, response time, hours (facts); in-home repair (claim); text booking (sms); HVAC (feature, plus CSLB fact). Legal basis: B&P §§9842-9845; 16 CCR §2722(a) logged phone consent, §2722.5 travel in diagnosis fee, §2722.6 customer not present, §2723 invoice names BHGS, §2725 invoice contents, §2736 warranty in writing, §2741 trade standards, §2752 fee quoted before each call, §2765 parts exemptions; Civil Code §1770(a)(29) from July 1, 2024; B&P §7159.10(a)(1), (e)(1), (e)(9)-(11). Cancellation-fee line mirrors legal/terms.json §cancellations. Owner to confirm: unattended visits, cancellation terms, gated-community access. Editor pass 2026-12-03: every statute and regulation re-read in the BHGS law book and regulations PDFs (B&P §§9842-9845; 16 CCR §§2722, 2722(a), 2722.5, 2722.6, 2723, 2725, 2741(a),(b),(e),(g), 2752, 2765(a)-(c)), §7159.10 and Civ. Code §1770(a)(29) on california.public.law, SB 478 date on oag.ca.gov, SDG&E gas and CO pages, EPA 608 pages, BHGS complaint FAQ, Fairbanks Ranch security page and The Crosby rules PDF. Fixes: trip-charge answer (§2752: nothing added to a quoted service call except per §9844; SB 478 also exempts shipping); 'more than the estimate' became the phone-approval question so it no longer duplicates the cost page's 'Can a repair end up costing more than the estimate?'; 'safety interlocks' narrowed to 'AC interlock circuit' (§2741(e)); CSLB answer no longer claims bond and workers' comp records (not on the cited page); gated-community and condo answers no longer assert a service policy; §7159.10(a)(1)(D) 'no payment until completed' added."
+}

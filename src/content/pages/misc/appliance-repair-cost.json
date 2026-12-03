@@ -1,0 +1,405 @@
+{
+  "id": "appliance-repair-cost",
+  "family": "cost",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair Cost in San Diego (2026 Price Guide)",
+    "description": "What appliance repair costs in San Diego: the diagnostic fee, typical price ranges by repair, and when repairing beats replacing (the 50/50 rule)."
+  },
+  "h1": "How much does appliance repair cost in San Diego?",
+  "primaryKeyword": "appliance repair cost",
+  "eyebrow": "Cost guide · San Diego",
+  "lead": "Appliance repair cost comes in two parts: a diagnostic visit and the repair itself. Our diagnostic visit costs {{fact:pricing.diagnosticFee}}{{claim:policies.noTripOrOtherFees|, the full price of the visit with no trip charge or other mandatory fees}}. The repair is priced next, in a written estimate you approve before any work starts. Nationally, This Old House puts most appliance repairs between $50 and $500 (2026), a third-party estimate rather than our price list.",
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "short-answer",
+      "h2": "Appliance repair cost at a glance",
+      "eyebrow": "01 / Short answer",
+      "intro": "Two numbers decide what you pay: the diagnostic fee, which is fixed, and the repair estimate, which depends on the part and the labor.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The diagnostic fee is {{fact:pricing.diagnosticFee}}. It pays for a technician to come out, test the machine and find the fault. {{if:pricing.feeCreditedToRepair|It is credited toward any repair you approve.|It is charged separately from the repair estimate.}}\n\nThe repair price comes next, as a written estimate for parts and labor. California law requires that estimate before any repair. It also bars charges above the estimate unless you agree first."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "$50–$500",
+              "label": "Typical repair, national",
+              "text": "This Old House’s national range for most appliance repairs, updated June 2026. A third-party estimate, not our price.",
+              "source": [{ "label": "This Old House, Appliance Repair Cost", "url": "https://www.thisoldhouse.com/home-finances/reviews/appliance-repair-cost", "year": "2026" }]
+            },
+            {
+              "value": "$200",
+              "label": "Average repair, national",
+              "text": "Fixr’s national average for an appliance repair, updated January 2025. Its typical range is $100 to $300.",
+              "source": [{ "label": "Fixr, Appliance Repair Cost", "url": "https://www.fixr.com/costs/kitchen-appliance-repair", "year": "2025" }]
+            },
+            {
+              "value": "50%",
+              "label": "The repair ceiling",
+              "text": "Consumer Reports’ rule of thumb: don’t spend more than half the price of a new product fixing an old one.",
+              "source": [{ "label": "Consumer Reports, when to repair and when to replace (press release)", "url": "https://prnewswire.com/news-releases/consumer-reports-offers-insights-on-when-to-repair-and-when-to-replace-239401851.html", "year": "2014" }]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Make it safe before you think about cost",
+          "items": [
+            "Smell gas? Leave the house now. Call SDG&E or 911 from outside, and don’t switch anything on or off on your way out.",
+            "Carbon monoxide alarm sounding? Get everyone outside and call 911.",
+            "Sparks, smoke or a burning smell? Stop using the appliance. Unplug it or switch off its breaker only if you can do that safely.",
+            "Water on the floor? Close the supply valve behind the appliance if you can reach it, and keep people away from wet outlets."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostic-fee",
+      "h2": "What the appliance diagnostic fee covers",
+      "eyebrow": "02 / Diagnostic visit",
+      "intro": "The diagnostic fee, often called the service call fee, pays for finding the fault and pricing the fix. It is not the cost of the repair itself.",
+      "blocks": [
+        { "type": "shared", "block": "pricing" },
+        {
+          "type": "steps",
+          "items": [
+            { "title": "You describe the problem", "text": "When you book, give the brand, the model number and what the machine is doing. An error code or a photo of the model tag helps the technician prepare." },
+            { "title": "The technician tests the machine", "text": "Testing tells causes apart. A warm refrigerator, for example, can come from a fan, a defrost part, a control or the sealed system." },
+            { "title": "You get a written estimate", "text": "The estimate lists the parts and labor for the repair. California requires it before any repair, and the price can’t go above it without your consent." },
+            { "title": "You decide", "text": "Approve the repair, take time to think, or decline it. {{claim:policies.declineFeeOnly|If you decline, you pay the diagnostic fee and nothing more.}}" }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why some ads say “no diagnostic fee”",
+          "id": "no-diagnostic-fee"
+        },
+        {
+          "type": "p",
+          "text": "A company that skips the diagnostic fee still spends a trip and testing time on your machine. So ask how that time is billed, and what you pay if you decline the repair. Fixr’s 2025 national figures show assessment fees of $50 to $100, plus travel charges of $25 to $100 depending on distance.\n\nCalifornia’s repair law lets a service dealer charge a reasonable fee to find the fault and prepare the estimate. The dealer must tell you that fee in writing before a repair in your home. Compare the total you’ll pay, not the headline."
+        }
+      ]
+    },
+    {
+      "id": "national-estimates",
+      "h2": "Typical repair costs by appliance: national estimates",
+      "eyebrow": "03 / Benchmarks",
+      "intro": "These figures come from two national cost guides. They are third-party averages, not our prices and not a quote.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Appliance repair cost by machine: third-party national estimates, not our prices",
+          "head": ["Appliance", "This Old House average (2026)", "This Old House range (2026)", "Fixr range (2025)"],
+          "rows": [
+            ["Refrigerator", "$400", "$200–$500", "$200–$500"],
+            ["Freezer", "—", "—", "$100–$300"],
+            ["Ice maker", "—", "—", "$150–$250"],
+            ["Washing machine", "$300 (washer/dryer)", "$100–$650 (washer/dryer)", "$150–$300"],
+            ["Dryer", "$300 (washer/dryer)", "$100–$650 (washer/dryer)", "$100–$200"],
+            ["Dishwasher", "$220", "$100–$300", "$100–$300"],
+            ["Oven", "$300", "$100–$400", "$150–$400"],
+            ["Cooktop, range or stove", "$250", "$100–$430", "$100–$400 (stove)"],
+            ["Microwave", "$200", "$50–$400", "$100–$200"],
+            ["Garbage disposal", "$250", "$70–$400", "$70–$200"]
+          ],
+          "source": [
+            { "label": "This Old House, Appliance Repair Cost (updated June 5, 2026)", "url": "https://www.thisoldhouse.com/home-finances/reviews/appliance-repair-cost", "year": "2026" },
+            { "label": "Fixr, Appliance Repair Cost (updated January 30, 2025)", "url": "https://www.fixr.com/costs/kitchen-appliance-repair", "year": "2025" }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "How to read these numbers",
+          "items": [
+            "They are national figures. They don’t reflect San Diego labor rates, your model or the part that failed.",
+            "Neither guide is a quote. Only a diagnosis and a written estimate tell you what your repair will cost.",
+            "A dash means that guide doesn’t list the appliance on its own.",
+            "This Old House bases its figures on research into repair and home warranty services. Fixr uses pricing databases and input from contractors and industry sources."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "washer-dryer-cost",
+      "h2": "Washer and dryer repair cost",
+      "eyebrow": "04 / Laundry",
+      "intro": "Laundry repairs vary the most, because the failed part can be a small fuse or the drive motor.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This Old House gives washers and dryers the widest national range in its table: $100 to $650 (2026). Fixr puts washing machine repair at $150 to $300 and dryer repair at $100 to $200 (2025)."
+        },
+        {
+          "type": "p",
+          "text": "On a dryer, the part sets most of the price. This Old House notes that the motor is the most expensive part to replace. Belts, thermal fuses and thermostats are relatively inexpensive.\n\nIf a thermal fuse blew, ask what made it blow. The fuse cuts the heat when the dryer overheats, so a new fuse alone doesn’t fix the overheating. A blocked vent is worth checking before you book."
+        },
+        {
+          "type": "p",
+          "text": "Gas dryers add an igniter, a flame sensor and a gas valve that electric models don’t have. Fixr estimates that gas appliances cost 10% to 20% more to repair than electric ones (2025). Leave any gas fitting or valve to a professional.\n\nFor washers, Fixr notes that portable machines cost the least to fix and integrated washers cost the most. It also notes that hard-to-reach locations raise repair prices, and a stacked pair is one."
+        },
+        {
+          "type": "p",
+          "text": "Symptoms, parts and quick checks for each machine are on our [San Diego washer repair page](/washer-repair/) and our [dryer repair service page](/dryer-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "dishwasher-cost",
+      "h2": "Dishwasher repair cost",
+      "eyebrow": "05 / Dishwashers",
+      "intro": "Dishwashers sit at the low end of national repair costs: This Old House puts the average at $220 (2026).",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This Old House’s range is $100 to $300, and Fixr’s 2025 range is the same. This Old House also says high-quality dishwashers are some of the least expensive kitchen appliances to repair."
+        },
+        {
+          "type": "p",
+          "text": "Hard water changes the math in much of San Diego County. Bosch’s own manual says water harder than 9 °Clark must be softened to avoid damage to the machine. Most local supplies average well above that. Our [guide to San Diego hard water](/guides/san-diego-hard-water-appliances/) lists hardness by water district and the setting to use."
+        },
+        {
+          "type": "p",
+          "text": "Before you book, clean the filter and check that the drain hose isn’t kinked. If the machine still won’t drain, heat or start, see our [dishwasher repair page](/dishwasher-repair/) for the usual causes."
+        }
+      ]
+    },
+    {
+      "id": "refrigerator-cost",
+      "h2": "Refrigerator and ice maker repair cost",
+      "eyebrow": "06 / Refrigeration",
+      "temp": "cold",
+      "intro": "Refrigerators carry the highest national average in This Old House’s table: $400, with a range of $200 to $500 (2026).",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Fixr gives the same $200 to $500 range (2025). The spread comes from the part. This Old House notes that a control board or compressor can cost hundreds of dollars to replace."
+        },
+        {
+          "type": "p",
+          "text": "Compressor replacements and refrigerant leaks are sealed-system work. Under the Clean Air Act, technicians who service equipment that could release refrigerant must hold EPA Section 608 certification. The job needs recovery equipment and more time, which is why it sits at the top of a refrigerator estimate. Never cut or puncture refrigerant tubing yourself."
+        },
+        {
+          "type": "p",
+          "text": "Fixr lists ice maker repair at $150 to $250 (2025). Check the water filter date before you book. Whirlpool recommends changing a refrigerator water filter every 6 months, and says a clogged filter can reduce water flow to the ice maker.\n\nAge matters more for refrigerators than for most machines, because old ones cost more to run. ENERGY STAR says a refrigerator over 15 years old could be costing you about $95 a year more to run."
+        },
+        {
+          "type": "p",
+          "text": "See our [refrigerator repair service in San Diego](/refrigerator-repair/) and our [ice maker repair page](/ice-maker-repair/) for symptoms and safe checks."
+        }
+      ]
+    },
+    {
+      "id": "oven-stove-cost",
+      "h2": "Oven and stove repair cost",
+      "eyebrow": "07 / Cooking",
+      "temp": "heat",
+      "intro": "This Old House puts the national average oven repair at $300 and cooktop or range repair at $250 (2026).",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Its ranges are $100 to $400 for ovens and $100 to $430 for cooktops and ranges. Fixr lists oven repair at $150 to $400 and stove repair at $100 to $400 (2025)."
+        },
+        {
+          "type": "p",
+          "text": "Fuel type matters. Gas ranges use igniters, spark modules and gas valves, while electric ones use elements and switches. This Old House notes that electric appliances are cheaper to repair than gas ones. Induction cooktops add their own coils and control electronics, so ask to see the part cost on its own line."
+        },
+        {
+          "type": "p",
+          "text": "A burner that clicks but won’t light is a symptom you can safely describe when you book. A smell of gas is different: leave the house and call SDG&E or 911 from outside.\n\nFor what usually fails, see our [oven repair page](/oven-repair/) and our [stove and cooktop repair page](/stove-cooktop-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "price-drivers",
+      "h2": "What drives an appliance repair price",
+      "eyebrow": "08 / Price drivers",
+      "intro": "Six things set most repair estimates: the part, the access, the fuel, the sealed system, the brand tier and parts supply.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "What changes the price of an appliance repair, and what to ask",
+          "head": ["Driver", "Why it changes the price", "What to ask"],
+          "rows": [
+            ["The failed part", "A fuse, switch or sensor is a small part. A motor, compressor or control board can cost hundreds of dollars.", "Which part failed, and how was it tested?"],
+            ["Labor time and access", "Built-in, panel-ready and stacked units take longer to reach. Fixr reports national labor rates of $50 to $150 an hour (2025).", "Is labor a flat price or billed by the hour?"],
+            ["Gas or electric", "Gas appliances have igniters and valves to test. This Old House finds electric appliances cheaper to repair.", "Will the burner or flame be tested after the repair?"],
+            ["Sealed refrigerant system", "Compressor and leak repairs need EPA Section 608 certification and refrigerant recovery.", "Is this a sealed-system repair, and what does the price include?"],
+            ["Brand tier", "A luxury built-in costs more to replace, so a bigger repair can still make sense. Sub-Zero says component testing means its units can handle at least 20 years of everyday use.", "What would a comparable replacement cost, installed?"],
+            ["Parts supply and age", "California’s Right to Repair Act covers products made since July 1, 2021. If one wholesales for $100 or more, its maker must offer parts for at least 7 years after production ends.", "Is the part available, on back order or discontinued?"]
+          ],
+          "source": [
+            { "label": "Fixr, Appliance Repair Cost", "url": "https://www.fixr.com/costs/kitchen-appliance-repair", "year": "2025" },
+            { "label": "This Old House, Appliance Repair Cost", "url": "https://www.thisoldhouse.com/home-finances/reviews/appliance-repair-cost", "year": "2026" },
+            { "label": "U.S. EPA, Section 608 Technician Certification", "url": "https://www.epa.gov/section608/section-608-technician-certification-0", "year": "2026" },
+            { "label": "Sub-Zero, Discover Sub-Zero", "url": "https://www.subzero-wolf.com/refrigeration/discover-sub-zero", "year": "2026" },
+            { "label": "BHGS, SB 244 Industry Advisory", "url": "https://bhgs.dca.ca.gov/forms_pubs/sb_244_industry_advisory_english.pdf", "year": "2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Right to Repair Act took effect July 1, 2024. For products that wholesale for $50 to $99.99, the parts window is 3 years. Machines made before July 1, 2021 aren’t covered, so parts for older models depend on what the maker still stocks. Our [luxury appliance repair page](/luxury-appliance-repair/) explains how built-in models differ."
+        },
+        {
+          "type": "p",
+          "text": "If a part has to be ordered, the job takes two visits. {{claim:policies.noSecondVisitFee|The return trip to install a part you already approved adds no second diagnostic fee.}}"
+        },
+        {
+          "type": "p",
+          "text": "Typical lead time for an ordered part: {{fact:parts.leadTime}}.",
+          "requires": { "facts": ["parts.leadTime"] }
+        }
+      ]
+    },
+    {
+      "id": "fifty-fifty-rule",
+      "h2": "Repair or replace: the 50/50 rule and appliance age",
+      "eyebrow": "09 / Worth it?",
+      "intro": "Consumer Reports’ advice is simple: don’t spend more than 50 percent of the cost of a new product on repairing an old one.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A common version of the rule adds age. If a machine has used half its expected life and the repair costs more than half of a new one, lean toward replacing. Fixr suggests replacement may be the better choice for appliances ten years old or more."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Repair quote under half the price of a comparable new machine, and the machine under half its expected life: repairing usually pays.",
+            "Repair quote over half, and the machine past half its life: get a replacement price before you approve.",
+            "Anywhere in between: weigh energy use, parts supply and how the machine has run until now."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Expected life varies by machine. A 2007 National Association of Home Builders study put dishwashers at about 9 years, washers at 10 and standard refrigerators at 13. Department of Energy analyses from 2024 use longer averages, such as 15.2 years for dishwashers.\n\nOur [appliance lifespan guide](/guides/appliance-lifespan/) compares both sets of numbers. The [repair-or-replace guide](/guides/repair-or-replace-appliance/) works through the rule with examples. {{claim:policies.repairOnly|We repair appliances; we don’t sell or install new ones.}}"
+        }
+      ]
+    },
+    {
+      "id": "compare-quotes",
+      "h2": "How to compare appliance repair quotes",
+      "eyebrow": "10 / Quotes",
+      "intro": "Compare written estimates, not phone guesses. California’s repair law gives you rights that make quotes easier to compare.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The estimate must be in writing before any repair, and it must include all parts and labor.",
+            "The dealer can’t charge for work or parts beyond the estimate without your consent first.",
+            "A fee for finding the fault must be disclosed to you in writing before a repair in your home.",
+            "Replaced parts must be returned to you, except parts exempted by regulation or sent back under a warranty. {{claim:policies.returnsReplacedParts|We hand back replaced parts unless they go back under a warranty claim.}}",
+            "A technician’s pay can’t depend on the value of the parts they replace.",
+            "For machines made since July 1, 2021, a repair company outside the maker’s network must say so in writing first. It must also say if it uses used parts or parts from a supplier other than the maker.",
+            "Ask for the company’s Bureau of Household Goods and Services (BHGS) registration number, and look it up."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Our registration is BHGS Reg. #{{fact:licenses.bhgs}}.",
+          "requires": { "facts": ["licenses.bhgs"] }
+        },
+        {
+          "type": "p",
+          "text": "Then compare warranties line by line: how long parts and labor are covered, and what is excluded. A lower price with a shorter warranty may cost more if the same fault comes back."
+        },
+        { "type": "shared", "block": "warranty" }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "h2": "Recent repairs and what they involved",
+      "eyebrow": "11 / Jobs",
+      "blocks": [{ "type": "jobs" }]
+    },
+    {
+      "id": "book",
+      "h2": "Get a written estimate for your repair",
+      "eyebrow": "12 / Book",
+      "intro": "The fastest way to a real number is a diagnosis. Tell us the brand, the model and what the machine is doing.",
+      "surface": "ink",
+      "blocks": [
+        {
+          "type": "cta",
+          "text": "Book a diagnostic visit for {{fact:pricing.diagnosticFee}} and get a written repair estimate before any work starts.",
+          "label": "Book a diagnosis",
+          "source": "cost-bottom"
+        },
+        {
+          "type": "links",
+          "kind": "guides",
+          "ids": ["repair-or-replace-appliance", "appliance-lifespan", "san-diego-hard-water-appliances"],
+          "intro": "Still deciding? These guides help you weigh the repair."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does an appliance repairman charge per hour?",
+      "a": "Fixr’s 2025 national figures put appliance repair labor at $50 to $150 an hour. That’s a third-party estimate, not our rate. We price the repair in a written estimate after the diagnosis, covering parts and labor, so you see the total before you agree."
+    },
+    {
+      "q": "Is it expensive to repair a refrigerator?",
+      "a": "It’s the priciest common repair in national cost guides. This Old House puts the average at $400 and the range at $200 to $500 (2026). Sealed-system work, such as a compressor, sits at the high end. A diagnosis tells you which part failed before you commit."
+    },
+    {
+      "q": "Are washer repairs expensive?",
+      "a": "Washer repairs land in the middle of national ranges. Fixr puts them at $150 to $300 (2025), and This Old House’s washer and dryer range runs from $100 to $650 (2026). Fixr notes that integrated washers cost the most to fix and portable ones the least."
+    },
+    {
+      "q": "What’s the average cost to fix a dishwasher?",
+      "a": "This Old House puts the national average at $220, with most repairs between $100 and $300 (2026). Fixr’s range is also $100 to $300 (2025). Both are third-party national figures, not our prices."
+    },
+    {
+      "q": "Does the diagnostic fee go toward the repair?",
+      "a": "{{if:pricing.feeCreditedToRepair|Yes. The diagnostic fee is credited toward any repair you approve.|No. The diagnostic fee is charged separately from the repair estimate.}} {{claim:policies.declineFeeOnly|If you decline the repair, the diagnostic fee is all you pay.}}",
+      "facts": ["pricing.feeCreditedToRepair"]
+    },
+    {
+      "q": "What should a diagnostic fee include?",
+      "a": "It should cover the trip and the testing needed to find the fault and write an estimate. California lets a repair dealer charge a reasonable fee for that work, disclosed to you in writing. Ours is {{fact:pricing.diagnosticFee}}.",
+      "facts": ["pricing.diagnosticFee"]
+    },
+    {
+      "q": "Do gas appliances cost more to repair than electric ones?",
+      "a": "Usually a little more. Fixr’s 2025 national estimate puts gas appliance repairs 10% to 20% above electric ones, at $150 to $450 on average. It cites slightly higher part costs and higher labor rates, because gas work carries more risk. These are third-party figures, not our prices."
+    },
+    {
+      "q": "Do luxury appliances cost more to repair?",
+      "a": "They can. Built-in and panel-ready units take longer to reach, and Fixr notes that hard-to-reach locations raise repair prices. A built-in also costs more to replace, and Sub-Zero says its units can handle at least 20 years of everyday use. So a bigger repair can still be the better value."
+    }
+  ],
+  "related": {
+    "services": ["luxury-appliance-repair"],
+    "brands": ["sub-zero", "bosch"],
+    "areas": [],
+    "guides": ["repair-or-replace-appliance", "appliance-lifespan", "san-diego-hard-water-appliances"]
+  },
+  "sources": [
+    { "label": "This Old House, Appliance Repair Cost (updated June 5, 2026)", "url": "https://www.thisoldhouse.com/home-finances/reviews/appliance-repair-cost", "year": "2026" },
+    { "label": "Fixr, Appliance Repair Cost (updated January 30, 2025)", "url": "https://www.fixr.com/costs/kitchen-appliance-repair", "year": "2025" },
+    { "label": "Consumer Reports, “Consumer Reports offers insights on when to repair and when to replace” (press release)", "url": "https://prnewswire.com/news-releases/consumer-reports-offers-insights-on-when-to-repair-and-when-to-replace-239401851.html", "year": "2014" },
+    { "label": "California Business and Professions Code §9844 (written estimates)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844", "year": "2025" },
+    { "label": "California Business and Professions Code §9843 (return of replaced parts)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9843", "year": "2025" },
+    { "label": "California Business and Professions Code §9845 (technician compensation)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9845", "year": "2025" },
+    { "label": "California Public Resources Code §42488.2 (Right to Repair Act, SB 244)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PRC&sectionNum=42488.2", "year": "2024" },
+    { "label": "Bureau of Household Goods and Services, SB 244 Industry Advisory", "url": "https://bhgs.dca.ca.gov/forms_pubs/sb_244_industry_advisory_english.pdf", "year": "2024" },
+    { "label": "U.S. EPA, Section 608 Technician Certification", "url": "https://www.epa.gov/section608/section-608-technician-certification-0", "year": "2026" },
+    { "label": "ENERGY STAR, Refrigerators", "url": "https://www.energystar.gov/products/refrigerators", "year": "2026" },
+    { "label": "Whirlpool Product Help, Particles in Water or Cloudy Water (filter replacement)", "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Side_By_Side_Refrigerator/Ice_and_Water_Concerns/Water_and_Dispenser_Concerns/Particles_in_Water_-_Cloudy_Water_-_Side_by_Side_Refrigerator", "year": "2026" },
+    { "label": "Whirlpool Product Help, Ensuring Correct Water Pressure (clogged filters)", "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Tips_and_Tricks/Ensuring_Correct_Water_Pressure", "year": "2026" },
+    { "label": "Bosch SHV78B73UC dishwasher user manual (US)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+    { "label": "National Association of Home Builders and Bank of America, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" },
+    { "label": "U.S. Department of Energy, Energy Conservation Standards for Dishwashers, 89 FR 31398", "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-24/html/2024-08212.htm", "year": "2024" },
+    { "label": "Sub-Zero, Discover Sub-Zero", "url": "https://www.subzero-wolf.com/refrigeration/discover-sub-zero", "year": "2026" }
+  ],
+  "author": null,
+  "_notes": "COPYWRITER guides, 2026-12-03. NO company prices: every dollar figure is a labelled third-party national estimate (This Old House updated 2026-06-05; Fixr updated 2025-01-30), with source and year in the block and in sources. Our numbers only via {{fact:pricing.diagnosticFee}}, {{fact:parts.leadTime}}, {{fact:licenses.bhgs}} and policies.* claims. Doc 13 Table 1 (mass vs premium, from client invoices) is NOT included: no client invoice data yet; add it when the owner supplies it. Title {YYYY} is a literal 2026 (no year token exists): update each January or add a {{year}} token. Law: B&P §§9843/9844/9845 (text read via california.public.law mirror; leginfo blocked our fetcher), PRC §42488.2 per BHGS SB 244 advisory. Avoided competitor diagnostic fees (doc 02) and any scare copy (CLRA §1770(a)(15)). FACT-CHECK 2026-12-03: every This Old House and Fixr figure re-read on the live pages (TOH updated 06/05/2026; Fixr dateModified 2025-01-30). Removed TOH's 'service call fee under $40 to over $200, $75 most common' line: it comes from a survey of home-warranty holders, not a repair-company diagnostic benchmark. Fixr label corrected (the page is 'Appliance Repair Cost', $200 average for all appliance repair, not kitchen). TOH's 'electric cheaper than gas' is in its oven/stove section, so the dryer paragraph now cites Fixr's gas +10-20% instead. Sub-Zero quote matched to its page ('exhaustive testing on every component ... at least 20 years of everyday use'). SB 244 wording fixed to wholesale price and production-end window. Added PRC §42488.2(e) (non-authorized repairers must give written notice and disclose used/non-OEM parts; products made since 2021-07-01) to the quotes list, worded without the word 'authorized'. Replaced the FAQ 'Can a repair end up costing more than the estimate?' (near-duplicate of /faq/ 'What happens if the repair needs more than the estimate?') with a verified Fixr gas-vs-electric question. Statute text for B&P 9843/9844/9845 and PRC 42488.2 re-read on california.public.law (leginfo returns 403 to fetchers)."
+}

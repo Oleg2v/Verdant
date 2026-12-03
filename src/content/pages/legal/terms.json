@@ -1,0 +1,321 @@
+{
+  "id": "terms",
+  "family": "legal",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Terms of Service | {{brand.short}}",
+    "description": "The terms for using this site and booking a repair: the diagnostic visit, written estimates, warranty terms, text messages and cancellations."
+  },
+  "h1": "Terms of service",
+  "eyebrow": "Legal · Terms",
+  "lead": "These terms cover your use of this website and any repair visit you book with us. You pay a diagnostic fee to find the fault, you get a written estimate, and no repair starts until you approve it. Effective date: December 3, 2026.",
+  "toc": true,
+  "sections": [
+    {
+      "id": "agreement",
+      "h2": "Who we are and when these terms apply",
+      "eyebrow": "01 / Agreement",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "These terms are an agreement between you and {{fact:brand.legalName}}, doing business as {{brand.name}} (“we”, “us”). Our registered business address is {{fact:address.full}}. We are registered with the California Bureau of Household Goods and Services as an electronic and appliance repair dealer, registration number {{fact:licenses.bhgs}}.\n\nBy using this site or booking a visit, you agree to these terms. If you don’t agree, please don’t use the site. You can still call us at {{fact:phone.display}}.\n\nFor a specific repair, the written estimate or contract you approve also applies. If it conflicts with these terms, the signed document controls for that repair."
+        },
+        {
+          "type": "legal",
+          "text": "We perform heating and air-conditioning work under California contractor’s license {{fact:licenses.cslb}} (C-20), issued by the Contractors State License Board.",
+          "requires": { "feature": "hvac", "facts": ["licenses.cslb"] }
+        }
+      ]
+    },
+    {
+      "id": "using-this-site",
+      "h2": "Using this website",
+      "eyebrow": "02 / Website",
+      "intro": "The guides, symptom pages and error-code tables on this site are general information, not a diagnosis of your appliance. Models differ, so check your owner’s manual too.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Safety first, before any check you try yourself",
+          "items": [
+            "If you smell gas, leave the area right away. From a safe place outside, call 911 or SDG&E at 1-800-411-7343.",
+            "If a carbon monoxide alarm sounds, get everyone outside and call 911.",
+            "Unplug the appliance or switch off its breaker before you clean or inspect anything inside it.",
+            "Don’t open sealed refrigerant systems, gas valves or live wiring. Those jobs need a trained technician."
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "You may use this site to learn about appliance problems and to contact or book us. Please don’t submit false booking requests, try to break into or overload the site, or use it for anything unlawful.\n\nThe text, diagrams and photos on this site belong to us or are used with permission. Brand and model names belong to their owners. We use them only to identify the equipment we service. We are an independent service company, not affiliated with or authorized by any appliance manufacturer.\n\nLinks to other websites, such as manufacturer manuals and government pages, are for your reference. We don’t control those sites and aren’t responsible for their content."
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "h2": "Booking a repair visit",
+      "eyebrow": "03 / Booking",
+      "intro": "A booking request becomes an appointment only after we confirm a time with you.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "We confirm by phone, by email, or by text if you opted in to texts.",
+            "Please give accurate details. The ZIP code you enter should be where the appliance is.",
+            "We serve {{serviceRegion.long}}. If your address is outside the area we cover, we tell you before scheduling.",
+            "Please clear a path to the appliance and its power or gas shutoff, and keep pets away from the work area.",
+            "We may decline or stop work if conditions are unsafe, for example a gas smell, exposed wiring or standing water."
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "An adult who can approve the diagnostic fee and the estimate should be home for the visit. If no one can be there, tell us when you book. State rules then require us to get your approval of the fee and the estimate by phone or other means. We do that before any repair (California Code of Regulations, title 16, §2722.6)."
+        },
+        {
+          "type": "legal",
+          "text": "{{claim:policies.repairOnly|We repair the appliances you already own. We don’t sell or install new ones.}}"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic-visit",
+      "h2": "The diagnostic visit and written estimate",
+      "eyebrow": "04 / Estimate",
+      "intro": "You pay a diagnostic fee for finding the fault. Then you get a written estimate, and no repair starts until you approve it.",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "California Business and Professions Code §9844 lets a repair dealer charge a reasonable fee to find the fault and prepare an estimate. We tell you that fee in writing before any repair in your home. Under state rules, the diagnostic fee includes travel to your home (California Code of Regulations, title 16, §2722.5)."
+        },
+        {
+          "type": "legal",
+          "text": "Our diagnostic fee is {{fact:pricing.diagnosticFee}}{{claim:policies.noTripOrOtherFees|, the full price of the visit with no trip charge or other mandatory fees}}.",
+          "requires": { "facts": ["pricing.diagnosticFee"] }
+        },
+        {
+          "type": "legal",
+          "text": "{{if:pricing.feeCreditedToRepair|The diagnostic fee is credited toward any repair you approve.|The diagnostic fee is charged separately from the repair estimate.}}",
+          "requires": { "facts": ["pricing.feeCreditedToRepair"] }
+        },
+        {
+          "type": "h3",
+          "text": "What the written estimate includes",
+          "id": "written-estimate"
+        },
+        {
+          "type": "list",
+          "items": [
+            "All parts and labor for the repair. For an estimate given in your home, labor includes travel and the service call (16 CCR §2722).",
+            "A total, never a “starting at” or minimum amount (16 CCR §2722).",
+            "Sales tax is added on top. It is not part of the estimate (16 CCR §2722(b)).",
+            "It may be on paper or electronic (Business and Professions Code §9844)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "If the work changes",
+          "id": "estimate-changes"
+        },
+        {
+          "type": "legal",
+          "text": "We can’t charge more than the estimate without your consent. If the job turns out to need more, we stop and ask you first. If you approve by phone, the invoice records the date and time, who approved and the number we called. It also lists the added parts and labor and their total cost (16 CCR §2722(a)).\n\nYou may decline the estimate. {{claim:policies.declineFeeOnly|If you do, the diagnostic fee is all you pay.}}"
+        }
+      ]
+    },
+    {
+      "id": "repairs-and-parts",
+      "h2": "Repairs, parts and your invoice",
+      "eyebrow": "05 / Repair",
+      "intro": "We do only the work you approved, and we give you back the parts we replace unless a state exception applies.",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "If a part has to be ordered, we schedule a return visit to fit it once it arrives. An in-home estimate must include all travel charges, so any charge for that trip is already in the estimate you approve (16 CCR §2722(c)). {{claim:policies.noSecondVisitFee|The return visit carries no second diagnostic fee.}}"
+        },
+        {
+          "type": "legal",
+          "text": "Typical wait for an ordered part: {{fact:parts.leadTime}}.",
+          "requires": { "facts": ["parts.leadTime"] }
+        },
+        {
+          "type": "h3",
+          "text": "Replaced parts",
+          "id": "replaced-parts"
+        },
+        {
+          "type": "legal",
+          "text": "California law requires us to return replaced parts to you (Business and Professions Code §9843). State rules allow these exceptions (16 CCR §2765):"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Parts we must send back to the manufacturer or distributor under a warranty arrangement.",
+            "Repairable parts swapped on an exchange basis, such as circuit boards and plug-in modules.",
+            "Parts removed from an appliance, if you waive their return in writing. Examples are refrigeration compressors, condensers and evaporator coils; refrigerator and freezer doors and liners; washer transmissions, agitators and tubs; and dryer drums.",
+            "Parts with toxic material that a public health agency flags as a hazard, or that the part maker says need special disposal."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Your invoice",
+          "id": "invoice"
+        },
+        {
+          "type": "legal",
+          "text": "You get an itemized invoice that describes the work and lists each part installed. If any part is used rather than new, the invoice says so (Business and Professions Code §9842). It also shows our registration number and your appliance’s make, model and serial number (16 CCR §2725).\n\nCalifornia law also bars us from paying technicians based on the value of the parts they replace (Business and Professions Code §9845)."
+        },
+        {
+          "type": "legal",
+          "text": "Payment methods: {{fact:pricing.paymentMethods}}.",
+          "requires": { "facts": ["pricing.paymentMethods"] }
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "h2": "Repair warranty",
+      "eyebrow": "06 / Warranty",
+      "intro": "Our warranty covers the repairs we perform. It is separate from the appliance maker’s warranty.",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "Repairs we perform carry a {{fact:warranty.partsDays}}-day parts and {{fact:warranty.laborDays}}-day labor warranty, provided by {{fact:brand.legalName}}.",
+          "requires": { "facts": ["warranty.partsDays", "warranty.laborDays"] }
+        },
+        {
+          "type": "legal",
+          "text": "What the warranty doesn’t cover: {{fact:warranty.exclusions}}",
+          "requires": { "facts": ["warranty.exclusions"] }
+        },
+        {
+          "type": "legal",
+          "text": "To make a claim, call us and describe what is happening. We schedule a visit to inspect the repair.\n\nIf your appliance is still under the maker’s warranty, read those terms before you book. Some makers require their own service network for in-warranty repairs.\n\nNothing in these terms limits any rights you have under California law."
+        }
+      ]
+    },
+    {
+      "id": "cancellations",
+      "h2": "Cancelling or rescheduling",
+      "eyebrow": "07 / Cancellations",
+      "intro": "You can cancel or reschedule a visit at any time before the technician arrives.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "To cancel or move a visit, call {{fact:phone.display}}, reply to our text, or email us.",
+            "We don’t charge a cancellation or rescheduling fee unless we told you the amount in writing when you booked.",
+            "If we have to cancel or will be late, we contact you as soon as we know and offer a new time.",
+            "Once the technician has diagnosed the appliance, the diagnostic fee is due even if you decide not to repair."
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "For heating and air-conditioning work, you get the written contract that California contractor law requires. A job of $750 or less that you asked us to do can use a service and repair contract (Business and Professions Code §7159.10). Other jobs need a home improvement contract (§7159). Each one includes the buyer notices and any right to cancel that the law gives you.",
+          "requires": { "feature": "hvac" }
+        }
+      ]
+    },
+    {
+      "id": "sms",
+      "h2": "Text-message terms",
+      "eyebrow": "08 / SMS terms",
+      "intro": "If you opt in, we text you only about the repair you requested. Message and data rates may apply, and you can reply STOP at any time.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Text-message program at a glance",
+          "head": ["Item", "Details"],
+          "rows": [
+            ["Program", "{{brand.name}} service-request texts"],
+            ["What we send", "Scheduling, technician arrival, estimates and follow-up for your request, including a review request"],
+            ["How you join", "Tick the unticked text-message box on our booking form"],
+            ["How often", "Message frequency varies with your request"],
+            ["Cost", "Message and data rates may apply"],
+            ["Stop", "Reply STOP"],
+            ["Help", "Reply HELP, or call {{fact:phone.display}}"]
+          ]
+        },
+        {
+          "type": "legal",
+          "text": "You can expect up to {{fact:sms.maxPerRequest}} messages per request.",
+          "requires": { "sms": true, "facts": ["sms.maxPerRequest"] }
+        },
+        {
+          "type": "legal",
+          "text": "Consent to receive texts is not a condition of purchasing any service. We don’t send promotional texts in this program. If you text us first, we reply to your messages.\n\nReply STOP to opt out. We send one message to confirm, then no further texts. Replies of QUIT, END, REVOKE, OPT OUT, CANCEL or UNSUBSCRIBE work the same way, as does any reply that plainly asks us to stop. You can also tell us by phone or email, and we will honor it.\n\nReply HELP for help. To start texts again, tick the box on a new booking or ask us.\n\nMobile carriers are not liable for delayed or undelivered messages. Please tell us if you change or give up the number you gave us.\n\nWe don’t share your mobile number or your text consent for marketing. Our [privacy policy](/privacy/#mobile-information) explains how we handle them."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "h2": "Limits of our responsibility",
+      "eyebrow": "09 / Liability",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "We stand behind repairs we perform as our warranty and California law provide.\n\nThe information on this website is provided as is. We work to keep it accurate, but we don’t promise it is complete, current or free of errors. As far as California law allows, we are not responsible for damage from repairs that you or others make based on this information.\n\nNothing in these terms limits a right that California law says cannot be waived."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "h2": "Disputes and governing law",
+      "eyebrow": "10 / Disputes",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "California law governs these terms. If something goes wrong, please call us first so we can try to fix it.\n\nIf we can’t resolve it together, either of us may bring a claim in the state courts of San Diego County. That includes small claims court.\n\nYou can also contact the [Bureau of Household Goods and Services](https://bhgs.dca.ca.gov/consumers/complaint.html), the state agency that registers appliance repair dealers."
+        },
+        {
+          "type": "legal",
+          "text": "For heating and air-conditioning work, you can also contact the [Contractors State License Board](https://www.cslb.ca.gov/Consumers/Filing_A_Complaint/).",
+          "requires": { "feature": "hvac" }
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "h2": "Changes to these terms",
+      "eyebrow": "11 / Changes",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "We may update these terms. The new version appears on this page with a new effective date. The terms in effect when you booked apply to that visit.\n\nThis version is effective December 3, 2026."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "h2": "Contact us",
+      "eyebrow": "12 / Contact",
+      "blocks": [
+        {
+          "type": "legal",
+          "text": "{{fact:brand.legalName}}, doing business as {{brand.name}}\n\nMail: {{fact:address.full}}\n\nPhone: {{fact:phone.display}}"
+        },
+        {
+          "type": "legal",
+          "text": "Email: {{fact:email}}",
+          "requires": { "facts": ["email"] }
+        },
+        {
+          "type": "legal",
+          "text": "Our [privacy policy](/privacy/) explains what we collect and why. When you are ready, you can [book a repair visit](/book/)."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    { "label": "Bureau of Household Goods and Services, Electronic and Appliance Repair Dealer Registration Law and Regulations (B&P §§9842–9845; 16 CCR §§2722, 2722.5, 2722.6, 2725, 2765)", "url": "https://bhgs.dca.ca.gov/laws/ear_law_book-effective_1-1-24_with_links.pdf", "year": "2024" },
+    { "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" },
+    { "label": "Cal. Bus. & Prof. Code §9843", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9843" },
+    { "label": "Cal. Bus. & Prof. Code §7159.10 (service and repair contracts)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7159.10" },
+    { "label": "Cal. Bus. & Prof. Code §7159 (home improvement contracts)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7159" },
+    { "label": "Contractors State License Board, Contracting for Success (service and repair contracts, $750 limit)", "url": "https://www.cslb.ca.gov/Resources/GuidesAndPublications/ContractingForSuccess.pdf" },
+    { "label": "SDG&E, Gas appliance safety (gas smell: leave, then call 911 or 1-800-411-7343)", "url": "https://www.sdge.com/safety/gas-safety/gas-appliance-safety" },
+    { "label": "CTIA, Messaging Principles and Best Practices", "url": "https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf", "year": "2023" },
+    { "label": "47 CFR §64.1200(a)(10) and (a)(12) (revoking consent; one confirmation text)", "url": "https://www.ecfr.gov/current/title-47/part-64/section-64.1200" },
+    { "label": "Twilio, Error 30924: opt-in consent language requirements", "url": "https://www.twilio.com/docs/api/errors/30924" }
+  ],
+  "_notes": "legal copywriter 2026-12-03; fact-checked and edited 2026-12-03. The section with id \"sms\" is ungated on purpose: scripts/check-seo.mjs requires id=\"sms\" on /terms/ in production even when smsEnabled is false; only the frequency line is gated (sms + sms.maxPerRequest). FACT-CHECK LOG (BHGS law book PDF, effective 1-1-24): B&P §9842 (invoice, used parts, 3-year copy), §9843 (return parts; warranty-return exception), §9844 (written estimate incl. all parts and labor; reasonable diagnosis fee, told in writing before an in-home repair; electronic estimates allowed), §9845 (no pay tied to parts value), 16 CCR §2722 (no minimum estimate; oral-consent notation; tax excluded (b); in-home estimate includes travel and the service call (c)), §2722.5 (diagnosis fee includes travel), §2722.6 (customer absent: fee and estimate approved by phone or other means), §2725 (invoice shows registration number and make/model/serial), §2765 (return exemptions), §2751(b) (warranty terms and guarantor). 47 CFR §64.1200(a)(10) (stop, quit, end, revoke, opt out, cancel, unsubscribe; any reasonable means; 10 business days) and (a)(12) (one confirmation text) on eCFR. CTIA Messaging Principles 2023 §5.1.3 (one final opt-out confirmation; phone, email or text opt-out). SDG&E 1-800-411-7343 confirmed on sdge.com/safety/gas-safety/gas-appliance-safety (leave, then call 911 or SDG&E from a safe place); the 1-800-611-7343 seen in one bill insert was a non-English insert, not the English gas line. BHGS complaint and CSLB complaint URLs open the right pages. CORRECTED: (a) §2765(b) applies to any part removed from an appliance when the customer waives return in writing; the listed parts are examples ('including'), not a closed list of 'large parts'; (b) §2722(a) records 'the total additional cost', not a new total; (c) the HVAC contract line said every job gets a §7159.10 service and repair contract, but that form only applies to buyer-initiated jobs of $750 or less (§7159.10; CSLB Contracting for Success p. 20); larger jobs need a §7159 home improvement contract; (d) the return-visit sentence now uses the home FAQ's meaning of policies.noSecondVisitFee (no second diagnostic fee) and cites §2722(c) for travel being inside the estimate; (e) the opt-out keyword list now matches §64.1200(a)(10). COUNSEL / OWNER MUST CONFIRM: (1) Warranty: warranty.summary is deprecated and must stay null; the page uses partsDays/laborDays/legalName (16 CCR §2751(b)) and exclusions, gated. Add when the warranty starts and how claims work if wanted. (2) Business rules stated here that the owner must adopt or change: adult present (with the §2722.6 phone-approval path), unsafe-condition refusal, no cancellation or rescheduling fee unless disclosed in writing at booking, we contact you if we cancel or run late, diagnostic fee due once diagnosis is done, opt-outs honored by phone or email, the reply-to-inbound-text practice, claims handled by an inspection visit. No fee amounts are stated. (3) Not covered, for counsel: special-order part cancellation or restocking; whether Civ. Code §§1689.5-1689.7 (home solicitation) reaches estimates approved in the home; payment timing; liability caps or arbitration (none drafted); venue. (4) HVAC lines are gated on feature hvac (+ licenses.cslb for the licence line). (5) 'Mobile carriers are not liable for delayed or undelivered messages' is legacy carrier-program wording with no current primary source; kept as a contractual disclaimer. (6) The effective date appears in the lead and in 'Changes'; keep both equal to updatedAt."
+}

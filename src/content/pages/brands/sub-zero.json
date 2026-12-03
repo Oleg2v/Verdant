@@ -10,7 +10,7 @@
   "h1": "Sub-Zero refrigerator, freezer and wine storage repair in San Diego",
   "primaryKeyword": "sub zero refrigerator repair",
   "eyebrow": "Brand · Sub-Zero · Independent service",
-  "lead": "We repair Sub-Zero Classic, Designer and PRO refrigeration, older 600 and 700 series units, undercounter ice machines and wine storage across San Diego. We’re independent of Sub-Zero, and you see the diagnosis in writing before you approve a repair.",
+  "lead": "We handle Sub-Zero refrigerator repair across San Diego: Classic, Designer, PRO, older 600 and 700 series, ice machines and wine storage. We’re independent of Sub-Zero, and you see the diagnosis in writing before you approve a repair.",
   "hero": {
     "machine": "luxury",
     "highlight": [
@@ -49,7 +49,7 @@
             },
             {
               "name": "600 and 700 series",
-              "text": "Earlier built-ins such as the 601R, 611, 650 and 685, and integrated units such as the 700TC, 700TR and 736TR."
+              "text": "Earlier built-ins such as the 601R, 611, 650 and 685, and integrated units such as the 700TCI, 700TR and 736TR."
             }
           ]
         },
@@ -59,7 +59,7 @@
         },
         {
           "type": "h3",
-          "text": "Sub-Zero not cooling? Two things that aren’t a breakdown",
+          "text": "Sub-Zero not cooling or dark inside? Rule out two settings",
           "id": "sub-zero-not-cooling"
         },
         {
@@ -119,7 +119,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Designer wine units hold two temperature zones, but the parts are familiar: compressor, evaporator, fans, sensors and a control board. If a Designer wine unit shows 55° and 45° but won’t cool, Sub-Zero says it may be in Showroom Mode. Condensation on the glass sends you to the condenser, the door and the gasket first."
+          "text": "Designer wine units hold two temperature zones, but the parts are familiar: compressor, evaporator, fans, sensors and a control board. If a Designer wine unit shows 55° and 45° but won’t cool, Sub-Zero says it may be in Showroom Mode. If condensation forms inside the unit, the guide’s checks are a clean condenser, a door that closes and a gasket without tears."
         },
         {
           "type": "p",
@@ -152,9 +152,15 @@
             },
             {
               "code": "SERVICE flashing (600 series, 700TCI, UC-24)",
-              "meaning": "A temperature problem, or a condenser that needs cleaning. On the 600 series it can also flag the ice maker.",
-              "check": "With power off, clean the condenser behind the grille or kickplate. On 700 series units, also switch off and on at the control panel. Book service if it keeps flashing.",
-              "part": "Condenser coil or fan, temperature sensor, ice maker"
+              "meaning": "A temperature problem, or a condenser that needs cleaning. The 600 series guide adds that a sensor may be faulty.",
+              "check": "Clean the condenser with the power off. Then turn the unit off and back on at the control panel. Book service if it keeps flashing.",
+              "part": "Condenser coil or fan, temperature sensor"
+            },
+            {
+              "code": "SERVICE and ICE both flashing (600 series)",
+              "meaning": "The ice maker’s water valve has been open too long.",
+              "check": "If you see water near the ice maker, close the water shut-off valve and book service. If it’s dry, turn the unit off and on to reset.",
+              "part": "Ice maker water valve"
             },
             {
               "code": "Air purifier indicator flashing (BI Classic)",
@@ -286,7 +292,7 @@
             ],
             [
               "Designer column (DEC, IC)",
-              "Near the drawer guide opposite the hinge, inside the middle drawer; on DEC, behind the middle two drawers"
+              "Inside the middle drawer, near the drawer guide opposite the hinge; on four-drawer DEC refrigerators, behind the middle two drawers"
             ],
             [
               "Designer tall (DET, IT), drawers (ID), 700 series",
@@ -331,7 +337,7 @@
         },
         {
           "type": "p",
-          "text": "The model number decodes the unit. CL is Classic, DE is Designer and PRO is Professional. Older BI, IT, IC, ID and IW models belong to the earlier Classic and Designer lines. The type letters are R for refrigerator, F for freezer, C for combination, W for wine and I for ice."
+          "text": "The model number decodes the unit. CL is Classic, DET and DEC are Designer, and PRO is Professional. Older BI, IT, IC, ID and IW models belong to the earlier Classic and Designer lines. The type letters are R for refrigerator, F for freezer, C for combination and W for wine. An I marks an ice maker, or an ice machine on undercounter units."
         }
       ]
     },
@@ -402,11 +408,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Homes in [La Jolla](/service-areas/la-jolla/), [Del Mar](/service-areas/del-mar/) and [Carmel Valley](/service-areas/carmel-valley/) all get water treated by the City of San Diego. Its 2025 report puts average hardness at 242 ppm, about 14 grains per gallon. Sub-Zero’s ice machine guide says poor water quality may call for more frequent cleaning, so keep to the schedule. The [hard water guide](/guides/san-diego-hard-water-appliances/) explains the numbers."
+          "text": "Homes in [Del Mar](/service-areas/del-mar/) and [Carmel Valley](/service-areas/carmel-valley/) get water treated at the City of San Diego’s Miramar plant. [La Jolla](/service-areas/la-jolla/) sits where the Miramar and Alvarado service areas overlap. In the city’s 2025 report, Miramar averaged 242 ppm hardness and Alvarado 237, about 14 grains per gallon. Sub-Zero’s ice machine guide says poor water quality may call for more frequent cleaning, so keep to the schedule. The [hard water guide](/guides/san-diego-hard-water-appliances/) explains the numbers."
         },
         {
           "type": "p",
-          "text": "[Rancho Santa Fe](/service-areas/rancho-santa-fe/) draws on Santa Fe Irrigation District water at 235 ppm, or Olivenhain at 200 ppm. It also runs hotter. NOAA’s Rancho Bernardo station averages 21 days a year at 90°F or above. The SeaWorld station on the coast averages 0.3. Sub-Zero notes that heat makes compressors run longer, so an inland condenser earns its cleaning schedule."
+          "text": "[Rancho Santa Fe](/service-areas/rancho-santa-fe/) draws on Santa Fe Irrigation District water at 235 ppm, or Olivenhain at 200 ppm. It also runs hotter. NOAA estimates its Rancho Bernardo station averages 21 days a year at 90°F or above. The SeaWorld station on the coast averages 0.3. Sub-Zero notes that heat makes compressors run longer, so an inland condenser earns its cleaning schedule."
         }
       ]
     }
@@ -422,7 +428,7 @@
     },
     {
       "q": "How do I reset the service light on a Sub-Zero?",
-      "a": "On BI Classic models, Sub-Zero says to touch POWER off, make sure the condenser is clean, then turn the unit back on. On 600 series, 700 series and undercounter units, start with a condenser cleaning. If the light stays on or flashes again, the control has found a fault an owner can’t clear."
+      "a": "On BI Classic models, Sub-Zero says to touch POWER off, make sure the condenser is clean, then turn the unit back on. On 600 series, 700 series and undercounter units, clean the condenser, then turn the unit off and on at the control panel. If the light stays on or flashes again, the control has found a fault an owner can’t clear."
     },
     {
       "q": "Is my Sub-Zero still covered by the manufacturer?",
@@ -529,5 +535,5 @@
     }
   ],
   "author": null,
-  "_notes": "Luxury brand page. Indicators, tag locations, model key, warranty terms and lifespan verified 2026-12-03 against subzero-wolf.com guides and answer pages (see sources). Sub-Zero shows indicator lights, not numbered codes, in its owner guides; no numbered codes were published. Wine 'Showroom Mode' and condenser interval from the Designer wine guide. Hardness from doc 14 (City of SD 242 ppm / 14.1 gpg; SFID 235; OMWD 200); NOAA ≥90°F days: SeaWorld 0.3, Rancho Bernardo 21.0 (doc 14). 'Counted from installation' in the warranty FAQ reflects the guide's 'date of original installation' wording; recheck if Sub-Zero changes terms. Owner to confirm: UC-15I and wine units are serviced; whether sealed-system repair (EPA 608) is done in-house or referred."
+  "_notes": "Luxury brand page. Fact-checked 2026-12-03 against subzero-wolf.com guides and answer pages (see sources). Sub-Zero owner guides use indicator lights, not numbered codes. SERVICE flashing on 600 series, 700 series (700TCI) and UC-24: all three guides say clean the condenser, then turn the unit off and on at the control panel, then call. 600 series SERVICE+ICE flashing (ice maker water valve on too long) from the 600 Series guide; that guide's year (2005) is not printed on the copy, recheck. Designer wine condensation checks and Showroom Mode from the Designer wine guide. Model key: DET/DEC Designer; I = ice maker, or ice machine on undercounter units. Tag: DEC four-drawer refrigerators behind the middle two drawers. Warranty and 20-year statement from the Classic guide and Discover page. Water: City of SD 2025: Miramar 242 ppm / 14.1 gpg serves Carmel Valley and (via City of Del Mar) Del Mar; La Jolla is in the Miramar/Alvarado overlap (Alvarado 237); SFID 235; OMWD 200 (doc 14). NOAA days ≥90°F: SeaWorld 0.3, Rancho Bernardo 21.0 (estimated; doc 14). Owner to confirm: UC-15I and wine units are serviced; whether sealed-system repair (EPA 608) is done in-house or referred."
 }

@@ -1,0 +1,667 @@
+{
+  "id": "lg",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "LG Refrigerator, Washer & Dryer Repair in San Diego",
+    "description": "LG refrigerator, washer, dryer and dishwasher repair in San Diego: OE, UE and D80 codes, cooling and compressor faults, ice makers and drains."
+  },
+  "h1": "LG appliance repair in San Diego",
+  "primaryKeyword": "lg refrigerator repair",
+  "eyebrow": "Brand · LG · Independent service",
+  "lead": "We repair LG refrigerators, washers, dryers, dishwashers and ranges in homes across San Diego and North County. LG appliances show a code for many faults, and LG dryers even measure their own vent. Tell us the code when you book; we confirm the cause on site before quoting.",
+  "hero": {
+    "machine": "refrigerator",
+    "highlight": [
+      "evaporator-fan",
+      "defrost-heater",
+      "ice-maker"
+    ],
+    "book": {
+      "machine": "refrigerator",
+      "brand": "lg",
+      "symptom": null
+    }
+  },
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "refrigerators",
+      "h2": "LG refrigerator repair: French door, Craft Ice and dual ice makers",
+      "eyebrow": "01 / Refrigerators",
+      "intro": "LG refrigerators report fan, sensor and defrost faults as Er codes, and you can call up a stored code yourself: hold Freezer Temperature and Express Frz together for 3 seconds.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Current models include the 24 cu. ft. LF24Z6530S with Craft Ice, the 29 cu. ft. standard-depth LF29H8330S with a dual ice maker, and the 30 cu. ft. LRMXS3006S smart French door."
+        },
+        {
+          "type": "p",
+          "text": "Er FF, Er rF and Er IF mean the freezer, fridge or ice maker fan has stopped turning. LG blames frost first: an overfull freezer or a door left ajar lets in moist air that ices the fan. Its fix is a full defrost, unplugged with both doors open for at least a full day. If the code returns, the fan motor or defrost system needs a technician."
+        },
+        {
+          "type": "p",
+          "text": "Two LG codes belong to the sealed system. CH and CL flag a refrigerant leak on the high or low side, and only a technician should open that system. Our [refrigerator repair page](/refrigerator-repair/) covers warm-fridge faults, and the [ice maker repair page](/ice-maker-repair/) covers Craft Ice and dispenser problems."
+        }
+      ]
+    },
+    {
+      "id": "washers",
+      "h2": "LG washer repair: front-load, top-load and WashTower",
+      "eyebrow": "02 / Washers",
+      "intro": "An LG washer that stops mid-cycle shows why: OE for drain, IE for fill, UE for balance or LE for a drum that can’t turn.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LG’s front-loaders include the 4.5 cu. ft. WM4000HWA with TurboWash 360 and the smart WM6700HWA. Top-loaders include the 5.0 cu. ft. WT7300CW and the 5.3 cu. ft. WT7405CW. The WashTower WKEX200HBA stacks a 4.5 cu. ft. washer and a 7.4 cu. ft. dryer in one cabinet."
+        },
+        {
+          "type": "p",
+          "text": "For OE, LG’s own test is a spin-only cycle. A hum in the first 15 seconds means the pump motor runs, so check the pump filter next. If it’s clean, heavy suds can make the pump draw air and throw the same code. LE means the motor can’t turn the drum, from an overload or a coin in the tub. More on drain and spin faults: our [washer repair page](/washer-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "dryers",
+      "h2": "LG dryer repair: Flow Sense codes, heat and sensors",
+      "eyebrow": "03 / Dryers",
+      "intro": "LG dryers measure their own exhaust: d75, d80, d90 and d95 mean the vent is 75, 80, 90 or 95 percent blocked.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Models include the 7.4 cu. ft. DLEX4000W electric dryer with TurboSteam and Sensor Dry, and its gas twin, the DLGX4001W. LG warns that long duct runs, extra elbows and crushed transition hose hide blockages. Its test is simple: with the dryer running, go outside and feel for air at the vent hood."
+        },
+        {
+          "type": "p",
+          "text": "On an electric model, nP means no current reaches the heater, and PS points to the power cord wiring. LG sends both to an electrician before a dryer technician. HS points to the moisture sensors below the lint filter; wipe them with a damp cloth and let them dry. Our [dryer repair page](/dryer-repair/) covers heat and vent faults."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "d80 on a gas dryer",
+          "text": "LG says d80 on a gas model can also mean the dryer isn’t getting gas. Don’t work on the gas line. If you smell gas, leave the home and call SDG&E or 911 from outside."
+        }
+      ]
+    },
+    {
+      "id": "dishwashers",
+      "h2": "LG dishwasher repair: QuadWash, TrueSteam and Dynamic Heat Dry",
+      "eyebrow": "04 / Dishwashers",
+      "intro": "Many LG dishwasher codes are about water in the wrong place: too little coming in, too much staying in, or water where the leak sensor can feel it.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LG’s line runs from the front-control LDFN4542B to the LDPH7972S with QuadWash Pro, TrueSteam and Dynamic Heat Dry, and the LG SIGNATURE LUDP8997SN. Dynamic Heat Dry models add their own codes: F31 for the dry fan, F35 for dry temperature and F37 for the auto-open door."
+        },
+        {
+          "type": "p",
+          "text": "LG says to clean the filter every one or two weeks to prevent OE drain errors. AE, FE or RE means too much water or a leak, and the pump keeps draining to protect your floor. Hand dish soap in place of dishwasher detergent can trigger it by oversudsing. Our [dishwasher repair page](/dishwasher-repair/) covers leaks and drains in depth."
+        }
+      ]
+    },
+    {
+      "id": "ranges",
+      "h2": "LG oven and range repair: slide-in, induction and gas",
+      "eyebrow": "05 / Ranges",
+      "intro": "LG range fault codes mostly start with F, and LG’s first step for each is the same: press CLEAR/OFF and retry, then switch the breaker off for 30 seconds.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LG’s slide-in line includes the 6.3 cu. ft. LSIL6334XE induction range and the LSGL6335X gas range, both with ProBake Convection and Air Fry. The F codes split into sensor, heating, fan and door-lock faults. F10 and F20 mean the upper or lower oven door lock failed. A code that survives the breaker reset needs service; see our [oven repair](/oven-repair/) and [range and cooktop repair](/stove-cooktop-repair/) pages."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "LG error codes: OE, UE, D80 and the rest",
+      "eyebrow": "06 / Codes",
+      "intro": "These codes and checks come from LG’s US help library. Codes vary a little by model, so match the code on your display exactly.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "lg",
+          "appliance": "Refrigerators",
+          "rows": [
+            {
+              "code": "Er FF · Er rF",
+              "meaning": "Freezer or fridge fan not turning, usually iced up",
+              "check": "Unplug and leave both doors open at least a full day",
+              "part": "Fan motor or defrost system"
+            },
+            {
+              "code": "Er IF",
+              "meaning": "Ice maker fan fault",
+              "check": "Defrost as for Er FF; don’t overfill the freezer",
+              "part": "Ice maker fan"
+            },
+            {
+              "code": "Er dH",
+              "meaning": "Defrost didn’t warm the coil within 80 minutes",
+              "check": "No owner step; book service",
+              "part": "Defrost heater, thermal fuse or clogged drain"
+            },
+            {
+              "code": "Er CF",
+              "meaning": "Condenser fan fault",
+              "check": "No owner step; book service",
+              "part": "Condenser fan motor"
+            },
+            {
+              "code": "Er gF",
+              "meaning": "Water flow sensor fault",
+              "check": "Open the water valve fully; check the hose isn’t kinked",
+              "part": "Flow sensor or water valve"
+            },
+            {
+              "code": "Er CO",
+              "meaning": "Main board and display can’t communicate",
+              "check": "No owner step; book service",
+              "part": "Control board or wiring"
+            },
+            {
+              "code": "CH · CL",
+              "meaning": "Refrigerant leak on the high or low side",
+              "check": "No owner step; book service",
+              "part": "Sealed system"
+            }
+          ],
+          "source": [
+            {
+              "label": "LG US Help Library, Refrigerator digital and analog error codes",
+              "url": "https://www.lg.com/us/support/help-library/lg-refrigerator-digital-and-analog-error-codes--20154835849096",
+              "year": "2025"
+            },
+            {
+              "label": "LG US Help Library, Er FF, E FF or F error code",
+              "url": "https://www.lg.com/us/support/help-library/if-you-see-an-er-ff-e-ff-or-f-error-code-on-your-lg-refrigerator--20155452969338",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "lg",
+          "appliance": "Washers",
+          "rows": [
+            {
+              "code": "OE",
+              "meaning": "Can’t drain",
+              "check": "Straighten the drain hose; clean the drain pump filter",
+              "part": "Drain pump"
+            },
+            {
+              "code": "IE",
+              "meaning": "Tub didn’t fill in time",
+              "check": "Open the taps; unkink the hoses; clean the inlet filters",
+              "part": "Water inlet valve"
+            },
+            {
+              "code": "UE",
+              "meaning": "Load off balance",
+              "check": "Spread the load; level the washer with a wrench",
+              "part": "Leveling or suspension"
+            },
+            {
+              "code": "LE",
+              "meaning": "Motor can’t turn the drum",
+              "check": "Unplug 5 minutes; lighten the load; remove coins",
+              "part": "Drive motor"
+            },
+            {
+              "code": "dE1 · dE2",
+              "meaning": "Door not closed, or closed but not locked",
+              "check": "Clear the gasket; unplug and hold START/PAUSE 5 seconds",
+              "part": "Door lock or latch"
+            },
+            {
+              "code": "FE",
+              "meaning": "Overfill",
+              "check": "Unplug 60 seconds, then run Quick 30",
+              "part": "Inlet valve or pressure sensor"
+            },
+            {
+              "code": "Sud",
+              "meaning": "Too many suds; adds a suds-reducing cycle",
+              "check": "Use less HE detergent, one pod at most",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "LG US Help Library, Front load washer error code list",
+              "url": "https://www.lg.com/us/support/help-library/lg-front-load-washer-error-code-list--20155069413456",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "lg",
+          "appliance": "Dryers",
+          "rows": [
+            {
+              "code": "d75 · d80 · d90 · d95",
+              "meaning": "Exhaust 75 to 95 percent blocked",
+              "check": "Clean the lint filter and rear duct; check the hose isn’t crushed",
+              "part": "Vent run (cleaning)"
+            },
+            {
+              "code": "nP · PS",
+              "meaning": "No current at the heater, or cord wiring fault",
+              "check": "Breaker off 10 seconds; have an electrician check the outlet",
+              "part": "Outlet, cord or heater"
+            },
+            {
+              "code": "dE",
+              "meaning": "Door not fully closed",
+              "check": "Push the lint filter all the way in; unplug 5 seconds",
+              "part": "Door switch"
+            },
+            {
+              "code": "HS",
+              "meaning": "Humidity sensor error",
+              "check": "Clean the sensor bars below the lint filter",
+              "part": "Moisture sensor"
+            },
+            {
+              "code": "tE1 · tE3",
+              "meaning": "Thermistor fault",
+              "check": "Unplug; hold START/PAUSE 5 seconds; restore power",
+              "part": "Thermistor"
+            }
+          ],
+          "source": [
+            {
+              "label": "LG US Help Library, Dryer error code list",
+              "url": "https://www.lg.com/us/support/help-library/lg-dryer-error-code-list--20152310891742",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "lg",
+          "appliance": "Dishwashers",
+          "rows": [
+            {
+              "code": "OE",
+              "meaning": "Tub didn’t drain",
+              "check": "Clean the filter; straighten the drain hose",
+              "part": "Drain pump or hose"
+            },
+            {
+              "code": "IE",
+              "meaning": "Not enough water came in",
+              "check": "Open the supply valve under the sink; unkink the hose",
+              "part": "Inlet valve"
+            },
+            {
+              "code": "AE · FE · RE",
+              "meaning": "Too much water or a leak",
+              "check": "Use dishwasher detergent only; load pots upside down",
+              "part": "Leak source or level"
+            },
+            {
+              "code": "bE",
+              "meaning": "Too many bubbles",
+              "check": "Stop using hand dish soap",
+              "part": "None"
+            },
+            {
+              "code": "HE · tE",
+              "meaning": "Heater or temperature sensor fault",
+              "check": "No owner step; book service",
+              "part": "Heater or sensor"
+            },
+            {
+              "code": "LE",
+              "meaning": "Cleaning motor fault",
+              "check": "No owner step; book service",
+              "part": "Wash motor"
+            }
+          ],
+          "source": [
+            {
+              "label": "LG US Help Library, Dishwasher guide to error codes",
+              "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes--20154464775480",
+              "year": "2025"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "lg",
+          "appliance": "Ranges",
+          "rows": [
+            {
+              "code": "F1 · F2 · F4 · F5",
+              "meaning": "Upper or lower oven thermistor error",
+              "check": "CLEAR/OFF, then breaker off 30 seconds",
+              "part": "Oven sensor"
+            },
+            {
+              "code": "F3",
+              "meaning": "Touch pad key error",
+              "check": "Breaker off 30 seconds",
+              "part": "Touch pad or control"
+            },
+            {
+              "code": "F9",
+              "meaning": "Upper oven not heating properly",
+              "check": "CLEAR/OFF, then breaker off 30 seconds",
+              "part": "Bake element or igniter"
+            },
+            {
+              "code": "F10 · F20",
+              "meaning": "Upper or lower door lock failed",
+              "check": "CLEAR/OFF, then breaker off 30 seconds",
+              "part": "Door lock motor"
+            },
+            {
+              "code": "F7 · F17",
+              "meaning": "Convection fan error",
+              "check": "CLEAR/OFF, then breaker off 30 seconds",
+              "part": "Convection fan"
+            },
+            {
+              "code": "HS",
+              "meaning": "Cooktop above 150°F; not a fault",
+              "check": "Let it cool; reset the breaker if it stays on",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "LG US Help Library, Range error codes list",
+              "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where LG puts the model and serial number",
+      "eyebrow": "07 / Model tag",
+      "intro": "LG prints both numbers on a silver label, and LG ThinQ shows them too under Product Information.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "LG label locations from LG’s US help library",
+          "head": [
+            "Appliance",
+            "Where to look",
+            "Example model"
+          ],
+          "rows": [
+            [
+              "Refrigerator, newer",
+              "Inside left wall of the fridge or top-freezer compartment",
+              "LF24Z6530S"
+            ],
+            [
+              "Refrigerator, older",
+              "Inside right wall of the fridge compartment",
+              "—"
+            ],
+            [
+              "Front-load washer or dryer",
+              "Silver label at the top of the door opening",
+              "WM4000HWA, DLEX4000W"
+            ],
+            [
+              "Top-load washer",
+              "Back or right side, or the cabinet top under the open lid",
+              "WT7300CW"
+            ],
+            [
+              "WashTower",
+              "Inside the washer door and the dryer door",
+              "WKEX200HBA"
+            ],
+            [
+              "Dishwasher",
+              "Right edge of the door, with the door open",
+              "LDPH7972S"
+            ],
+            [
+              "Range",
+              "Left side of the oven opening, left side of the drawer, or under the control panel",
+              "LSIL6334XE"
+            ]
+          ],
+          "source": [
+            {
+              "label": "LG US Help Library, How to check the model and serial numbers on LG products",
+              "url": "https://www.lg.com/us/support/help-library/how-to-find-my-lg-model-and-serial-number--20152254906058",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-water",
+      "h2": "Hard water, white spots and LG’s softener setting",
+      "eyebrow": "08 / Local note",
+      "intro": "If your LG dishwasher shows a Salt Refill icon, it has a built-in softener, and LG ships that softener set to H0.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LG says to raise the level to match your tap water, using the test strip packed with the manual. For scale, 2025 water reports put City of San Diego water at 242 ppm, Poway at 218 ppm and Olivenhain at 200 ppm. Carlsbad’s desalinated supply tested about 60 ppm."
+        },
+        {
+          "type": "p",
+          "text": "To change it, LG’s steps are: power off, hold Power and Half Load together, press Delay Start to step through levels, then press Start to save. LG adds that hardness can rise in dry months. Refill with 99 percent pure dishwasher salt; table salt softens poorly. Our [San Diego hard-water guide](/guides/san-diego-hard-water-appliances/) covers washers and other appliances too."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on LG repairs",
+      "eyebrow": "09 / Job log",
+      "intro": "LG jobs from our log appear here, with the code shown and what fixed it.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "lg"
+        },
+        {
+          "type": "p",
+          "text": "We look up LG parts by the model and serial from the silver label. When a part isn’t on hand, expect {{fact:parts.leadTime}} after you approve the estimate.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "How LG repair pricing works",
+      "eyebrow": "10 / Cost",
+      "intro": "You pay {{fact:pricing.diagnosticFee}} for the diagnosis, then approve or decline a written estimate for parts and labor.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Defrost versus parts. An iced fan may only need a defrost; a dead fan motor or defrost heater is a part.",
+            "Vent versus dryer. LG sends d80 to d95 codes to a vent cleaning company, not a dryer repair.",
+            "Sealed-system work. A CH or CL leak is the biggest fridge repair; weigh it against the unit’s age.",
+            "Stacked units. A WashTower or stacked pair can take longer to open up."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Our [appliance repair cost page](/appliance-repair-cost/) lists what typical jobs involve. To weigh a big repair on an older LG, see [how long appliances last](/guides/appliance-lifespan/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does D80 mean on an LG dryer?",
+      "a": "The dryer has measured its exhaust as about 80 percent blocked. Clean the lint filter, check the duct behind the dryer for crushing or kinks, and confirm air blows out at the outside vent while it runs. On a gas model, LG says d80 can also mean no gas is reaching the dryer; don’t touch the gas line, book service."
+    },
+    {
+      "q": "How do I take my LG refrigerator out of demo mode?",
+      "a": "Open the refrigerator door, hold the FRIDGE button and press Express FRZ three times. On some models you hold FRIDGE and Express FRZ together for 3 seconds instead. A tone confirms it. Demo mode turns off all cooling while the lights and display keep working."
+    },
+    {
+      "q": "What does OE mean on an LG washer?",
+      "a": "OE means the washer can’t drain. Straighten the drain hose, then run a spin-only cycle and listen for a hum in the first 15 seconds. If the pump hums, clean the drain pump filter. If the filter is clear, run Tub Clean and cut back on detergent, since heavy suds can cause it too."
+    },
+    {
+      "q": "What does Er FF mean on an LG refrigerator, and how long should it defrost?",
+      "a": "Frost has stopped the freezer fan. Unplug the fridge and leave both doors open at least a full day; LG says about a day in summer and up to three in winter. Put towels down, keep food in a cooler and skip the hair dryer. Once it’s plugged back in, allow one to two days to reach temperature."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "washer-repair",
+      "dryer-repair",
+      "dishwasher-repair"
+    ],
+    "brands": [
+      "samsung",
+      "whirlpool"
+    ],
+    "areas": [
+      "carlsbad",
+      "poway",
+      "rancho-bernardo"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "LG US Help Library, Refrigerator digital and analog error codes",
+      "url": "https://www.lg.com/us/support/help-library/lg-refrigerator-digital-and-analog-error-codes--20154835849096",
+      "year": "2025"
+    },
+    {
+      "label": "LG US Help Library, Er FF, E FF or F error code",
+      "url": "https://www.lg.com/us/support/help-library/if-you-see-an-er-ff-e-ff-or-f-error-code-on-your-lg-refrigerator--20155452969338",
+      "year": "2026"
+    },
+    {
+      "label": "LG US Help Library, Front load washer error code list",
+      "url": "https://www.lg.com/us/support/help-library/lg-front-load-washer-error-code-list--20155069413456",
+      "year": "2026"
+    },
+    {
+      "label": "LG US Help Library, Dryer error code list",
+      "url": "https://www.lg.com/us/support/help-library/lg-dryer-error-code-list--20152310891742",
+      "year": "2026"
+    },
+    {
+      "label": "LG US Help Library, Dishwasher guide to error codes",
+      "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes--20154464775480",
+      "year": "2025"
+    },
+    {
+      "label": "LG US Help Library, Range error codes list",
+      "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+      "year": "2026"
+    },
+    {
+      "label": "LG US Help Library, How to check the model and serial numbers",
+      "url": "https://www.lg.com/us/support/help-library/how-to-find-my-lg-model-and-serial-number--20152254906058",
+      "year": "2026"
+    },
+    {
+      "label": "LG US Help Library, Dishwasher white spot residue and softener setting",
+      "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-how-to-remove-white-spot-residue--20154177713844",
+      "year": "2025"
+    },
+    {
+      "label": "LG US, LF24Z6530S French door refrigerator",
+      "url": "https://www.lg.com/us/refrigerators/lg-lf24z6530s-french-3-door-refrigerator",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, LF29H8330S 4-door French door refrigerator",
+      "url": "https://www.lg.com/us/refrigerators/lg-lf29h8330s-french-4-door-refrigerator",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, LRMXS3006S smart French door refrigerator",
+      "url": "https://www.lg.com/us/refrigerators/lg-lrmxs3006s-french-4-door-refrigerator",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, WM4000HWA front load washer",
+      "url": "https://www.lg.com/us/washers-dryers/lg-wm4000hwa-front-load-washer",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, WT7300CW top load washer",
+      "url": "https://www.lg.com/us/washers-dryers/lg-wt7300cw-top-load-washer",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, WKEX200HBA WashTower",
+      "url": "https://www.lg.com/us/washers-dryers/lg-wkex200hba-washtower",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, DLEX4000W electric dryer",
+      "url": "https://www.lg.com/us/washers-dryers/lg-dlex4000w-front-load-electric-dryer",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, DLGX4001W gas dryer",
+      "url": "https://www.lg.com/us/washers-dryers/lg-dlgx4001w-front-load-gas-dryer",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, LDPH7972S dishwasher",
+      "url": "https://www.lg.com/us/dishwashers/lg-ldph7972s-top-control-dishwasher",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, LSIL6334XE induction slide-in range",
+      "url": "https://www.lg.com/us/cooking-appliances/lg-lsil6334xe-slide-in-induction-range",
+      "year": "2026"
+    },
+    {
+      "label": "LG US, LSGL6335X gas slide-in range",
+      "url": "https://www.lg.com/us/cooking-appliances/lg-lsgl6335x-slide-in-gas-range",
+      "year": "2026"
+    },
+    {
+      "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "City of Poway 2025 CCR (State Water Board eAR)",
+      "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, 2026 CCR (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Carlsbad MWD, 2025 Water Quality Report",
+      "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "All codes from LG US Help Library pages (fetched 2026-12-03). Model codes verified on lg.com/us product pages. The softener section is conditional on a Salt Refill icon because LG’s US page says the guide covers all models; not every US LG dishwasher may have a softener. LG’s US page gives no ppm-to-H-level table, so no H setting is recommended. Water numbers from doc 14 (2025 data)."
+}

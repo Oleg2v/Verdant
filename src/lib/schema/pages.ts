@@ -17,13 +17,13 @@ export function websiteNode(): Node {
 export interface WebPageOpts {
   path: string;
   name: string;
-  description?: string;
+  description?: string | undefined;
   type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'FAQPage' | 'Article';
   /** @id of the main entity (business, service, place). */
-  about?: string;
+  about?: string | undefined;
   mentions?: string[];
   breadcrumb?: boolean;
-  dateModified?: Date | string;
+  dateModified?: Date | string | undefined;
 }
 
 export function webPageNode(o: WebPageOpts): Node {

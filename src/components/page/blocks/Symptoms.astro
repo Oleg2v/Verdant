@@ -67,7 +67,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
           {x.checks.length > 0 && (
             <div class="sym__col">
               <h4 class="sym__h label">{dx.checksHeading}</h4>
-              <ul class="sym__list">
+              <ul role="list" class="sym__list">
                 {x.checks.map((t) => (
                   <li>{t}</li>
                 ))}
@@ -77,7 +77,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
           {x.tryFirst.length + check.length > 0 && (
             <div class="sym__col">
               <h4 class="sym__h label">{dx.tryFirstHeading}</h4>
-              <ul class="sym__list">
+              <ul role="list" class="sym__list">
                 {x.tryFirst.map((t) => (
                   <li>{t}</li>
                 ))}
@@ -95,7 +95,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
                 </svg>
                 {dx.stopIfHeading}
               </h4>
-              <ul class="sym__list">
+              <ul role="list" class="sym__list">
                 {x.stopIf.map((t) => (
                   <li>{t}</li>
                 ))}

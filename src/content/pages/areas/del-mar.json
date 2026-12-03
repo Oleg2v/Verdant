@@ -10,7 +10,7 @@
   "h1": "Appliance repair in Del Mar and Solana Beach",
   "primaryKeyword": "appliance repair del mar",
   "eyebrow": "Service area · Del Mar 92014 · Solana Beach 92075",
-  "lead": "We repair refrigerators, dishwashers, ranges, ovens and laundry in Del Mar (92014) and Solana Beach (92075). Each city has its own water supplier, yet both average about 14 grains per gallon: H:04 on a Bosch or Thermador dishwasher.",
+  "lead": "We handle appliance repair in Del Mar (92014) and Solana Beach (92075): refrigerators, dishwashers, ranges, ovens and laundry. Each city has its own water supplier, yet both average about 14 grains per gallon: H:04 on a Bosch or Thermador dishwasher.",
   "temp": "cold",
   "toc": true,
   "sections": [
@@ -67,21 +67,21 @@
               "14 °dH; 16 at the peak"
             ],
             [
-              "Solana Beach, most homes",
+              "Solana Beach",
               "Santa Fe Irrigation District (CA3710023), R.E. Badger plant",
               "235 ppm, 13.7 gpg (range 200–280)",
               "H:04",
               "14 °dH; 16 at the peak"
             ],
             [
-              "Solana Beach, the Olivenhain portion",
+              "Parts of Solana Beach",
               "Olivenhain MWD (CA3710029)",
               "200 ppm, 11.7 gpg (single value)",
               "H:03; H:04 on its own 250 ppm guidance",
               "12 °dH"
             ],
             [
-              "Torrey Pines and Via de la Valle (City of San Diego)",
+              "City of San Diego land in 92014, such as Torrey Pines",
               "City of San Diego PUD (CA3710020), Miramar area",
               "242 ppm, 14.1 gpg (range 200–285)",
               "H:04",
@@ -156,7 +156,7 @@
         },
         {
           "type": "p",
-          "text": "Carrier says salt water can be carried as far as two miles inland. Both ZIP centers sit about a mile from the beach, so look over outdoor units and vent hoods each spring."
+          "text": "Carrier says salt water can be carried as far as two miles inland. Both ZIP centers sit about a mile from the beach, well inside that distance."
         },
         {
           "type": "h3",
@@ -167,8 +167,15 @@
           "text": "Long dry times usually trace to airflow. Whirlpool calls for 4-inch rigid or flexible metal duct, run as short and straight as possible, and doesn’t recommend foil or plastic. The outside hood should sit at least 12 inches above the ground, clear of debris. If the vent is clear and loads stay damp, book [dryer repair](/dryer-repair/)."
         },
         {
+          "type": "h3",
+          "text": "HVAC and AC repair in Del Mar",
+          "requires": {
+            "feature": "hvac"
+          }
+        },
+        {
           "type": "p",
-          "text": "Outdoor AC condensers near the beach face the same salt. Our [air conditioner repair page](/ac-repair/) covers the symptoms.",
+          "text": "Outdoor AC condensers near the beach sit in the same salt air. Our [air conditioner repair page](/ac-repair/) covers common AC faults.",
           "requires": {
             "feature": "hvac"
           }
@@ -266,7 +273,7 @@
         },
         {
           "type": "p",
-          "text": "Warm compartments and a compressor that never rests are the usual calls for [refrigerator repair](/refrigerator-repair/). On a built-in, start with the condenser; Sub-Zero lists it first for a warm unit. Model faults are on our [Sub-Zero refrigerator repair](/brands/sub-zero/) page."
+          "text": "For a built-in that runs warm, Sub-Zero’s troubleshooting list starts with a clean condenser, then a door that closes properly. If those check out, book [refrigerator repair](/refrigerator-repair/). Indicator lights and model tags are on our [Sub-Zero refrigerator repair](/brands/sub-zero/) page."
         },
         {
           "type": "h3",
@@ -274,7 +281,7 @@
         },
         {
           "type": "p",
-          "text": "A film on glasses in either city usually means the softener is set below H:04 or the salt has run out. Miele’s troubleshooting table lists both, along with low rinse aid. Brand settings are on our [Miele dishwasher](/brands/miele/), [Thermador](/brands/thermador/) and [Bosch dishwasher](/brands/bosch/) pages. For leaks or draining, see [dishwasher repair](/dishwasher-repair/)."
+          "text": "A film on glasses in either city often means the softener is set below H:04 or the salt has run out. Miele’s troubleshooting table lists both, along with low rinse aid. Brand settings are on our [Miele dishwasher](/brands/miele/), [Thermador](/brands/thermador/) and [Bosch dishwasher](/brands/bosch/) pages. For leaks or draining, see [dishwasher repair](/dishwasher-repair/)."
         },
         {
           "type": "p",
@@ -286,11 +293,11 @@
       "id": "solana-beach",
       "h2": "Solana Beach",
       "eyebrow": "06 / Sub-area",
-      "intro": "Most of Solana Beach is on Santa Fe Irrigation District water at 235 ppm: H:04 on Bosch and Thermador. The part Olivenhain MWD serves averages 200 ppm.",
+      "intro": "Solana Beach is on Santa Fe Irrigation District water at 235 ppm: H:04 on Bosch and Thermador. Olivenhain MWD also serves parts of the city, at 200 ppm.",
       "blocks": [
         {
           "type": "p",
-          "text": "The city incorporated in 1986 and had about 12,900 residents in 2020. Large condominium buildings stand on its sandstone bluffs. Its ZIP center is 0.9 miles from the ocean, and 72.7% of homes in 92075 predate 1980.\n\nSanta Fe Irrigation District says its Lake Hodges supply has been unreliable since 2022 under a state dam-safety mandate. New figures come out each summer.\n\nAbout 13% of 92075’s land lies inside Encinitas. If that’s you, our [Encinitas page](/service-areas/encinitas/) shows its two water districts."
+          "text": "The city incorporated in 1986 and had about 12,900 residents in 2020. Large condominium buildings, built before incorporation, stand on its sandstone bluffs. Its ZIP center is 0.9 miles from the ocean, and 72.7% of homes in 92075 predate 1980.\n\nSanta Fe Irrigation District says Lake Hodges supplies have been unreliable since 2022. A state dam-safety mandate keeps the lake low because of the dam’s condition.\n\nAbout 13% of 92075’s land lies inside Encinitas. If that’s you, our [Encinitas page](/service-areas/encinitas/) shows its two water districts."
         }
       ]
     },
@@ -349,7 +356,7 @@
     },
     {
       "q": "Is Solana Beach water harder or softer than Del Mar water?",
-      "a": "Slightly softer. Santa Fe Irrigation District averaged 235 ppm in 2025, against 242 ppm for Del Mar. Both put a Bosch or Thermador dishwasher on H:04. Homes on Olivenhain MWD water average 200 ppm, which is H:03."
+      "a": "Slightly softer. Santa Fe Irrigation District averaged 235 ppm in 2025, against 242 ppm for Del Mar. Both put a Bosch or Thermador dishwasher on H:04. Parts of Solana Beach on Olivenhain MWD water report 200 ppm, which is H:03."
     },
     {
       "q": "Will a new dryer plug into the outlet in my 1970s Del Mar home?",
@@ -497,5 +504,5 @@
     }
   ],
   "author": null,
-  "_notes": "Numbers from doc 14 §5.6 (Del Mar) and §5.7 (Solana Beach) and data/14-city-facts.json. Doc 04’s ‘Del Mar = SFID’ is wrong (doc 14 E2); this page follows doc 14. SFID Miele max = 280/17.85 → 16; OMWD 250 ppm guidance = 17.5 °E → H:04. Torrey Pines / Via de la Valle on City of SD PUD water per the doc 14 JSON note (Miramar treatment area north of SR-52). ‘29 ZIPs we checked’ = the 29 ZCTAs in doc 14’s study area. No heat-day figure: master strategy §6.3 says quote CZ and coast distance only. Doc 14 found no published HOA/contractor rules for Del Mar or Solana Beach; Del Mar and Solana Beach municipal noise ordinances were not verified (sites blocked automated access), so they are omitted."
+  "_notes": "Numbers from doc 14 §5.6 (Del Mar) and §5.7 (Solana Beach) and data/14-city-facts.json. Doc 04’s ‘Del Mar = SFID’ is wrong (doc 14 E2); this page follows doc 14. SFID Miele max = 280/17.85 → 16; OMWD 250 ppm guidance = 17.5 °E → H:04. Torrey Pines / Via de la Valle on City of SD PUD water per the doc 14 JSON note (Miramar treatment area north of SR-52). ‘29 ZIPs we checked’ = the 29 ZCTAs in doc 14’s study area. No heat-day figure: master strategy §6.3 says quote CZ and coast distance only. Doc 14 found no published HOA/contractor rules for Del Mar or Solana Beach; Del Mar and Solana Beach municipal noise ordinances were not verified (sites blocked automated access), so they are omitted. Fact-check 2026-12-03: water table rows reworded — ‘most homes’ (Solana Beach) and the Via de la Valle water assignment were not verifiable (no street-level supplier map; SD CCR map is an image), so the SD PUD row now reads ‘City of San Diego land in 92014, such as Torrey Pines’. Solana Beach Lake Hodges sentence now matches the SFID 2025 CCR (‘mandate … to keep the lake level low due to the poor condition of the dam’). Refrigerator H3 no longer claims what our ‘usual calls’ are (business fact)."
 }

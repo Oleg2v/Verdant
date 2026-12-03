@@ -10,7 +10,7 @@
   "h1": "Appliance repair in Encinitas, Cardiff and Leucadia",
   "primaryKeyword": "appliance repair encinitas",
   "eyebrow": "Service area · Encinitas 92024 · Cardiff 92007",
-  "lead": "We repair refrigerators, dishwashers, ovens, washers and dryers across Encinitas: Leucadia, Cardiff, Olivenhain, and Old and New Encinitas. Two water districts serve the city, so a Bosch dishwasher in Cardiff and one in Olivenhain can need different settings.",
+  "lead": "We handle appliance repair in Encinitas, Cardiff and Leucadia, plus Olivenhain and Old and New Encinitas. Two water districts serve the city, so a Bosch dishwasher in Cardiff and one in Olivenhain can need different settings.",
   "temp": "cold",
   "toc": true,
   "sections": [
@@ -46,7 +46,7 @@
       "id": "water",
       "h2": "Two water districts: find yours before setting the dishwasher",
       "eyebrow": "02 / Water",
-      "intro": "San Dieguito Water District serves the beach side of the city. Olivenhain MWD serves Olivenhain and the rest of New Encinitas. The line runs through New Encinitas, so check your water bill.",
+      "intro": "San Dieguito Water District serves Leucadia, Old Encinitas, Cardiff and part of New Encinitas. Olivenhain MWD serves Olivenhain and the rest of New Encinitas, so check your water bill.",
       "blocks": [
         {
           "type": "table",
@@ -102,6 +102,11 @@
               "year": "2025"
             },
             {
+              "label": "Santa Fe Irrigation District, 2025 Water Quality Report (R.E. Badger plant, co-owned with San Dieguito)",
+              "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+              "year": "2025"
+            },
+            {
               "label": "City of Encinitas, About San Dieguito Water District (service area)",
               "url": "https://www.encinitasca.gov/government/departments/utilities-sdwd/san-dieguito-water-district/about",
               "year": "2026"
@@ -139,11 +144,19 @@
         },
         {
           "type": "p",
-          "text": "So H:04 suits nearly every Encinitas home, and H:03 is reasonable only on Olivenhain water. Miele owners should pick the higher value too, as Miele’s manual advises when hardness varies. Both brands’ settings are on our [Bosch dishwasher](/brands/bosch/) and [Miele dishwasher](/brands/miele/) pages."
+          "text": "So H:04 suits nearly every Encinitas home, and H:03 is reasonable only on Olivenhain water. Miele owners should pick the higher value too, as Miele’s manual advises when hardness varies."
         },
         {
           "type": "p",
-          "text": "The two districts treat water differently. San Dieguito filters at the R.E. Badger plant and reports no lead service lines in its system. Olivenhain treated about 78% of its 2025 water at its own David C. McCollom plant. Our [hard water guide](/guides/san-diego-hard-water-appliances/) has the unit conversions."
+          "text": "The two districts get their water treated in different places. San Dieguito’s comes from the R.E. Badger plant, which it co-owns with Santa Fe Irrigation District. Olivenhain treated about 78% of its 2025 water at its own David C. McCollom plant. Our [hard water guide](/guides/san-diego-hard-water-appliances/) has the unit conversions."
+        },
+        {
+          "type": "h3",
+          "text": "Dishwasher repair in Encinitas"
+        },
+        {
+          "type": "p",
+          "text": "Film that stays once the setting matches your district, a tub that won’t drain, or a leak all call for [dishwasher repair](/dishwasher-repair/). Settings and codes by brand are on our [Bosch dishwasher](/brands/bosch/) and [Miele dishwasher](/brands/miele/) pages."
         }
       ]
     },
@@ -200,11 +213,11 @@
         },
         {
           "type": "p",
-          "text": "GE says a standard refrigerator shouldn’t be installed where it gets colder than 60°F. Its garage-ready models are rated from 38°F to 110°F. An unheated garage near January’s 47.8°F average low is below the first limit but inside the second. If a garage fridge fails in winter, see [refrigerator repair](/refrigerator-repair/)."
+          "text": "GE says a standard refrigerator shouldn’t be installed where it gets colder than 60°F. Its garage-ready top-freezer models are rated from 38°F to 110°F. An unheated garage near January’s 47.8°F average low is below the first limit but inside the second. If a garage fridge fails in winter, see [refrigerator repair](/refrigerator-repair/)."
         },
         {
           "type": "h3",
-          "text": "AC repair in Encinitas",
+          "text": "AC and HVAC repair in Encinitas",
           "requires": {
             "feature": "hvac"
           }
@@ -303,13 +316,13 @@
     },
     {
       "id": "cardiff",
-      "h2": "Cardiff-by-the-Sea",
+      "h2": "Appliance repair in Cardiff-by-the-Sea",
       "eyebrow": "05 / Sub-area",
       "intro": "Cardiff is on San Dieguito Water District water at 235 ppm: H:04 on Bosch and Thermador, and 14 °dH on Miele.",
       "blocks": [
         {
           "type": "p",
-          "text": "Cardiff has its own ZIP, 92007, home to the Cardiff Reef surf break. Lots were first sold in 1909, and a housing boom ran from the 1920s to the 1950s. Today 61.2% of its homes predate 1980, and the ZIP center sits 0.6 miles from the ocean."
+          "text": "Cardiff has its own ZIP, 92007, home to the Cardiff Reef surf break. Development began in 1909, and a housing boom ran from the 1920s to the 1950s. Today 61.2% of its homes predate 1980, and the ZIP center sits 0.6 miles from the ocean."
         }
       ]
     },
@@ -333,7 +346,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "It is the easternmost part of Encinitas, on rolling hills next to Rancho Santa Fe. German colonists settled it in the 1890s, and their meeting hall still stands. Homes are mostly custom-built on lots of half an acre to five acres. For estate built-ins, see [luxury appliance repair](/luxury-appliance-repair/)."
+          "text": "It is the easternmost part of Encinitas, on rolling hills next to Rancho Santa Fe. German colonists settled it in the 1890s, and their meeting hall still stands. Homes are mostly custom-built, with minimum lot sizes from half an acre to five acres. For estate built-ins, see [luxury appliance repair](/luxury-appliance-repair/)."
         }
       ]
     },
@@ -394,8 +407,8 @@
       "a": "They can. Cardiff’s San Dieguito water averaged 235 ppm in 2025, which is H:04 on Bosch and Thermador. Olivenhain reported 200 ppm, which is H:03, but its own guidance of up to 250 ppm points to H:04."
     },
     {
-      "q": "Does San Dieguito Water District have lead service lines?",
-      "a": "San Dieguito reports that there are no lead service lines in its distribution system. Its annual water quality report has the details."
+      "q": "Is an unheated Encinitas garage too cold for a refrigerator?",
+      "a": "It can be for a standard model. GE doesn’t recommend one anywhere colder than 60°F, and January nights at nearby Carlsbad Palomar Airport average 47.8°F. GE rates its garage-ready top-freezer models down to 38°F."
     }
   ],
   "related": {
@@ -421,6 +434,11 @@
     {
       "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
       "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000",
+      "year": "2025"
+    },
+    {
+      "label": "Santa Fe Irrigation District, 2025 Water Quality Report (R.E. Badger plant)",
+      "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
       "year": "2025"
     },
     {
@@ -519,5 +537,5 @@
     }
   ],
   "author": null,
-  "_notes": "Numbers from doc 14 §5.5 and data/14-city-facts.json (decade shares; Carlsbad Palomar aug_tmax 75.8 and jan_tmin 47.8, flag R). SDWD PWS id not looked up in doc 14, so none is printed. SDWD’s CCR says ‘lead-free’; the page paraphrases as ‘no lead service lines’ (the validator bans ‘free’, and the narrower claim is safer). Street-level SDWD/OMWD line not mapped; readers are sent to their bill. Encinitas noise/work-hour ordinance not verified (city code site blocked automated access), so it is omitted. CPSC: ‘Connectors should always be replaced whenever the appliance is replaced or moved’."
+  "_notes": "Numbers from doc 14 §5.5 and data/14-city-facts.json (decade shares; Carlsbad Palomar aug_tmax 75.8 and jan_tmin 47.8, flag R). SDWD PWS id not looked up in doc 14, so none is printed. SDWD’s CCR says ‘lead-free’; the page paraphrases as ‘no lead service lines’ (the validator bans ‘free’, and the narrower claim is safer). Street-level SDWD/OMWD line not mapped; readers are sent to their bill. Encinitas noise/work-hour ordinance not verified (city code site blocked automated access), so it is omitted. CPSC: ‘Connectors should always be replaced whenever the appliance is replaced or moved’. Fact-check 2026-12-03: SDWD’s 2025 CCR returns 403 to automated fetches, so the ‘no lead service lines’ sentence and FAQ were removed (could not re-verify; not an appliance topic). The 235 ppm (200–280) Badger figure is corroborated by the SFID 2025 CCR for the same plant, now cited. Cardiff ‘lots first sold in 1909’ → ‘development began in 1909’ (Wikipedia: Cullen bought the land in 1909). Olivenhain lot sizes are minimums (Wikipedia). Added ‘Dishwasher repair in Encinitas’ H3 (master strategy §4 secondary keyword) and ‘Appliance repair in Cardiff-by-the-Sea’ H2 (doc 04 §6.4)."
 }

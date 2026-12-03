@@ -10,7 +10,7 @@
   "h1": "Dryer repair in San Diego",
   "primaryKeyword": "dryer repair",
   "eyebrow": "Heat · Gas & electric dryers · San Diego",
-  "lead": "We repair gas and electric dryers in San Diego and North County homes. No heat, slow drying, a dead start button or a drum that won’t turn usually comes down to a few parts. We find which one, and price it in writing first.",
+  "lead": "Dryer repair in San Diego and North County covers gas and electric models. No heat, slow drying, a dead Start button or a drum that won’t turn usually comes down to a few parts. We find which one and price it in writing first.",
   "hero": {
     "machine": "dryer",
     "highlight": [
@@ -39,41 +39,41 @@
           "items": [
             {
               "symptom": "dryer-not-heating",
-              "more": "Gas and electric dryers fail differently. On electric models we meter the element, the thermal fuse and the thermostats. On gas models we watch the igniter glow and the flame light through a full heat cycle."
+              "more": "On a gas dryer, we watch a full heat cycle: the igniter should glow, the flame should light, and it should relight each time the burner cycles. Where it stops in that sequence shows which part is failing."
             },
             {
               "symptom": "dryer-not-drying",
-              "more": "Whirlpool’s airflow test is simple. Run the dryer for 5 to 10 minutes and hold a hand under the outside hood. If the flow is weaker than a hair dryer on high, Whirlpool says to clean the whole vent and the hood.",
+              "more": "Whirlpool’s airflow test is simple. Run the dryer for 5 to 10 minutes and hold a hand under the outside hood. If the flow is weaker than a hair dryer on high, Whirlpool says to clean the whole vent run and the hood.",
               "check": [
                 "Find where your vent ends outside. Laundry rooms in the middle of a house can vent through the roof or a far wall."
               ]
             },
             {
               "symptom": "dryer-wont-start",
-              "more": "Note what happens when you press Start: nothing, a click, or a hum. Nothing points to power, the door switch or a fuse. A hum points to the motor or a jammed drum."
+              "more": "Check the display first. A dark panel means no power reaches the controls. A lit panel that won’t start points to the door switch, the fuse or the belt switch."
             },
             {
               "symptom": "dryer-not-spinning",
-              "more": "A snapped belt rarely fails alone. When we fit a new one, we also check the idler pulley and the drum rollers. A seized pulley or roller is often what broke the belt."
+              "more": "A belt job is also the time to replace worn rollers or a stiff idler, because the drum is already out. That costs less than opening the dryer twice."
             },
             {
               "symptom": "dryer-noisy",
-              "more": "Record a short clip of the noise on your phone. A thump, a squeal and a scrape each point to different parts, and hearing it first saves time on the visit."
+              "more": "Note whether the noise happens with the drum empty. If it does, the load isn’t the cause, and the noise is coming from the dryer’s own parts."
             },
             {
               "symptom": "dryer-error-code",
-              "more": "LG’s d90 and d95 mean the dryer has measured about 90 or 95 percent blockage in the duct. Whirlpool’s version is an AF code or a Check Vent light. Both point to the vent run, not to a failed part."
+              "more": "LG says d90 and d95 mean the dryer has detected a 90 or 95 percent blockage in the duct. Whirlpool’s version is an AF code or a Check Vent light. Both point to the vent run, not to a failed part."
             }
           ]
         },
         {
           "type": "h3",
           "id": "gas-dryer",
-          "text": "Gas dryer repair: what we test, and what to leave alone"
+          "text": "Gas dryer repair: electrical faults and gas safety"
         },
         {
           "type": "p",
-          "text": "A gas dryer heats with a burner lit by a glowing igniter. Coils open the gas valve once the igniter is hot. When the flame lights once and then won’t relight, the valve coils are the usual suspect. Owners can check that the supply handle sits in line with the pipe. Everything past that valve is technician work."
+          "text": "A gas dryer still runs on electricity. A standard outlet powers the drum, the controls and the igniter; gas only makes the heat. So a gas dryer that won’t tumble has an electrical fault, not a gas one. The U.S. Fire Administration also advises a yearly professional check that the gas line and connection are intact. Work on the burner, the valve or the gas line is for a technician."
         },
         {
           "type": "callout",
@@ -91,7 +91,7 @@
         },
         {
           "type": "p",
-          "text": "Stop using it until the vent is checked. Very hot laundry with a slow dry means the heat can’t escape. The high-limit thermostat and thermal fuse cut the heat when that happens. A repeat trip is a warning, not a nuisance."
+          "text": "Very hot laundry with a slow dry means hot air isn’t leaving the dryer. The high-limit thermostat and thermal fuse cut the heat when that happens. A repeat trip is a warning, not a nuisance, so stop using it until the vent run is checked."
         }
       ]
     },
@@ -128,11 +128,11 @@
           "items": [
             {
               "name": "Electric dryers",
-              "text": "Wired to a double breaker. The heating element, the thermal fuse and the thermostats are the usual heat faults."
+              "text": "Most need a 240-volt circuit and a large dedicated outlet. We test their heat circuit with a meter before any part is ordered."
             },
             {
               "name": "Gas dryers",
-              "text": "Plug into a standard outlet for the motor and controls and burn gas for heat. The igniter and the valve coils are the usual heat faults."
+              "text": "They burn natural gas or propane for heat and plug into a standard outlet for everything else."
             },
             {
               "name": "Stacked laundry centers",
@@ -140,7 +140,7 @@
             },
             {
               "name": "Compact and ventless dryers",
-              "text": "24-inch condenser and heat-pump dryers from Miele, Bosch and others. They don’t vent outside, so their filters and condenser need regular cleaning."
+              "text": "24-inch condenser and heat-pump dryers, such as Miele and Bosch compacts. They don’t vent outside, so their lint filters and condenser need regular cleaning."
             },
             {
               "name": "Steam dryers",
@@ -216,7 +216,7 @@
       "blocks": [
         {
           "type": "table",
-          "caption": "City of San Diego dryer exhaust rules, unless the dryer’s installation instructions allow otherwise",
+          "caption": "City of San Diego dryer exhaust rules. The length limits apply unless the dryer’s installation instructions say otherwise.",
           "head": [
             "Item",
             "Requirement"
@@ -224,7 +224,7 @@
           "rows": [
             [
               "Duct",
-              "Rigid metal with a smooth interior"
+              "Rigid metal with a smooth interior, and airtight"
             ],
             [
               "Maximum length, 4-inch duct",
@@ -236,15 +236,15 @@
             ],
             [
               "End of the run",
-              "Outside the building, with a back-draft damper and no screen"
+              "Outside the building, with a back-draft damper and no lint screen"
             ],
             [
               "Flexible connector",
-              "6 feet or less, not hidden in a wall or ceiling, never joined to another flex duct"
+              "6 feet or less, not hidden inside the building’s walls or ceilings, never joined to another flex duct"
             ],
             [
               "Fasteners",
-              "No sheet-metal screws sticking into the airflow"
+              "No sheet-metal screws or other fasteners that block airflow"
             ]
           ],
           "source": [
@@ -314,11 +314,11 @@
     },
     {
       "q": "Can a dryer use flexible duct in San Diego?",
-      "a": "Only as a short connector. The City’s RESD-3-2 calls for rigid metal duct with a smooth interior for the run itself. A flexible connector from the dryer to the wall may be up to 6 feet long. It must stay in view and can’t be joined to another flex duct."
+      "a": "Only as a short connector. The City’s RESD-3-2 calls for rigid metal duct with a smooth interior. An approved flexible connector may be up to 6 feet long. It can’t be hidden inside walls or ceilings, or joined to another flex duct."
     },
     {
-      "q": "Is it safe to run a gas dryer that smells of gas only while it runs?",
-      "a": "No. Turn it off, leave the house without touching switches, and call SDG&E or 911 from outside. A gas smell always needs the utility or a technician, never a home fix."
+      "q": "How often should a dryer vent be cleaned?",
+      "a": "The U.S. Fire Administration says to clean and inspect the duct every couple of years. It advises more frequent checks for vents longer than 6 feet, stacked dryers, and older dryers without moisture sensors. Long dry times or very hot clothes mean it’s due now."
     }
   ],
   "related": {
@@ -374,5 +374,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-1 copywriter. Dryer vent cleaning is NOT claimed as a service (owner question); copy tells owners to have the vent cleaned. Vent rules from City of San Diego RESD-3-2 (Feb 2026); applies inside the City of San Diego. USFA figures are 2002–2004 estimates from the 2007 report. Gas smell and CO lines follow the brief (SDG&E or 911 from outside; CO alarm: get out, call 911). Monogram and Fisher & Paykel not linked. No business facts."
+  "_notes": "services-1 copywriter; fact-checked and edited 2026-12-03. Dryer vent cleaning is NOT claimed as a service (owner question); copy tells owners to have the vent cleaned. Vent rules from City of San Diego RESD-3-2 (Feb 2026), City of San Diego only; caption corrected (the manufacturer exception applies to length). USFA figures and vent-cleaning interval from the 2007 Topical Fire Research Series report (2002–2004 data). Removed: the owner gas-valve-handle check (repeated symptoms.json and edges toward gas-valve handling) and the gas-smell FAQ (repeated the stop callout and symptom stopIf). Gas smell and CO lines kept in the stop callout. Monogram and Fisher & Paykel not linked. No business facts."
 }

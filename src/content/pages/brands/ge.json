@@ -1,0 +1,664 @@
+{
+  "id": "ge",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "GE, Profile & Café Appliance Repair in San Diego",
+    "description": "GE, GE Profile and Café refrigerator, washer, dryer, dishwasher and range repair in San Diego: cooling, ice, drain, heat and control faults."
+  },
+  "h1": "GE, GE Profile and Café appliance repair in San Diego",
+  "primaryKeyword": "ge washer repair",
+  "eyebrow": "Brand · GE · Independent service",
+  "lead": "We repair GE, GE Profile and Café washers, refrigerators, dishwashers, dryers and ranges across San Diego and North County. Many GE washers and dishwashers signal trouble with lights, not codes, so note what’s flashing before you book. You get a written diagnosis and estimate before any work starts.",
+  "hero": {
+    "machine": "washer",
+    "highlight": [
+      "drain-pump",
+      "shock-absorber",
+      "control-board"
+    ],
+    "book": {
+      "machine": "washer",
+      "brand": "ge",
+      "symptom": null
+    }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "washers",
+      "h2": "GE washer repair: top-loaders, front-loaders and the UltraFast Combo",
+      "eyebrow": "01 / Washers",
+      "intro": "We repair GE and GE Profile top-load and front-load washers. GE’s 2015-and-newer top-loaders flag drain and spin faults with a light or a scrolling word.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GE’s lineup includes the 4.8 cu. ft. GTW720BSNWS top-loader with FlexDispense, the 5.4 cu. ft. GE Profile PTW700BSTWS and the 4.8 cu. ft. GFW550SSNWW front-loader with the UltraFresh Vent System. The GE Profile PFQ97HSPVDS is a washer-dryer combo that dries with a ventless heat pump."
+        },
+        {
+          "type": "p",
+          "text": "Before you call a washer broken, give it a few minutes. GE says pauses of up to three minutes between cycle steps are normal, and pump-out can take three more. On dial models, don’t turn the timer forward during a pause, or you may skip the pump-out."
+        },
+        {
+          "type": "p",
+          "text": "Most GE full-size washers pump up to 8 feet above the floor; compacts manage 5. Some front-loaders have a pump filter behind a small front door. A front-loader also won’t spin with the dispenser drawer open or a very small load. Our [washer repair page](/washer-repair/) covers drain and spin faults in depth."
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "GE refrigerator repair: cooling, ice and the bottom-freezer drain",
+      "eyebrow": "02 / Refrigerators",
+      "intro": "A GE refrigerator that runs but stays warm needs a few checks first: the settings, the room temperature and how the doors close.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GE’s lineup includes the 27.0 cu. ft. GNE27JYMFS French door and the 25.3 cu. ft. GSS25GYPFS side-by-side. GE Profile adds the PFE28KYNFS with Hands-Free AutoFill and the 4-door PVD28BYNFS with Door In Door."
+        },
+        {
+          "type": "p",
+          "text": "GE recommends 37°F in the fresh-food section and 0°F in the freezer. It warns that a fridge may not cool properly where the room falls below 60°F or rises above 110°F, which matters for garage fridges. A new install needs about a day to settle."
+        },
+        {
+          "type": "p",
+          "text": "Ice on the freezer floor of a bottom-freezer model can mean a clogged defrost drain tube. GE says reaching the tube takes some disassembly and recommends service. If you book for a warm fridge, GE suggests leaving it plugged in so the symptom is still there."
+        },
+        {
+          "type": "p",
+          "text": "The ice maker must reach 16°F before it starts a cycle. By GE’s published figures for GE, Profile and Café models, a freezer-mounted ice maker makes about 3 to 4.5 pounds a day. See our [refrigerator repair](/refrigerator-repair/) and [ice maker repair](/ice-maker-repair/) pages."
+        }
+      ]
+    },
+    {
+      "id": "dishwashers",
+      "h2": "GE dishwasher repair: drain, wash and blinking lights",
+      "eyebrow": "03 / Dishwashers",
+      "intro": "Some water left in a GE dishwasher is normal. On models without an Ultra Fine filter, 1 to 2 cups covering the tub floor is expected.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GE’s lineup includes the GDT650SYVFS with a Sanitize cycle. The GE Profile PDP795SYVFS is a 39 dBA model with a 3rd rack and the UltraFresh System."
+        },
+        {
+          "type": "p",
+          "text": "For a real drain fault, GE’s checklist covers the filters, drain hose, sink drain, air gap and high drain loop. A newly installed disposer may still have its drain plug in. GE also says not to use drain cleaner, and never to reach into a disposer."
+        },
+        {
+          "type": "p",
+          "text": "For poor washing, GE wants water at the dishwasher of at least 120°F and pressure between 20 and 120 psi. Run the kitchen tap hot before you start a cycle. More on drain and fill faults is on our [dishwasher repair page](/dishwasher-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "dryers",
+      "h2": "GE dryer repair: venting, voltage and no heat",
+      "eyebrow": "04 / Dryers",
+      "intro": "A GE electric dryer that tumbles but stays cold may be getting only part of its power. GE says it can run on 120 volts but heats only on 208 or 240.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GE notes that a breaker can be partly tripped without looking it. Turn the dryer’s breaker fully off, then on, and test again. If the power cord or its connection looks scorched, unplug the dryer and book service."
+        },
+        {
+          "type": "p",
+          "text": "For long dry times, GE starts with the vent. It recommends 4-inch rigid metal duct, no plastic flex duct, and cleaning the ductwork at least once a year. Some models, like the 6.2 cu. ft. GTX52EASPWB, are rated for vent runs up to 120 feet. The 7.4 cu. ft. GTD65EBSJWS uses Sensor Dry."
+        },
+        {
+          "type": "p",
+          "text": "If your dryer has Eco Dry, cycles default to it, and it can leave loads slightly damp by design. Our [dryer repair page](/dryer-repair/) covers heat and vent faults."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Gas dryers and carbon monoxide",
+          "text": "GE warns never to run a gas dryer without its vent, since carbon monoxide can enter the room. If you smell gas, leave the home and call SDG&E or 911 from outside."
+        }
+      ]
+    },
+    {
+      "id": "ranges",
+      "h2": "GE oven and range repair: F codes, door locks and induction",
+      "eyebrow": "05 / Ranges",
+      "intro": "An F code on a GE oven means the electronic control has found a fault, and GE says a technician should diagnose it.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "GE’s lineup includes the 30-inch JB735SPSS electric convection range with No Preheat Air Fry. GE Profile adds the PHS930SLSS induction slide-in and the PTD7000SNSS double wall oven."
+        },
+        {
+          "type": "p",
+          "text": "GE’s first step is to switch off the range’s breaker for a minute or two, which sometimes clears a code. If the code returns, GE suggests leaving the range off at the breaker until service. You can turn it back on briefly to use the cooktop."
+        },
+        {
+          "type": "p",
+          "text": "If the door stays locked after self-clean, disconnect power for 30 seconds, then try the latch. If the oven is empty, GE suggests a 1- to 2-hour self-clean, then about 30 minutes to cool. Never force the latch. See our [oven repair](/oven-repair/) and [cooktop repair](/stove-cooktop-repair/) pages."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "GE error codes and light signals",
+      "eyebrow": "06 / Codes",
+      "intro": "GE shows few codes on its washers and dishwashers, so these tables include the light patterns GE documents, plus GE’s own oven fault list.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "ge",
+          "appliance": "Top-load washers (2015 and newer)",
+          "rows": [
+            {
+              "code": "RINSE flashing · Po",
+              "meaning": "Pump-out took too long; possible clog",
+              "check": "Check the drain hose, then Drain & Spin",
+              "part": "Drain pump or clogged hose"
+            },
+            {
+              "code": "SPIN flashing · bALAnCINg",
+              "meaning": "Load too uneven to spin",
+              "check": "Spread the load evenly, then press START",
+              "part": "None, or suspension if it repeats"
+            },
+            {
+              "code": "CAnCELEd",
+              "meaning": "An error stopped the cycle",
+              "check": "Drain & Spin; unplug one minute if it repeats",
+              "part": "Depends on the fault"
+            },
+            {
+              "code": "dE · E2 (space-saving models)",
+              "meaning": "Lid opened mid-cycle",
+              "check": "Close the lid and press Start/Pause",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "GE Appliances, Top load washer will not drain",
+              "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23080",
+              "year": "2026"
+            },
+            {
+              "label": "GE Appliances, Top load washer does not spin",
+              "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23082",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "ge",
+          "appliance": "Dishwashers",
+          "rows": [
+            {
+              "code": "Beep every 30–60 seconds",
+              "meaning": "Door unlatched during a cycle",
+              "check": "Close and latch the door",
+              "part": "None, or door latch if it repeats"
+            },
+            {
+              "code": "Start light blinking",
+              "meaning": "Reset in progress; lasts 75–90 seconds",
+              "check": "Wait for it to stop",
+              "part": "None"
+            },
+            {
+              "code": "Other blinking lights",
+              "meaning": "Possible power-surge fault",
+              "check": "Press Start/Reset, wait 2 minutes; then breaker off 30 seconds",
+              "part": "Control board if it persists"
+            }
+          ],
+          "source": [
+            {
+              "label": "GE Appliances, Dishwasher blinking lights or beeping sounds",
+              "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17380",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "ge",
+          "appliance": "Ranges and wall ovens",
+          "rows": [
+            {
+              "code": "F0 · F1 · F6 · F7",
+              "meaning": "Keypanel problem",
+              "check": "Breaker off a minute or two",
+              "part": "Keypanel"
+            },
+            {
+              "code": "F2 · F20",
+              "meaning": "Oven passed its temperature limit",
+              "check": "Breaker off; leave it off until service",
+              "part": "Needs diagnosis"
+            },
+            {
+              "code": "F3 · F4",
+              "meaning": "Oven sensor fault",
+              "check": "Breaker off a minute or two",
+              "part": "Oven temperature sensor"
+            },
+            {
+              "code": "F5 · F8 · FF",
+              "meaning": "Electronic control fault",
+              "check": "Breaker off a minute or two",
+              "part": "Electronic control"
+            },
+            {
+              "code": "F9 · FC",
+              "meaning": "Door lock circuit fault",
+              "check": "Breaker off a minute or two",
+              "part": "Door lock"
+            },
+            {
+              "code": "FD",
+              "meaning": "Meat probe or its socket",
+              "check": "Breaker off a minute or two",
+              "part": "Probe or receptacle"
+            },
+            {
+              "code": "Bad Line",
+              "meaning": "Range was wired incorrectly",
+              "check": "Call an installer or electrician",
+              "part": "Supply wiring"
+            },
+            {
+              "code": "LOC · OFF · ⊃",
+              "meaning": "Lockout, too hot to self-clean, Sabbath mode",
+              "check": "See the owner’s manual; let the oven cool",
+              "part": "None"
+            }
+          ],
+          "source": [
+            {
+              "label": "GE Appliances, Range & Wall Oven error, fault or function codes",
+              "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where GE puts the model and serial tag",
+      "eyebrow": "07 / Model tag",
+      "intro": "GE and GE Profile model numbers always begin and end with a letter, which helps you tell the model tag from a part label.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "GE model and serial tag locations",
+          "head": [
+            "Appliance",
+            "Where to look"
+          ],
+          "rows": [
+            [
+              "Top-load washer",
+              "Under the lid near the right hinge, or on the back of the control panel"
+            ],
+            [
+              "Front-load washer",
+              "Inside the door, on the wash compartment face, or the lower right side"
+            ],
+            [
+              "Dryer",
+              "Inside the door opening, on the front face, left or right"
+            ],
+            [
+              "Dishwasher",
+              "Left or right front inside edge of the tub, or the right edge of the door"
+            ],
+            [
+              "Bottom-freezer or French door refrigerator",
+              "Fresh-food section, left or right wall near the top, or a freezer side wall"
+            ],
+            [
+              "Side-by-side refrigerator",
+              "Fresh-food section: the floor, behind the crispers, a side wall or the ceiling"
+            ],
+            [
+              "Range",
+              "Behind the oven door on the front frame, or behind the storage drawer"
+            ],
+            [
+              "Wall oven",
+              "Inside the door, on the front face of the oven"
+            ]
+          ],
+          "source": [
+            {
+              "label": "GE Appliances, Model and serial number locator",
+              "url": "https://www.geappliances.com/ge/find-model-serial-number/",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On ranges, a number ending in P and digits, such as P001, comes from a caution label, not the model tag. Café models have a separate model finder on Café’s own site."
+        }
+      ]
+    },
+    {
+      "id": "water-hardness",
+      "h2": "San Diego water and GE dishwasher detergent",
+      "eyebrow": "08 / Local note",
+      "intro": "City of San Diego tap water counts as very hard on GE’s detergent chart. If you use powder or liquid, fill both detergent cups.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "GE detergent guide by water hardness, for powder or liquid",
+          "head": [
+            "Hardness (grains per gallon)",
+            "GE’s dose"
+          ],
+          "rows": [
+            [
+              "0–3, soft",
+              "Main cup one-third full"
+            ],
+            [
+              "4–8, medium",
+              "Main cup two-thirds full"
+            ],
+            [
+              "9–12, hard",
+              "Main cup full"
+            ],
+            [
+              "Over 12, very hard",
+              "Main and pre-wash cups full"
+            ]
+          ],
+          "source": [
+            {
+              "label": "GE Appliances, Dishwasher detergent use and water hardness",
+              "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17470",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In 2025, the City of San Diego’s three treatment plants averaged 13.8 to 14.2 grains per gallon. Other North County suppliers differ, so check your utility’s annual water report. Pods and tablets are pre-measured, so the chart doesn’t apply to them."
+        },
+        {
+          "type": "p",
+          "text": "Too much detergent in soft water can etch glass, GE says. For hard-water film, GE suggests a cycle with citric acid and no detergent. GE also lists a cup of vinegar, added after the detergent cup opens. Our [San Diego hard-water guide](/guides/san-diego-hard-water-appliances/) covers washers too."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on GE repairs",
+      "eyebrow": "09 / Job log",
+      "intro": "Our GE jobs appear here, with the light or code shown, the cause we found and the repair.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "ge"
+        },
+        {
+          "type": "p",
+          "text": "We order parts by the model and serial number on the tag. If a part has to be ordered, lead time is {{fact:parts.leadTime}}.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "GE repair cost: what moves the estimate",
+      "eyebrow": "10 / Cost",
+      "intro": "A GE repair costs the diagnostic visit, {{fact:pricing.diagnosticFee}}, plus parts and labor on a written estimate you approve before work starts.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Setup and supply. A partly tripped breaker, a kinked drain hose or a closed water valve needs no part.",
+            "Sensors and locks. An oven sensor or a door lock is a single part.",
+            "Controls and keypanels. GE ties several F codes to the keypanel or control, which usually cost more than a sensor.",
+            "Cooling faults. A fridge that still won’t cool after the basic checks needs more diagnosis, and the estimate follows the cause."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "See typical jobs in our [repair cost guide](/appliance-repair-cost/), or weigh an older unit with our [repair-or-replace guide](/guides/repair-or-replace-appliance/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does F9 mean on a GE oven?",
+      "a": "GE says F9 usually points to a failed part in the door lock circuit. Switch the range off at the breaker for a minute or two, then restore power. If F9 returns, leave the breaker off until service; you can switch it on briefly to use the cooktop."
+    },
+    {
+      "q": "Why is the Rinse light flashing on my GE top-load washer?",
+      "a": "On 2015 and newer models, it means the washer took too long to pump out. Check the drain hose for kinks and make sure it drains no higher than 8 feet. Then press Start, or choose Drain & Spin."
+    },
+    {
+      "q": "How much detergent should a GE dishwasher get with San Diego water?",
+      "a": "With powder or liquid, fill both the main and pre-wash cups. City of San Diego water averaged about 14 grains per gallon in 2025, and GE calls anything over 12 very hard. Pods and tablets are pre-measured."
+    },
+    {
+      "q": "Why is there ice on the floor of my GE bottom-freezer?",
+      "a": "A clogged defrost drain tube can leave ice on the freezer floor or water under the fresh-food drawer. GE says reaching the tube takes some disassembly, so it recommends service."
+    },
+    {
+      "q": "Why does my GE electric dryer run but not heat?",
+      "a": "It may be getting only part of its power. GE says the dryer can run on 120 volts but needs 208 or 240 to heat. Turn its breaker fully off and back on, then test a heated cycle."
+    }
+  ],
+  "related": {
+    "services": [
+      "washer-repair",
+      "refrigerator-repair",
+      "dishwasher-repair",
+      "oven-repair"
+    ],
+    "brands": [
+      "monogram",
+      "whirlpool"
+    ],
+    "areas": [
+      "la-jolla",
+      "carmel-valley",
+      "poway"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "repair-or-replace-appliance"
+    ]
+  },
+  "sources": [
+    {
+      "label": "GE Appliances, Top load washer will not drain",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23080",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Top load washer does not spin",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23082",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Front load washer will not drain or drains slowly",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23081",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Front load washer does not spin",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16243",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Refrigerator not cooling enough",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=21185",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Refrigerator icemaker not producing ice",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17403",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Refrigerator normal ice production and cube size",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16918",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Bottom freezer refrigerator clogged drain tube",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=19365",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dishwasher not draining",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16240",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dishwasher does not wash or rinse well",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17452",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dishwasher blinking lights or beeping sounds",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17380",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dishwasher detergent use and water hardness",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17470",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dishwasher white film on glassware",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16245",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dryer taking too long to dry",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=18058",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Electric dryer runs but does not heat",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16921",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Dryer: things to check for a venting issue",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=21557",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Range & Wall Oven error, fault or function codes",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Range: oven door won’t unlock",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16246",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Model and serial number locator",
+      "url": "https://www.geappliances.com/ge/find-model-serial-number/",
+      "year": "2026"
+    },
+    {
+      "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "GE Appliances, 4.8 cu. ft. washer with FlexDispense (GTW720BSNWS)",
+      "url": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-4-8-cu-ft-Capacity-Washer-with-Sanitize-w-Oxi-and-FlexDispense-GTW720BSNWS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile 5.4 cu. ft. washer (PTW700BSTWS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-5-4-cu-ft-Capacity-Washer-with-Smarter-Wash-Technology-and-FlexDispense-PTW700BSTWS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, 4.8 cu. ft. front load washer with UltraFresh Vent System (GFW550SSNWW)",
+      "url": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-4-8-cu-ft-Capacity-Smart-Front-Load-Washer-with-UltraFresh-Vent-System-with-OdorBlock-and-Sanitize-w-Oxi-GFW550SSNWW",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile UltraFast Combo washer/dryer (PFQ97HSPVDS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-4-8-cu-ft-Capacity-UltraFast-Combo-with-Ventless-Inverter-Heat-Pump-Technology-Washer-Dryer-PFQ97HSPVDS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, 27.0 cu. ft. French-door refrigerator (GNE27JYMFS)",
+      "url": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-27-0-Cu-Ft-Fingerprint-Resistant-French-Door-Refrigerator-GNE27JYMFS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, 25.3 cu. ft. side-by-side refrigerator (GSS25GYPFS)",
+      "url": "https://www.geappliances.com/appliance/GE-25-3-Cu-Ft-Side-By-Side-Refrigerator-GSS25GYPFS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile French-door refrigerator with Hands-Free AutoFill (PFE28KYNFS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-27-7-Cu-Ft-Fingerprint-Resistant-French-Door-Refrigerator-with-Hands-Free-AutoFill-PFE28KYNFS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile 4-door refrigerator with Door In Door (PVD28BYNFS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-27-9-Cu-Ft-Smart-Fingerprint-Resistant-4-Door-French-Door-Refrigerator-with-Door-In-Door-PVD28BYNFS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, dishwasher with Sanitize cycle (GDT650SYVFS)",
+      "url": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-Fingerprint-Resistant-Top-Control-with-Stainless-Steel-Interior-Dishwasher-with-Sanitize-Cycle-GDT650SYVFS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile 39 dBA dishwasher with 3rd rack (PDP795SYVFS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-ENERGY-STAR-Smart-UltraFresh-System-Dishwasher-with-Microban-Antimicrobial-Technology-with-Deep-Clean-Washing-3rd-Rack-39-dBA-PDP795SYVFS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, 7.4 cu. ft. electric dryer with Sensor Dry (GTD65EBSJWS)",
+      "url": "https://www.geappliances.com/appliance/GE-ENERGY-STAR-7-4-cu-ft-Capacity-aluminized-alloy-drum-Electric-Dryer-with-Sensor-Dry-GTD65EBSJWS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, 6.2 cu. ft. electric dryer with up to 120 ft. venting (GTX52EASPWB)",
+      "url": "https://www.geappliances.com/appliance/GE-6-2-cu-ft-Capacity-Electric-Dryer-with-Up-To-120-ft-Venting-and-5-yr-Limited-Warranty-GTX52EASPWB",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, 30-inch electric convection range (JB735SPSS)",
+      "url": "https://www.geappliances.com/appliance/GE-30-Free-Standing-Electric-Convection-Range-with-No-Preheat-Air-Fry-JB735SPSS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile induction slide-in range (PHS930SLSS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-30-Smart-Slide-In-Front-Control-Induction-and-Convection-Range-PHS930SLSS",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, GE Profile double wall oven (PTD7000SNSS)",
+      "url": "https://www.geappliances.com/appliance/GE-Profile-30-Smart-Built-In-Convection-Double-Wall-Oven-with-No-Preheat-Air-Fry-and-Precision-Cooking-PTD7000SNSS",
+      "year": "2026"
+    }
+  ],
+  "author": null,
+  "_notes": "All how-to steps and codes come from GE Appliances support articles on products.geappliances.com (fetched 2026-12-03). Model names come from geappliances.com product page titles; feature text on those pages is script-rendered, so only title features are used. GE’s product sitemap also lists old models, so the page says ‘lineup includes’, not ‘current’. cafeappliances.com is behind a bot challenge; no Café model numbers are named. Café is mentioned only where GE’s own articles name it (ice production figures) and for the separate Café model finder. Water hardness in grains is from the City of San Diego 2025 report (Alvarado 13.8, Miramar 14.1, Otay 14.2 gr/gal). The §4 title has no ‘washer’, so the validator may warn that the primary keyword isn’t in the title/H1."
+}

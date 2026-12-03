@@ -20,13 +20,20 @@
   display: grid;
   gap: var(--space-6);
 }
+/* Grid items default to min-width:auto: without this the TOC strip (nowrap) widens the page on mobile. */
+.pg__pin,
+.pg__pin > * {
+  min-width: 0;
+}
 .pg-fig,
 .pg-map {
   display: grid;
   gap: var(--space-3);
 }
+/* Callout type counter-scales in cqi: the container is always a wrapper, never the <svg> itself
+   (inline-size containment on a replaced element drops its aspect ratio: 300x150). */
 .pg-fig__plate,
-.pg-map > .diagram,
+.pg-map,
 .b-dg__plate,
 .b-map,
 .hub-areas__map {
@@ -243,10 +250,7 @@
 }
 
 /* ------------------------------------------------------------------ text blocks */
-.b-p {
-  display: grid;
-  gap: var(--space-4);
-}
+/* .b-p is one <p> per paragraph (Text paras): inline flow, never grid (links would stack). */
 .ps__body > p.b-p + p.b-p {
   margin-top: calc(var(--space-5) * -1 + var(--space-4));
 }
@@ -369,13 +373,77 @@
   font-size: var(--mono-m);
   font-weight: 600;
   letter-spacing: 0.04em;
-  white-space: nowrap;
+  /* Short codes (E1, OE) stay on one line; indicator descriptions wrap between words inside the column.
+     break-word (not anywhere) keeps the longest word as the column's min-content, so the auto table
+     layout never crushes it to one character per line. */
+  max-width: 18ch;
+  overflow-wrap: break-word;
 }
 .b-codes tbody th {
   padding-left: var(--space-3);
 }
 .b-codes__part {
   font-weight: 560;
+}
+/* Narrow columns: three or four table columns crush long cells (indicator names, plant notes), so each
+   row becomes a stacked card (row header, then labelled cells). The visually hidden thead keeps the
+   headers for assistive tech; the labels are decorative (empty alt text where supported). */
+.b-codes,
+.b-table {
+  container-type: inline-size;
+}
+@container (max-width: 36rem) {
+  .b-table thead th {
+    white-space: normal;
+  }
+  :is(.b-codes, .b-table--wide) :is(table, tbody, tr, th, td, caption) {
+    display: block;
+  }
+  :is(.b-codes, .b-table--wide) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(.b-codes, .b-table--wide) tbody tr {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: var(--hairline);
+  }
+  .b-codes tbody tr {
+    padding-left: var(--space-3);
+  }
+  :is(.b-codes, .b-table--wide) tbody tr:first-child {
+    border-top: 1px solid var(--ink);
+  }
+  :is(.b-codes, .b-table--wide) tbody :is(th, td) {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .b-codes__code code {
+    max-width: none;
+  }
+  :is(.b-codes, .b-table--wide) td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: block;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: var(--mono-s);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  [data-surface='ink'] :is(.b-codes, .b-table--wide) td[data-label]::before {
+    color: var(--graphite-on-ink);
+  }
 }
 
 /* ------------------------------------------------------------------ callouts */
@@ -537,6 +605,7 @@
 .sym__list {
   display: grid;
   gap: var(--space-2);
+  padding: 0;
   font-size: var(--step-small);
   line-height: 1.45;
   list-style: none;
@@ -899,6 +968,12 @@
   letter-spacing: -0.03em;
   line-height: 1;
 }
+/* Preview: the missing-fee chip at label size, as on home (production prints the real fee). */
+.b-price__fee .fact-slot {
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+  padding: 0.35em 0.6em;
+  vertical-align: middle;
+}
 .b-price__allin {
   font-weight: 600;
 }
@@ -1127,6 +1202,12 @@
 .rel__k {
   font-size: var(--mono-s);
   color: var(--graphite);
+}
+.src--list ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .srcs {
   display: grid;

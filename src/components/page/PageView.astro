@@ -80,7 +80,7 @@ const seo = {
   title: attrText(p.seo.title),
   description: attrText(p.seo.description),
   noindex,
-  ogType: fam === 'guide' || fam === 'cost' ? ('article' as const) : undefined,
+  ...(fam === 'guide' || fam === 'cost' ? { ogType: 'article' as const } : {}),
 };
 
 const crumb = (name: string): Crumb[] => [{ name, path }];

@@ -10,7 +10,7 @@
   "h1": "Built-in and luxury appliance repair in San Diego",
   "primaryKeyword": "luxury appliance repair",
   "eyebrow": "Built-in & luxury · San Diego",
-  "lead": "We repair built-in refrigerators, column pairs, panel-ready units, wine storage and ice makers, plus the pro-style cooking that sits beside them. We’re an independent company, and you get a written estimate before any work.",
+  "lead": "Luxury appliance repair in San Diego covers built-in refrigerators, column pairs, panel-ready units, wine storage and ice makers, plus the pro-style cooking beside them. We’re an independent company, and you get a written estimate before any work.",
   "hero": {
     "machine": "luxury",
     "highlight": [
@@ -29,7 +29,7 @@
   "sections": [
     {
       "id": "common-problems",
-      "h2": "Common built-in appliance problems we fix",
+      "h2": "Built-in refrigerator repair: common problems we fix",
       "eyebrow": "01 / Problems",
       "intro": "Built-ins fail in the same places as any refrigerator, but behind panels and grilles. Pick the card that matches what yours is doing.",
       "blocks": [
@@ -39,10 +39,9 @@
           "items": [
             {
               "symptom": "luxury-not-cooling",
-              "more": "Sub-Zero calls condenser cleaning, every three to six months, the only general maintenance it recommends. It warns that skipping it can cause temperature loss or mechanical failure. On its dual-refrigeration models the refrigerator and freezer have separate sealed systems, so one side can warm while the other holds.",
+              "more": "Sub-Zero calls condenser cleaning the only general maintenance it recommends. Its guide for Classic built-in models warns that skipping it could cause temperature loss or mechanical failure.",
               "check": [
-                "Note which section is warm: refrigerator, freezer or both.",
-                "With the unit switched off, look through the grille for lint on the condenser."
+                "Note which section is warm: refrigerator, freezer or both."
               ]
             },
             {
@@ -54,9 +53,9 @@
             },
             {
               "symptom": "luxury-ice-maker-not-working",
-              "more": "Sub-Zero notes that reverse-osmosis and well-water systems can need a booster or regulator when ice production keeps stopping. It also says third-party filters have not been tested and might lead to poor performance.",
+              "more": "Sub-Zero says small or hollow cubes can mean low water pressure. If ice production stops often on a reverse-osmosis or well-water system, it says a pressure booster or regulator may help.",
               "check": [
-                "Confirm the filter is the maker’s own and within its date.",
+                "After any reset, wait a full day before judging ice production, as Sub-Zero advises.",
                 "If your home has a reverse-osmosis system, mention it when you book."
               ]
             },
@@ -83,7 +82,7 @@
         },
         {
           "type": "p",
-          "text": "A standalone undercounter ice maker has its own water supply, filter, condenser and drain. Sub-Zero’s guide for its UC-15I says low or no water pressure may stop ice production. It also says to replace the filter when its indicator lights and to clean and sanitize the unit regularly. We check pressure, the fill valve and the drain before the refrigeration side.",
+          "text": "A standalone undercounter ice maker has its own water supply, filter, condenser and drain. Sub-Zero’s guide for its UC-15I says low or no water pressure may stop ice production. It says to replace the filter when its indicator lights, and warns that third-party filters have not been tested and might lead to poor performance. We check pressure, the fill valve and the drain before the refrigeration side.",
           "source": [
             {
               "label": "Sub-Zero, UC-15I undercounter ice maker troubleshooting",
@@ -127,7 +126,7 @@
     },
     {
       "id": "types",
-      "h2": "Built-in and luxury appliances we service",
+      "h2": "Built-in and high-end appliances we service",
       "eyebrow": "03 / Types",
       "blocks": [
         {
@@ -146,7 +145,7 @@
               "text": "Doors faced with your cabinet panels. Hinge adjustment and closing force matter as much as the gasket."
             },
             {
-              "name": "Wine storage",
+              "name": "Wine columns and wine storage",
               "text": "Wine columns and undercounter units with one or more zones, each with its own sensor and set point."
             },
             {
@@ -154,8 +153,8 @@
               "text": "Freezer ice makers and standalone undercounter units, each with its own water supply and filter."
             },
             {
-              "name": "Pro-style cooking",
-              "text": "Ranges, rangetops, wall and steam ovens, and warming drawers from the same luxury makers."
+              "name": "Pro-style ranges, steam ovens and warming drawers",
+              "text": "Ranges, rangetops, wall and steam ovens, and warming drawers from the same luxury makers. Each has its own page, linked above."
             }
           ]
         }
@@ -226,11 +225,11 @@
         },
         {
           "type": "p",
-          "text": "Built-ins change the [50/50 repair-or-replace rule](/guides/repair-or-replace-appliance/). A replacement has to fit the same opening and often needs new panels. So compare the repair with the full cost of replacing, not the appliance price alone. Fans, sensors, hinges, gaskets and ice makers are worth repairing on almost any built-in.\n\nFor sealed-system faults, read the warranty first. Sub-Zero covers sealed-system parts for 12 years from installation. After year five, an owner who uses service outside Sub-Zero’s network must get those parts from Sub-Zero directly. Sub-Zero won’t reimburse parts bought elsewhere.",
+          "text": "Built-ins change the [50/50 repair-or-replace rule](/guides/repair-or-replace-appliance/). A replacement has to fit the same opening and often needs new panels. So compare the repair with the full cost of replacing, not the appliance price alone. Fans, sensors, hinges, gaskets and ice makers are usually worth repairing on a built-in that is otherwise sound.\n\nFor sealed-system faults, read the warranty first. Sub-Zero covers sealed-system parts for 12 years from installation. After year five, an owner who uses service outside Sub-Zero’s network must get those parts from Sub-Zero directly. Sub-Zero won’t reimburse parts bought elsewhere.",
           "source": [
             {
               "label": "Sub-Zero, Residential limited warranty",
-              "url": "https://ca.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/misc/sub-zerowarranty.pdf"
+              "url": "https://www.subzero-wolf.com/content/dam/subzeroandwolfprogram/documents/sub-zero/Sub-Zero%20Residential%20Warranty.pdf"
             }
           ]
         }
@@ -261,8 +260,8 @@
           "type": "list",
           "items": [
             "Change the filter on schedule. Sub-Zero’s warranty does not cover replacement water filters.",
-            "Blue or green ice is a different problem: Sub-Zero traces it to copper corrosion in the supply line, which is a plumber’s job.",
-            "Water differs by supplier. Carlsbad’s desalinated water averaged about 60 ppm in 2025, so ice there may show fewer flecks than in Miramar-served homes."
+            "Blue or green ice is a different problem. Sub-Zero traces it to copper corrosion in the water line, so stop using the ice and call a plumber.",
+            "Water differs by supplier. Carlsbad’s desalinated water averaged about 60 ppm in 2025, but most of Carlsbad’s supply is imported water near 230 ppm."
           ]
         },
         {
@@ -322,16 +321,16 @@
   ],
   "faq": [
     {
-      "q": "My Sub-Zero is a few years old. Should I call Sub-Zero or an independent repair company?",
-      "a": "Check the install date first. Sub-Zero’s residential warranty covers all parts and labor for two years, or three when installed through its installer program. It covers the sealed system for five, all through the service Sub-Zero names. Inside those windows, call Sub-Zero. After them, any qualified repair company can do the work."
-    },
-    {
       "q": "How often should a built-in refrigerator condenser be cleaned?",
-      "a": "Sub-Zero recommends every three to six months and calls it the only general maintenance its refrigerators need. Switch the unit off first and follow the use and care guide for your model. If the condenser is hard to reach or packed with lint, book a visit."
+      "a": "Sub-Zero’s general advice is every three to six months. Its guide for Classic built-in models says every six to twelve months, so follow the use and care guide for your model. Switch the unit off first; on Classic built-ins, you press Power on the control panel. If the condenser is hard to reach or packed with lint, book a visit."
     },
     {
-      "q": "What does dual refrigeration mean on a Sub-Zero?",
-      "a": "Separate sealed systems for the refrigerator and the freezer, an idea Sub-Zero introduced in the 1950s. Because each section has its own system, one can fail while the other keeps working, and each is diagnosed on its own."
+      "q": "Why is one side of my built-in refrigerator warm while the other is fine?",
+      "a": "Many Sub-Zero built-ins use dual refrigeration: separate sealed systems for the refrigerator and the freezer, an idea Sub-Zero introduced in the 1950s. One side can fail while the other keeps working, and each is diagnosed on its own. Note which side is warm, and its reading, when you book."
+    },
+    {
+      "q": "What freezer temperature does a built-in ice maker need?",
+      "a": "Sub-Zero recommends a 0°F freezer setting, and its ice maker troubleshooting asks you to confirm the freezer is at or below 5°F. If it reads warmer, treat it as a warm-freezer problem first. After any change, Sub-Zero says to allow a full day for ice production."
     },
     {
       "q": "Why does my built-in ice have white flecks?",
@@ -376,11 +375,7 @@
     },
     {
       "label": "Sub-Zero, Residential limited warranty",
-      "url": "https://ca.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/misc/sub-zerowarranty.pdf"
-    },
-    {
-      "label": "Sub-Zero, Residential limited warranty (installer program version)",
-      "url": "https://ca.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/misc/sz_fci_warranty_res_0918.pdf"
+      "url": "https://www.subzero-wolf.com/content/dam/subzeroandwolfprogram/documents/sub-zero/Sub-Zero%20Residential%20Warranty.pdf"
     },
     {
       "label": "Sub-Zero, Wine storage temperature range",
@@ -393,6 +388,10 @@
     {
       "label": "Sub-Zero, Blue or green ice cubes or white flecks in ice",
       "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/blue-or-green-ice-cubes-or-white-flecks-in-ice"
+    },
+    {
+      "label": "Sub-Zero, Ice maker does not make ice",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/ice-maker-does-not-make-ice"
     },
     {
       "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components",
@@ -411,5 +410,5 @@
     }
   ],
   "author": null,
-  "_notes": "services-2 copywriter. Meta is master strategy §4 verbatim and names Monogram, which is status review in brands.json, so the brand links omit it; change the meta if the owner does not confirm Monogram. No authorization or certification claims: Sub-Zero’s own warranty terms are paraphrased (“the service Sub-Zero names”) because its wording contains a banned phrase. The San Diego factor is hard water and built-in ice (doc 14 hardness plus Sub-Zero’s own answer pages), not salt air or neighborhood claims (§6.3). Nothing here states a business fact; pricing and warranty come from shared blocks."
+  "_notes": "services-2 copywriter; fact-checked and edited 2026-12-03 by the services editor. Meta is master strategy §4 verbatim and names Monogram, which is status review in brands.json, so the brand links omit it; change the meta if the owner does not confirm Monogram. No authorization or certification claims: Sub-Zero’s own warranty terms are paraphrased (“the service Sub-Zero names”) because its wording contains a banned phrase. Warranty source switched to the current one-page Sub-Zero Residential Limited Warranty PDF (2-year full, 5-year sealed, 12-year limited sealed; filters excluded). The installer-program warranty FAQ was dropped (it overlapped the service-light card and needs the owner’s view on how to advise warranty customers). Third-party filter warning is from the UC-15I page only, so it sits with the UC-15I paragraph. The ‘temperature loss or mechanical failure’ line is from the Classic condenser-cleaning page, not the yearly-maintenance page. The San Diego factor is hard water and built-in ice (doc 14 hardness plus Sub-Zero’s own answer pages); Carlsbad no longer implies desal water reaches most homes. The undercounter ice-maker H3 may overlap /ice-maker-repair/; keep it short. Nothing here states a business fact; pricing and warranty come from shared blocks."
 }

@@ -1,0 +1,115 @@
+{
+  "id": "reviews",
+  "family": "page",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Customer Reviews | San Diego Appliance Repair",
+    "description": "What customers across San Diego and North County say about our appliance repairs, with a link to each original review where it was posted."
+  },
+  "h1": "Customer reviews",
+  "primaryKeyword": "{brand} reviews; appliance repair san diego reviews",
+  "eyebrow": "Reviews",
+  "lead": "This page collects reviews of our San Diego appliance repair work: real reviews, quoted only with permission and linked to where they were posted. We ask every customer the same way, and we never pay for a review.",
+  "temp": "neutral",
+  "toc": false,
+  "sections": [
+    {
+      "id": "what-customers-say",
+      "h2": "San Diego appliance repair reviews from our customers",
+      "eyebrow": "Reviews",
+      "intro": "A review is quoted here only with the customer’s permission. Each quote shows their first name, neighborhood and appliance, with a link to the original.",
+      "blocks": [
+        {
+          "type": "p",
+          "requires": {
+            "facts": [
+              "reviews.rating",
+              "reviews.count",
+              "reviews.platform",
+              "reviews.asOf"
+            ]
+          },
+          "text": "{{fact:reviews.rating}} average from {{fact:reviews.count}} reviews on {{fact:reviews.platform}}, as of {{fact:reviews.asOf}}. That figure comes from the platform itself, not from us."
+        },
+        {
+          "type": "reviews"
+        },
+        {
+          "type": "p",
+          "requires": {
+            "facts": [
+              "reviews.platform",
+              "reviews.sourceUrl"
+            ]
+          },
+          "text": "You can read all of our {{fact:reviews.platform}} reviews, critical ones included, at {{fact:reviews.sourceUrl}}."
+        }
+      ]
+    },
+    {
+      "id": "how-we-ask",
+      "h2": "How we ask for reviews",
+      "eyebrow": "Review policy",
+      "intro": "We ask every customer the same way, whatever we think they’ll say.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Every customer gets the same request to post a review after the job.",
+            "We don’t offer discounts, gifts or anything else in return for a review, good or bad.",
+            "We don’t choose who to ask based on how the job went, and we don’t steer unhappy customers away from posting.",
+            "Owners, employees and their families don’t review us.",
+            "We don’t write, buy or hide reviews. Quotes on this site are real posted reviews, used with permission."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These aren’t just our rules. The [FTC’s rule on consumer reviews](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465) bans fake reviews and paying for reviews that say something positive or negative. It also bans groundless legal threats and intimidation used to stop or remove a review. [Google’s review policy](https://support.google.com/contributionpolicy/answer/7400114) bars businesses from offering incentives for reviews and from asking only happy customers."
+        }
+      ]
+    },
+    {
+      "id": "if-something-went-wrong",
+      "h2": "If a repair didn’t go right",
+      "eyebrow": "Problems",
+      "intro": "Call us so we can look at it again. That’s separate from reviewing us: post a review whether or not you call.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Call {{fact:phone.display}} with your invoice handy. It lists the parts we installed and the work we did, which is where any follow-up starts."
+        },
+        {
+          "type": "p",
+          "text": "If we can’t settle it, the [Bureau of Household Goods and Services](https://bhgs.dca.ca.gov/consumers/complaint.shtml) takes complaints about appliance repair dealers. It asks you to contact the business first. The bureau can investigate, cite and discipline a registered dealer, but it can’t promise a refund."
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": {
+    "services": [],
+    "brands": [],
+    "areas": [],
+    "guides": []
+  },
+  "sources": [
+    {
+      "label": "FTC, Trade Regulation Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+      "year": "2024"
+    },
+    {
+      "label": "Google, Maps user-generated content policy: fake engagement",
+      "url": "https://support.google.com/contributionpolicy/answer/7400114",
+      "year": "2025"
+    },
+    {
+      "label": "Bureau of Household Goods and Services, File a complaint",
+      "url": "https://bhgs.dca.ca.gov/consumers/complaint.shtml",
+      "year": "2025"
+    }
+  ],
+  "author": null,
+  "_notes": "Utility page; no word range. Rating, count, platform and date come only from reviews.* facts (gated). The reviews slot shows admin-verified quotes only and is hidden in production while empty. reviews.sourceUrl prints as text because a markdown link cannot take a fact as its href (see templateRequests). seo.description deviates from §4 ('on Google and Yelp'): the platforms are an unconfirmed business fact (reviews.platform). primaryKeyword set to §4 verbatim. The review-request policy (same request after every job, no incentives, no gating, no insider reviews) is an owner-attested practice with no policies.* key yet: owner must confirm before launch. Editor pass 2026-12-03: FTC wording checked against the eCFR text of 16 CFR §465.4 (incentives conditioned on positive or negative sentiment), §465.5 (insider reviews), §465.7(a) (unfounded legal threats, intimidation, false accusations to prevent or remove a review); Google wording checked against the Maps UGC policy ('Offer incentives... in exchange for posting any review'; 'selectively solicit positive reviews'). BHGS complaint FAQ checked: contact the business first; actions include citation and fine, suspension, revocation, probation; 'A refund, repair, or replacement is not guaranteed.'"
+}

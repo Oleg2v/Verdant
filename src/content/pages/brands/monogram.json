@@ -13,8 +13,15 @@
   "lead": "We repair Monogram built-in refrigerators and columns, wall ovens, and pro ranges, rangetops and cooktops across San Diego. Monogram is GE Appliances’ luxury line; we’re independent of both, and you approve a written estimate before work starts.",
   "hero": {
     "machine": "luxury",
-    "highlight": ["column-fridge", "column-freezer"],
-    "book": { "machine": "refrigerator", "brand": "monogram", "symptom": null }
+    "highlight": [
+      "column-fridge",
+      "column-freezer"
+    ],
+    "book": {
+      "machine": "refrigerator",
+      "brand": "monogram",
+      "symptom": null
+    }
   },
   "temp": "cold",
   "toc": true,
@@ -23,7 +30,7 @@
       "id": "refrigerators",
       "h2": "Monogram refrigerator repair: built-in side-by-sides, bottom freezers and columns",
       "eyebrow": "01 / Refrigeration",
-      "intro": "A Monogram refrigerator call is usually a warm compartment, an ice maker that stopped, or a door alarm that won’t quit. The model number’s first letters tell us which platform you have before we arrive.",
+      "intro": "Common Monogram refrigerator calls are a warm compartment, an ice maker that stopped, or a door alarm that won’t quit. The first letters of the model number tell us which platform you have before we arrive.",
       "blocks": [
         {
           "type": "p",
@@ -43,7 +50,7 @@
       "id": "wall-ovens",
       "h2": "Monogram wall oven repair: 90 series, X1 and steam",
       "eyebrow": "02 / Wall ovens",
-      "intro": "Monogram wall oven repair usually starts from an F code. GE Appliances programs fault codes into every range and wall oven with electronic controls, and Monogram uses the same list.",
+      "intro": "Monogram wall oven repair usually starts from an F code. GE Appliances, which makes Monogram, says fault codes are built into all its ranges and wall ovens with electronic controls.",
       "blocks": [
         {
           "type": "p",
@@ -51,7 +58,7 @@
         },
         {
           "type": "p",
-          "text": "GE’s own advice is short. Switching off the breaker for a minute or two sometimes clears a code. If the code returns, leave the oven off at the breaker until it’s serviced. Our [oven repair page](/oven-repair/) covers sensor, element and door lock tests."
+          "text": "GE’s published list is below; a few Monogram models may differ, so the owner’s manual has the last word. Switching off the breaker for a minute or two sometimes clears a code. If it returns, GE says to leave the oven off at the breaker until it’s serviced. Our [oven repair page](/oven-repair/) covers sensor, element and door lock tests."
         }
       ]
     },
@@ -59,11 +66,11 @@
       "id": "ranges",
       "h2": "Monogram range, rangetop and cooktop repair",
       "eyebrow": "03 / Ranges and cooktops",
-      "intro": "Monogram’s pro-style cooking comes as dual-fuel ranges (ZDP), all-gas ranges (ZGP), induction ranges (ZHP) and rangetops (ZGU), in 30-, 36- and 48-inch widths. Burners that click without lighting and ovens with no heat are the usual calls.",
+      "intro": "Monogram’s pro-style cooking comes as dual-fuel ranges (ZDP), all-gas ranges (ZGP), induction ranges (ZHP) and rangetops (ZGU), in 30-, 36- and 48-inch widths. Typical faults are burners that click without lighting and ovens that won’t heat.",
       "blocks": [
         {
           "type": "p",
-          "text": "On a dual-fuel range, the gas cooktop and the electric oven fail separately. The oven reports through the same F codes as a wall oven. A Monogram that shows “Bad Line” right after a move or remodel is wired wrong, and GE says an installer or electrician should fix it. More on our [stove and cooktop repair page](/stove-cooktop-repair/)."
+          "text": "On a dual-fuel range, the gas cooktop and the electric oven fail separately, so we test them separately. “Bad Line” after a move or remodel means the unit is wired wrong. GE says an installer or electrician should correct it. More on our [stove and cooktop repair page](/stove-cooktop-repair/)."
         },
         {
           "type": "callout",
@@ -77,33 +84,82 @@
         },
         {
           "type": "p",
-          "text": "Monogram dishwashers carry ZDT model numbers, with SS for Minimalist, SP for Statement and SI for a custom panel. The tag is on the inside edge of the tub or the side edge of the door. See our [dishwasher repair page](/dishwasher-repair/)."
+          "text": "Monogram dishwashers carry ZDT or ZBD model numbers, with SS for Minimalist, SP for Statement and SI for a custom panel. GE’s locator puts the tag on the left or right front inside edge, or the right side edge of the door. See our [dishwasher repair page](/dishwasher-repair/)."
         }
       ]
     },
     {
       "id": "codes",
-      "h2": "Monogram oven codes and refrigerator alerts",
+      "h2": "GE Monogram oven codes and refrigerator alerts",
       "eyebrow": "04 / Codes",
-      "intro": "The oven codes come from GE Appliances’ list for its electronic ranges and wall ovens; GE says it can’t publish every code for every model. The refrigerator rows come from Monogram’s own manuals.",
+      "intro": "The oven codes come from GE Appliances’ list for its electronic ranges and wall ovens. GE notes it can’t list every code for past and present models. The refrigerator rows come from Monogram’s own manuals.",
       "blocks": [
         {
           "type": "codes",
           "brand": "monogram",
           "appliance": "Wall ovens and ranges",
           "rows": [
-            { "code": "F0 · F1 · F6 · F7", "meaning": "A problem with the keypanel.", "check": "Turn the breaker off for a minute or two, then back on.", "part": "Keypanel (touch controls)." },
-            { "code": "F2 · F20", "meaning": "The oven went over a preset temperature limit.", "check": "Let it cool, then reset at the breaker. Leave it off at the breaker if the code returns.", "part": "Sensor or control, after testing." },
-            { "code": "F3 · F4", "meaning": "Usually the oven sensor.", "check": "Reset at the breaker once.", "part": "Oven temperature sensor." },
-            { "code": "F5 · F8 · FF", "meaning": "Usually the electronic control.", "check": "Reset at the breaker once.", "part": "Electronic control board." },
-            { "code": "F9 · FC", "meaning": "A part in the door lock circuit has failed.", "check": "Don’t force the door. Reset at the breaker.", "part": "Door lock motor or switch." },
-            { "code": "FD", "meaning": "The meat probe or its socket.", "check": "Unplug the probe and try a normal bake.", "part": "Probe or receptacle." },
-            { "code": "F350", "meaning": "Upper cooling fan circuit, or something blocking the fan.", "check": "Make sure nothing blocks the oven vents.", "part": "Cooling fan." },
-            { "code": "Bad Line", "meaning": "Power is on, but the unit is wired incorrectly.", "check": "Call an installer or electrician.", "part": "Supply wiring, not the oven." },
-            { "code": "LOC · OFF", "meaning": "LOC is Child Lockout. OFF means the oven is too hot to start self-clean.", "check": "Unlock the controls, or let the oven cool and retry.", "part": "None." }
+            {
+              "code": "F0 · F1 · F6 · F7",
+              "meaning": "A problem with the keypanel.",
+              "check": "Turn the breaker off for a minute or two, then back on.",
+              "part": "Keypanel (touch controls)."
+            },
+            {
+              "code": "F2 · F20",
+              "meaning": "The oven went over a preset temperature limit.",
+              "check": "Let it cool, then reset at the breaker. Leave it off at the breaker if the code returns.",
+              "part": "Sensor or control, after testing."
+            },
+            {
+              "code": "F3 · F4",
+              "meaning": "Usually the oven sensor.",
+              "check": "Reset at the breaker once.",
+              "part": "Oven temperature sensor."
+            },
+            {
+              "code": "F5 · F8 · FF",
+              "meaning": "Usually the electronic control.",
+              "check": "Reset at the breaker once.",
+              "part": "Electronic control board."
+            },
+            {
+              "code": "F9 · FC",
+              "meaning": "A part in the door lock circuit has failed.",
+              "check": "Don’t force the door. Reset at the breaker.",
+              "part": "Door lock motor or switch."
+            },
+            {
+              "code": "FD",
+              "meaning": "The meat probe or its socket.",
+              "check": "Unplug the probe and try a normal bake.",
+              "part": "Probe or receptacle."
+            },
+            {
+              "code": "F350",
+              "meaning": "Upper cooling fan circuit, or something blocking the fan.",
+              "check": "Reset at the breaker. If the code returns, leave the oven off and book a visit.",
+              "part": "Cooling fan."
+            },
+            {
+              "code": "Bad Line",
+              "meaning": "Power is on, but the unit is wired incorrectly.",
+              "check": "Call an installer or electrician.",
+              "part": "Supply wiring, not the oven."
+            },
+            {
+              "code": "LOC · OFF",
+              "meaning": "LOC is Child Lockout. OFF means the oven is too hot to start self-clean.",
+              "check": "Unlock the controls, or let the oven cool and retry.",
+              "part": "None."
+            }
           ],
           "source": [
-            { "label": "GE Appliances, Range & Wall Oven: Oven Error, Fault or Function Codes", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238", "year": "2026" }
+            {
+              "label": "GE Appliances, Range & Wall Oven: Oven Error, Fault or Function Codes",
+              "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+              "year": "2026"
+            }
           ]
         },
         {
@@ -111,15 +167,54 @@
           "brand": "monogram",
           "appliance": "Built-in refrigerators and columns",
           "rows": [
-            { "code": "Door alarm flashes and beeps", "meaning": "A door has been open more than 2 minutes. On columns it sounds again after 5 minutes.", "check": "Press any key to silence it. Look for a package holding the door or a gasket out of place.", "part": "Door gasket, hinge closer or door switch." },
-            { "code": "Not running, light on", "meaning": "Often a defrost cycle, when the compressor stops for about 30 minutes.", "check": "Wait 30 minutes. Check that the control isn’t set to OFF.", "part": "Defrost heater, sensor or control, if it never restarts." },
-            { "code": "Small or hollow cubes", "meaning": "The water filter is clogged, or the unit is on reverse osmosis water.", "check": "Replace the XWF or XWFE filter. With RO, fit the bypass plug instead.", "part": "Water valve, if flow stays low." },
-            { "code": "Moisture on the outside", "meaning": "Not unusual in high humidity, Monogram says.", "check": "Wipe it dry. Air conditioning in the kitchen stops it.", "part": "None, unless it happens in dry weather." },
-            { "code": "Compartment too warm", "meaning": "Controls set too warm, warm weather, or a door left open.", "check": "Check the setting and door seal, then allow 24 hours to stabilize.", "part": "Fan, sensor, defrost parts or sealed system." }
+            {
+              "code": "Door alarm flashes and beeps",
+              "meaning": "A door has been open more than 2 minutes. On columns it sounds again after 5 minutes.",
+              "check": "Close the door and look for a package holding it open or a gasket out of place. On columns, any key silences the alarm.",
+              "part": "Door gasket, hinge closer or door switch."
+            },
+            {
+              "code": "Not running, light on",
+              "meaning": "Often a defrost cycle, when the compressor stops for about 30 minutes.",
+              "check": "Wait 30 minutes. Check that the control isn’t set to OFF.",
+              "part": "Defrost heater, sensor or control, if it never restarts."
+            },
+            {
+              "code": "SA, then lights and display off",
+              "meaning": "Sabbath Mode is on. Lights, door alarms and the ice maker are disabled; cooling continues.",
+              "check": "Repeat the button hold that set it to turn it off. It also exits on its own after 4 calendar days.",
+              "part": "None."
+            },
+            {
+              "code": "Small or hollow cubes",
+              "meaning": "The water filter is clogged, or the unit is on reverse osmosis water.",
+              "check": "Replace the water filter (columns take an XWF or XWFE). With RO water, fit the bypass plug instead.",
+              "part": "Water valve, if flow stays low."
+            },
+            {
+              "code": "Moisture on the outside",
+              "meaning": "Not unusual in high humidity, Monogram says.",
+              "check": "Wipe it dry. Air conditioning in the kitchen stops it.",
+              "part": "None, unless it happens in dry weather."
+            },
+            {
+              "code": "Compartment too warm",
+              "meaning": "Warm weather, frequent door openings, or a package holding the door open.",
+              "check": "Make sure nothing holds the door open and the gasket seals all round.",
+              "part": "If it stays warm: fan, sensor, defrost parts or sealed system."
+            }
           ],
           "source": [
-            { "label": "Monogram 36\", 42\" and 48\" Built-In Side-by-Side Refrigerator Owner’s Manual, 49-1000362 Rev. 8 (copy hosted by P.C. Richard & Son)", "url": "https://static.pcrichard.com/docs/ZIS480NNII_Owners-Manual_01.pdf", "year": "2022" },
-            { "label": "Monogram Integrated Column Refrigerator and Freezer Owner’s Manual, 49-1000529 Rev. 3 (copy hosted by P.C. Richard & Son)", "url": "https://static.pcrichard.com/docs/ZIF241NBRII_Owners_Manual_01.pdf", "year": "2022" }
+            {
+              "label": "Monogram 36\", 42\" and 48\" Built-In Side-by-Side Refrigerator Owner’s Manual, 49-1000362 Rev. 8 (copy hosted by P.C. Richard & Son)",
+              "url": "https://static.pcrichard.com/docs/ZIS480NNII_Owners-Manual_01.pdf",
+              "year": "2026"
+            },
+            {
+              "label": "Monogram Integrated Column Refrigerator and Freezer Owner’s Manual, 49-1000529 Rev. 3 (copy hosted by P.C. Richard & Son)",
+              "url": "https://static.pcrichard.com/docs/ZIF241NBRII_Owners_Manual_01.pdf",
+              "year": "2024"
+            }
           ]
         }
       ]
@@ -133,37 +228,103 @@
         {
           "type": "table",
           "caption": "Monogram and GE Appliances model tag locations",
-          "head": ["Product", "Where the tag is"],
+          "head": [
+            "Product",
+            "Where the tag is"
+          ],
           "rows": [
-            ["Built-in side-by-side (ZIS)", "Lower right of the fresh food side, beneath the climate control drawer."],
-            ["Refrigerator column (ZIR)", "Hinge-side wall, beside the humidity control drawer."],
-            ["Freezer column (ZIF)", "Hinge-side wall, beside the ice storage drawer."],
-            ["Wall oven", "Inside the door, on the front face."],
-            ["Range", "Behind the door on the front frame, or under the control panel on front-control models. Gas models: behind the rear control panel."],
-            ["Cooktop", "Under the cooktop at the rear right, under a control knob, or on the bottom."]
+            [
+              "Built-in side-by-side (ZIS)",
+              "Lower right of the fresh food side, beneath the climate control drawer."
+            ],
+            [
+              "Refrigerator column (ZIR)",
+              "Hinge-side wall, beside the humidity control drawer."
+            ],
+            [
+              "Freezer column (ZIF)",
+              "Hinge-side wall, beside the ice storage drawer."
+            ],
+            [
+              "Wall oven",
+              "Inside the door, on the front face."
+            ],
+            [
+              "Range",
+              "Behind the door on the front frame, or under the control panel on front-control models. Gas models: behind the rear control panel."
+            ],
+            [
+              "Cooktop",
+              "Under the cooktop at the rear right, under a control knob, or on the bottom."
+            ]
           ],
           "source": [
-            { "label": "Monogram Built-In Side-by-Side Owner’s Manual, 49-1000362", "url": "https://static.pcrichard.com/docs/ZIS480NNII_Owners-Manual_01.pdf", "year": "2022" },
-            { "label": "Monogram Integrated Column Owner’s Manual, 49-1000529", "url": "https://static.pcrichard.com/docs/ZIF241NBRII_Owners_Manual_01.pdf", "year": "2022" },
-            { "label": "GE Appliances, Find Your Wall Oven Model & Serial Number", "url": "https://www.geappliances.com/ge/find-model-serial-number/wall-ovens.htm", "year": "2026" },
-            { "label": "GE Appliances, Find Your Range Model & Serial Number", "url": "https://www.geappliances.com/ge/find-model-serial-number/ranges.htm", "year": "2026" },
-            { "label": "GE Appliances, Find Your Cooktop Model & Serial Number", "url": "https://www.geappliances.com/ge/find-model-serial-number/cooktops.htm", "year": "2026" }
+            {
+              "label": "Monogram Built-In Side-by-Side Owner’s Manual, 49-1000362",
+              "url": "https://static.pcrichard.com/docs/ZIS480NNII_Owners-Manual_01.pdf",
+              "year": "2026"
+            },
+            {
+              "label": "Monogram Integrated Column Owner’s Manual, 49-1000529",
+              "url": "https://static.pcrichard.com/docs/ZIF241NBRII_Owners_Manual_01.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "GE Appliances, Find Your Wall Oven Model & Serial Number",
+              "url": "https://www.geappliances.com/ge/find-model-serial-number/wall-ovens.htm",
+              "year": "2026"
+            },
+            {
+              "label": "GE Appliances, Find Your Range Model & Serial Number",
+              "url": "https://www.geappliances.com/ge/find-model-serial-number/ranges.htm",
+              "year": "2026"
+            },
+            {
+              "label": "GE Appliances, Find Your Cooktop Model & Serial Number",
+              "url": "https://www.geappliances.com/ge/find-model-serial-number/cooktops.htm",
+              "year": "2026"
+            }
           ]
         },
         {
           "type": "table",
           "caption": "Reading a Monogram model number prefix",
-          "head": ["Prefix", "Product"],
+          "head": [
+            "Prefix",
+            "Product"
+          ],
           "rows": [
-            ["ZIS", "Built-in side-by-side refrigerator"],
-            ["ZIC · ZIK · ZIP", "Built-in bottom-freezer, glass-door or French-door refrigerator"],
-            ["ZIR · ZIF · ZIW", "Integrated refrigerator, freezer or wine column"],
-            ["ZT · ZK", "30-inch or 27-inch wall oven"],
-            ["ZDP · ZGP · ZHP", "Dual-fuel, all-gas or induction range"],
-            ["ZGU", "Rangetop"]
+            [
+              "ZIS",
+              "Built-in side-by-side refrigerator"
+            ],
+            [
+              "ZIC · ZIK · ZIP",
+              "Built-in bottom-freezer, glass-door or French-door refrigerator"
+            ],
+            [
+              "ZIR · ZIF · ZIW",
+              "Integrated refrigerator, freezer or wine column"
+            ],
+            [
+              "ZT · ZK",
+              "30-inch or 27-inch wall oven"
+            ],
+            [
+              "ZDP · ZGP · ZHP",
+              "Dual-fuel, all-gas or induction range"
+            ],
+            [
+              "ZGU",
+              "Rangetop"
+            ]
           ],
           "source": [
-            { "label": "GE Appliances, Model Nomenclature Guide 2024", "url": "https://www.geappliances.com/content/pro/downloads/GEA_NomenclatureGuide2024.pdf", "year": "2024" }
+            {
+              "label": "GE Appliances, Model Nomenclature Guide 2024",
+              "url": "https://www.geappliances.com/content/pro/downloads/GEA_NomenclatureGuide2024.pdf",
+              "year": "2024"
+            }
           ]
         }
       ]
@@ -174,11 +335,18 @@
       "eyebrow": "06 / Job log",
       "intro": "Completed Monogram repairs from our log are listed here: the platform, the code or symptom, and what we replaced.",
       "blocks": [
-        { "type": "jobs", "brand": "monogram" },
+        {
+          "type": "jobs",
+          "brand": "monogram"
+        },
         {
           "type": "p",
           "text": "We order Monogram parts once you approve the estimate. Expected wait for a Monogram part: {{fact:parts.leadTime}}.",
-          "requires": { "facts": ["parts.leadTime"] }
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
         }
       ]
     },
@@ -197,10 +365,19 @@
             "Wiring: a Bad Line code is an electrician’s fix, not an appliance part."
           ]
         },
-        { "type": "shared", "block": "pricing" },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
         {
           "type": "p",
           "text": "Our [cost guide for San Diego repairs](/appliance-repair-cost/) lists typical ranges by job. If the unit is aging, the [repair-or-replace guide](/guides/repair-or-replace-appliance/) helps you weigh the estimate."
+        },
+        {
+          "type": "cta",
+          "text": "Monogram fridge running warm or oven showing an F code? Book a diagnosis and add the model number from the tag.",
+          "brand": "monogram",
+          "source": "brand-monogram-bottom"
         }
       ]
     },
@@ -208,15 +385,15 @@
       "id": "coastal",
       "h2": "Monogram built-ins near the coast",
       "eyebrow": "08 / Local",
-      "intro": "Coastal San Diego is where we see the most built-in refrigeration, and the ocean air shows up in Monogram’s own troubleshooting notes.",
+      "intro": "Near the coast, two details matter for Monogram owners: what humidity does to a built-in’s doors, and how gated communities handle service visits.",
       "blocks": [
         {
           "type": "p",
-          "text": "Census ZIP data put [La Jolla’s](/service-areas/la-jolla/) 92037 about 0.4 miles from the shore and [Del Mar’s](/service-areas/del-mar/) 92014 about a mile. Monogram says moisture on a refrigerator’s outside is not unusual in high humidity. So damp doors on a muggy day aren’t a fault on their own; dampness in dry weather is worth a call."
+          "text": "The center of [La Jolla’s](/service-areas/la-jolla/) 92037 sits about 0.4 miles from the Pacific, and [Del Mar’s](/service-areas/del-mar/) 92014 about a mile. Monogram says moisture on a refrigerator’s outside is not unusual in high humidity. Damp doors on a muggy day aren’t a fault on their own; dampness in dry weather is worth a call."
         },
         {
           "type": "p",
-          "text": "Homes in [Carmel Valley](/service-areas/carmel-valley/) are newer: the 92130 median build year is 2001. A built-in original to one of those houses is now past 20, so our [appliance lifespan guide](/guides/appliance-lifespan/) is worth a look before a major repair. In [Rancho Santa Fe](/service-areas/rancho-santa-fe/) gated communities, gate access must be arranged ahead, so include the gate name when you book."
+          "text": "Homes in [Carmel Valley](/service-areas/carmel-valley/) are newer: the 92130 median build year is 2001. A built-in original to a house that age is now past 20, so read our [appliance lifespan guide](/guides/appliance-lifespan/) before a major repair. In [Rancho Santa Fe](/service-areas/rancho-santa-fe/), gated communities set their own vendor rules, so include the gate name when you book."
         }
       ]
     }
@@ -224,7 +401,7 @@
   "faq": [
     {
       "q": "Is Monogram made by GE?",
-      "a": "Yes. Monogram is the luxury brand of GE Appliances, and GE’s model guide lists it under the Z prefix. Its ovens use the same F code list as GE’s other electronic ranges and wall ovens. We work on Monogram independently of GE."
+      "a": "Yes. Monogram is the luxury brand of GE Appliances, and GE’s model guide lists it under the Z prefix. GE’s published oven fault codes cover its electronic ranges and wall ovens. We work on Monogram independently of GE."
     },
     {
       "q": "Why does my Monogram refrigerator stop running for half an hour?",
@@ -236,7 +413,7 @@
     },
     {
       "q": "Why is my Monogram ice maker making small or hollow cubes?",
-      "a": "Usually a clogged water filter. Monogram’s column manual says to replace the XWF or XWFE filter. If the house has a reverse osmosis system, remove the filter and fit the bypass plug instead."
+      "a": "Monogram’s manuals point first to a clogged water filter, so replace it. Columns take an XWF or XWFE. If the house has a reverse osmosis system, remove the filter and fit the bypass plug that came with the unit."
     },
     {
       "q": "What does “Bad Line” mean on a Monogram range?",
@@ -244,20 +421,70 @@
     }
   ],
   "related": {
-    "services": ["refrigerator-repair", "oven-repair", "stove-cooktop-repair", "dishwasher-repair"],
-    "brands": ["ge", "sub-zero", "viking"],
-    "areas": ["la-jolla", "del-mar", "rancho-santa-fe", "carmel-valley"],
-    "guides": ["appliance-lifespan", "repair-or-replace-appliance"]
+    "services": [
+      "refrigerator-repair",
+      "oven-repair",
+      "stove-cooktop-repair",
+      "dishwasher-repair"
+    ],
+    "brands": [
+      "ge",
+      "sub-zero",
+      "viking"
+    ],
+    "areas": [
+      "la-jolla",
+      "del-mar",
+      "rancho-santa-fe",
+      "carmel-valley"
+    ],
+    "guides": [
+      "appliance-lifespan",
+      "repair-or-replace-appliance"
+    ]
   },
   "sources": [
-    { "label": "GE Appliances, Range & Wall Oven: Oven Error, Fault or Function Codes", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238", "year": "2026" },
-    { "label": "GE Appliances, Model Nomenclature Guide 2024", "url": "https://www.geappliances.com/content/pro/downloads/GEA_NomenclatureGuide2024.pdf", "year": "2024" },
-    { "label": "Monogram Built-In Side-by-Side Refrigerator Owner’s Manual, 49-1000362 Rev. 8", "url": "https://static.pcrichard.com/docs/ZIS480NNII_Owners-Manual_01.pdf", "year": "2022" },
-    { "label": "Monogram Integrated Column Owner’s Manual, 49-1000529 Rev. 3", "url": "https://static.pcrichard.com/docs/ZIF241NBRII_Owners_Manual_01.pdf", "year": "2022" },
-    { "label": "GE Appliances, Find Your Dishwasher Model & Serial Number", "url": "https://www.geappliances.com/ge/find-model-serial-number/dishwashers.htm", "year": "2026" },
-    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2024" },
-    { "label": "Fairbanks Ranch Association, Security (vendor scheduling)", "url": "https://members.thefairbanksranch.com/about/security", "year": "2026" }
+    {
+      "label": "GE Appliances, Range & Wall Oven: Oven Error, Fault or Function Codes",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "year": "2026"
+    },
+    {
+      "label": "GE Appliances, Model Nomenclature Guide 2024",
+      "url": "https://www.geappliances.com/content/pro/downloads/GEA_NomenclatureGuide2024.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Monogram Built-In Side-by-Side Refrigerator Owner’s Manual, 49-1000362 Rev. 8",
+      "url": "https://static.pcrichard.com/docs/ZIS480NNII_Owners-Manual_01.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "Monogram Integrated Column Owner’s Manual, 49-1000529 Rev. 3",
+      "url": "https://static.pcrichard.com/docs/ZIF241NBRII_Owners_Manual_01.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "GE Appliances, Find Your Dishwasher Model & Serial Number",
+      "url": "https://www.geappliances.com/ge/find-model-serial-number/dishwashers.htm",
+      "year": "2026"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+      "year": "2024"
+    },
+    {
+      "label": "U.S. Census Bureau, TIGER/Line 2024 coastline (distance from ZIP center)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "Fairbanks Ranch Association, Security (vendor scheduling)",
+      "url": "https://members.thefairbanksranch.com/about/security",
+      "year": "2026"
+    }
   ],
   "author": null,
-  "_notes": "Brand page, luxury tier, status review: pending owner confirmation (policies.brandsConfirmed). Oven codes from GE Appliances' own support page (applies to its electronic ranges and wall ovens; Monogram is GE Appliances' luxury brand per brands.json parent 'ge' and GE's nomenclature guide). Refrigerator rows and label locations from Monogram owner's manuals (third-party PDF copies at pcrichard.com; years estimated from revision). Model prefixes from GE's 2024 nomenclature guide. Coast distances and median year built from docs/research/data/14-city-facts.json. §4 meta mentions dishwashers but brands.json products do not: a short dishwasher H3 is included so the meta is honest; confirm with owner. No CTA block: the validator reads cta.source as a Source[] (see templateRequests)."
+  "_notes": "Brand page, luxury tier, status review: pending owner confirmation (policies.brandsConfirmed). Oven codes from GE Appliances' own support page (applies to its electronic ranges and wall ovens; Monogram is GE Appliances' luxury brand per brands.json parent 'ge' and GE's nomenclature guide). Refrigerator rows and label locations from Monogram owner's manuals (third-party PDF copies at pcrichard.com; years are the PDF file dates). Model prefixes from GE's 2024 nomenclature guide. Coast distances and median year built from docs/research/data/14-city-facts.json. §4 meta mentions dishwashers but brands.json products do not: a short dishwasher H3 is included so the meta is honest; confirm with owner. Fact-checked 2026-12-03: oven codes against GE's support page; refrigerator rows against the ZIS side-by-side and ZIF column manuals; XWF/XWFE filter scoped to columns (the side-by-side uses a different cartridge behind the top access panel); dishwasher prefix is ZDT or ZBD per GE's nomenclature guide. The bottom CTA block is present (cta.source is an attribution id)."
 }
