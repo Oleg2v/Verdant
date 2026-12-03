@@ -13,7 +13,7 @@ import Copy from '../ui/Copy.astro';
 import Deferred from '../ui/Deferred.astro';
 import { allowed, type Requires } from '../../lib/copy';
 import { getAreas } from '../../lib/content';
-import { routes } from '../../lib/site';
+import { routes, versioned } from '../../lib/site';
 
 interface Props {
   n: string;
@@ -31,7 +31,7 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
 
 <section class="band area" id={a.id} aria-labelledby="area-h" data-temp="cold">
   <div class="container">
-    <SectionHead n={n} eyebrow={a.eyebrow} id="area-h" title={a.title} lead={a.intro} meta="33.2° N — 32.7° N">
+    <SectionHead n={n} eyebrow={a.eyebrow} id="area-h" title={a.title} lead={a.intro}>
       <a slot="aside" class="more" href={a.allLink.href}>{a.allLink.label}</a>
     </SectionHead>
 
@@ -42,6 +42,7 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
       </figure>
 
       <div class="area__side">
+        <p class="label area__legend">{a.legend}</p>
         <div class="area__groups">
           {
             groups.map((g) => (
@@ -70,7 +71,7 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
           action={routes.book}
           method="get"
           data-zip-check
-          data-zips="/fragments/service-zips.json"
+          data-zips={versioned('/fragments/service-zips.json')}
           data-in={msg(a.zip.inArea)}
           data-edge={msg(a.zip.edge)}
           data-out={msg(a.zip.outside)}
@@ -95,7 +96,7 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
           <p id="zip-out" class="area__out" role="status" aria-live="polite" />
         </form>
 
-        <p class="area__drive">{a.driveTime}</p>
+        <Copy text={a.driveTime} as="p" class="area__drive" />
         {allowed(dispatch) && <Copy text={dispatch.text} as="p" class="area__drive muted" />}
       </div>
     </div>
@@ -135,6 +136,7 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
     // With JS the live region explains a bad ZIP (the native bubble stays the no-JS fallback).
     form.noValidate = true;
     input?.addEventListener('input', () => {
+      input.removeAttribute('aria-invalid');
       if (out?.dataset.state) {
         out.textContent = '';
         delete out.dataset.state;
@@ -148,8 +150,10 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
       if (!/^\d{5}$/.test(z)) {
         out.textContent = d.bad ?? '';
         out.dataset.state = 'bad';
+        input.setAttribute('aria-invalid', 'true');
         return;
       }
+      input.removeAttribute('aria-invalid');
       void getZips().then((all) => {
         const hit = all[z];
         const tpl = hit ? (hit[1] ? d.edge : d.in) : d.out;

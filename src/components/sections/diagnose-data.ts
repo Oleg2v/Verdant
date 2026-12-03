@@ -4,7 +4,7 @@
  * (src/pages/diagnose/[machine].json.ts), so all three always agree on ids.
  */
 import { getServices, getSymptoms } from '../../lib/content';
-import { routes } from '../../lib/site';
+import { routes, versioned } from '../../lib/site';
 import { MACHINE_IDS, MACHINE_LABEL, MACHINE_PARTS, MACHINE_TEMP, type MachineId, type Temp } from '../../lib/taxonomy';
 
 export interface DxCause {
@@ -37,7 +37,7 @@ export interface DxPanel {
 }
 
 /** Where the lazy fragment for one machine lives (lite mode). */
-export const fragmentUrl = (m: MachineId): string => `/diagnose/${m}.json`;
+export const fragmentUrl = (m: MachineId): string => versioned(`/diagnose/${m}.json`);
 
 export async function getPanels(uid = 'dx', machines?: MachineId[]): Promise<DxPanel[]> {
   const [all, services] = await Promise.all([getSymptoms(), getServices()]);

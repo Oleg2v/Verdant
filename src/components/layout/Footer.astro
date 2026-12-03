@@ -9,12 +9,18 @@ import { COMPANY_NAV, LEGAL_NAV, routes } from '../../lib/site';
 import { brand, business, factValue, hvacEnabled, telHref, IS_PREVIEW } from '../../lib/facts';
 import { getAreas, getBrands, getServices } from '../../lib/content';
 import { businessDescription } from '../../lib/schema/business';
+import Copy from '../ui/Copy.astro';
+import home from '../../content/site/home.json';
 
 const [services, brands, areas] = await Promise.all([getServices(), getBrands(), getAreas({ pages: true })]);
 const hvac = hvacEnabled();
 const tel = telHref();
 const phone = factValue('phone.display') as string | null;
 const year = new Date().getFullYear();
+const cslbNo = factValue('licenses.cslb');
+const cslbHref = cslbNo ? `${home.footer.cslb.href}${encodeURIComponent(String(cslbNo))}` : 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx';
+// 16 CCR §2751(c): only when the owner says some repairs are done in a shop.
+const shopNote = factValue('policies.inHomeOnly') === false;
 const moreLinks = [
   { label: 'Repair guides', href: routes.guides },
   { label: 'Repair costs', href: routes.pricing },
@@ -37,13 +43,13 @@ const moreLinks = [
         <a class="btn btn--line" href={tel} aria-label={phone ? `Call ${phone}` : undefined}>
           <span class="visually-hidden">Call </span><Fact k="phone.display" class="tnum" />
         </a>
-        <a class="btn btn--signal" href={routes.book} data-book data-source="footer">Book a repair</a>
+        <a class="btn btn--signal" href={routes.book} data-book data-source="footer">Book a diagnosis</a>
       </div>
     </div>
 
     <div class="site-footer__cols">
       <nav aria-labelledby="ft-repairs">
-        <h2 id="ft-repairs" class="label">Repairs</h2>
+        <p id="ft-repairs" class="label site-footer__h">Repairs</p>
         <ul role="list">
           {
             services.map((s) => (
@@ -56,7 +62,7 @@ const moreLinks = [
         </ul>
       </nav>
       <nav aria-labelledby="ft-brands">
-        <h2 id="ft-brands" class="label">Brands</h2>
+        <p id="ft-brands" class="label site-footer__h">Brands</p>
         <ul role="list" class="site-footer__brands">
           {
             brands.map((b) => (
@@ -68,7 +74,7 @@ const moreLinks = [
         </ul>
       </nav>
       <nav aria-labelledby="ft-areas">
-        <h2 id="ft-areas" class="label">Service areas</h2>
+        <p id="ft-areas" class="label site-footer__h">Service areas</p>
         <ul role="list">
           <li><a href={routes.home}>San Diego</a></li>
           {
@@ -82,7 +88,7 @@ const moreLinks = [
         </ul>
       </nav>
       <nav aria-labelledby="ft-more">
-        <h2 id="ft-more" class="label">Company</h2>
+        <p id="ft-more" class="label site-footer__h">Company</p>
         <ul role="list">
           {
             moreLinks.map((l) => (
@@ -121,19 +127,19 @@ const moreLinks = [
           hvac && (
             <Fragment>
               <span aria-hidden="true"> · </span>
-              <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" rel="noopener">
-                Verify a CSLB license
+              <a href={cslbHref} rel="noopener">
+                Verify the CSLB license
               </a>
             </Fragment>
           )
         }
       </p>
-      <p class="site-footer__disclaimer muted">
-        Registered business address; service is provided at your home. Independent service company; brand names
-        identify the equipment we service and do not imply manufacturer authorization.
+      <p class="site-footer__disclaimer">
+        <Copy text={home.footer.addressNote} />{' '}{home.footer.independence}
+        {shopNote && ` ${home.footer.shopNote.text}`}
       </p>
       <div class="site-footer__base">
-        <p class="muted">© {year} {brand.name}</p>
+        <p>© {year} {brand.name}</p>
         <ul role="list" class="site-footer__legal-links">
           {
             LEGAL_NAV.map((l) => (
@@ -153,110 +159,5 @@ const moreLinks = [
       </div>
     </div>
   </div>
+  <p class="site-footer__mark" aria-hidden="true" data-mark={brand.short}></p>
 </footer>
-
-<style>
-  .site-footer {
-    padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset-bottom));
-    font-size: var(--step-small);
-  }
-  .site-footer a {
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  }
-  .site-footer__top {
-    display: grid;
-    gap: var(--space-6);
-    padding-bottom: var(--space-7);
-    border-bottom: 1px solid var(--rule-on-ink);
-  }
-  .site-footer__desc {
-    margin-top: var(--space-4);
-    max-width: 44ch;
-    font-size: var(--step-body);
-  }
-  .site-footer__hours {
-    margin-top: var(--space-4);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-3);
-    align-items: baseline;
-  }
-  .site-footer__hours .label {
-    color: var(--graphite-on-ink);
-  }
-  .site-footer__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    align-items: start;
-  }
-  .site-footer__cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: var(--space-6) var(--gutter);
-    padding-block: var(--space-7);
-    border-bottom: 1px solid var(--rule-on-ink);
-  }
-  .site-footer__cols h2 {
-    color: var(--graphite-on-ink);
-    margin-bottom: var(--space-3);
-    font-weight: 500;
-  }
-  .site-footer__cols a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-  }
-  .site-footer__cols a:hover {
-    text-decoration: underline;
-  }
-  .site-footer__brands {
-    columns: 2;
-    column-gap: var(--gutter);
-  }
-  .site-footer__legal {
-    display: grid;
-    gap: var(--space-3);
-    padding-top: var(--space-6);
-  }
-  .site-footer__nap a,
-  .site-footer__licences a,
-  .site-footer__legal-links a {
-    display: inline-block;
-    padding-block: 0.6rem;
-    margin-block: -0.6rem;
-  }
-  .site-footer__licences {
-    font-size: 0.8125rem;
-    line-height: 1.7;
-  }
-  .site-footer__base {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
-    align-items: center;
-    margin-top: var(--space-4);
-  }
-  .site-footer__legal-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5);
-  }
-  .site-footer__legal-links a {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    margin-block: 0;
-    padding-block: 0;
-  }
-  .site-footer__preview {
-    color: var(--signal);
-  }
-  @media (min-width: 48rem) {
-    .site-footer__top {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-    }
-  }
-</style>

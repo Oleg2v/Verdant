@@ -1,6 +1,11 @@
 /* Brands.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.sh--quiet .sh__title {
+  font-size: var(--step-h3);
+  max-width: 28ch;
+}
 .brands__wall {
   border-top: 1px solid var(--ink);
+  counter-reset: brand;
 }
 .brands__tier {
   display: grid;
@@ -17,33 +22,46 @@
   flex-wrap: wrap;
   gap: 0 clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
 }
+/* Luxury-first: three clear tiers (88 / 56 / 40 px at desktop). */
 .brands__name {
   position: relative;
   display: inline-flex;
   align-items: flex-start;
   gap: 0.3em;
+  min-height: 2.75rem;
   padding-block: 0.15em;
-  font-size: clamp(2rem, 1.1rem + 3.6vw, 4.5rem);
-  font-weight: 700;
-  font-stretch: 100%;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 1rem + 5vw, 5.5rem);
+  font-weight: 760;
+  font-stretch: 104%;
+  letter-spacing: -0.035em;
   line-height: 1.02;
   text-decoration: none;
   transition:
     color var(--dur-micro) var(--ease-out),
     font-stretch var(--dur-ui) var(--ease-mech);
 }
-[data-tier='premium'] .brands__name,
-[data-tier='standard'] .brands__name {
-  font-size: clamp(1.75rem, 1rem + 2.8vw, 3.5rem);
-  font-weight: 620;
+[data-tier='premium'] .brands__name {
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  font-weight: 660;
+  font-stretch: 100%;
 }
-.brands__no {
-  font-size: 0.6875rem;
+[data-tier='standard'] .brands__name {
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-weight: 560;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+.brands__name::before {
+  counter-increment: brand;
+  content: counter(brand, decimal-leading-zero);
+  content: counter(brand, decimal-leading-zero) / '';
+  order: 1;
+  padding-top: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--graphite);
-  padding-top: 0.6em;
-  order: 1;
 }
 .brands__name::after {
   content: '';
@@ -60,6 +78,22 @@
 .brands__name:hover::after,
 .brands__name:focus-visible::after {
   transform: none;
+}
+@media (hover: hover) {
+  .brands__wall:has(.brands__name:hover) .brands__name:not(:hover) {
+    color: var(--graphite);
+  }
+  .brands__name:hover {
+    font-stretch: 112%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brands__name {
+    transition: color var(--dur-micro) linear;
+  }
+  .brands__name:hover {
+    font-stretch: inherit;
+  }
 }
 .brands__notes {
   display: grid;

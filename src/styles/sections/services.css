@@ -121,6 +121,23 @@
 .svc[data-mode='heat'] [data-group='heat'] .svc__glabel {
   color: var(--accent);
 }
+/* Toggle payoff: the active temperature leads, the opposite one steps back. */
+.svc__group {
+  transition: opacity var(--dur-ui) linear;
+}
+.svc[data-mode='heat'] [data-group='heat'] .svc__list,
+.svc[data-mode='cold'] [data-group='cold'] .svc__list {
+  border-top: 3px solid var(--accent);
+}
+.svc[data-mode='heat'] [data-group='cold'] :is(.svc__name, .svc__icon),
+.svc[data-mode='cold'] [data-group='heat'] :is(.svc__name, .svc__icon) {
+  color: var(--graphite);
+  transition: color var(--dur-ui) linear;
+}
+.svc[data-mode='heat'] [data-group='cold'] .svc__icon,
+.svc[data-mode='cold'] [data-group='heat'] .svc__icon {
+  opacity: 0.5;
+}
 
 @media (min-width: 48rem) {
   .svc__row {

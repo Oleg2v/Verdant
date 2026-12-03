@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -19,6 +19,17 @@ const business = JSON.parse(readFileSync(new URL('./src/content/site/business.js
 const PREVIEW = ['1', 'true'].includes(String(process.env.PUBLIC_PREVIEW ?? '').toLowerCase());
 const SITE = PREVIEW ? business.domain.preview : business.domain.production;
 const HVAC_BUILT = Boolean(business.features?.hvac) && (PREVIEW || Boolean(business.licenses?.cslb));
+/** Sitemap <lastmod> per URL from the content's updatedAt (doc 07 §9.3). */
+const readJson = (f) => JSON.parse(readFileSync(new URL(`./src/content/site/${f}.json`, import.meta.url), 'utf8'));
+const home = readJson('home');
+const LASTMOD = new Map([['/', home.updatedAt]]);
+for (const s of readJson('services')) if (s.updatedAt) LASTMOD.set(`/${s.id}/`, s.updatedAt);
+for (const b of readJson('brands')) if (b.updatedAt) LASTMOD.set(`/brands/${b.id}/`, b.updatedAt);
+for (const a of readJson('areas')) if (a.updatedAt) LASTMOD.set(a.id === 'san-diego' ? '/' : `/service-areas/${a.id}/`, a.updatedAt);
+LASTMOD.set('/', home.updatedAt);
+
+/** One id per build: appended as ?v= to fetched JSON fragments, which are served immutable (src/lib/headers.mjs). */
+const BUILD_ID = process.env.BUILD_ID || Date.now().toString(36);
 
 /** Facts guard, _headers and _redirects. Pure static output: no adapter. */
 function siteIntegration() {
@@ -31,10 +42,24 @@ function siteIntegration() {
         logger.info(`mode: ${PREVIEW ? 'PREVIEW (noindex, placeholders visible)' : 'PRODUCTION'} -> ${SITE}`);
         if (!PREVIEW) assertProductionReady(business);
       },
-      'astro:build:done': ({ dir, logger }) => {
+      'astro:build:done': ({ dir, pages, logger }) => {
         const out = fileURLToPath(dir);
-        writeFileSync(`${out}/_headers`, headersFile({ preview: PREVIEW }));
-        writeFileSync(`${out}/_redirects`, redirectsFile({ hvac: HVAC_BUILT }));
+        const routes = pages.map((p) => `/${p.pathname}`).filter((r) => r.endsWith('/'));
+        // Astro's hash-based CSP arrives as a <meta>. For each built route, move it into a per-route
+        // _headers rule: ~0.6 KB of incompressible hashes leave the HTML, and a header policy is the
+        // stronger form. 404.html keeps its meta (it is served on any path, so no rule can target it).
+        const csp = [];
+        for (const r of routes) {
+          const f = `${out}${r}index.html`;
+          if (!existsSync(f)) continue;
+          const html = readFileSync(f, 'utf8');
+          const m = html.match(/<meta http-equiv="content-security-policy" content="([^"]*)">/i);
+          if (!m) continue;
+          writeFileSync(f, html.replace(m[0], ''));
+          csp.push([r, m[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')]);
+        }
+        writeFileSync(`${out}/_headers`, headersFile({ preview: PREVIEW, csp }));
+        writeFileSync(`${out}/_redirects`, redirectsFile({ hvac: HVAC_BUILT, routes }));
         logger.info(`wrote _headers (${PREVIEW ? 'preview, X-Robots-Tag noindex' : 'production'}) and _redirects`);
       },
     },
@@ -53,7 +78,10 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   image: { responsiveStyles: false },
   vite: {
+    define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
     build: {
+      // No chunk has dependencies worth preloading: skip Vite's __vitePreload wrapper on dynamic imports.
+      modulePreload: false,
       // Astro inlines every component <script> under 4 KB. These two do nothing until later (the WebGL
       // loader waits for interaction/idle, the area hint for focus), so they ship as cacheable files and
       // stay out of the 30 KB HTML budget. Anything else keeps the default (undefined = 4 KB rule).
@@ -65,6 +93,10 @@ export default defineConfig({
     sitemap({
       filter: (page) => !/^\/(404|admin|api|og|thanks)\//.test(new URL(page).pathname),
       namespaces: { news: false, video: false, image: false, xhtml: false },
+      serialize: (item) => {
+        const d = LASTMOD.get(new URL(item.url).pathname);
+        return d ? { ...item, lastmod: new Date(`${d}T00:00:00Z`).toISOString() } : item;
+      },
     }),
   ],
   fonts: [
@@ -111,12 +143,14 @@ export default defineConfig({
       // Inline style attributes (diagram part offsets: style="--dx:..") need 'unsafe-inline'.
       // With it present Astro emits no style hashes (they would disable it). Scripts stay hash-only.
       styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
-      scriptDirective: { resources: ["'self'"], hashes: [SPECULATION_RULES_HASH] },
+      // Cloudflare Web Analytics: on a Cloudflare-proxied zone with automatic setup, the edge injects its
+      // beacon into every HTML response. Allow it, or the CSP block becomes a console error (Best Practices < 100).
+      scriptDirective: { resources: ["'self'", 'https://static.cloudflareinsights.com'], hashes: [SPECULATION_RULES_HASH] },
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://cloudflareinsights.com",
         "manifest-src 'self'",
         "form-action 'self'",
         "base-uri 'self'",

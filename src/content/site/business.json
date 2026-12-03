@@ -2,8 +2,11 @@
   "$comment": "Single source of truth for business facts. null = not yet confirmed by the owner. Preview builds render a visible placeholder slot for every null fact; a production build fails if a required fact is null (src/lib/facts.ts, src/lib/facts-guard.mjs). Never type a guessed value here.",
   "brand": {
     "name": "Appliance & HVAC Repair Experts",
+    "nameApplianceOnly": "Appliance Repair Experts",
     "short": "Repair Experts",
-    "legalName": null
+    "legalName": null,
+    "confirmed": null,
+    "$comment": "name is used only while HVAC is enabled (flag + CSLB C-20 licence in production); otherwise nameApplianceOnly (B&P §7027.1). confirmed = true once the owner confirms the advertised name matches the BHGS certificate, the CSLB licence and the A2P 10DLC brand (16 CCR §2751(a)(1), B&P §7059.1(b)). Both names are working names, not a decision (doc 05 §1.4)."
   },
   "domain": {
     "production": "https://appliancehvacexperts.com",
@@ -20,7 +23,8 @@
   },
   "smsEnabled": null,
   "sms": {
-    "e164": null
+    "e164": null,
+    "maxPerRequest": null
   },
   "email": null,
   "address": {
@@ -45,16 +49,37 @@
   "warranty": {
     "summary": null,
     "partsDays": null,
-    "laborDays": null
+    "laborDays": null,
+    "exclusions": null,
+    "$comment": "The warranty sentence is built from partsDays + laborDays + brand.legalName (16 CCR §2751(b): term and guarantor). summary is deprecated and must stay null."
   },
   "responseTime": null,
   "reviews": {
     "rating": null,
     "count": null,
+    "platform": null,
+    "asOf": null,
     "sourceUrl": null
   },
   "foundedYear": null,
   "insured": null,
+  "policies": {
+    "$comment": "Owner-attested policy claims. null = not confirmed: preview shows the claim dashed-underlined, production refuses to build. true = the claim renders; false = it is dropped or swapped (CLRA §1770(a)(29), 16 CCR §2751, FTC §5).",
+    "noTripOrOtherFees": null,
+    "declineFeeOnly": null,
+    "repairOnly": null,
+    "brandsConfirmed": null,
+    "driveTimeRouting": null,
+    "returnsReplacedParts": null,
+    "inHomeOnly": null,
+    "noSecondVisitFee": null
+  },
+  "parts": {
+    "leadTime": null
+  },
+  "team": {
+    "summary": null
+  },
   "sameAs": [],
   "features": {
     "hvac": true

@@ -4,7 +4,9 @@
  * Cold (moves heat out) · Heat (makes heat) · Water & motion. HVAC rows join their temperature group
  * only when hvacEnabled(). Each row links to its service page; the machine icon carries a
  * view-transition-name so it morphs into the service page's drawing (doc 06 §9.5).
- * The hero toggle sets data-mode on this section ([data-temp-sync]) to light up its group.
+ * The hero toggle sets data-mode on this section ([data-temp-sync]): its group takes the accent rule and
+ * label, the opposite temperature group steps back to graphite. (Order stays fixed: reordering content
+ * visually would break the reading and focus order.)
  */
 import home from '../../content/site/home.json';
 import SectionHead from './SectionHead.astro';
@@ -12,7 +14,7 @@ import { getServices } from '../../lib/content';
 import { hvacEnabled } from '../../lib/facts';
 import { MACHINE_ICONS } from '../../lib/machine-icons';
 import { routes } from '../../lib/site';
-import type { MachineId } from '../../lib/taxonomy';
+import { MACHINE_GROUPS, type MachineId } from '../../lib/taxonomy';
 
 interface Props {
   n: string;
@@ -29,7 +31,8 @@ const groups = s.groups
       .map((m) => services.find((x) => x.data.machine === m))
       .filter((x): x is NonNullable<typeof x> => Boolean(x))
       .map((svc) => ({ svc, no: String(++i).padStart(2, '0') }));
-    return { ...g, rows };
+    const t = MACHINE_GROUPS.find((x) => x.id === g.id);
+    return { ...g, label: t?.label ?? g.id, caption: t?.caption ?? '', rows };
   })
   .filter((g) => g.rows.length);
 ---

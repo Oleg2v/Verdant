@@ -1,7 +1,9 @@
 ---
 /**
  * Brand index (doc 06 §7.1 band 5): a typographic wall, luxury first, no logos (trademarks, doc 05 §5.7).
- * Each name links to its brand hub. Independence disclaimer always visible.
+ * Each name links to its brand hub (anchor text = the name only; the ordinal is a CSS counter).
+ * The H2 stays (SEO) but steps back: the oversized index is the visual header of this band.
+ * Independence disclaimer always visible.
  */
 import home from '../../content/site/home.json';
 import SectionHead from './SectionHead.astro';
@@ -15,17 +17,16 @@ const { n } = Astro.props;
 const b = home.brands;
 const brands = await getBrands();
 const TIERS = ['luxury', 'premium', 'standard'] as const;
-let k = 0;
 const tiers = TIERS.map((t) => ({
   id: t,
   label: b.tierLabels[t],
-  items: brands.filter((x) => x.data.tier === t).map((x) => ({ x, no: String(++k).padStart(2, '0') })),
+  items: brands.filter((x) => x.data.tier === t),
 })).filter((t) => t.items.length);
 ---
 
 <section class="band brands" id={b.id} aria-labelledby="brands-h">
   <div class="container">
-    <SectionHead n={n} eyebrow={b.eyebrow} id="brands-h" title={b.title} lead={b.intro} kinetic>
+    <SectionHead n={n} eyebrow={b.eyebrow} id="brands-h" title={b.title} lead={b.intro} class="sh--quiet">
       <a slot="aside" class="more" href={b.allLink.href}>{b.allLink.label}</a>
     </SectionHead>
 
@@ -37,12 +38,9 @@ const tiers = TIERS.map((t) => ({
               {t.label} <span class="tnum">({String(t.items.length).padStart(2, '0')})</span>
             </p>
             <ul role="list" class="brands__list">
-              {t.items.map(({ x, no }) => (
+              {t.items.map((x) => (
                 <li class="rv-up">
                   <a href={routes.brand(x.id)} class="brands__name">
-                    <span class="brands__no label tnum" aria-hidden="true">
-                      {no}
-                    </span>
                     {x.data.name}
                   </a>
                 </li>

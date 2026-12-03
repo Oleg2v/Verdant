@@ -16,7 +16,7 @@
 }
 .area__cap {
   color: var(--graphite);
-  font-size: 0.6875rem;
+  font-size: var(--mono-s);
 }
 .area__side {
   display: grid;
@@ -24,10 +24,20 @@
   align-content: start;
   gap: var(--space-6);
 }
+.area__legend {
+  color: var(--graphite);
+  margin-bottom: calc(var(--space-6) * -1 + var(--space-2));
+}
+/* One column on phones, three from 700 px: no uneven auto-fit grid. */
 .area__groups {
   display: grid;
   gap: var(--space-5) var(--gutter);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 43.75rem) {
+  .area__groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .area__glabel {
   font-weight: 600;
@@ -51,6 +61,7 @@
 }
 .area__link::after {
   content: '\2192';
+  content: '\2192' / '';
   font-family: var(--font-mono);
   color: var(--accent);
   transition: transform var(--dur-micro) var(--ease-out);
@@ -105,5 +116,19 @@
 @media (min-width: 60rem) {
   .area__grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  /* The map travels with the list and the ZIP checker. */
+  .area__map {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+  .area__mapbox {
+    max-width: 35rem;
+  }
+}
+@media (min-width: 60rem) and (max-height: 50rem) {
+  .area__mapbox {
+    max-width: min(35rem, (100svh - var(--header-h) - 6rem) * 0.714);
   }
 }

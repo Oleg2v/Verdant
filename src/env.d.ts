@@ -5,6 +5,9 @@ interface ImportMetaEnv {
   readonly PUBLIC_PREVIEW?: string;
 }
 
+/** Build id (astro.config.mjs vite.define): version suffix for fetched fragments. */
+declare const __BUILD_ID__: string;
+
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }

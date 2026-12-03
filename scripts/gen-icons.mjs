@@ -62,7 +62,8 @@ const dir = icoSizes.map((sz, i) => {
 });
 writeFileSync(out('favicon.ico'), Buffer.concat([header, ...dir, ...pngs]));
 
-// Default OG image 1200x630: paper, hairline grid, mark, brand name. System sans (Inter if present).
+// Default OG image 1200x630: paper, hairline grid, mark, short brand. System sans (Inter if present).
+// Only brand.short ("Repair Experts"): the full trade name depends on the HVAC licence (B&P §7027.1), a static image cannot.
 const W = 1200;
 const H = 630;
 const cols = Array.from({ length: 13 }, (_, i) => 60 + i * 90)
@@ -74,7 +75,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" v
 <g transform="translate(60 70) scale(3.2)">${mark()}</g>
 <text x="60" y="330" font-family="Inter Display, Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="84" letter-spacing="-2" fill="${INK}">Appliance repair</text>
 <text x="60" y="420" font-family="Inter Display, Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="84" letter-spacing="-2" fill="${INK}">in San Diego.</text>
-<text x="60" y="590" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="3" fill="#4E555B">APPLIANCE &amp; HVAC REPAIR EXPERTS · SAN DIEGO &amp; COASTAL NORTH COUNTY</text>
+<text x="60" y="590" font-family="DejaVu Sans Mono, monospace" font-size="22" letter-spacing="3" fill="#4E555B">REPAIR EXPERTS · SAN DIEGO &amp; COASTAL NORTH COUNTY</text>
 </svg>`;
 mkdirSync(out('og'), { recursive: true });
 writeFileSync(out('og/default.png'), await sharp(Buffer.from(og)).png({ compressionLevel: 9, palette: true }).toBuffer());

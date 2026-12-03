@@ -89,11 +89,10 @@
       transform var(--dur-reveal) var(--ease-mech),
       opacity var(--dur-ui) linear;
   }
-  .diagram[data-highlight] .d-b {
-    opacity: 0.45;
-  }
+  /* The body stays at full ink; the other parts step back to graphite; the likely ones are unmistakable. */
   .diagram[data-highlight] [data-part]:not([data-on]) .d-s {
-    opacity: 0.25;
+    opacity: 0.55;
+    color: var(--d-mute);
   }
   .diagram[data-highlight] [data-part]:not([data-on]) text {
     fill: var(--d-mute);
@@ -101,10 +100,25 @@
   .diagram[data-highlight] [data-part]:not([data-on]) :is(.d-l, .d-h) {
     stroke: var(--d-rule);
   }
-  .diagram[data-highlight] [data-on] .d-s :is(path, rect, circle, ellipse, line):not(.d-d, .d-r),
+  .diagram[data-highlight] [data-on] .d-s :is(path, rect, circle, ellipse, line):not(.d-d, .d-r, .d-k *),
   .diagram[data-highlight] [data-on] :is(.d-l, .d-h) {
     stroke: var(--accent);
-    stroke-width: 1.75;
+    stroke-width: 2;
+  }
+  .diagram[data-highlight] [data-on] .d-s :is(rect, circle, ellipse):not(.d-d, .d-r, .d-k *) {
+    fill: color-mix(in srgb, var(--accent) 10%, var(--d-fill));
+  }
+  /* Letter badges (A, B, C…) at the likely parts, matching the cause list (added by diagnose.ts). */
+  .diagram .d-k circle {
+    fill: var(--accent);
+    stroke: var(--d-fill);
+    stroke-width: 1.5;
+  }
+  .diagram .d-k text {
+    fill: var(--d-fill);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .diagram[data-highlight] [data-on] :is(.d-l, .d-h) {
     stroke-width: 1.25;
@@ -115,6 +129,25 @@
   .diagram[data-highlight] [data-on] text {
     fill: var(--accent);
     font-weight: 600;
+  }
+
+  /*
+   * Callouts never print under ~11 CSS px (doc 06 §9.3): a diagram's wrapper is a size container and
+   * the callout size counter-scales with it (typed arithmetic: px * number / cqw * px = px). --vbw is
+   * the viewBox width (400 for DiagramShell / AreaMap, 480 for the hero). Browsers without typed
+   * arithmetic keep the design size.
+   */
+  .hero-diagram,
+  .dx-plate {
+    container-type: inline-size;
+  }
+  @supports (width: calc(100px / 1px * 1px)) {
+    .diagram text {
+      font-size: max(var(--dg-fs, 11px), calc(11.5px * var(--vbw, 400) / 100cqw * 1px));
+    }
+    .diagram .d-t {
+      font-size: max(10px, calc(10.5px * var(--vbw, 400) / 100cqw * 1px));
+    }
   }
 
   /* Area map: dots by tier; [data-on] accents one place. */
@@ -149,11 +182,8 @@
   .hero-diagram > .diagram {
     grid-area: 1 / 1;
   }
-  .hero-diagram .diagram text {
-    font-size: 12px;
-  }
-  .hero-diagram .diagram .d-t {
-    font-size: 10px;
+  .hero-diagram .diagram {
+    --dg-fs: 12px;
   }
   .hero-diagram[data-mode='cold'] > [data-mode='heat'],
   .hero-diagram[data-mode='heat'] > [data-mode='cold'] {

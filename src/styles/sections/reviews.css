@@ -1,45 +1,50 @@
 /* Reviews.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
-.reviews__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
 .reviews__rating {
   font-size: var(--step-h3);
   font-weight: 650;
   margin-bottom: var(--space-5);
 }
-.reviews__slots {
+.reviews__cards {
   display: grid;
   gap: var(--gutter);
 }
-.reviews__slot {
+.reviews__card {
   display: grid;
   align-content: space-between;
-  gap: var(--space-6);
-  min-height: 13rem;
+  gap: var(--space-5);
   padding: var(--space-5);
+  border-top: 1px solid var(--ink);
+}
+.reviews__meta {
+  color: var(--graphite);
+}
+/* Preview only: one compact strip, so an empty state never looks like broken content. */
+.reviews__slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 6rem;
+  padding: var(--space-4) var(--space-5);
   border: 1px dashed var(--graphite);
   border-radius: var(--radius-ui);
   color: var(--graphite);
 }
 .reviews__q {
-  font-size: 4rem;
+  font-family: var(--font-sans);
+  font-size: 3rem;
   line-height: 0.6;
   font-weight: 700;
   color: var(--rule);
-}
-.reviews__meta {
-  font-size: 0.6875rem;
+  transform: translateY(0.2em);
 }
 .reviews__empty {
   display: grid;
   gap: var(--space-2);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   max-width: 64ch;
 }
 @media (min-width: 48rem) {
-  .reviews__slots {
+  .reviews__cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

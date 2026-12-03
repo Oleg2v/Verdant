@@ -67,15 +67,23 @@
   .dx-group {
     flex: var(--n) 1 calc(var(--n) * 6.5rem);
     min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
+  /* Groups in one row share a height: the label takes the slack and sits on its tiles, so a label that
+     wraps (the long water note) never pushes its tiles below the others. */
   .dx-group__label {
+    flex: 1 0 auto;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    align-content: flex-end;
     margin-bottom: var(--space-2);
-    white-space: nowrap;
   }
+  /* The note sits on its own line under the group name (no orphaned separator when it wraps). */
   .dx-group__note {
+    flex-basis: 100%;
+    padding-left: calc(0.5rem + var(--space-2));
     color: var(--graphite);
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .dx-tiles {
     display: grid;
@@ -149,6 +157,10 @@
   .dx-tile[aria-pressed='true']::before {
     transform: none;
   }
+  /* Pressed never depends on colour alone: an inset bar at the foot of the tile. */
+  .dx-tile[aria-pressed='true'] {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
   .dx-tile[aria-pressed='true'] .dx-tile__n {
     color: var(--graphite-on-ink);
   }
@@ -204,6 +216,27 @@
     background: var(--accent);
     color: var(--paper);
   }
+  /* A check mark on the picked symptom (works in forced colours and without colour vision). */
+  .dx-chip[aria-pressed='true']::before {
+    content: '';
+    display: inline-block;
+    width: 0.65em;
+    height: 0.35em;
+    margin-right: 0.45em;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-0.2em) rotate(-45deg);
+  }
+  @media (forced-colors: active) {
+    .dx-tile[aria-pressed='true'],
+    .dx-chip[aria-pressed='true'] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+      box-shadow: inset 0 -3px 0 HighlightText;
+    }
+  }
 
   /* 03 The plate: the machine drawing on drafting paper */
   .dx-plate {
@@ -213,10 +246,7 @@
     margin: 0;
     padding: var(--space-5) var(--space-4) var(--space-3);
     border: 1px solid var(--rule);
-    background:
-      linear-gradient(var(--_grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-      linear-gradient(90deg, var(--_grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-      var(--paper);
+    background: var(--paper);
   }
   /* Registration corners */
   .dx-plate::before,
@@ -416,9 +446,32 @@
   }
   .dx-link::after {
     content: ' \2192';
+    content: ' \2192' / '';
   }
   .dx-more {
     margin-top: var(--space-5);
+  }
+  /* Home: the signature gets a full-width statement H2 and the long rhythm step before it. */
+  .home .dx {
+    padding-block: var(--section-l) var(--section-y);
+  }
+  .home .dx-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home .dx-title {
+    max-width: none;
+    font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4rem);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .home .dx-lead {
+    max-width: 60ch;
+    padding-top: 0;
+  }
+  .dx-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
   .dx-note {
     max-width: var(--measure);
@@ -455,7 +508,7 @@
     }
   }
 
-  /* Same-document View Transitions (script adds html.dx-vt + [data-vt] only while one runs). */
+  /* Section-scoped View Transitions (script adds .dx-vt + [data-vt] on the section only while one runs). */
   .dx[data-vt] .dx-m[open] .dx-s[open] > .dx-card,
   .dx[data-vt] .dx-m[open] .dx-empty {
     view-transition-name: dx-card;
@@ -467,13 +520,13 @@
     view-transition-name: dx-chips;
   }
   /* Clicks pass through the transition layer, so fast tapping is never swallowed. */
-  html.dx-vt::view-transition {
+  .dx.dx-vt::view-transition {
     pointer-events: none;
   }
-  html.dx-vt::view-transition-old(root) {
+  .dx.dx-vt::view-transition-old(root) {
     display: none;
   }
-  html.dx-vt::view-transition-new(root) {
+  .dx.dx-vt::view-transition-new(root) {
     animation: none;
   }
   ::view-transition-group(dx-card),

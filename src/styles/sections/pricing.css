@@ -1,6 +1,7 @@
 /* Pricing.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
 .price__grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7) var(--gutter);
 }
 .price__intro .sh {
@@ -12,28 +13,21 @@
   gap: var(--space-3);
   max-width: 30rem;
 }
-.price__stamp {
-  width: 9rem;
-  height: 9rem;
-  margin-bottom: var(--space-3);
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1;
-  color: var(--ink);
+/* Spec plate (not a seal): the statute and what it requires, in the mono chip voice. */
+.price__plate {
+  display: inline-grid;
+  justify-self: start;
+  border: 1px solid var(--ink);
+  /* A square-cornered spec plate, not a pill or seal (CLRA §1770(a)(2)). */
+  border-radius: 2px;
+  margin-bottom: var(--space-2);
 }
-.price__stamp circle:last-of-type {
-  stroke: var(--rule);
+.price__plate > span {
+  padding: var(--space-2) var(--space-3);
 }
-.price__stamp text {
-  fill: currentColor;
-  stroke: none;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  text-transform: uppercase;
-}
-.price__check {
-  stroke: var(--cold);
-  stroke-width: 2;
+.price__plate-k {
+  background: var(--ink);
+  color: var(--paper);
 }
 .price__lawtext {
   font-size: var(--step-lead);
@@ -87,7 +81,7 @@
 }
 .price__inc li {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: var(--space-2);
   padding-block: var(--space-2);
 }
@@ -124,25 +118,5 @@
   .price__intro {
     position: sticky;
     top: calc(var(--header-h) + var(--space-6));
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .price__stamp text {
-      transform-origin: 100px 100px;
-      animation: price-turn linear both;
-    }
-    svg.price__stamp text {
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-  }
-}
-@keyframes price-turn {
-  from {
-    transform: rotate(-90deg);
-  }
-  to {
-    transform: rotate(90deg);
   }
 }

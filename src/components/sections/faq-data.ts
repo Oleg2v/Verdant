@@ -6,7 +6,7 @@
  *  - JSON-LD: visible items whose facts are all known, Markdown links stripped to their label
  */
 import home from '../../content/site/home.json';
-import { getFaqs, type Faq } from '../../lib/content';
+import { getBrands, getFaqs, type Faq } from '../../lib/content';
 import { allowed, factsKnown, plainText } from '../../lib/copy';
 import { hvacEnabled } from '../../lib/facts';
 import type { QA } from '../../lib/schema';
@@ -16,12 +16,19 @@ export interface FaqItem {
   question: string;
   answer: string;
   facts: string[];
+  claims: string[];
 }
 
-type FaqData = Faq['data'] & { questionHvac?: string; answerHvac?: string; facts?: string[] };
+type FaqData = Faq['data'] & { questionHvac?: string; answerHvac?: string; facts?: string[]; claims?: string[] };
+
+/** "Sub-Zero, Wolf, … and GE": the live brand list (luxury first), so the FAQ never drifts from the index. */
+async function brandList(): Promise<string> {
+  const names = (await getBrands()).map((b) => b.data.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+}
 
 export async function faqItems(): Promise<FaqItem[]> {
-  const all = await getFaqs();
+  const [all, brands] = await Promise.all([getFaqs(), brandList()]);
   const hvac = hvacEnabled();
   const ids = [...home.faq.ids, ...(hvac ? home.faq.hvacIds : [])];
   return ids
@@ -32,11 +39,12 @@ export async function faqItems(): Promise<FaqItem[]> {
       return {
         id: f.id,
         question: (hvac && d.questionHvac) || d.question,
-        answer: (hvac && d.answerHvac) || d.answer,
+        answer: ((hvac && d.answerHvac) || d.answer).replace('{{brandList}}', brands),
         facts: d.facts ?? [],
+        claims: d.claims ?? [],
       };
     })
-    .filter((q) => allowed({ requires: { facts: q.facts } }));
+    .filter((q) => allowed({ requires: { facts: q.facts, claims: q.claims } }));
 }
 
 /** Q&A for FAQPage JSON-LD: only items whose every fact is known, as plain text. */

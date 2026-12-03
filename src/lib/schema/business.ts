@@ -4,9 +4,11 @@
  */
 import { brand, business, factValue, hasFact, hvacEnabled, serviceRegion } from '../facts';
 import type { Area, Service } from '../content';
-import { absoluteUrl } from '../seo';
+import { absoluteUrl, CANONICAL_ORIGIN } from '../seo';
 import { ids, ref, siteUrl, type Node } from './ids';
 import { areaServed } from './places';
+import { plainText } from '../copy';
+import home from '../../content/site/home.json';
 
 const DAY: Record<string, string> = {
   Mo: 'Monday',
@@ -94,6 +96,22 @@ function hoursNodes(): Node[] | undefined {
   }));
 }
 
+/** The one verifiable price (doc 00): the diagnostic visit, described with the sentence the page prints. */
+function diagnosticOffer(): Node {
+  if (!hasFact('pricing.diagnosticFee')) return {};
+  const description = plainText(home.hero.status.fee.text);
+  return {
+    makesOffer: {
+      '@type': 'Offer',
+      name: 'In-home diagnostic visit',
+      price: factValue('pricing.diagnosticFee'),
+      priceCurrency: 'USD',
+      ...(description ? { description } : {}),
+      itemOffered: { '@type': 'Service', name: 'Appliance diagnostic visit', provider: ref(ids.business()) },
+    },
+  };
+}
+
 /**
  * Full business node (home page). Other pages reference it by @id only.
  * @param services live services (getServices()), @param areas live areas (getAreas())
@@ -111,11 +129,11 @@ export function businessNode(services: Service[], areas: Area[]): Node {
     logo: {
       '@type': 'ImageObject',
       '@id': ids.logo(),
-      url: absoluteUrl('/icon-512.png'),
+      url: absoluteUrl('/icon-512.png', CANONICAL_ORIGIN),
       width: 512,
       height: 512,
     },
-    image: absoluteUrl('/og/default.png'),
+    image: absoluteUrl('/og/default.png', CANONICAL_ORIGIN),
     description: businessDescription(),
     ...(hasFact('phone.e164') ? { telephone: factValue('phone.e164') } : {}),
     ...(hasFact('email') ? { email: factValue('email') } : {}),
@@ -126,6 +144,7 @@ export function businessNode(services: Service[], areas: Area[]): Node {
     ...(credentials.length ? { hasCredential: credentials } : {}),
     knowsAbout: services.map((s) => s.data.name),
     hasOfferCatalog: ref(ids.catalog()),
+    ...diagnosticOffer(),
     currenciesAccepted: 'USD',
     ...(payment?.length ? { paymentAccepted: payment.join(', ') } : {}),
     ...(business.sameAs.length ? { sameAs: business.sameAs } : {}),

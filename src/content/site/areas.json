@@ -73,8 +73,8 @@
     "water": [
       {
         "supplier": "City of San Diego Public Utilities",
-        "hardness": "about 16 gr/gal (276 ppm), range 16-18 gr/gal",
-        "sourceUrl": "https://www.sandiego.gov/public-utilities/water-quality",
+        "hardness": "about 14.1 gr/gal (242 ppm, Miramar plant, 2025; range 200-285 ppm)",
+        "sourceUrl": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
         "verified": true
       }
     ],
@@ -164,13 +164,13 @@
     "water": [
       {
         "supplier": "Olivenhain Municipal Water District (part of Encinitas)",
-        "hardness": "up to about 250 ppm (about 15 gr/gal)",
+        "hardness": "200 ppm in the 2025 report (about 11.7 gr/gal); its dishwasher guidance says up to about 250 ppm",
         "sourceUrl": "https://www.olivenhain.com/",
         "verified": true
       },
       {
         "supplier": "San Dieguito Water District (Cardiff, Leucadia, old Encinitas)",
-        "hardness": null,
+        "hardness": "235 ppm (range 200-280)",
         "sourceUrl": null,
         "verified": false
       }
@@ -236,8 +236,8 @@
     "water": [
       {
         "supplier": "City of San Diego Public Utilities",
-        "hardness": "about 16 gr/gal (276 ppm), range 16-18 gr/gal",
-        "sourceUrl": "https://www.sandiego.gov/public-utilities/water-quality",
+        "hardness": "about 14.1 gr/gal (242 ppm, Miramar plant, 2025; range 200-285 ppm)",
+        "sourceUrl": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
         "verified": true
       }
     ],

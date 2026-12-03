@@ -4,9 +4,11 @@
  * per symptom. Internal to Diagnose.astro; also rendered on its own by the fragment endpoint
  * (src/pages/diagnose/[machine].json.ts) for machines the home page ships "lite".
  *
- * lite = chips, a reserved plate and a plain list (title, summary, likely parts per symptom) for
- * crawlers and no-JS readers. The script swaps in the full fragment on idle or when the machine is picked.
+ * lite = an empty chip slot, a reserved plate and a short list of symptom titles (linked to the service page that owns
+ * the full text, so home never duplicates it) for crawlers and no-JS readers. The script swaps in the
+ * full fragment when the machine is picked. Headings and CTA copy: home.json diagnose.
  */
+import home from '../../content/site/home.json';
 import Refrigerator from '../diagrams/Refrigerator.astro';
 import WineIce from '../diagrams/WineIce.astro';
 import Dishwasher from '../diagrams/Dishwasher.astro';
@@ -36,22 +38,31 @@ const DIAGRAMS = { refrigerator: Refrigerator, 'wine-ice': WineIce, dishwasher: 
 const Diagram = DIAGRAMS[p.m];
 const H = `h${level}` as 'h3' | 'h4';
 const H2 = `h${level + 1}` as 'h4' | 'h5';
+const d = home.diagnose;
+/** Symptom anchor on the page that owns the machine (service page; ice makers fall back to it too). */
+const symHref = (slug: string) => (p.service ? `${p.service.href}#${slug}` : null);
 ---
 
-<div class="dx-chips" role="group" aria-labelledby={`${id}-${p.m}-s2`}>
-  <p class="label dx-step" id={`${id}-${p.m}-s2`}>
-    <span class="dx-step__n">02</span> Symptom <span class="visually-hidden">: {p.label}</span>
-  </p>
-  <div class="dx-chiprow">
-    {
-      p.symptoms.map((s) => (
-        <button type="button" class="dx-chip" data-for={s.id} aria-pressed={s.slug === open ? 'true' : 'false'} aria-controls={s.id}>
-          {s.label}
-        </button>
-      ))
-    }
-  </div>
-</div>
+{
+  /* Chips are script-only controls: a lite machine gets them with its fragment (no dead buttons without JS,
+     and about 1 KB less home HTML). The empty slot keeps the grid area. */
+  lite ? (
+    <div class="dx-chips" hidden />
+  ) : (
+    <div class="dx-chips" role="group" aria-labelledby={`${id}-${p.m}-s2`}>
+      <p class="label dx-step" id={`${id}-${p.m}-s2`}>
+        <span class="dx-step__n">02</span> Symptom<span class="visually-hidden">: {p.label}</span>
+      </p>
+      <div class="dx-chiprow">
+        {p.symptoms.map((s) => (
+          <button type="button" class="dx-chip" data-for={s.id} aria-pressed={s.slug === open ? 'true' : 'false'} aria-controls={s.id}>
+            {s.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 <figure class="dx-plate">
   {
@@ -74,11 +85,10 @@ const H2 = `h${level + 1}` as 'h4' | 'h5';
   {
     lite && (
       <ul class="dx-list" role="list">
-        {p.symptoms.map((s) => (
-          <li id={s.id}>
-            <strong>{s.title}.</strong> {s.summary} <span class="muted">Most likely: {s.causes.map((c) => partLabel(c.part).toLowerCase()).join(', ')}.</span>
-          </li>
-        ))}
+        {p.symptoms.map((s) => {
+          const href = symHref(s.slug);
+          return <li id={s.id}>{href ? <a href={href}>{s.title}</a> : s.title}</li>;
+        })}
       </ul>
     )
   }
@@ -106,24 +116,24 @@ const H2 = `h${level + 1}` as 'h4' | 'h5';
             </ol>
             <div class="dx-cols">
                 <section class="dx-col">
-                  <H2 class="label dx-col__h">What we'll check</H2>
+                  <H2 class="label dx-col__h">{d.checksHeading}</H2>
                   <ul role="list">{s.checks.map((t) => <li>{t}</li>)}</ul>
                 </section>
                 <section class="dx-col">
-                  <H2 class="label dx-col__h">Safe things to try first</H2>
+                  <H2 class="label dx-col__h">{d.tryFirstHeading}</H2>
                   <ul role="list">{s.tryFirst.map((t) => <li>{t}</li>)}</ul>
                 </section>
                 <section class="dx-col dx-col--stop">
                   <H2 class="label dx-col__h">
                     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 1.75 15 14H1zM8 6.5v3.5M8 12v.25" /></svg>
-                    Stop and call if…
+                    {d.stopIfHeading}
                   </H2>
                   <ul role="list">{s.stopIf.map((t) => <li>{t}</li>)}</ul>
                 </section>
             </div>
             <div class="dx-cta">
               <a class="btn btn--signal" href={routes.book} data-book data-machine={p.m} data-symptom={s.label} data-source="diagnose">
-                Book this diagnosis
+                {d.cta.label}
               </a>
               {s.guide && (
                 <a class="dx-link" href={s.guide}>
@@ -136,18 +146,27 @@ const H2 = `h${level + 1}` as 'h4' | 'h5';
       ))
     }
   </div>
-  <div class="dx-empty">
-    <p class="label dx-step">
-      <span class="dx-step__n">03</span> Likely cause
-    </p>
-    <p class="h3 dx-empty__t">Now pick what your {p.label.toLowerCase()} is doing.</p>
-    <p class="muted">The likely parts light up on the drawing. Not on the list, or more than one thing at once? Book it and tell us in your own words.</p>
-    <div class="dx-cta">
-      <a class="btn btn--line" href={routes.book} data-book data-machine={p.m} data-source="diagnose">Book a diagnosis</a>
-    </div>
-  </div>
   {
-    p.service && (
+    /* The "now pick a symptom" prompt arrives with the chips (fragment); a lite machine shows just the list. */
+    !lite && (
+      <div class="dx-empty">
+        <p class="label dx-step">
+          <span class="dx-step__n">03</span> Likely cause
+        </p>
+        <p class="h3 dx-empty__t">Now pick what your {p.label.toLowerCase()} is doing.</p>
+        <p class="muted">
+          The likely parts light up on the drawing. Not on the list, or more than one thing at once? Book it and tell us in your own
+          words.
+        </p>
+        <div class="dx-cta">
+          <a class="btn btn--line" href={routes.book} data-book data-machine={p.m} data-source="diagnose">{d.cta.label}</a>
+        </div>
+      </div>
+    )
+  }
+  {
+    /* Lite: the list items already link to the service page; the fragment brings this link back. */
+    !lite && p.service && (
       <p class="dx-more">
         <a class="dx-link" href={p.service.href}>{p.service.name}: how we work on it</a>
       </p>

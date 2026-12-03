@@ -11,11 +11,16 @@ export function assertDist() {
   }
 }
 
-/** preview | production, read from the generated dist/_headers (X-Robots-Tag noindex = preview). */
+/** preview | production, read from the generated dist/_headers (mode stamp, else X-Robots-Tag noindex on /*). */
 export function buildMode() {
   const h = path.join(DIST, '_headers');
   if (!fs.existsSync(h)) return 'unknown';
-  return /X-Robots-Tag:\s*noindex/i.test(fs.readFileSync(h, 'utf8')) ? 'preview' : 'production';
+  const s = fs.readFileSync(h, 'utf8');
+  // The generator stamps the mode on line 1; fall back to the site-wide block (fragments are noindex in both modes).
+  const stamp = s.match(/^#.*mode: (preview|production)/m)?.[1];
+  if (stamp) return stamp;
+  const all = s.match(/^\/\*\n((?:[ \t].*\n?)*)/m)?.[1] ?? '';
+  return /X-Robots-Tag:\s*noindex/i.test(all) ? 'preview' : 'production';
 }
 
 export function walk(dir = DIST) {

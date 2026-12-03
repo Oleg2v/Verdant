@@ -8,7 +8,7 @@ import home from '../../content/site/home.json';
 import SectionHead from './SectionHead.astro';
 import Sources from './Sources.astro';
 import Copy from '../ui/Copy.astro';
-import { allowed, type Requires } from '../../lib/copy';
+import { allowed, factsKnown, type Requires } from '../../lib/copy';
 
 interface Props {
   n: string;
@@ -22,13 +22,15 @@ interface Step {
   body: string;
   detail?: { text: string; requires?: Requires };
   sources?: { label: string; url: string }[];
+  /** A title that names the warranty: only once its terms are known (16 CCR §2751(b)). */
+  titleWarranty?: { text: string; requires?: Requires };
 }
 const steps = p.steps as Step[];
 ---
 
 <section class="band proc" id={p.id} aria-labelledby="process-h" data-surface="ink" data-temp="cold">
   <div class="container">
-    <SectionHead n={n} eyebrow={p.eyebrow} id="process-h" title={p.title} kinetic meta="Book → Diagnose → Approve → Repair" />
+    <SectionHead n={n} eyebrow={p.eyebrow} id="process-h" title={p.title} />
 
     <ol role="list" class="proc__steps">
       <li class="proc__rail" aria-hidden="true"><span class="proc__track rv-line"></span></li>
@@ -43,7 +45,7 @@ const steps = p.steps as Step[];
               <span class="visually-hidden">Step {s.n}: </span>
               {s.label}
             </p>
-            <h3 class="proc__title">{s.title}</h3>
+            <h3 class="proc__title">{s.titleWarranty && factsKnown(s.titleWarranty.requires?.facts) ? s.titleWarranty.text : s.title}</h3>
             <p class="proc__body">{s.body}</p>
             {s.detail && allowed(s.detail) && <Copy text={s.detail.text} as="p" class="proc__detail" />}
             <Sources items={s.sources} />
@@ -53,7 +55,8 @@ const steps = p.steps as Step[];
     </ol>
 
     <div class="proc__law">
-      <p>{p.lawNote.text}</p>
+      <p class="label proc__law-k">Cal. B&amp;P §9845</p>
+      <p class="proc__law-t">{p.lawNote.text}</p>
       <Sources items={p.lawNote.sources} />
     </div>
   </div>

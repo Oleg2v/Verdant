@@ -43,7 +43,10 @@ const phone = factValue('phone.display') as string | null;
     let booking = false;
     let keyboard = false;
     const render = () => {
-      bar.dataset.visible = String(pastHero && !booking && !keyboard);
+      const on = pastHero && !booking && !keyboard;
+      bar.dataset.visible = String(on);
+      // The header drops its Call/Book pills while the bar is up (Header.astro).
+      document.documentElement.dataset.sticky = on ? 'on' : 'off';
     };
     const hero = document.querySelector('[data-hero-ctas]');
     if (hero && 'IntersectionObserver' in window) {
@@ -76,57 +79,3 @@ const phone = factValue('phone.display') as string | null;
     render();
   }
 </script>
-
-<style>
-  .sab {
-    position: fixed;
-    inset-inline: 0;
-    bottom: 0;
-    z-index: var(--z-sab);
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    padding-bottom: env(safe-area-inset-bottom);
-    background: var(--ink);
-    border-top: 1px solid var(--ink);
-    transition:
-      transform var(--dur-ui) var(--ease-out),
-      visibility 0s linear 0s;
-  }
-  .sab[data-cols='3'] {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .sab__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    min-height: var(--sab-h);
-    background: var(--paper);
-    color: var(--ink);
-    font-weight: 650;
-    text-decoration: none;
-  }
-  .sab__btn--book {
-    background: var(--signal);
-  }
-  @media (scripting: enabled) {
-    .sab:not([data-visible='true']) {
-      visibility: hidden;
-      transform: translateY(100%);
-      transition:
-        transform var(--dur-ui) var(--ease-out),
-        visibility 0s linear var(--dur-ui);
-    }
-  }
-  @media (min-width: 45rem) {
-    .sab {
-      display: none;
-    }
-  }
-  @media (max-width: 44.99rem) {
-    :global(body) {
-      padding-bottom: calc(var(--sab-h) + env(safe-area-inset-bottom));
-    }
-  }
-</style>

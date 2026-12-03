@@ -33,20 +33,18 @@
     ]
   },
   "_review": [
-    "Owner sign-off needed (structural claims taken from the prototype, doc 01 §2): 'Repair only' / no sales or installs; 'Residential'; the brand range 'Sub-Zero to Samsung' (all 13 brands in brands.json serviced?).",
-    "pricing.allIn: 'no trip charge or other mandatory fees' must be true. CLRA §1770(a)(29) requires any advertised price to include all mandatory fees (doc 05 §5.3).",
-    "pricing.declineNote and faq-diagnostic-visit: 'decline the repair and the diagnostic fee is all you pay' must match the owner's policy.",
-    "warranty.summary must state the term (parts/labor), what it covers and the guarantor (legal name): 16 CCR §2751(b).",
-    "process step 1 and faq-what-to-have-ready mention sending a photo of the model label: the booking sheet must support a photo (doc 06 §8.3) or the line should drop 'send'.",
-    "serviceArea.driveTime: routes planned by drive time (prototype: 'Planning starts from La Jolla and considers driving routes'); the ZIP check must answer in the booking form.",
-    "Brand name 'Appliance & HVAC Repair Experts' contains 'HVAC'. With features.hvac=false it still advertises HVAC by name; confirm with counsel (B&P §7027.1, doc 05 §5.2). Running copy uses {{brand.short}} to limit exposure.",
+    "Owner-attested policy claims now live in business.json policies.* and render through {{claim:KEY|TEXT}} or requires.claims: dashed-underlined in preview, required (true/false) for a production build.",
+    "Brand list: Monogram and Fisher & Paykel are status 'review' (not on the prototype's brand list, doc 01 §2) until the owner confirms them; policies.brandsConfirmed must be true for production.",
+    "Warranty copy is built from warranty.partsDays + laborDays + brand.legalName (16 CCR §2751(b): term and guarantor). warranty.summary stays null.",
+    "process step 1 and faq-what-to-have-ready mention a photo of the model label: the booking sheet must support a photo (doc 06 §8.3) or the line should drop it.",
+    "Brand names: business.json brand.name (HVAC) is advertised only while HVAC is enabled; otherwise brand.nameApplianceOnly (B&P §7027.1). brand.confirmed must be true (name = BHGS certificate = CSLB licence = A2P brand). The planned domain appliancehvacexperts.com is on the counsel list for the same reason.",
     "reviews.empty promises no paid, hidden or self-written reviews: operational policy (FTC 16 CFR Part 465)."
   ],
   "updatedAt": "2026-12-03",
   "seo": {
     "title": {
       "default": "Appliance Repair in San Diego | Luxury & Everyday Brands",
-      "hvac": "Appliance & AC Repair in San Diego | Repair-Only Service"
+      "hvac": "Appliance & AC Repair in San Diego | Luxury & Everyday"
     },
     "description": {
       "default": "Appliance repair in San Diego and coastal North County, from Sub-Zero to Samsung. A written diagnosis and estimate before any repair. Book online.",
@@ -61,67 +59,206 @@
         "default": "Refrigerators, ovens, laundry and built-ins, from Sub-Zero to Samsung, across San Diego and coastal North County. Written diagnosis before any repair.",
         "hvac": "Kitchen, laundry, AC and heating, from Sub-Zero to Samsung, across San Diego and coastal North County. Written diagnosis before any repair."
       },
-      "imageAlt": "Exploded line drawing of a built-in refrigerator with labeled parts, for {{brand.name}}, San Diego."
+      "imageAlt": "{{brand.short}} logo above the words “Appliance repair in San Diego.” on a drafting grid."
     },
     "keywords": {
       "_note": "Reference for the integrator and rank tracking (doc 04 §6.1). Not a meta tag.",
       "primary": "appliance repair san diego",
-      "secondary": ["appliance repair near me", "appliance repair", "home appliance repair san diego", "appliance repair service san diego", "appliance repair north county san diego", "built-in and luxury appliance repair"],
+      "secondary": [
+        "appliance repair near me",
+        "appliance repair",
+        "home appliance repair san diego",
+        "appliance repair service san diego",
+        "appliance repair north county san diego",
+        "built-in and luxury appliance repair"
+      ],
       "hvacPrimary": "ac repair san diego"
     }
   },
   "hero": {
     "id": "top",
     "temp": "cold",
-    "eyebrow": "San Diego · Coastal North County · Repair only",
+    "eyebrow": "San Diego · Coastal North County",
     "h1": {
       "default": "Appliance repair in San Diego, diagnosed properly.",
       "hvac": "Appliance & AC repair in San Diego, diagnosed properly."
     },
     "h1Lines": {
       "_note": "Optional typographic line breaks for the display H1 (render as <span> lines inside the single <h1>; the text content must equal h1).",
-      "default": ["Appliance repair", "in San Diego,", "diagnosed properly."],
-      "hvac": ["Appliance & AC repair", "in San Diego,", "diagnosed properly."]
+      "default": [
+        "Appliance repair",
+        "in San Diego,",
+        "diagnosed properly."
+      ],
+      "hvac": [
+        "Appliance & AC",
+        "repair in San Diego,",
+        "diagnosed properly."
+      ]
     },
     "subhead": {
-      "default": "Refrigerators, ovens, laundry and built-ins, from Sub-Zero to Samsung. We find the real fault, put it in writing with a parts-and-labor estimate, and repair only what you approve.",
-      "hvac": "Kitchen, laundry, air conditioning and heating, from Sub-Zero to Samsung. We find the real fault, put it in writing with a parts-and-labor estimate, and repair only what you approve."
+      "default": "Refrigerator, washer, dryer, dishwasher, oven and built-in appliance repair across San Diego and coastal North County, from Sub-Zero to Samsung. We find the real fault, put it in writing with a parts-and-labor estimate, and repair only what you approve.",
+      "hvac": "Refrigerator, washer, dryer, dishwasher, oven and built-in appliance repair, plus AC and furnace repair, across San Diego and coastal North County. We find the real fault, put it in writing with a parts-and-labor estimate, and repair only what you approve."
     },
     "ctas": {
-      "book": { "label": "Book a diagnosis", "href": "/book/", "source": "home-hero" },
-      "call": { "label": "Call {{fact:phone.display}}", "ariaLabel": "Call {{brand.short}} at {{fact:phone.display}}" },
-      "text": { "label": "Text us", "ariaLabel": "Text {{brand.short}}", "requires": { "sms": true } }
+      "book": {
+        "label": "Book a diagnosis",
+        "href": "/book/",
+        "source": "home-hero"
+      },
+      "call": {
+        "label": "Call {{fact:phone.display}}",
+        "ariaLabel": "Call {{brand.short}} at {{fact:phone.display}}"
+      },
+      "text": {
+        "label": "Text us",
+        "ariaLabel": "Text {{brand.short}}",
+        "requires": {
+          "sms": true
+        }
+      }
     },
     "status": {
-      "_note": "Doc 06 §8.5 'open now' honesty line, computed client-side from business.hours. Server render prints 'fallback'.",
-      "fallback": "Book online any time, and we’ll confirm your appointment window.",
+      "_note": "Under the CTAs: the fee (all-in only when the owner confirms it) and how booking works. Doc 06 §8.5 'open now' line only once hours exist (OpenNow).",
+      "fee": {
+        "text": "Diagnostic visit {{fact:pricing.diagnosticFee}}{{claim:policies.noTripOrOtherFees|, all-in}}.",
+        "requires": {
+          "facts": [
+            "pricing.diagnosticFee"
+          ]
+        }
+      },
+      "book": {
+        "default": "Book online any time; we call to confirm your window.",
+        "withResponse": "Book online any time; we call to confirm your window {{fact:responseTime}}."
+      },
+      "fallback": "Book online any time; we call to confirm your window.",
       "open": "Phones are open now. Call, or book online.",
       "closed": "Phones reopen {{run:nextOpen}}. Online booking is always open.",
-      "hours": { "text": "Phones: {{fact:hours}}", "requires": { "facts": ["hours"] } },
-      "response": { "text": "We confirm your window {{fact:responseTime}}.", "requires": { "facts": ["responseTime"] } }
+      "hours": {
+        "text": "Phones: {{fact:hours}}",
+        "requires": {
+          "facts": [
+            "hours"
+          ]
+        }
+      },
+      "response": {
+        "text": "We confirm your window {{fact:responseTime}}.",
+        "requires": {
+          "facts": [
+            "responseTime"
+          ]
+        }
+      }
     },
     "toggle": {
       "groupLabel": "Show the cold side or the heat side",
-      "cold": { "label": "Cold", "caption": { "default": "Cold side: refrigeration, freezers, wine and ice.", "hvac": "Cold side: refrigeration, freezers, wine, ice and air conditioning." } },
-      "heat": { "label": "Heat", "caption": { "default": "Heat side: ovens, ranges, cooktops and dryers.", "hvac": "Heat side: ovens, ranges, cooktops, dryers and furnaces." } }
+      "cold": {
+        "label": "Cold",
+        "caption": {
+          "default": "Cold side: refrigeration, freezers, wine and ice.",
+          "hvac": "Cold side: refrigeration, freezers, wine, ice and air conditioning."
+        }
+      },
+      "heat": {
+        "label": "Heat",
+        "caption": {
+          "default": "Heat side: ovens, ranges, cooktops and dryers.",
+          "hvac": "Heat side: ovens, ranges, cooktops, dryers and furnaces."
+        }
+      }
     },
     "diagram": {
       "coldCaption": "Built-in column refrigerator, exploded: compressor and condenser coil lifted off the top, panel door and gasket pulled forward, evaporator fan and coil on the back wall.",
       "heatCaption": "Pro-style range, exploded: grates and burner caps lifted off the cooktop, control knobs off their shafts, oven door forward, convection fan and bake element inside."
     },
     "trustRail": {
-      "_note": "Doc 06 §8.4: mono rail under the CTAs. Structural items are true scope statements (owner sign-off in _review); fact items show chips in preview and render only when known in production (except BHGS, a required production fact).",
+      "_note": "One rail (doc 06 §8.4): structural scope chips, then the title-block facts. Structural claims are owner-attested (business.json policies); fact cells show chips in preview and render only when known in production (BHGS is a required production fact).",
       "ariaLabel": "Service facts",
       "items": [
-        { "id": "repair-only", "kind": "structural", "text": "Repair only" },
-        { "id": "estimate", "kind": "structural", "text": "Written estimate before any repair", "sources": [{ "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" }] },
-        { "id": "brands", "kind": "structural", "text": "Sub-Zero to Samsung", "href": "/brands/" },
-        { "id": "region", "kind": "structural", "text": "{{serviceRegion.short}}", "href": "/service-areas/" },
-        { "id": "bhgs", "kind": "fact", "text": "BHGS Reg. #{{fact:licenses.bhgs}}", "href": "https://search.dca.ca.gov/", "hrefLabel": "Verify on the California DCA license search", "requires": { "facts": ["licenses.bhgs"] } },
-        { "id": "cslb", "kind": "fact", "text": "CSLB Lic. #{{fact:licenses.cslb}} (C-20)", "href": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx", "hrefLabel": "Verify on the CSLB license check", "requires": { "feature": "hvac", "facts": ["licenses.cslb"] } },
-        { "id": "rating", "kind": "fact", "text": "{{fact:reviews.rating}} average · {{fact:reviews.count}} reviews", "requires": { "facts": ["reviews.rating", "reviews.count"] } },
-        { "id": "warranty", "kind": "fact", "text": "Warranty: {{fact:warranty.summary}}", "requires": { "facts": ["warranty.summary"] } },
-        { "id": "hours", "kind": "fact", "text": "{{fact:hours}}", "requires": { "facts": ["hours"] } }
+        {
+          "id": "repair-only",
+          "kind": "structural",
+          "text": "{{claim:policies.repairOnly|Repairs, not sales}}",
+          "requires": {
+            "claims": [
+              "policies.repairOnly"
+            ]
+          }
+        },
+        {
+          "id": "estimate",
+          "kind": "structural",
+          "text": "Written estimate first (Cal. law)",
+          "sources": [
+            {
+              "label": "Cal. Bus. & Prof. Code §9844",
+              "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+            }
+          ]
+        },
+        {
+          "id": "brands",
+          "kind": "structural",
+          "text": "Sub-Zero to Samsung",
+          "href": "/brands/"
+        },
+        {
+          "id": "region",
+          "kind": "structural",
+          "text": "{{serviceRegion.short}}",
+          "href": "/service-areas/"
+        },
+        {
+          "id": "bhgs",
+          "kind": "fact",
+          "requires": {
+            "facts": [
+              "licenses.bhgs"
+            ]
+          }
+        },
+        {
+          "id": "cslb",
+          "kind": "fact",
+          "requires": {
+            "feature": "hvac",
+            "facts": [
+              "licenses.cslb"
+            ]
+          }
+        },
+        {
+          "id": "rating",
+          "kind": "fact",
+          "requires": {
+            "facts": [
+              "reviews.rating",
+              "reviews.count",
+              "reviews.platform"
+            ]
+          }
+        },
+        {
+          "id": "warranty",
+          "kind": "fact",
+          "requires": {
+            "facts": [
+              "warranty.partsDays",
+              "warranty.laborDays"
+            ]
+          }
+        },
+        {
+          "id": "hours",
+          "kind": "fact",
+          "requires": {
+            "facts": [
+              "hours"
+            ]
+          }
+        }
       ]
     }
   },
@@ -129,16 +266,20 @@
     "id": "diagnose",
     "temp": "cold",
     "eyebrow": "Diagnose",
-    "title": "What’s it doing?",
+    "title": "What’s your appliance doing?",
     "intro": "Pick the appliance, then the symptom. You’ll see the parts that most often cause it, what a technician checks first, and the safe things you can try yourself. If it still needs us, the booking form opens already filled in.",
-    "steps": ["Appliance", "Symptom", "Likely causes"],
+    "steps": [
+      "Appliance",
+      "Symptom",
+      "Likely causes"
+    ],
     "machinePrompt": "Which appliance?",
     "symptomPrompt": "What is it doing?",
     "otherSymptom": "Something else? Describe it in your own words when you book.",
     "partsHeading": "Parts we check first",
     "checksHeading": "What the technician checks",
     "tryFirstHeading": "Safe to try first",
-    "stopIfHeading": "Stop and call if",
+    "stopIfHeading": "Stop and call if…",
     "stopIfDefault": [
       "You smell gas. Leave the house, then call 911 or your gas utility from outside.",
       "You smell burning or see scorch marks, or the breaker trips again after a reset.",
@@ -146,78 +287,176 @@
     ],
     "foodSafety": {
       "text": "Food safety check: a refrigerator should hold 40 °F or below and a freezer 0 °F. An appliance thermometer tells you more than the dial does.",
-      "machines": ["refrigerator", "wine-ice", "luxury"],
-      "sources": [{ "label": "U.S. FDA, Refrigerator Thermometers", "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety" }]
+      "machines": [
+        "refrigerator",
+        "wine-ice",
+        "luxury"
+      ],
+      "sources": [
+        {
+          "label": "U.S. FDA, Refrigerator Thermometers",
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety"
+        }
+      ]
     },
-    "cta": { "label": "Book this diagnosis", "note": "We’ll fill in the appliance and symptom for you." },
+    "cta": {
+      "label": "Book a diagnosis",
+      "note": "We’ll fill in the appliance and symptom for you."
+    },
     "guideLink": "Read the full guide",
-    "errorCode": { "label": "Have an error code?", "placeholder": "e.g. LG OE or Bosch E24", "note": "Type it exactly as the display shows it and include it when you book." },
-    "disclaimer": "A guide to likely causes, not a diagnosis. The diagnosis happens at the visit, in writing.",
-    "liveRegion": { "machine": "Showing symptoms for {{run:machine}}.", "result": "Showing likely causes for {{run:machine}}: {{run:symptom}}." }
+    "errorCode": {
+      "label": "Have an error code?",
+      "placeholder": "e.g. LG OE or Bosch E24",
+      "note": "Type it exactly as the display shows it and include it when you book."
+    },
+    "disclaimer": "This narrows it down; it is not a diagnosis. The same symptom can come from different parts, and a technician confirms the cause at the visit, in writing, before anything is replaced.",
+    "liveRegion": {
+      "machine": "Showing symptoms for {{run:machine}}.",
+      "result": "Showing likely causes for {{run:machine}}: {{run:symptom}}."
+    }
   },
   "services": {
     "id": "services",
     "temp": "neutral",
     "eyebrow": "Appliance repair services",
-    "title": "What we repair",
-    "intro": "Sorted the way a technician sees them: machines that move heat out, machines that make heat, and machines that move water. Each page covers the usual failures, the parts behind them and the brands we service.",
+    "title": "Refrigerators, ovens, laundry and built-ins we repair",
+    "intro": "Sorted the way a technician sees them: machines that move heat out, machines that make heat, and the ones that wash, drain or come as full built-in suites. Each page covers the usual failures, the parts behind them and the brands we service.",
     "groups": [
-      { "id": "cold", "temp": "cold", "label": "Cold", "caption": "Moves heat out", "machines": ["refrigerator", "wine-ice"], "hvacMachines": ["ac"] },
-      { "id": "heat", "temp": "heat", "label": "Heat", "caption": "Makes heat", "machines": ["oven", "range", "dryer"], "hvacMachines": ["furnace"] },
-      { "id": "neutral", "temp": "neutral", "label": "Water & motion", "caption": "Washes, drains, spins", "machines": ["washer", "dishwasher", "luxury"], "hvacMachines": [] }
+      {
+        "id": "cold",
+        "temp": "cold",
+        "machines": [
+          "refrigerator",
+          "wine-ice"
+        ],
+        "hvacMachines": [
+          "ac"
+        ]
+      },
+      {
+        "id": "heat",
+        "temp": "heat",
+        "machines": [
+          "oven",
+          "range",
+          "dryer"
+        ],
+        "hvacMachines": [
+          "furnace"
+        ]
+      },
+      {
+        "id": "neutral",
+        "temp": "neutral",
+        "machines": [
+          "dishwasher",
+          "washer",
+          "luxury"
+        ],
+        "hvacMachines": []
+      }
     ],
     "cardLinkLabel": "Common faults and fixes",
-    "allLink": { "label": "All repair services", "href": "/services/" }
+    "allLink": {
+      "label": "All repair services",
+      "href": "/services/"
+    },
+    "_groupsNote": "Group labels and captions come from src/lib/taxonomy.ts MACHINE_GROUPS (one label set for Services, Diagnose, booking and the footer)."
   },
   "process": {
     "id": "how-it-works",
     "temp": "neutral",
     "eyebrow": "How it works",
-    "title": "How a repair works",
+    "title": "How an appliance repair visit works",
     "steps": [
       {
         "n": "01",
         "label": "Book",
         "title": "Book online or call",
         "body": "Tell us the appliance, the brand and what it’s doing. A photo of the model and serial label helps the technician arrive with the right part.",
-        "detail": { "text": "We confirm your window {{fact:responseTime}}.", "requires": { "facts": ["responseTime"] } }
+        "detail": {
+          "text": "We confirm your window {{fact:responseTime}}.",
+          "requires": {
+            "facts": [
+              "responseTime"
+            ]
+          }
+        }
       },
       {
         "n": "02",
         "label": "Diagnose",
         "title": "A diagnosis, in writing",
-        "body": "The technician tests the appliance, finds the failed part and writes down what failed and why. You’ll have the diagnostic fee in writing before we start, as California law requires.",
-        "sources": [{ "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" }]
+        "body": "The technician tests the appliance, finds the failed part and writes down what failed and why. You’ll know the diagnostic fee when you book, and California law requires us to give it to you in writing before any repair.",
+        "sources": [
+          {
+            "label": "Cal. Bus. & Prof. Code §9844",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+          }
+        ]
       },
       {
         "n": "03",
         "label": "Approve",
         "title": "A written estimate, then your call",
         "body": "Before any repair you get a written estimate for all parts and labor, and nothing beyond it is charged without your OK. If replacing makes more sense than repairing, we’ll say so.",
-        "sources": [{ "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" }]
+        "sources": [
+          {
+            "label": "Cal. Bus. & Prof. Code §9844",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+          }
+        ]
       },
       {
         "n": "04",
         "label": "Repair",
-        "title": "Repair, test, warranty",
-        "body": "We fix what you approved, test the appliance, and give you the replaced parts unless they go back to the manufacturer under warranty.",
-        "detail": { "text": "Repair warranty: {{fact:warranty.summary}}", "requires": { "facts": ["warranty.summary"] } },
-        "sources": [{ "label": "Cal. Bus. & Prof. Code §9843", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9843" }]
+        "title": "Repair and test",
+        "body": "We fix what you approved, test the appliance, and give you the replaced parts, except parts that go back to the manufacturer under warranty or that state rules exempt.",
+        "detail": {
+          "text": "Repair warranty: {{fact:warranty.partsDays}}-day parts and {{fact:warranty.laborDays}}-day labor on repairs we perform, provided by {{fact:brand.legalName}}.",
+          "requires": {
+            "facts": [
+              "warranty.partsDays",
+              "warranty.laborDays",
+              "brand.legalName"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "label": "Cal. Bus. & Prof. Code §9843",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9843"
+          }
+        ],
+        "titleWarranty": {
+          "text": "Repair, test, warranty",
+          "requires": {
+            "facts": [
+              "warranty.partsDays",
+              "warranty.laborDays"
+            ]
+          }
+        }
       }
     ],
     "lawNote": {
       "text": "One more California rule worth knowing: a repair company may not pay its technicians based on the value of the parts they replace.",
-      "sources": [{ "label": "Cal. Bus. & Prof. Code §9845", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9845" }]
+      "sources": [
+        {
+          "label": "Cal. Bus. & Prof. Code §9845",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9845"
+        }
+      ]
     }
   },
   "pricing": {
     "id": "pricing",
     "temp": "neutral",
     "eyebrow": "Pricing",
-    "title": "What the visit costs",
+    "title": "What an appliance repair service call costs",
     "feeLabel": "Diagnostic visit",
     "fee": "{{fact:pricing.diagnosticFee}}",
-    "allIn": "The full price of the visit, with no trip charge or other mandatory fees.",
+    "allIn": "{{claim:policies.noTripOrOtherFees|The full price of the visit, with no trip charge or other mandatory fees.}}",
     "credit": "{{if:pricing.feeCreditedToRepair|Credited toward any repair you approve.|Charged separately from the repair estimate.}}",
     "includesTitle": "The visit includes",
     "includes": [
@@ -226,46 +465,95 @@
       "A written diagnosis: what failed and why",
       "A written estimate for all parts and labor before any repair"
     ],
-    "declineNote": "Decide not to repair? The diagnostic fee is all you pay.",
-    "payment": { "text": "We accept {{fact:pricing.paymentMethods}}.", "requires": { "facts": ["pricing.paymentMethods"] } },
-    "costLink": { "label": "Typical repair costs in San Diego", "href": "/appliance-repair-cost/" },
-    "cta": { "label": "Book a diagnosis", "href": "/book/", "source": "home-pricing" },
+    "declineNote": "{{claim:policies.declineFeeOnly|Decide not to repair? The diagnostic fee is all you pay.}}",
+    "payment": {
+      "text": "We accept {{fact:pricing.paymentMethods}}.",
+      "requires": {
+        "facts": [
+          "pricing.paymentMethods"
+        ]
+      }
+    },
+    "costLink": {
+      "label": "Typical repair costs in San Diego",
+      "href": "/appliance-repair-cost/"
+    },
+    "cta": {
+      "label": "Book a diagnosis",
+      "href": "/book/",
+      "source": "home-pricing"
+    },
     "lawNote": {
-      "text": "California requires a written estimate before any repair, and written notice of a diagnostic fee before the work.",
+      "text": "California requires a written estimate before any repair, and written notice of the diagnostic fee before a repair is made in your home. It’s the law for every registered repair dealer; we put it first.",
       "sources": [
-        { "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" },
-        { "label": "Cal. Civil Code §1770 (all-in pricing)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770" }
+        {
+          "label": "Cal. Bus. & Prof. Code §9844",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+        },
+        {
+          "label": "Cal. Civil Code §1770 (all-in pricing)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770"
+        }
       ]
+    },
+    "plate": {
+      "label": "Cal. B&P §9844",
+      "text": "Written estimate before any repair"
     }
   },
   "brands": {
     "id": "brands",
     "temp": "neutral",
     "eyebrow": "Brands",
-    "title": "From Sub-Zero to Samsung",
-    "intro": "We service built-in and luxury brands alongside everyday ones, outside the manufacturer’s warranty. We’re independent: a brand name here tells you what we work on, not who we work for.",
-    "tierLabels": { "luxury": "Built-in & luxury", "premium": "Premium", "standard": "Everyday" },
+    "title": "Appliance brands we repair, from Sub-Zero to Samsung",
+    "intro": "We service built-in and luxury brands alongside everyday ones. We’re independent: a brand name here tells you what we work on, not who we work for.",
+    "tierLabels": {
+      "luxury": "Built-in & luxury",
+      "premium": "Premium",
+      "standard": "Everyday"
+    },
     "warrantyTip": "Still under the manufacturer’s warranty? Contact the manufacturer first; covered repairs normally go through their own service network.",
     "disclaimer": "Independent service company. Not affiliated with or authorized by the manufacturers named.",
-    "allLink": { "label": "All brands we repair", "href": "/brands/" }
+    "allLink": {
+      "label": "All brands we repair",
+      "href": "/brands/"
+    }
   },
   "comfort": {
     "id": "comfort",
     "temp": "cold",
-    "requires": { "feature": "hvac" },
+    "requires": {
+      "feature": "hvac"
+    },
     "eyebrow": "Comfort",
     "title": "AC and heating, repaired",
-    "intro": "The same written-diagnosis approach, applied to the condenser outside and the furnace in the attic, garage or closet. We repair cooling and heating systems; we don’t sell or install new ones.",
+    "intro": "The same written-diagnosis approach, applied to the condenser outside and the furnace in the attic, garage or closet.{{claim:policies.repairOnly| We repair cooling and heating systems; we don’t sell or install new ones.}}",
     "cards": [
-      { "machine": "ac", "temp": "cold", "title": "Air conditioning", "href": "/ac-repair/", "linkLabel": "AC repair" },
-      { "machine": "furnace", "temp": "heat", "title": "Heating", "href": "/furnace-repair/", "linkLabel": "Furnace repair" }
+      {
+        "machine": "ac",
+        "temp": "cold",
+        "title": "Air conditioning repair",
+        "href": "/ac-repair/",
+        "caption": "Condenser, compressor, capacitor, coil and air handler."
+      },
+      {
+        "machine": "furnace",
+        "temp": "heat",
+        "title": "Heating and furnace repair",
+        "href": "/furnace-repair/",
+        "caption": "Ignition, flame sensing, inducer, blower and controls."
+      }
     ],
     "localLine": "Coastal condensers contend with salt air; inland systems carry the Santa Ana heat. More on both below.",
     "license": {
       "text": "CSLB Lic. #{{fact:licenses.cslb}} (C-20).",
       "linkLabel": "Check it at cslb.ca.gov",
-      "href": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx",
-      "requires": { "facts": ["licenses.cslb"] }
+      "href": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=",
+      "requires": {
+        "facts": [
+          "licenses.cslb"
+        ]
+      }
     }
   },
   "serviceArea": {
@@ -274,15 +562,58 @@
     "eyebrow": "Service area",
     "title": "San Diego and coastal North County",
     "intro": "We work across the City of San Diego and up the North County coast from Del Mar to Carlsbad, with inland communities from Rancho Santa Fe to Poway and San Marcos.",
-    "driveTime": "We plan visits by real drive time, not a circle drawn on a map, so the edge of the area follows the roads. Enter your ZIP when you book and you’ll know right away whether we reach you.",
-    "dispatchNote": { "text": "{{fact:serviceRegion.dispatchNote}}", "requires": { "facts": ["serviceRegion.dispatchNote"] } },
+    "driveTime": "{{claim:policies.driveTimeRouting|We plan visits by drive time, not a circle on a map, so the edge of our area follows the roads. }}Near the edge? Call and we’ll check the route.",
+    "dispatchNote": {
+      "text": "{{fact:serviceRegion.dispatchNote}}",
+      "requires": {
+        "facts": [
+          "serviceRegion.dispatchNote"
+        ]
+      }
+    },
     "groups": [
-      { "id": "city", "label": "City of San Diego", "areas": ["la-jolla", "pacific-beach", "point-loma", "clairemont", "university-city", "mira-mesa", "scripps-ranch", "carmel-valley", "rancho-penasquitos", "rancho-bernardo"] },
-      { "id": "coast", "label": "North County coast", "areas": ["del-mar", "solana-beach", "encinitas", "carlsbad", "oceanside"] },
-      { "id": "inland", "label": "Inland North County", "areas": ["rancho-santa-fe", "4s-ranch", "poway", "san-marcos", "escondido", "vista"] }
+      {
+        "id": "city",
+        "label": "City of San Diego",
+        "areas": [
+          "la-jolla",
+          "pacific-beach",
+          "point-loma",
+          "clairemont",
+          "university-city",
+          "mira-mesa",
+          "scripps-ranch",
+          "carmel-valley",
+          "rancho-penasquitos",
+          "rancho-bernardo"
+        ]
+      },
+      {
+        "id": "coast",
+        "label": "North County coast",
+        "areas": [
+          "del-mar",
+          "solana-beach",
+          "encinitas",
+          "carlsbad",
+          "oceanside"
+        ]
+      },
+      {
+        "id": "inland",
+        "label": "Inland North County",
+        "areas": [
+          "rancho-santa-fe",
+          "4s-ranch",
+          "poway",
+          "san-marcos",
+          "escondido",
+          "vista"
+        ]
+      }
     ],
     "groupsNote": "Render only areas that are live (getAreas()); boundary areas with status 'review' disappear in production automatically.",
-    "mapCaption": "Line drawing of the coast from Oceanside to Point Loma. Each dot is a community we serve.",
+    "mapCaption": "Line drawing of the coast from Oceanside to Point Loma. Labeled dots are the communities we list.",
     "zip": {
       "label": "Check your ZIP",
       "placeholder": "e.g. 92037",
@@ -292,7 +623,11 @@
       "edge": "{{run:zip}} is near the edge of our area. Call us and we’ll check the route.",
       "outside": "{{run:zip}} is usually outside our area. Call anyway; if we can’t reach you, we’ll say so."
     },
-    "allLink": { "label": "All service areas", "href": "/service-areas/" }
+    "allLink": {
+      "label": "All service areas",
+      "href": "/service-areas/"
+    },
+    "legend": "Arrow = area page · plain = served, page coming"
   },
   "localKnowledge": {
     "id": "san-diego",
@@ -304,14 +639,23 @@
       {
         "id": "hard-water",
         "temp": "neutral",
-        "stat": "16 gr/gal",
-        "statLabel": "Average hardness of City of San Diego tap water (276 ppm)",
+        "stat": "14 gr/gal",
+        "statLabel": "2025 average hardness of City of San Diego water, by treatment plant (237–242 ppm)",
         "title": "Very hard water",
-        "body": "City of San Diego tap water averages about 16 grains per gallon (276 ppm), and the U.S. Geological Survey classes anything above 180 ppm as very hard. The minerals leave scale wherever water is heated or metered: dishwasher heaters, ice-maker fill valves, steam ovens. For a dishwasher’s hardness setting, use your own supplier’s figure; Olivenhain Municipal Water District, for one, publishes “up to about 250 ppm.”",
+        "body": "City of San Diego tap water averaged about 14 grains per gallon in 2025 (242 ppm from the Miramar plant, 237 ppm from Alvarado), and the U.S. Geological Survey classes anything above 180 ppm as very hard. The minerals leave scale wherever water is heated or metered: dishwasher heaters, ice-maker fill valves, steam ovens. For a dishwasher’s hardness setting, use your own supplier’s figure; Olivenhain Municipal Water District, for one, publishes “up to about 250 ppm” for dishwasher settings (its 2025 report lists 200 ppm).",
         "sources": [
-          { "label": "City of San Diego, Water Quality", "url": "https://www.sandiego.gov/public-utilities/water-quality" },
-          { "label": "USGS, Hardness of Water", "url": "https://www.usgs.gov/water-science-school/science/hardness-water" },
-          { "label": "Olivenhain Municipal Water District, Potable Water", "url": "https://www.olivenhain.com/your-water-supplies/potable-water/" }
+          {
+            "label": "City of San Diego, 2025 Drinking Water Quality Report",
+            "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf"
+          },
+          {
+            "label": "USGS, Hardness of Water",
+            "url": "https://www.usgs.gov/water-science-school/science/hardness-water"
+          },
+          {
+            "label": "Olivenhain Municipal Water District, Potable Water",
+            "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+          }
         ]
       },
       {
@@ -324,7 +668,12 @@
           "default": "Carrier, the HVAC manufacturer, notes that salt water can be carried as far as two miles inland, with distance, wind and humidity setting how fast metal corrodes. Near the coast, keep an eye on anything with exposed metal, from outdoor appliances to vent hoods.",
           "hvac": "Carrier, the HVAC manufacturer, notes that salt water can be carried as far as two miles inland, where it corrodes outdoor coils and can lead to refrigerant leaks. If your condenser is in that range, keep it clear of debris, check the fins for crust or pitting, and keep up with servicing."
         },
-        "sources": [{ "label": "Carrier, Coastal Heating and Air", "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/" }]
+        "sources": [
+          {
+            "label": "Carrier, Coastal Heating and Air",
+            "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/"
+          }
+        ]
       },
       {
         "id": "santa-ana",
@@ -333,12 +682,14 @@
         "statLabel": "When Santa Ana winds are most common, per the National Weather Service",
         "title": "Santa Ana heat",
         "body": {
-          "default": "Santa Ana winds push warm, very dry desert air toward the coast, most often between September and May, according to the National Weather Service. They can bring the year’s hottest days in autumn, when garage refrigerators, freezers and wine coolers work hardest.",
-          "hvac": "Santa Ana winds push warm, very dry desert air toward the coast, most often between September and May, according to the National Weather Service. They can bring the year’s hottest days in autumn, when garage freezers work hardest and an air conditioner that idled all summer suddenly runs all afternoon."
+          "default": "Santa Ana winds push warm, very dry desert air toward the coast, most often between September and May, according to the National Weather Service. On those days garage refrigerators, freezers and wine coolers work hardest.",
+          "hvac": "Santa Ana winds push warm, very dry desert air toward the coast, most often between September and May, according to the National Weather Service. On those days garage freezers work hardest, and an air conditioner that idled all summer can run all afternoon."
         },
         "sources": [
-          { "label": "National Weather Service, Mountain and Valley Winds", "url": "https://www.weather.gov/safety/wind-mountain-valley" },
-          { "label": "Wikipedia, Santa Ana winds", "url": "https://en.wikipedia.org/wiki/Santa_Ana_winds" }
+          {
+            "label": "National Weather Service, Mountain and Valley Winds",
+            "url": "https://www.weather.gov/safety/wind-mountain-valley"
+          }
         ]
       },
       {
@@ -352,27 +703,68 @@
           "hvac": "In May and June, cool, moist marine air often keeps the coast gray and mild while inland neighborhoods run warmer; California’s environmental health agency notes that coastal fog limits unusually high daytime temperatures along the coast. Coastal and inland homes ask very different things of an air conditioner."
         },
         "sources": [
-          { "label": "California OEHHA, Coastal Fog (Indicators of Climate Change)", "url": "https://oehha.ca.gov/sites/default/files/media/2026-09/07_CoastalFog.pdf" },
-          { "label": "Wikipedia, June Gloom", "url": "https://en.wikipedia.org/wiki/June_Gloom" },
-          { "label": "Carrier, Coastal Heating and Air", "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/" }
+          {
+            "label": "California OEHHA, Coastal Fog (Indicators of Climate Change)",
+            "url": "https://oehha.ca.gov/sites/default/files/media/2026-09/07_CoastalFog.pdf"
+          },
+          {
+            "label": "Carrier, Coastal Heating and Air",
+            "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/"
+          }
         ]
       }
     ],
-    "guideLink": { "label": "San Diego hard water and your appliances", "href": "/guides/san-diego-hard-water-appliances/", "status": "wave2", "_note": "Render only once the guide page exists (doc 04 §6.7)." }
+    "guideLink": {
+      "label": "San Diego hard water and your appliances",
+      "href": "/guides/san-diego-hard-water-appliances/",
+      "status": "wave2",
+      "_note": "Render only once the guide page exists (doc 04 §6.7)."
+    }
   },
   "reviews": {
     "id": "reviews",
     "temp": "neutral",
     "eyebrow": "Reviews",
     "title": "What customers say",
-    "empty": "Reviews will appear here as customers leave them: first name, neighborhood and appliance, quoted with permission and linked to where they were posted. We don’t pay for reviews, hide unfavorable ones or write our own. Federal rules forbid all three.",
-    "emptySources": [{ "label": "FTC rule on consumer reviews, 16 CFR Part 465", "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465" }],
-    "intro": "Selected reviews, quoted with permission.",
-    "rating": { "text": "{{fact:reviews.rating}} average from {{fact:reviews.count}} reviews", "requires": { "facts": ["reviews.rating", "reviews.count"] } },
-    "allLink": { "label": "Read all reviews", "hrefFrom": "business.reviews.sourceUrl", "requires": { "facts": ["reviews.count"] } },
+    "empty": "Reviews will appear here as customers leave them: first name, neighborhood and appliance, quoted with permission and linked to where they were posted. We don’t pay for reviews, hide unfavorable ones or write our own. The FTC’s rule on consumer reviews bans fake reviews and reviews bought for a positive spin.",
+    "emptySources": [
+      {
+        "label": "FTC rule on consumer reviews, 16 CFR Part 465",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+      }
+    ],
+    "intro": "Recent reviews, quoted with permission.",
+    "rating": {
+      "text": "{{fact:reviews.rating}} average from {{fact:reviews.count}} reviews on {{fact:reviews.platform}}, as of {{fact:reviews.asOf}}",
+      "requires": {
+        "facts": [
+          "reviews.rating",
+          "reviews.count",
+          "reviews.platform",
+          "reviews.asOf"
+        ]
+      }
+    },
+    "allLink": {
+      "label": "Read every review on {{fact:reviews.platform}}",
+      "hrefFrom": "business.reviews.sourceUrl",
+      "requires": {
+        "facts": [
+          "reviews.sourceUrl",
+          "reviews.platform"
+        ]
+      }
+    },
     "cardMeta": "First name and last initial · neighborhood · appliance and brand (doc 06 §8.4). Data comes from the admin store, never typed here.",
-    "placeholderCard": { "text": "Awaiting a verified review", "count": 3, "requires": { "mode": "preview" } },
-    "productionWhenEmpty": "hide"
+    "placeholderCard": {
+      "text": "[REVIEWS] · first name · neighborhood · appliance · linked to source",
+      "requires": {
+        "mode": "preview"
+      }
+    },
+    "productionWhenEmpty": "hide",
+    "items": [],
+    "_itemsNote": "Verified review cards from the admin store: { name, area, appliance, text, url, date }. Never typed by hand. The band shows in production only when at least one exists."
   },
   "guides": {
     "id": "guides",
@@ -382,36 +774,93 @@
     "eyebrow": "Guides",
     "title": "Before you call",
     "intro": "Plain-language guides to the most common faults, with the checks that are safe to do yourself and the point where it’s time to book.",
-    "allLink": { "label": "All repair guides", "href": "/guides/" }
+    "allLink": {
+      "label": "All repair guides",
+      "href": "/guides/"
+    }
   },
   "faq": {
     "id": "faq",
     "temp": "neutral",
     "eyebrow": "FAQ",
     "title": "Appliance repair questions, answered",
-    "ids": ["faq-service-call-cost", "faq-50-50-rule", "faq-luxury-brands", "faq-warranty", "faq-before-booking", "faq-what-to-have-ready", "faq-areas", "faq-install"],
-    "hvacIds": ["faq-hvac-repair"],
+    "ids": [
+      "faq-service-call-cost",
+      "faq-50-50-rule",
+      "faq-luxury-brands",
+      "faq-warranty",
+      "faq-parts-order",
+      "faq-cant-fix",
+      "faq-who-comes",
+      "faq-before-booking",
+      "faq-what-to-have-ready",
+      "faq-areas",
+      "faq-install"
+    ],
+    "hvacIds": [
+      "faq-hvac-repair"
+    ],
     "_note": "Items live in faqs.json (scope 'home' and 'hvac'; scope 'global' items such as faq-diagnostic-visit, faq-hard-water and faq-registration are for /faq/). Show ids in order, then hvacIds when hvacEnabled(). Use 'questionHvac'/'answerHvac' when present and hvacEnabled(). FAQPage JSON-LD: visible items only, minus any whose 'facts' are missing.",
-    "allLink": { "label": "More answers", "href": "/faq/" }
+    "allLink": {
+      "label": "More answers",
+      "href": "/faq/"
+    }
   },
   "finalCta": {
     "id": "book",
     "temp": "cold",
     "eyebrow": "Book",
-    "title": "Tell us what it’s doing.",
-    "body": "Book online in a few steps, or call and talk it through. Either way, you’ll have a written diagnosis and estimate before any repair begins.",
-    "book": { "label": "Book a diagnosis", "href": "/book/", "source": "home-final" },
-    "call": { "label": "Call {{fact:phone.display}}", "ariaLabel": "Call {{brand.short}} at {{fact:phone.display}}" },
-    "text": { "label": "Text us", "requires": { "sms": true } },
-    "hours": { "text": "Phones: {{fact:hours}}", "requires": { "facts": ["hours"] } }
+    "title": "Book appliance repair in San Diego.",
+    "body": "Tell us what it’s doing. Book online in a few steps, or call and talk it through. Either way, you’ll have a written diagnosis and estimate before any repair begins.",
+    "book": {
+      "label": "Book a diagnosis",
+      "href": "/book/",
+      "source": "home-final"
+    },
+    "call": {
+      "label": "Call {{fact:phone.display}}",
+      "ariaLabel": "Call {{brand.short}} at {{fact:phone.display}}"
+    },
+    "text": {
+      "label": "Text us",
+      "requires": {
+        "sms": true
+      }
+    },
+    "hours": {
+      "text": "Phones: {{fact:hours}}",
+      "requires": {
+        "facts": [
+          "hours"
+        ]
+      }
+    }
   },
   "footer": {
     "tagline": "A repair starts with understanding the problem, not guessing at a replacement.",
     "_taglineSource": "The prototype's own positioning line (doc 01 §13, 'Keep' item 3).",
     "independence": "Independent service company. Brand names identify the equipment we service and do not imply manufacturer authorization.",
-    "bhgs": { "text": "California BHGS Electronic & Appliance Repair Dealer Reg. #{{fact:licenses.bhgs}}", "href": "https://search.dca.ca.gov/" },
-    "cslb": { "text": "CSLB Lic. #{{fact:licenses.cslb}} (C-20)", "href": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx", "requires": { "feature": "hvac" } },
-    "addressNote": "Registered business address. Service is provided at your home.",
-    "_sources": [{ "label": "Doc 05 §5.9 compliance copy blocks", "url": "https://www.law.cornell.edu/regulations/california/16-CCR-2751" }]
+    "bhgs": {
+      "text": "California BHGS Electronic & Appliance Repair Dealer Reg. #{{fact:licenses.bhgs}}",
+      "href": "https://search.dca.ca.gov/"
+    },
+    "cslb": {
+      "text": "CSLB Lic. #{{fact:licenses.cslb}} (C-20)",
+      "href": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=",
+      "requires": {
+        "feature": "hvac"
+      }
+    },
+    "addressNote": "Registered business address.{{claim:policies.inHomeOnly| Service is provided at your home.}}",
+    "_sources": [
+      {
+        "label": "Doc 05 §5.9 compliance copy blocks",
+        "url": "https://www.law.cornell.edu/regulations/california/16-CCR-2751"
+      }
+    ],
+    "shopNote": {
+      "text": "If a repair can’t be finished in your home and we take the appliance to our shop, we tell you the charges in writing first.",
+      "_note": "16 CCR §2751(c): shown only when policies.inHomeOnly is false; owner wording for the charges needed."
+    }
   }
 }

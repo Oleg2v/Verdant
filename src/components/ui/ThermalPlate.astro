@@ -26,7 +26,7 @@ const { mode = 'cold', for: target, class: cls } = Astro.props;
 <div class:list={['thermal', cls]} data-thermal-plate data-mode={mode} data-for={target}>
   <div class="thermal__plate" aria-hidden="true"><canvas></canvas></div>
   <slot />
-  <button type="button" class="thermal__pause" aria-pressed="false" title="Pause background motion" hidden>
+  <button type="button" class="thermal__pause" aria-pressed="false" title="Pause background" hidden>
     <svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path class="i-pause" d="M2 1v8M8 1v8" /><path class="i-play" d="M2.5 1v8L9 5z" /></svg>
     <span class="thermal__sr">Pause background motion</span>
   </button>
@@ -88,6 +88,7 @@ const { mode = 'cold', for: target, class: cls } = Astro.props;
     block-size: 100%;
   }
 
+  /* 32 px hairline disc, 44 px hit area (WCAG 2.2.2 control, doc 06 §8.6). */
   .thermal__pause {
     place-self: end;
     z-index: 1;
@@ -100,6 +101,19 @@ const { mode = 'cold', for: target, class: cls } = Astro.props;
     background: none;
     color: var(--graphite, #4e555b);
     cursor: pointer;
+  }
+  .thermal__pause::before {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: 32px;
+    block-size: 32px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--paper, #f4f2ed);
+  }
+  .thermal__pause svg {
+    grid-area: 1 / 1;
+    position: relative;
   }
   .thermal__sr {
     position: absolute;

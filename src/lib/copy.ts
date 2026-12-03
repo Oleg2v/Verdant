@@ -3,6 +3,8 @@
  *
  *   {{fact:KEY}}            client fact -> <Fact k="KEY" /> (preview chip / production error)
  *   {{if:KEY|YES|NO}}       boolean fact: true -> YES, false -> NO, null -> the fact chip
+ *   {{claim:KEY|TEXT}}      owner-attested policy (business.json policies.*): true -> TEXT, false -> nothing,
+ *                           null -> preview: TEXT marked "awaiting confirmation" (dashed underline); production: error
  *   {{brand.name}} {{brand.short}} {{serviceRegion.short}} {{serviceRegion.long}}
  *   {{run:NAME}}            a value a script fills in; rendered as an empty <span data-run="NAME">
  *   [label](/path/)         internal link
@@ -11,12 +13,14 @@
  * Variants ({ default, hvac }) pick 'hvac' when hvacEnabled(). `requires` gates whole objects.
  * Render with src/components/ui/Copy.astro; plainText() gives the JSON-LD form (null while a fact is missing).
  */
-import { brand, fact, FACT_LABELS, factValue, hvacEnabled, IS_PREVIEW, serviceRegion, smsEnabled, type FactKey } from './facts';
+import { brand, fact, FACT_LABELS, factValue, hvacEnabled, IS_PREVIEW, MissingFactError, serviceRegion, smsEnabled, type FactKey } from './facts';
 
 export type Variant<T> = T | { default: T; hvac?: T };
 
 export interface Requires {
   facts?: string[];
+  /** Boolean policy facts that must be true (production). Preview renders, marked unconfirmed. */
+  claims?: string[];
   feature?: 'hvac';
   sms?: boolean;
   mode?: 'preview';
@@ -45,6 +49,7 @@ export function allowed(o: { requires?: Requires | undefined } | null | undefine
   if (r.feature === 'hvac' && !hvacEnabled()) return false;
   if (r.sms && !smsEnabled()) return false;
   if (r.mode === 'preview' && !IS_PREVIEW) return false;
+  if (r.claims?.length && !IS_PREVIEW && !r.claims.every((k) => isFactKey(k) && factValue(k) === true)) return false;
   if (r.facts?.length && !IS_PREVIEW) return r.facts.every((k) => isFactKey(k) && factValue(k) !== null);
   return true;
 }
@@ -58,9 +63,11 @@ export type Seg =
   | { t: 'text'; v: string }
   | { t: 'fact'; k: FactKey }
   | { t: 'run'; name: string }
-  | { t: 'link'; href: string; label: string };
+  | { t: 'link'; href: string; label: string }
+  /** Policy claim not yet confirmed (preview only): render the text, marked. */
+  | { t: 'claim'; k: FactKey; segs: Seg[] };
 
-const TOKEN = /\{\{(fact|if|run):([^}]+)\}\}|\{\{(brand\.(?:name|short)|serviceRegion\.(?:short|long))\}\}|\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+const TOKEN = /\{\{(fact|if|run|claim):([^}]+)\}\}|\{\{(brand\.(?:name|short)|serviceRegion\.(?:short|long))\}\}|\[([^\]]+)\]\((\/[^)\s]*)\)/g;
 
 function constant(key: string): string {
   switch (key) {
@@ -100,6 +107,17 @@ export function parse(s: string): Seg[] {
       if (v === true) out.push(...parse(yes));
       else if (v === false) out.push(...parse(no));
       else out.push({ t: 'fact', k: key });
+    } else if (kind === 'claim' && body) {
+      const bar = body.indexOf('|');
+      const key = body.slice(0, bar);
+      const said = body.slice(bar + 1);
+      if (!isFactKey(key)) continue;
+      const v = factValue(key);
+      if (v === true) for (const seg of parse(said)) seg.t === 'text' ? text(seg.v) : out.push(seg);
+      else if (v === null) {
+        if (!IS_PREVIEW) throw new MissingFactError(key);
+        out.push({ t: 'claim', k: key, segs: parse(said) });
+      }
     }
   }
   text(s.slice(i));
@@ -117,7 +135,7 @@ export function plainText(s: string): string | null {
   for (const seg of parse(s)) {
     if (seg.t === 'text') out += seg.v;
     else if (seg.t === 'link') out += seg.label;
-    else if (seg.t === 'run') return null;
+    else if (seg.t === 'run' || seg.t === 'claim') return null;
     else {
       if (factValue(seg.k) === null) return null;
       out += fact(seg.k);
@@ -128,9 +146,11 @@ export function plainText(s: string): string | null {
 
 /** Plain text for attributes in preview too: missing facts print as their [LABEL] token (preview only). */
 export function attrText(s: string): string {
-  return parse(s)
-    .map((seg) => (seg.t === 'text' ? seg.v : seg.t === 'link' ? seg.label : seg.t === 'run' ? '' : fact(seg.k)))
-    .join('')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const flat = (segs: Seg[]): string =>
+    segs
+      .map((seg) =>
+        seg.t === 'text' ? seg.v : seg.t === 'link' ? seg.label : seg.t === 'run' ? '' : seg.t === 'claim' ? flat(seg.segs) : fact(seg.k),
+      )
+      .join('');
+  return flat(parse(s)).replace(/\s+/g, ' ').trim();
 }

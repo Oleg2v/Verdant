@@ -81,7 +81,8 @@ const labelled = areas.filter((a) => place[a.id]).map((a) => a.data.name);
   class:list={['diagram', 'area-map', cls]}
   viewBox="0 0 400 560"
   role="img"
-  aria-labelledby={id ? `${id}-t ${id}-d` : undefined}
+  aria-labelledby={id ? `${id}-t` : undefined}
+  aria-describedby={id ? `${id}-d` : undefined}
   data-highlight={highlight.length ? highlight.join(' ') : undefined}
   fill="none"
   stroke="currentColor"

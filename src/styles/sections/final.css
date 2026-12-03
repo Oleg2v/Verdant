@@ -21,7 +21,8 @@
   color: var(--graphite-on-ink);
 }
 .final__title {
-  font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6.5rem);
+  /* Never above the H1 (hierarchy): ~77px at 1440 vs the H1 78px; 36px at 390 vs 40px. */
+  font-size: clamp(2.25rem, 1.2rem + 4vw, 4.75rem);
   font-weight: 760;
   font-stretch: 104%;
   letter-spacing: -0.03em;

@@ -2,12 +2,21 @@
   {
     "id": "faq-service-call-cost",
     "question": "How much does an appliance repair service call cost in San Diego?",
-    "answer": "Our diagnostic visit is {{fact:pricing.diagnosticFee}}, the full price of the visit with no trip charge or other mandatory fees. {{if:pricing.feeCreditedToRepair|It is credited toward any repair you approve.|It is charged separately from the repair.}} The repair price depends on the part and the labor, so you get a written estimate before any work starts, as California law requires. See [typical repair costs in San Diego](/appliance-repair-cost/).",
+    "answer": "Our diagnostic visit is {{fact:pricing.diagnosticFee}}{{claim:policies.noTripOrOtherFees|, the full price of the visit with no trip charge or other mandatory fees}}. {{if:pricing.feeCreditedToRepair|It is credited toward any repair you approve.|It is charged separately from the repair.}} The repair price depends on the part and the labor, so you get a written estimate before any work starts, as California law requires. See [typical repair costs in San Diego](/appliance-repair-cost/).",
     "scope": "home",
-    "facts": ["pricing.diagnosticFee", "pricing.feeCreditedToRepair"],
+    "facts": [
+      "pricing.diagnosticFee",
+      "pricing.feeCreditedToRepair"
+    ],
     "sources": [
-      { "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" },
-      { "label": "Cal. Civil Code §1770(a)(29)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770" }
+      {
+        "label": "Cal. Bus. & Prof. Code §9844",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+      },
+      {
+        "label": "Cal. Civil Code §1770(a)(29)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1770"
+      }
     ],
     "order": 10,
     "status": "published"
@@ -15,11 +24,14 @@
   {
     "id": "faq-diagnostic-visit",
     "question": "What happens during the diagnostic visit?",
-    "answer": "The technician tests the appliance to find the part that failed, rather than guessing from the symptom, then gives you a written diagnosis and a written estimate covering all parts and labor. Nothing is repaired until you approve that estimate, and nothing beyond it is charged without your OK. If you decide not to go ahead, the diagnostic fee is all you pay.",
+    "answer": "The technician tests the appliance to find the part that failed, rather than guessing from the symptom, then gives you a written diagnosis and a written estimate covering all parts and labor. Nothing is repaired until you approve that estimate, and nothing beyond it is charged without your OK.{{claim:policies.declineFeeOnly| If you decide not to go ahead, the diagnostic fee is all you pay.}}",
     "scope": "global",
     "facts": [],
     "sources": [
-      { "label": "Cal. Bus. & Prof. Code §9844", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844" }
+      {
+        "label": "Cal. Bus. & Prof. Code §9844",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+      }
     ],
     "order": 120,
     "status": "published"
@@ -36,23 +48,100 @@
   {
     "id": "faq-luxury-brands",
     "question": "Do you repair Sub-Zero, Wolf, Thermador and other luxury brands?",
-    "answer": "Yes. We repair Sub-Zero, Wolf, Thermador, Viking, Miele, Dacor and Monogram, along with Fisher & Paykel, Bosch, Samsung, LG, Whirlpool and GE. We’re independent, not affiliated with or authorized by any manufacturer, and we work on appliances outside the manufacturer’s warranty; if yours is still covered, contact the manufacturer first. See [all brands we repair](/brands/).",
+    "answer": "Yes. We repair {{brandList}}. We’re independent, not affiliated with or authorized by any manufacturer; if your appliance is still under the manufacturer’s warranty, contact the manufacturer first. See [all brands we repair](/brands/).",
     "scope": "home",
     "facts": [],
     "order": 40,
-    "status": "published"
+    "status": "published",
+    "_note": "{{brandList}} is generated from the live brands (getBrands(), luxury first), so the answer always matches the brand index."
   },
   {
     "id": "faq-warranty",
     "question": "Do your repairs come with a warranty?",
-    "answer": "Yes. {{fact:warranty.summary}} This covers the repair we make. If the appliance is still under the manufacturer’s warranty, that coverage runs through the manufacturer.",
+    "answer": "Yes. Repairs we perform carry a {{fact:warranty.partsDays}}-day parts and {{fact:warranty.laborDays}}-day labor warranty, provided by {{fact:brand.legalName}}. This covers the repair we make. If the appliance is still under the manufacturer’s warranty, that coverage runs through the manufacturer.",
     "scope": "home",
-    "facts": ["warranty.summary"],
-    "requires": { "facts": ["warranty.summary"] },
+    "facts": [
+      "warranty.partsDays",
+      "warranty.laborDays",
+      "brand.legalName"
+    ],
+    "requires": {
+      "facts": [
+        "warranty.partsDays",
+        "warranty.laborDays",
+        "brand.legalName"
+      ]
+    },
     "sources": [
-      { "label": "16 CCR §2751(b), warranty terms in advertising", "url": "https://www.law.cornell.edu/regulations/california/16-CCR-2751" }
+      {
+        "label": "16 CCR §2751(b), warranty terms in advertising",
+        "url": "https://www.law.cornell.edu/regulations/california/16-CCR-2751"
+      }
     ],
     "order": 50,
+    "status": "published"
+  },
+  {
+    "id": "faq-parts-order",
+    "question": "What if a part has to be ordered?",
+    "answer": "The return visit to fit it is part of your written estimate{{if:policies.noSecondVisitFee|, with no second diagnostic fee|}}. Typical lead time for parts: {{fact:parts.leadTime}}.",
+    "scope": "home",
+    "facts": [
+      "policies.noSecondVisitFee",
+      "parts.leadTime"
+    ],
+    "requires": {
+      "facts": [
+        "policies.noSecondVisitFee",
+        "parts.leadTime"
+      ]
+    },
+    "sources": [
+      {
+        "label": "Cal. Bus. & Prof. Code §9844",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9844"
+      }
+    ],
+    "order": 52,
+    "status": "published"
+  },
+  {
+    "id": "faq-cant-fix",
+    "question": "What if it can’t be repaired?",
+    "answer": "You pay only the diagnostic visit ({{fact:pricing.diagnosticFee}}), and you keep the written diagnosis, so you can decide what to do next.",
+    "scope": "home",
+    "facts": [
+      "pricing.diagnosticFee",
+      "policies.declineFeeOnly"
+    ],
+    "claims": [
+      "policies.declineFeeOnly"
+    ],
+    "requires": {
+      "facts": [
+        "pricing.diagnosticFee"
+      ],
+      "claims": [
+        "policies.declineFeeOnly"
+      ]
+    },
+    "order": 54,
+    "status": "published"
+  },
+  {
+    "id": "faq-who-comes",
+    "question": "Who comes to my home?",
+    "answer": "{{fact:team.summary}}",
+    "scope": "home",
+    "facts": [
+      "team.summary"
+    ],
+    "requires": {
+      "facts": [
+        "team.summary"
+      ]
+    },
+    "order": 56,
     "status": "published"
   },
   {
@@ -76,13 +165,22 @@
   {
     "id": "faq-hard-water",
     "question": "Does San Diego have hard water, and does it affect appliances?",
-    "answer": "Yes. City of San Diego tap water averages about 16 grains per gallon (276 ppm) of hardness, and the U.S. Geological Survey classes anything over 180 ppm as very hard. Over time the minerals build scale wherever water is heated or metered: dishwasher heating elements, ice-maker and refrigerator water valves, and steam ovens. If your dishwasher has a water-hardness setting, set it from your supplier’s published figure; North County districts such as Olivenhain Municipal Water District publish their own.",
+    "answer": "Yes. City of San Diego tap water averaged about 14 grains per gallon in 2025 (242 ppm from the Miramar plant, 237 ppm from Alvarado), and the U.S. Geological Survey classes anything over 180 ppm as very hard. Over time the minerals build scale wherever water is heated or metered: dishwasher heating elements, ice-maker and refrigerator water valves, and steam ovens. If your dishwasher has a water-hardness setting, set it from your supplier’s published figure; North County districts such as Olivenhain Municipal Water District publish their own.",
     "scope": "global",
     "facts": [],
     "sources": [
-      { "label": "City of San Diego, Water Quality", "url": "https://www.sandiego.gov/public-utilities/water-quality" },
-      { "label": "USGS, Hardness of Water", "url": "https://www.usgs.gov/water-science-school/science/hardness-water" },
-      { "label": "Olivenhain Municipal Water District, Potable Water", "url": "https://www.olivenhain.com/your-water-supplies/potable-water/" }
+      {
+        "label": "City of San Diego, 2025 Drinking Water Quality Report",
+        "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf"
+      },
+      {
+        "label": "USGS, Hardness of Water",
+        "url": "https://www.usgs.gov/water-science-school/science/hardness-water"
+      },
+      {
+        "label": "Olivenhain Municipal Water District, Potable Water",
+        "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+      }
     ],
     "order": 130,
     "status": "published"
@@ -90,7 +188,7 @@
   {
     "id": "faq-areas",
     "question": "What areas do you serve?",
-    "answer": "San Diego and coastal North County, from Point Loma, Pacific Beach and La Jolla to Carmel Valley, Rancho Peñasquitos and Rancho Bernardo, and from Del Mar, Solana Beach, Encinitas and Carlsbad inland to Rancho Santa Fe, Poway and San Marcos. We plan visits by drive time rather than a fixed radius, so enter your ZIP when you book, or see [all service areas](/service-areas/).",
+    "answer": "San Diego and coastal North County, from Point Loma, Pacific Beach and La Jolla to Carmel Valley, Rancho Peñasquitos and Rancho Bernardo, and from Del Mar, Solana Beach, Encinitas and Carlsbad inland to Rancho Santa Fe, Poway and San Marcos.{{claim:policies.driveTimeRouting| We plan visits by drive time rather than a fixed radius.}} Check your ZIP when you book, or see [all service areas](/service-areas/).",
     "scope": "home",
     "facts": [],
     "order": 90,
@@ -99,22 +197,43 @@
   {
     "id": "faq-install",
     "question": "Do you install new appliances?",
-    "answer": "No. We’re a repair-only service: we diagnose and fix the appliances you already have, and we don’t sell or install new ones. If a repair isn’t worth making, we’ll tell you, so you can decide what to do next.",
+    "answer": "No. {{claim:policies.repairOnly|We’re a repair-only service: we diagnose and fix the appliances you already have, and we don’t sell or install new ones.}} If a repair isn’t worth making, we’ll tell you, so you can decide what to do next.",
     "scope": "home",
     "facts": [],
     "order": 100,
-    "status": "published"
+    "status": "published",
+    "claims": [
+      "policies.repairOnly"
+    ],
+    "requires": {
+      "claims": [
+        "policies.repairOnly"
+      ]
+    }
   },
   {
     "id": "faq-hvac-repair",
     "question": "Do you repair air conditioners and furnaces?",
-    "answer": "Yes. We repair residential air conditioning and furnaces under California contractor’s license CSLB #{{fact:licenses.cslb}} (C-20), with the same written diagnosis and estimate before any work. We repair systems; we don’t sell or install new ones. See [AC repair](/ac-repair/) and [furnace repair](/furnace-repair/).",
+    "answer": "Yes. We repair residential air conditioning and furnaces under California contractor’s license CSLB #{{fact:licenses.cslb}} (C-20), with the same written diagnosis and estimate before any work.{{claim:policies.repairOnly| We repair systems; we don’t sell or install new ones.}} See [AC repair](/ac-repair/) and [furnace repair](/furnace-repair/).",
     "scope": "hvac",
-    "facts": ["licenses.cslb"],
-    "requires": { "feature": "hvac", "facts": ["licenses.cslb"] },
-    "services": ["ac-repair", "furnace-repair"],
+    "facts": [
+      "licenses.cslb"
+    ],
+    "requires": {
+      "feature": "hvac",
+      "facts": [
+        "licenses.cslb"
+      ]
+    },
+    "services": [
+      "ac-repair",
+      "furnace-repair"
+    ],
     "sources": [
-      { "label": "CSLB, Check a License", "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" }
+      {
+        "label": "CSLB, Check a License",
+        "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+      }
     ],
     "order": 110,
     "status": "published"
@@ -124,11 +243,22 @@
     "question": "Do appliance repair companies need a license in California?",
     "answer": "California requires appliance repair businesses to register with the Bureau of Household Goods and Services (BHGS) as an Electronic and Appliance Repair Dealer. Ours is BHGS Reg. #{{fact:licenses.bhgs}}, and you can check any registration on the state’s Department of Consumer Affairs license search. Central heating and air-conditioning work is different: it needs a contractor’s license from the Contractors State License Board.",
     "scope": "global",
-    "facts": ["licenses.bhgs"],
+    "facts": [
+      "licenses.bhgs"
+    ],
     "sources": [
-      { "label": "Cal. Bus. & Prof. Code §9840 (registration required)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9840" },
-      { "label": "California DCA License Search", "url": "https://search.dca.ca.gov/" },
-      { "label": "CSLB, Check a License", "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" }
+      {
+        "label": "Cal. Bus. & Prof. Code §9840 (registration required)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9840"
+      },
+      {
+        "label": "California DCA License Search",
+        "url": "https://search.dca.ca.gov/"
+      },
+      {
+        "label": "CSLB, Check a License",
+        "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+      }
     ],
     "order": 200,
     "status": "published"

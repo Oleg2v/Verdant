@@ -5,9 +5,18 @@
     "tier": "luxury",
     "blurb": "Built-in and column refrigerators and freezers, undercounter units, ice makers and wine storage.",
     "products": [
-      { "service": "refrigerator-repair", "label": "Built-in refrigerators and freezers" },
-      { "service": "ice-maker-repair", "label": "Ice makers" },
-      { "service": "luxury-appliance-repair", "label": "Columns, drawers and wine storage" }
+      {
+        "service": "refrigerator-repair",
+        "label": "Built-in refrigerators and freezers"
+      },
+      {
+        "service": "ice-maker-repair",
+        "label": "Ice makers"
+      },
+      {
+        "service": "luxury-appliance-repair",
+        "label": "Columns, drawers and wine storage"
+      }
     ],
     "seo": {
       "title": "Sub-Zero Refrigerator Repair in San Diego",
@@ -24,13 +33,22 @@
     "tier": "luxury",
     "blurb": "Wall, steam and speed ovens, dual-fuel ranges, rangetops, cooktops and warming drawers.",
     "products": [
-      { "service": "oven-repair", "label": "Wall, steam and speed ovens" },
-      { "service": "stove-cooktop-repair", "label": "Ranges, rangetops and cooktops" },
-      { "service": "luxury-appliance-repair", "label": "Warming drawers and built-in suites" }
+      {
+        "service": "oven-repair",
+        "label": "Wall, steam and speed ovens"
+      },
+      {
+        "service": "stove-cooktop-repair",
+        "label": "Ranges, rangetops and cooktops"
+      },
+      {
+        "service": "luxury-appliance-repair",
+        "label": "Warming drawers and built-in suites"
+      }
     ],
     "seo": {
       "title": "Wolf Oven, Range & Cooktop Repair in San Diego",
-      "description": "Wolf oven, range, rangetop and cooktop repair in San Diego. Ovens that won't heat, burners that won't ignite and error codes. Independent service.",
+      "description": "Wolf oven, range, rangetop and cooktop repair in San Diego. Ovens that won’t heat, burners that won’t ignite and error codes. Independent service.",
       "h1": "Wolf oven, range and cooktop repair in San Diego"
     },
     "order": 20,
@@ -43,10 +61,22 @@
     "tier": "luxury",
     "blurb": "Wall ovens, ranges, rangetops, cooktops, dishwashers and built-in refrigerator columns.",
     "products": [
-      { "service": "oven-repair", "label": "Wall ovens and ranges" },
-      { "service": "stove-cooktop-repair", "label": "Cooktops and rangetops" },
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "refrigerator-repair", "label": "Refrigerator and freezer columns" }
+      {
+        "service": "oven-repair",
+        "label": "Wall ovens and ranges"
+      },
+      {
+        "service": "stove-cooktop-repair",
+        "label": "Cooktops and rangetops"
+      },
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerator and freezer columns"
+      }
     ],
     "seo": {
       "title": "Thermador Oven, Dishwasher & Fridge Repair, San Diego",
@@ -63,13 +93,22 @@
     "tier": "luxury",
     "blurb": "Pro-style gas and dual-fuel ranges, rangetops, wall ovens and built-in refrigerators.",
     "products": [
-      { "service": "stove-cooktop-repair", "label": "Ranges and rangetops" },
-      { "service": "oven-repair", "label": "Ovens" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" }
+      {
+        "service": "stove-cooktop-repair",
+        "label": "Ranges and rangetops"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      }
     ],
     "seo": {
       "title": "Viking Range & Refrigerator Repair in San Diego",
-      "description": "Viking range, oven and refrigerator repair in San Diego. Ovens that won't heat, burners that won't light and refrigerators that won't cool.",
+      "description": "Viking range, oven and refrigerator repair in San Diego. Ovens that won’t heat, burners that won’t light and refrigerators that won’t cool.",
       "h1": "Viking range, oven and refrigerator repair in San Diego"
     },
     "order": 40,
@@ -82,10 +121,22 @@
     "tier": "luxury",
     "blurb": "Dishwashers, washers, dryers, and wall and steam ovens, from fault codes to drainage and heating.",
     "products": [
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "washer-repair", "label": "Washers" },
-      { "service": "dryer-repair", "label": "Dryers" },
-      { "service": "oven-repair", "label": "Ovens and steam ovens" }
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "washer-repair",
+        "label": "Washers"
+      },
+      {
+        "service": "dryer-repair",
+        "label": "Dryers"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and steam ovens"
+      }
     ],
     "seo": {
       "title": "Miele Dishwasher & Appliance Repair in San Diego",
@@ -102,9 +153,18 @@
     "tier": "luxury",
     "blurb": "Wall ovens, ranges, cooktops, warming drawers and refrigerators.",
     "products": [
-      { "service": "oven-repair", "label": "Wall ovens and ranges" },
-      { "service": "stove-cooktop-repair", "label": "Cooktops" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" }
+      {
+        "service": "oven-repair",
+        "label": "Wall ovens and ranges"
+      },
+      {
+        "service": "stove-cooktop-repair",
+        "label": "Cooktops"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      }
     ],
     "seo": {
       "title": "Dacor Oven & Range Repair in San Diego",
@@ -122,9 +182,18 @@
     "blurb": "GE Appliances’ built-in line: built-in refrigerators, wall ovens, ranges and cooktops.",
     "parent": "ge",
     "products": [
-      { "service": "refrigerator-repair", "label": "Built-in refrigerators" },
-      { "service": "oven-repair", "label": "Wall ovens" },
-      { "service": "stove-cooktop-repair", "label": "Ranges and cooktops" }
+      {
+        "service": "refrigerator-repair",
+        "label": "Built-in refrigerators"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Wall ovens"
+      },
+      {
+        "service": "stove-cooktop-repair",
+        "label": "Ranges and cooktops"
+      }
     ],
     "seo": {
       "title": "Monogram Appliance Repair in San Diego",
@@ -132,7 +201,7 @@
       "h1": "Monogram refrigerator and oven repair in San Diego"
     },
     "order": 70,
-    "status": "published",
+    "status": "review",
     "updatedAt": "2026-12-03"
   },
   {
@@ -141,9 +210,18 @@
     "tier": "premium",
     "blurb": "DishDrawer dishwashers, refrigerators, ovens and ranges: drainage, leaks, error codes and cooling.",
     "products": [
-      { "service": "dishwasher-repair", "label": "DishDrawer dishwashers" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" },
-      { "service": "oven-repair", "label": "Ovens and ranges" }
+      {
+        "service": "dishwasher-repair",
+        "label": "DishDrawer dishwashers"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and ranges"
+      }
     ],
     "seo": {
       "title": "Fisher & Paykel DishDrawer & Fridge Repair, San Diego",
@@ -151,7 +229,7 @@
       "h1": "Fisher & Paykel repair in San Diego"
     },
     "order": 80,
-    "status": "published",
+    "status": "review",
     "updatedAt": "2026-12-03"
   },
   {
@@ -160,10 +238,22 @@
     "tier": "premium",
     "blurb": "Dishwashers, refrigerators, ovens, ranges and washers, including E15, E24 and E25 codes.",
     "products": [
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" },
-      { "service": "oven-repair", "label": "Ovens and ranges" },
-      { "service": "washer-repair", "label": "Washers" }
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and ranges"
+      },
+      {
+        "service": "washer-repair",
+        "label": "Washers"
+      }
     ],
     "seo": {
       "title": "Bosch Dishwasher & Appliance Repair in San Diego",
@@ -180,11 +270,26 @@
     "tier": "standard",
     "blurb": "Washers, dryers, refrigerators, ice makers, dishwashers and ranges, including error codes.",
     "products": [
-      { "service": "washer-repair", "label": "Washers" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" },
-      { "service": "dryer-repair", "label": "Dryers" },
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "oven-repair", "label": "Ovens and ranges" }
+      {
+        "service": "washer-repair",
+        "label": "Washers"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      },
+      {
+        "service": "dryer-repair",
+        "label": "Dryers"
+      },
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and ranges"
+      }
     ],
     "seo": {
       "title": "Samsung Washer & Refrigerator Repair in San Diego",
@@ -201,11 +306,26 @@
     "tier": "standard",
     "blurb": "Refrigerators, washers, dryers, dishwashers and ranges, from cooling faults to OE and UE codes.",
     "products": [
-      { "service": "refrigerator-repair", "label": "Refrigerators" },
-      { "service": "washer-repair", "label": "Washers" },
-      { "service": "dryer-repair", "label": "Dryers" },
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "oven-repair", "label": "Ovens and ranges" }
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      },
+      {
+        "service": "washer-repair",
+        "label": "Washers"
+      },
+      {
+        "service": "dryer-repair",
+        "label": "Dryers"
+      },
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and ranges"
+      }
     ],
     "seo": {
       "title": "LG Refrigerator, Washer & Dryer Repair in San Diego",
@@ -222,11 +342,26 @@
     "tier": "standard",
     "blurb": "Washers, dryers, dishwashers, refrigerators and ovens: drainage, spin, heating and cooling faults.",
     "products": [
-      { "service": "washer-repair", "label": "Washers" },
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" },
-      { "service": "dryer-repair", "label": "Dryers" },
-      { "service": "oven-repair", "label": "Ovens and ranges" }
+      {
+        "service": "washer-repair",
+        "label": "Washers"
+      },
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      },
+      {
+        "service": "dryer-repair",
+        "label": "Dryers"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and ranges"
+      }
     ],
     "seo": {
       "title": "Whirlpool Washer & Appliance Repair in San Diego",
@@ -243,11 +378,26 @@
     "tier": "standard",
     "blurb": "GE, GE Profile and Café washers, dryers, dishwashers, refrigerators and ovens.",
     "products": [
-      { "service": "washer-repair", "label": "Washers" },
-      { "service": "dishwasher-repair", "label": "Dishwashers" },
-      { "service": "refrigerator-repair", "label": "Refrigerators" },
-      { "service": "dryer-repair", "label": "Dryers" },
-      { "service": "oven-repair", "label": "Ovens and ranges" }
+      {
+        "service": "washer-repair",
+        "label": "Washers"
+      },
+      {
+        "service": "dishwasher-repair",
+        "label": "Dishwashers"
+      },
+      {
+        "service": "refrigerator-repair",
+        "label": "Refrigerators"
+      },
+      {
+        "service": "dryer-repair",
+        "label": "Dryers"
+      },
+      {
+        "service": "oven-repair",
+        "label": "Ovens and ranges"
+      }
     ],
     "seo": {
       "title": "GE, Profile & Café Appliance Repair in San Diego",

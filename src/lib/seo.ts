@@ -1,7 +1,7 @@
 /**
  * SEO helpers. Head.astro consumes `SeoProps`; check-seo.mjs enforces the same limits on dist/.
  */
-import { brand } from './facts';
+import { brand, business } from './facts';
 import { normalizePath } from './site';
 
 export const TITLE_MAX = 60; // doc 04 §6.0.9
@@ -19,6 +19,9 @@ export interface SeoProps {
   /** Absolute or root-relative 1200×630 image. Default: /og/default.png */
   ogImage?: string;
   ogImageAlt?: string;
+  /** Social title/description when they should differ from <title>/meta description. */
+  ogTitle?: string;
+  ogDescription?: string;
   ogType?: 'website' | 'article';
 }
 
@@ -29,7 +32,13 @@ export function absoluteUrl(pathOrUrl: string, site: URL | string | undefined = 
   return new URL(pathOrUrl, site).href;
 }
 
-export function canonicalUrl(pathname: string, site?: URL | string): string {
+/**
+ * Canonical origin: always production, also on previews (doc 07 §9.2), so a preview URL that gets
+ * shared or indexed consolidates to the real site. Sitemap and robots stay on the build's own host.
+ */
+export const CANONICAL_ORIGIN: string = business.domain.production;
+
+export function canonicalUrl(pathname: string, site: URL | string = CANONICAL_ORIGIN): string {
   return absoluteUrl(normalizePath(pathname), site);
 }
 

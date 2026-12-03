@@ -13,12 +13,13 @@ import Fact from '../../components/ui/Fact.astro';
 import Icon from '../../components/ui/Icon.astro';
 import BookingForm from '../../components/forms/BookingForm.astro';
 import OpenNow from '../../components/forms/OpenNow.astro';
-import { brand, factValue, hvacEnabled, serviceRegion, telHref } from '../../lib/facts';
+import { factValue, hvacEnabled, serviceRegion, telHref } from '../../lib/facts';
 import { breadcrumbNode, ids, webPageNode } from '../../lib/schema';
 
 const hvac = hvacEnabled();
 const seo = {
-  title: `Book a Repair | ${brand.name}`,
+  // Intent: transactional booking (doc 00 §5.6). /contact/ (NAP, hours) will own ContactPage.
+  title: hvac ? 'Book Appliance & AC Repair in San Diego | Online Booking' : 'Book Appliance Repair in San Diego | Online Booking',
   description: hvac
     ? 'Book appliance, AC or furnace repair in San Diego and coastal North County online. Tell us what is wrong and where; we confirm a time with you.'
     : 'Book appliance repair in San Diego and coastal North County online. Tell us the machine, the symptom and your ZIP; we confirm a time with you.',
@@ -27,7 +28,7 @@ const path = '/book/';
 const tel = telHref();
 const phone = factValue('phone.display') as string | null;
 const jsonLd = [
-  webPageNode({ path, name: seo.title, description: seo.description, type: 'ContactPage', about: ids.business(), breadcrumb: true }),
+  webPageNode({ path, name: seo.title, description: seo.description, type: 'WebPage', about: ids.business(), breadcrumb: true }),
   breadcrumbNode(path, [{ name: 'Book a repair', path }]),
 ];
 ---

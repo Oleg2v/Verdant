@@ -26,6 +26,13 @@
 [data-surface='ink'].band::before {
   background: var(--rule-on-ink);
 }
+/* Three-step rhythm: -l only before the signature (Diagnose) and the final CTA, -s for quiet bands. */
+.band--l {
+  padding-block: var(--section-l);
+}
+.band--s {
+  padding-block: var(--section-s);
+}
 
 .sh {
   display: grid;
@@ -36,6 +43,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  white-space: nowrap;
 }
 .sh__dot {
   width: 0.5rem;
@@ -56,6 +64,11 @@
   margin-inline-start: auto;
   color: var(--graphite);
   text-align: right;
+}
+@media (max-width: 37.49rem) {
+  .sh__meta {
+    display: none;
+  }
 }
 [data-surface='ink'] .sh__meta {
   color: var(--graphite-on-ink);
@@ -102,6 +115,7 @@
 }
 .more::after {
   content: '\2192';
+  content: '\2192' / '';
   font-family: var(--font-mono);
   transition: transform var(--dur-micro) var(--ease-out);
 }
@@ -121,7 +135,14 @@
 }
 .src a {
   display: inline-block;
-  padding-block: 0.3rem;
+  padding-block: 0.625rem;
+  margin-block: -0.3rem;
+  overflow-wrap: anywhere;
+}
+/* One link hover across the site: the underline thickens. */
+.src a:hover,
+.more:hover {
+  text-decoration-thickness: 2px;
 }
 
 @supports (animation-timeline: view()) {

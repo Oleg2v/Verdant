@@ -17,8 +17,12 @@ import { business, fact, hasFact } from '../../lib/facts';
 interface Props {
   as?: 'p' | 'span';
   class?: string;
+  /** Sentence after the phones line (default: online booking is open any time). */
+  tail?: string;
+  /** Render nothing at all while hours are unknown. */
+  hoursOnly?: boolean;
 }
-const { as: Tag = 'p', class: cls } = Astro.props;
+const { as: Tag = 'p', class: cls, tail = 'Online booking is open any time.', hoursOnly = false } = Astro.props;
 const hours = hasFact('hours') ? business.hours : null;
 // The week, Sun..Sat, as [day, opens, closes] in minutes ([day] when closed): what src/scripts/open-now.ts reads.
 const mins = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
@@ -29,20 +33,22 @@ const week = hours?.length
       return h ? [day, mins(h.opens), mins(h.closes)] : [day];
     })
   : null;
-const tail = 'Online booking is open any time.';
 ---
 
-<Tag class:list={['open-now', cls]}>
-  {
-    week ? (
-      <>
-        <span data-open-now={JSON.stringify(week)}>{`Phones: ${fact('hours')}, Pacific time.`}</span> {tail}
-      </>
-    ) : (
-      tail
-    )
-  }
-</Tag>
+{
+  (week || !hoursOnly) && (
+    <Tag class:list={['open-now', cls]}>
+      {week ? (
+        <>
+          <span data-open-now={JSON.stringify(week)}>{`Phones: ${fact('hours')}, Pacific time.`}</span>
+          {tail && ` ${tail}`}
+        </>
+      ) : (
+        tail
+      )}
+    </Tag>
+  )
+}
 {
   week && (
     <script>

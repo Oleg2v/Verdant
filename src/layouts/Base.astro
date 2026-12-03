@@ -15,11 +15,13 @@ import '../styles/base.css';
 import Head from '../components/seo/Head.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import lateCss from '../styles/late.css?url';
 import StickyActionBar from '../components/layout/StickyActionBar.astro';
 import BookingSheet from '../components/booking/BookingSheet.astro';
 import { buildGraph, websiteNode, type Node } from '../lib/schema';
 import { seoWarnings, type SeoProps } from '../lib/seo';
 import type { Temp } from '../lib/taxonomy';
+import { IS_PREVIEW } from '../lib/facts';
 
 interface Props {
   seo: SeoProps;
@@ -35,17 +37,25 @@ const graph = buildGraph(websiteNode(), ...jsonLd);
 ---
 
 <!doctype html>
-<html lang="en" data-temp={temp}>
+<html lang="en-US" data-temp={temp}>
   <head>
     <Head {...seo} jsonLd={graph} />
     <slot name="head" />
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
+    {
+      IS_PREVIEW && (
+        <p class="preview-ribbon" role="note">
+          Design preview. Not a live business: no requests are sent and no services are offered.
+        </p>
+      )
+    }
     <Header />
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <link rel="stylesheet" href={lateCss} />
     <Footer />
     <StickyActionBar />
     <BookingSheet />

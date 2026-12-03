@@ -2,11 +2,14 @@
 // Batch Lighthouse audit of the static build with PSI-equivalent settings (adapted from doc 10 §5.3).
 // Serves dist/ through a small Cloudflare-Workers-static-assets look-alike:
 //   _redirects (applied before assets) · _headers (incl. X-Robots-Tag in preview) · html_handling
-//   "auto-trailing-slash" (307 to the canonical form) · not_found_handling "404-page" · brotli.
+//   "auto-trailing-slash" (307 to the canonical form) · not_found_handling "404-page" · zstd level 3
+//   (what Cloudflare sends Chrome) or brotli q4. --origin https://host audits a deployed site instead
+//   (edge injections such as analytics beacons only show up there).
 // Preview builds are noindex by design, so the "is-crawlable" audit is skipped for them (reported).
 //
 // Usage: node scripts/lh-batch.mjs [--runs 3] [--forms mobile,desktop] [--only /,/about/] [--min 100]
 //        [--cpu 4] [--html] [--out reports/lighthouse] [--port 4173] [--serve]   (--serve: server only)
+//        [--origin https://sd-repair.kikkey.com]   (audit the deployed site; page list from the local dist)
 // Exit 1 if any category on any page/form is below --min.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -27,6 +30,7 @@ const { values: a } = parseArgs({
     html: { type: 'boolean', default: false },
     port: { type: 'string', default: '4173' },
     serve: { type: 'boolean', default: false },
+    origin: { type: 'string' },
   },
 });
 
@@ -113,10 +117,19 @@ function send(req, res, status, file, extra = {}) {
   const ext = path.extname(file);
   headers['content-type'] ??= TYPES[ext] || 'application/octet-stream';
   let body = fs.readFileSync(file);
-  if (COMPRESSIBLE.test(ext) && /\bbr\b/.test(req.headers['accept-encoding'] || '')) {
-    if (!brCache.has(file)) brCache.set(file, zlib.brotliCompressSync(body));
-    body = brCache.get(file);
-    headers['content-encoding'] = 'br';
+  const ae = req.headers['accept-encoding'] || '';
+  const enc = COMPRESSIBLE.test(ext) ? (/\bzstd\b/.test(ae) && zlib.zstdCompressSync ? 'zstd' : /\bbr\b/.test(ae) ? 'br' : null) : null;
+  if (enc) {
+    const key = `${enc}:${file}`;
+    if (!brCache.has(key))
+      brCache.set(
+        key,
+        enc === 'zstd'
+          ? zlib.zstdCompressSync(body, { params: { [zlib.constants.ZSTD_c_compressionLevel]: 3 } })
+          : zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }),
+      );
+    body = brCache.get(key);
+    headers['content-encoding'] = enc;
   }
   headers.vary = 'Accept-Encoding';
   headers['content-length'] = body.length;
@@ -134,8 +147,8 @@ const server = http.createServer((req, res) => {
   const nf = path.join(DIST, '404.html');
   return send(req, res, 404, isFile(nf) ? nf : null);
 });
-await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
-const ORIGIN = `http://localhost:${PORT}`;
+if (!a.origin) await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+const ORIGIN = a.origin ? a.origin.replace(/\/$/, '') : `http://localhost:${PORT}`;
 if (a.serve) {
   console.log(`serving ${DIST} (${MODE}) at ${ORIGIN}  (Ctrl-C to stop)`);
   await new Promise(() => {});
@@ -157,14 +170,17 @@ const chromeFlags = ['--headless=new', '--disable-dev-shm-usage'];
 if (process.getuid?.() === 0) chromeFlags.push('--no-sandbox');
 const chrome = await chromeLauncher.launch({ chromePath, chromeFlags });
 
-// Preview builds are noindex + robots Disallow by design: is-crawlable cannot pass there.
-const skipAudits = ['bf-cache', ...(MODE === 'preview' ? ['is-crawlable'] : [])];
+// Preview builds are noindex by design (X-Robots-Tag + meta robots): is-crawlable cannot pass there.
+const skipAudits = MODE === 'preview' ? ['is-crawlable'] : [];
 const configs = {
   mobile: {
     extends: 'lighthouse:default',
     settings: { onlyCategories: CATS, skipAudits, ...(a.cpu ? { throttling: { cpuSlowdownMultiplier: Number(a.cpu) } } : {}) },
   },
-  desktop: { ...desktopConfig, settings: { ...desktopConfig.settings, onlyCategories: CATS, skipAudits } },
+  desktop: {
+    ...desktopConfig,
+    settings: { ...desktopConfig.settings, onlyCategories: CATS, skipAudits },
+  },
 };
 
 await lighthouse(ORIGIN + pages[0], { port: chrome.port, logLevel: 'error' }, configs.mobile); // warm-up, discarded
@@ -193,10 +209,20 @@ for (const form of a.forms.split(',')) {
     const consoleErrors = lhr.audits['errors-in-console']?.details?.items ?? [];
     lhVersion = lhr.lighthouseVersion;
     rows.push({
-      page: p, form, perf: s('performance'), a11y: s('accessibility'), bp: s('best-practices'), seo: s('seo'),
-      fcp: m('first-contentful-paint'), lcp: m('largest-contentful-paint'), tbt: m('total-blocking-time'),
-      cls: m('cumulative-layout-shift'), si: m('speed-index'), bytes: m('total-byte-weight'),
-      consoleErrors: consoleErrors.length, failing: [...new Set(failing)],
+      page: p,
+      form,
+      perf: s('performance'),
+      a11y: s('accessibility'),
+      bp: s('best-practices'),
+      seo: s('seo'),
+      fcp: m('first-contentful-paint'),
+      lcp: m('largest-contentful-paint'),
+      tbt: m('total-blocking-time'),
+      cls: m('cumulative-layout-shift'),
+      si: m('speed-index'),
+      bytes: m('total-byte-weight'),
+      consoleErrors: consoleErrors.length,
+      failing: [...new Set(failing)],
     });
     if (a.html) fs.writeFileSync(path.join(a.out, `${form}${p.replace(/\//g, '_') || '_'}.html`), median.report);
     for (const e of consoleErrors) console.error(`  console error on ${form} ${p}: ${e.description ?? e.source}`);
@@ -204,7 +230,7 @@ for (const form of a.forms.split(',')) {
   }
 }
 await chrome.kill();
-server.close();
+if (server.listening) server.close();
 
 // ---------------------------------------------------------------- 4. report
 const sec = (v) => (Number.isFinite(v) ? `${(v / 1000).toFixed(2)}s` : '-');
@@ -212,9 +238,20 @@ const out = rows.map((r) =>
   r.error
     ? { page: r.page, form: r.form, Perf: 'ERROR' }
     : {
-        page: r.page, form: r.form, Perf: r.perf, A11y: r.a11y, BP: r.bp, SEO: r.seo, FCP: sec(r.fcp), LCP: sec(r.lcp),
-        TBT: `${Math.round(r.tbt)}ms`, CLS: r.cls.toFixed(3), SI: sec(r.si), KB: (r.bytes / 1024).toFixed(0),
-        'console errors': r.consoleErrors, 'failing audits': r.failing.join(', ') || '-',
+        page: r.page,
+        form: r.form,
+        Perf: r.perf,
+        A11y: r.a11y,
+        BP: r.bp,
+        SEO: r.seo,
+        FCP: sec(r.fcp),
+        LCP: sec(r.lcp),
+        TBT: `${Math.round(r.tbt)}ms`,
+        CLS: r.cls.toFixed(3),
+        SI: sec(r.si),
+        KB: (r.bytes / 1024).toFixed(0),
+        'console errors': r.consoleErrors,
+        'failing audits': r.failing.join(', ') || '-',
       },
 );
 const md = [

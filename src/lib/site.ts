@@ -23,6 +23,9 @@ export const routes = {
   accessibility: '/accessibility/',
 } as const;
 
+/** A fetched JSON fragment, versioned per build so it can be cached immutable (doc 10 §4.1). */
+export const versioned = (path: string): string => `${path}?v=${__BUILD_ID__}`;
+
 export interface NavItem {
   label: string;
   href: string;

@@ -25,7 +25,7 @@ import cssUrl from '../../styles/booking.css?url';
 <dialog class="bk-sheet" id="bk-sheet" aria-labelledby="bk-sheet-title" data-bk-sheet data-css={cssUrl} data-src={routes.book}>
   <div class="bk-sheet__panel">
     <header class="bk-sheet__head">
-      <p class="label bk-sheet__title" id="bk-sheet-title">Book a repair</p>
+      <p class="label bk-sheet__title" id="bk-sheet-title">Book a diagnosis</p>
       <p class="label bk-sheet__count tnum" data-bk-count aria-hidden="true"></p>
       <button class="bk-sheet__close" type="button" data-bk-close aria-label="Close">
         <Icon name="close" size={22} />
@@ -75,8 +75,20 @@ import cssUrl from '../../styles/booking.css?url';
     });
 
   const trigger = (e: Event) => (e.target as Element | null)?.closest?.('[data-book]');
+  // Once enhanced, a [data-book] link opens a modal: say so (links added later get it on first focus/hover).
+  const popup = (a: Element | null | undefined) => a && !inline() && sheet && a.setAttribute('aria-haspopup', 'dialog');
+  for (const a of document.querySelectorAll('a[data-book]')) popup(a);
   for (const t of ['pointerover', 'focusin', 'touchstart'])
-    document.addEventListener(t, (e) => void (trigger(e) && warm().catch(() => {})), { passive: true });
+    document.addEventListener(
+      t,
+      (e) => {
+        const a = trigger(e);
+        if (!a) return;
+        popup(a);
+        warm().catch(() => {});
+      },
+      { passive: true },
+    );
 
   document.addEventListener('click', (e) => {
     const a = trigger(e) as HTMLElement | null;
@@ -116,97 +128,3 @@ import cssUrl from '../../styles/booking.css?url';
     sheet.addEventListener('close', () => dispatchEvent(new CustomEvent('book:close', { detail: { source } })));
   }
 </script>
-
-<style>
-  .bk-sheet {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    overflow: hidden;
-    transform: translateY(100%);
-    transition:
-      transform var(--dur-ui) var(--ease-out),
-      overlay var(--dur-ui) allow-discrete,
-      display var(--dur-ui) allow-discrete;
-  }
-  .bk-sheet[open] {
-    transform: none;
-  }
-  @starting-style {
-    .bk-sheet[open] {
-      transform: translateY(100%);
-    }
-  }
-  .bk-sheet::backdrop {
-    background: rgb(18 21 24 / 0.5);
-    opacity: 0;
-    transition:
-      opacity var(--dur-ui) var(--ease-out),
-      overlay var(--dur-ui) allow-discrete,
-      display var(--dur-ui) allow-discrete;
-  }
-  .bk-sheet[open]::backdrop {
-    opacity: 1;
-  }
-  @starting-style {
-    .bk-sheet[open]::backdrop {
-      opacity: 0;
-    }
-  }
-  @media (min-width: 45rem) {
-    .bk-sheet {
-      inset: 0 0 0 auto;
-      width: min(560px, 100%);
-      border-left: 1px solid var(--ink);
-      transform: translateX(100%);
-    }
-    @starting-style {
-      .bk-sheet[open] {
-        transform: translateX(100%);
-      }
-    }
-  }
-  .bk-sheet__panel {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-  .bk-sheet__head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    min-height: var(--header-h);
-    padding-inline: var(--space-5) var(--space-2);
-    border-bottom: var(--hairline);
-  }
-  .bk-sheet__count {
-    margin-inline-start: auto;
-    color: var(--graphite);
-  }
-  .bk-sheet__close {
-    display: grid;
-    place-items: center;
-    width: var(--tap);
-    height: var(--tap);
-    border-radius: var(--radius-ui);
-  }
-  .bk-sheet__close:hover {
-    background: var(--paper-2);
-  }
-  .bk-sheet__body {
-    flex: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-padding-top: var(--space-5);
-  }
-  .bk-sheet__wait {
-    padding: var(--space-6) var(--space-5);
-    color: var(--graphite);
-  }
-</style>

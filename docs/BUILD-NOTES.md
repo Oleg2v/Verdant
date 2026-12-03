@@ -7,19 +7,20 @@ The research in `docs/research/` is the source of truth; this file covers how th
 
 ## 1. Commands
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | `astro dev`. Always preview mode: placeholders are visible, pages are noindex. |
-| `npm run build:preview` | `PUBLIC_PREVIEW=1 astro build`. Builds the site for https://sd-repair.kikkey.com: noindex header and meta, `Disallow: /`, `[FACT]` chips. |
-| `npm run build` | Production build for https://appliancehvacexperts.com. It **refuses to start** while any required client fact is null, then runs `check-placeholders`. |
-| `npm run audit` | Runs `check-placeholders` + `check-seo` + `check-budgets` against `dist/`. |
-| `npm run lh` / `npm run lh:quick` | Lighthouse runs 3× (or 1×) per page, mobile + desktop, served by a Cloudflare-like server. Exits 1 if any category is below 100 or the console has errors. |
-| `node scripts/lh-batch.mjs --serve` | Serves `dist/` only, with the same redirects, headers and trailing-slash behaviour (http://localhost:4173). |
-| `npm run check` | `astro check`, TypeScript strictest. Must stay at 0 errors. |
-| `npm run deploy:preview` | Preview build + audit + `wrangler deploy`. **The orchestrator runs this, not the builders.** |
-| `npm run icons` / `npm run fonts` | Regenerate the icon set and OG image, or the font subsets. Both are committed outputs. |
+| Command                             | What it does                                                                                                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                       | `astro dev`. Always preview mode: placeholders are visible, pages are noindex.                                                                                                                    |
+| `npm run build:preview`             | `PUBLIC_PREVIEW=1 astro build`. Builds the site for https://sd-repair.kikkey.com: noindex header and meta, `robots.txt` `Allow: /` (so crawlers see the noindex), `[FACT]` chips, preview ribbon. |
+| `npm run build`                     | Production build for https://appliancehvacexperts.com. It **refuses to start** while any required client fact is null, then runs `check-placeholders`.                                            |
+| `npm run audit`                     | Runs `check-placeholders` + `check-seo` + `check-budgets` against `dist/`.                                                                                                                        |
+| `npm run lh` / `npm run lh:quick`   | Lighthouse runs 3× (or 1×) per page, mobile + desktop, served by a Cloudflare-like server. Exits 1 if any category is below 100 or the console has errors.                                        |
+| `node scripts/lh-batch.mjs --serve` | Serves `dist/` only, with the same redirects, headers and trailing-slash behaviour (http://localhost:4173).                                                                                       |
+| `npm run check`                     | `astro check`, TypeScript strictest. Must stay at 0 errors.                                                                                                                                       |
+| `npm run deploy:preview`            | Preview build + audit + `wrangler deploy`. **The orchestrator runs this, not the builders.**                                                                                                      |
+| `npm run icons` / `npm run fonts`   | Regenerate the icon set and OG image, or the font subsets. Both are committed outputs.                                                                                                            |
 
 Status at the FOUNDATION hand-off (temporary home page and 404):
+
 - Lighthouse 13.7 scores **100/100/100/100 on mobile and desktop**, in both preview and production mode.
   - Production mode was tested in a scratch copy with dummy facts.
 - Zero console errors.
@@ -31,25 +32,25 @@ Status at the FOUNDATION hand-off (temporary home page and 404):
 
 The FOUNDATION builder owns everything not listed under another builder. Builders edit only their own files and report changes they need in shared files. The orchestrator's assignment overrides this table.
 
-| Path | Owner | Notes |
-|---|---|---|
-| `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `wrangler.jsonc`, `.nvmrc`, `.gitignore` | FOUNDATION | Other builders **report** needed deps; they do not edit these. |
-| `src/lib/*.ts`, `src/lib/*.mjs`, `src/lib/schema/*` | FOUNDATION | facts, mode, business, seo, site (routes), content (gated getters), taxonomy (shared contract), speculation, redirects, headers |
-| `src/content.config.ts` | FOUNDATION | Schemas are `looseObject`, so you can add a field to your JSON without editing this file. |
-| `src/content/site/business.json` | **Owner facts only** | Never type a guessed value. `null` = unknown. |
-| `src/content/site/services.json`, `brands.json`, `areas.json` | FOUNDATION seed | Page builders may add fields to their own entity. Do not rename ids. |
-| `src/content/site/symptoms.json`, `faqs.json` | DIAGNOSE / content builders | Seeded `[]`. `parts` are validated against `MACHINE_PARTS`. |
-| `src/content/site/home.json` | HOME | Not created yet. Import it directly; it is not a collection. |
-| `src/styles/tokens.css`, `src/styles/base.css` | FOUNDATION | Ask before adding globals. |
-| `src/layouts/Base.astro` | FOUNDATION | The single page shell. |
-| `src/components/seo/*`, `layout/*`, `brand/*`, `ui/Fact.astro`, `ui/Icon.astro` | FOUNDATION | Header, Footer, StickyActionBar, Logo, Head, JsonLd |
-| `src/components/booking/BookingSheet.astro` (stub) + `src/pages/book/` | BOOKING | Replace the stub wholesale; keep the contract in §4. |
-| `src/components/diagrams/<PascalCase>.astro`, `HeroDiagram.astro`, `AreaMap.astro` | DIAGRAMS | See §4. |
-| `src/pages/index.astro` | HOME | Currently a temporary page; replace its body. |
-| `src/pages/[service].astro`, `brands/`, `service-areas/`, `guides/`, `appliance-repair-cost/`, legal pages | Page builders | One page = one file/route owner. |
-| `src/pages/404.astro`, `robots.txt.ts`, `llms.txt.ts` | FOUNDATION | |
-| `src/scripts/motion.ts` | FOUNDATION | Client gates: idle/interaction, reduced motion, Save-Data, prerender. |
-| `public/*`, `scripts/*` | FOUNDATION | `_headers` and `_redirects` are **generated** into `dist/`. Do not add them to `public/`. |
+| Path                                                                                                               | Owner                       | Notes                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `wrangler.jsonc`, `.nvmrc`, `.gitignore` | FOUNDATION                  | Other builders **report** needed deps; they do not edit these.                                                                  |
+| `src/lib/*.ts`, `src/lib/*.mjs`, `src/lib/schema/*`                                                                | FOUNDATION                  | facts, mode, business, seo, site (routes), content (gated getters), taxonomy (shared contract), speculation, redirects, headers |
+| `src/content.config.ts`                                                                                            | FOUNDATION                  | Schemas are `looseObject`, so you can add a field to your JSON without editing this file.                                       |
+| `src/content/site/business.json`                                                                                   | **Owner facts only**        | Never type a guessed value. `null` = unknown.                                                                                   |
+| `src/content/site/services.json`, `brands.json`, `areas.json`                                                      | FOUNDATION seed             | Page builders may add fields to their own entity. Do not rename ids.                                                            |
+| `src/content/site/symptoms.json`, `faqs.json`                                                                      | DIAGNOSE / content builders | Seeded `[]`. `parts` are validated against `MACHINE_PARTS`.                                                                     |
+| `src/content/site/home.json`                                                                                       | HOME                        | Not created yet. Import it directly; it is not a collection.                                                                    |
+| `src/styles/tokens.css`, `src/styles/base.css`                                                                     | FOUNDATION                  | Ask before adding globals.                                                                                                      |
+| `src/layouts/Base.astro`                                                                                           | FOUNDATION                  | The single page shell.                                                                                                          |
+| `src/components/seo/*`, `layout/*`, `brand/*`, `ui/Fact.astro`, `ui/Icon.astro`                                    | FOUNDATION                  | Header, Footer, StickyActionBar, Logo, Head, JsonLd                                                                             |
+| `src/components/booking/BookingSheet.astro` (stub) + `src/pages/book/`                                             | BOOKING                     | Replace the stub wholesale; keep the contract in §4.                                                                            |
+| `src/components/diagrams/<PascalCase>.astro`, `HeroDiagram.astro`, `AreaMap.astro`                                 | DIAGRAMS                    | See §4.                                                                                                                         |
+| `src/pages/index.astro`                                                                                            | HOME                        | Currently a temporary page; replace its body.                                                                                   |
+| `src/pages/[service].astro`, `brands/`, `service-areas/`, `guides/`, `appliance-repair-cost/`, legal pages         | Page builders               | One page = one file/route owner.                                                                                                |
+| `src/pages/404.astro`, `robots.txt.ts`, `llms.txt.ts`                                                              | FOUNDATION                  |                                                                                                                                 |
+| `src/scripts/motion.ts`                                                                                            | FOUNDATION                  | Client gates: idle/interaction, reduced motion, Save-Data, prerender.                                                           |
+| `public/*`, `scripts/*`                                                                                            | FOUNDATION                  | `_headers` and `_redirects` are **generated** into `dist/`. Do not add them to `public/`.                                       |
 
 ```
 astro.config.mjs        site per mode, fonts, CSP, sitemap, facts guard, writes dist/_headers + dist/_redirects
@@ -83,7 +84,18 @@ scripts/                check-placeholders, check-seo, check-budgets, lh-batch, 
 - **Preview** shows a visible mono chip, `[PHONE]`.
 - **Production** throws `MissingFactError`. Use `<Fact k="…" optional />` for a nice-to-have fact whose absence must not block a launch; it renders nothing in production.
 - Links: `telHref()` returns a bare `tel:` in preview. `smsHref()` is non-null only when `business.smsEnabled === true`.
-- `check-placeholders` fails the production build if anything slips through. It fails in any mode on "same-day" and "24/7", and lists "certified / authorized / factory" for human review.
+- `check-placeholders` fails the production build if anything slips through (placeholder chips, `data-fact`, unconfirmed `.claim` spans).
+  - It fails in **any mode** on "same-day", "24/7", "24 hours", "around the clock", "day and night", "bonded", "factory trained/authorized", "guarantee(d)", "best" / "#1", "licensed" (unless next to CSLB/BHGS), "insured" (unless `business.insured` is true) and "free" (unless "free of").
+  - It runs the same rules over every display string in `src/content/site/*.json` (keys starting with `_` are notes), so an admin edit fails CI before it reaches a page.
+  - It lists "certified / authorized", "emergency" and "expert" (outside the brand name) for human review, and warns on straight apostrophes in content.
+- **Policy claims** (`business.json` `policies.*`): write them as `{{claim:policies.key|TEXT}}` in content.
+  - Preview: dashed underline (`.claim`).
+  - Production: `true` renders TEXT, `false` renders nothing (or the `{{if:}}` alternative), `null` blocks the build (`REQUIRED_PRODUCTION_FACTS`).
+  - `policies.brandsConfirmed === false` also blocks: fix `brands.json` / the FAQ first.
+- **Brand name:** print it only through `brandName()` / `brand.name` (`src/lib/facts.ts`). It is `brand.name` (HVAC) only while `hvacEnabled()`, otherwise `brand.nameApplianceOnly` (B&P §7027.1).
+  - This covers the logo, footer, ©, schema, OG, `llms.txt`, the generated `/site.webmanifest` and the SMS consent. The OG image carries only `brand.short`.
+  - `brand.confirmed` must be `true` for production (the name must match the BHGS certificate, CSLB licence and A2P brand).
+- Preview builds show a "Design preview. Not a live business" ribbon (`Base.astro`) and keep HVAC on, per the project directive. Put the preview host behind Cloudflare Access if it must not be public.
 - **HVAC:** use `hvacEnabled()`, which is the flag plus a CSLB licence in production. `getServices()` already hides HVAC when it is off.
   - A production build fails if `features.hvac` is true while `licenses.cslb` is null.
   - Every page must look complete with appliances only.
@@ -134,7 +146,7 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
 
 ### 3.4 JavaScript and CSP
 
-- CSP is a `<meta>` emitted by Astro: scripts are **hash-only**, styles allow `'unsafe-inline'`, and `frame-ancestors` is sent in `_headers`. As a result:
+- CSP: Astro emits a hash-only policy as a `<meta>`; at build end the `site:build-mode` integration moves it into a **per-route `_headers` rule** (plus `frame-ancestors 'none'`) and strips the meta. `404.html` keeps its meta. Cloudflare allows 100 `_headers` rules: revisit past about 90 pages. Scripts are **hash-only** and styles allow `'unsafe-inline'`. As a result:
   - Use normal `<script>` tags in components. Astro bundles them, hashes them and allow-lists them.
   - **No `is:inline` executable scripts, no `define:vars` on scripts, no `onclick=` attributes.** CSP blocks them, the browser logs a console error, and Best Practices drops below 100.
   - Inline `style="--dx:4px"` attributes are fine; diagrams use them.
@@ -187,14 +199,20 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
    ```
 
    (`rsync` is not installed in this container.)
+
 5. Need a dependency? Report it; do not edit `package.json`.
 
 ---
 
 ## 4. Platform details
 
-- **Modes:** `PUBLIC_PREVIEW=1` sets the preview site URL, and `robots` noindex goes in both the meta tag and `X-Robots-Tag` (`dist/_headers`). `robots.txt` is `Disallow: /`.
-  - Production: canonical URLs on appliancehvacexperts.com, a `robots.txt` with the sitemap, and a facts guard at build start.
+- **Modes:** `PUBLIC_PREVIEW=1` sets the preview site URL, and `robots` noindex goes in both the meta tag and `X-Robots-Tag` (`dist/_headers`). Preview `robots.txt` is `Allow: /`, so crawlers can see the noindex (doc 07 §9.2).
+  - **Canonical and `og:url` always point at the production origin** (`CANONICAL_ORIGIN` in `src/lib/seo.ts`), in both modes. `site`, the sitemap and `robots.txt` stay on the build host.
+  - Production: a `robots.txt` with the sitemap, and a facts guard at build start.
+  - `dist/_headers` line 1 stamps the mode; `scripts/lib/dist.mjs buildMode()` reads it (fragments are noindex in both modes).
+- **Redirects:** besides the prototype map, `_redirects` 301s `/sitemap.xml` to `/sitemap-index.xml` and, for every built route, `/x`, `/x.html` and `/x/index.html` to `/x/`.
+- **Sitemap:** `lastmod` comes from each entry's `updatedAt` (home, services, brands, areas).
+- **Fragments:** `/fragments/*` and `/diagnose/*` are fetched as `?v=<BUILD_ID>` (`versioned()` in `src/lib/site.ts`, `__BUILD_ID__` from `astro.config.mjs`), served `immutable` with `X-Robots-Tag: noindex`. Fetches use `priority: 'low'`.
 - **Cloudflare** (`wrangler.jsonc`): `html_handling: "auto-trailing-slash"` matches `trailingSlash: 'always'` + `format: 'directory'`, and `not_found_handling: "404-page"` serves `dist/404.html` with status 404.
   - `_redirects` (≈590 static rules) maps the 201 prototype URLs (doc 04 §6.10).
     - Cloudflare applies redirects **before** assets, so a rule never targets a path that is a real page.
@@ -202,7 +220,18 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
   - Verified with `wrangler dev`: "Parsed 590 valid redirect rules", and the headers are applied.
 - **Fonts:** subset and committed in `src/assets/fonts/`, with the OFL texts and README. Field Sans is the only preloaded file, at 68 KB. Geist Mono uses `font-display: optional`.
 - **Lighthouse in preview:** `is-crawlable` is skipped, because noindex is intentional there. Production mode runs every audit.
-- **Home page weight (30 KB brotli HTML budget):**
+  - `lh-batch` serves zstd level 3 (or brotli q4), as Cloudflare does; `--origin https://host` audits a deployed site (edge injections such as the Web Analytics beacon only show up there).
+- **Budgets (`check-budgets`) measure zstd level 3**, which is what Cloudflare sends Chrome; brotli q11 under-reported by about 20%.
+  - HTML ≤ 30 KB in production; preview gets a 1 KB allowance for its placeholder chips, claim markers, ribbon and reviews slot.
+  - Critical CSS (inline + `<head>` stylesheets) ≤ 15 KB. Late CSS (stylesheets linked in `<body>`) ≤ 15 KB, reported separately.
+  - JS on load counts each script's static imports once.
+  - Measured: home 30.4 KB in preview and 29.8 KB in a production test build (dummy facts, scratch copy).
+- **Late chrome CSS:** footer, full-screen menu, booking-sheet frame and the mobile sticky bar live in `src/styles/late.css`, linked in the body just before the footer. They are never on screen at first paint.
+- **Diagnose on home** (`inline="none"`): every machine ships lite, as an empty chip slot, a reserved plate and a list of symptom titles linked to the service-page anchors.
+  - Chips, drawing, cards and the "pick a symptom" prompt arrive with `/diagnose/<m>.json` when a machine is picked; hovering or focusing a tile only warms the cache.
+  - The start machine hydrates silently: no transition, no announcement, no `#hash`. Only a visitor's pick writes the hash.
+  - View Transitions are element-scoped and skipped on coarse pointers and on devices with 4 or fewer cores.
+- **Home page weight:**
   - Sections live in `src/components/sections/*.astro`; copy comes from `home.json` through `src/lib/copy.ts` (`pick`, `allowed`, `parse`) and `ui/Copy.astro` (renders `{{fact:..}}` through `<Fact>`, links, `{{run:..}}` slots).
   - Below-the-fold CSS is one external file, `src/styles/below-fold.css` (imports `sections.css`, `diagnose.css`, `sections/*.css`), linked in the body right after the hero. The hero keeps its scoped `<style>` inline. Section CSS is unlayered, like component styles.
   - Heavy, non-critical SVG ships as JSON fragments from `src/pages/fragments/[name].json.ts` (hero heat drawing, area map, HVAC exploded drawings, ZIP list). `ui/Deferred.astro` loads them 800 px before they scroll in, into an aspect-ratio box (no CLS).
@@ -212,7 +241,23 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
 
 ## 5. Open decisions and deviations
 
-- `robots.txt` in preview is `Disallow: /`, as the build brief asked. Doc 07 §9.2 prefers `Allow` so crawlers can see the noindex. That is a one-line switch in `src/pages/robots.txt.ts`.
+- **Production gates (`check-seo`, production mode):** these fail the build:
+  - internal links to pages that are not built;
+  - a missing `/privacy/` (it must contain the A2P "No mobile information will be shared…" clause and a Do Not Track statement), `/terms/` without `id="sms"`, or `/accessibility/` without the WCAG 2.2 target;
+  - a home title or H1 without the primary keyword;
+  - one FAQ question marked up on two URLs.
+
+  So production cannot ship until the v1 page set exists.
+
+- **Counsel / owner list:**
+  - The SMS consent wording (`SMS_TEXT_V`).
+  - The trade name versus the BHGS, CSLB and A2P names (`brand.confirmed`).
+  - The planned domain appliancehvacexperts.com: it names HVAC, which raises the same B&P §7027.1 question as the trade name.
+  - Every `policies.*` claim.
+  - Monogram and Fisher & Paykel in the brand list (`policies.brandsConfirmed`).
+- **Cloudflare dashboard actions (not in code):**
+  - Turn off the automatic Web Analytics beacon, or allow-list it in the CSP. It costs Best Practices points on the live site.
+  - Put the preview host behind Access if it should not be public.
 - Heating uses `/furnace-repair/` (doc 05's slug). Prototype `/heating-furnace` and `/heating-repair` redirect there.
 - Fonts are subset with Python fontTools (`scripts/fonts/subset-fonts.py`), not an npm devDependency. It is only run when the fonts change.
 - `ice-maker-repair` has status `review`, so it appears in preview only, pending the owner's decision in doc 04 §6.2. Escondido, Oceanside and Vista are `review` boundary areas.
@@ -224,3 +269,5 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
   - hours;
   - a CSLB licence, or `features.hvac=false`.
   - the diagnostic fee (rendered on the home page; enforced when the page renders, not at build start).
+  - `brand.confirmed: true` and every `policies.*` value (true or false);
+  - with `smsEnabled: true`, `sms.maxPerRequest`.

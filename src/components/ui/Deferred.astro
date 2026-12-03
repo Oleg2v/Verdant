@@ -15,10 +15,11 @@ interface Props {
   ratio: string;
   class?: string;
 }
+import { versioned } from '../../lib/site';
 const { name, ratio, class: cls } = Astro.props;
 ---
 
-<div class:list={['deferred', cls]} data-deferred={`/fragments/${name}.json`} style={`aspect-ratio:${ratio}`}></div>
+<div class:list={['deferred', cls]} data-deferred={versioned(`/fragments/${name}.json`)} style={`aspect-ratio:${ratio}`}></div>
 
 <script>
   const boxes = document.querySelectorAll<HTMLElement>('[data-deferred]');
@@ -26,7 +27,7 @@ const { name, ratio, class: cls } = Astro.props;
     const src = el.dataset.deferred;
     if (!src) return;
     delete el.dataset.deferred;
-    fetch(src)
+    fetch(src, { priority: 'low' } as RequestInit)
       .then((r) => (r.ok ? (r.json() as Promise<{ html?: string }>) : Promise.reject(new Error(String(r.status)))))
       .then(({ html }) => {
         if (!html) return;
@@ -61,6 +62,7 @@ const { name, ratio, class: cls } = Astro.props;
   .deferred {
     display: grid;
     width: 100%;
+    container-type: inline-size;
   }
   .deferred > :global(svg) {
     width: 100%;

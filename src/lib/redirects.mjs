@@ -35,10 +35,11 @@ const CITY_SERVICES = ['refrigerator', 'oven', 'cooktop', 'dishwasher', 'washer'
 const SAME_SLUG_PAGES = ['about', 'contact', 'reviews', 'privacy', 'terms', 'service-areas'];
 
 /**
- * @param {{ hvac: boolean }} opts hvac = HVAC pages are built (preview flag, or flag + CSLB in production)
+ * @param {{ hvac: boolean, routes?: string[] }} opts hvac = HVAC pages are built (preview flag, or flag +
+ *   CSLB in production); routes = every built page path ("/about/"), from astro:build:done
  * @returns {Array<[string, string, number]>}
  */
-export function redirectRules({ hvac }) {
+export function redirectRules({ hvac, routes = [] }) {
   /** @type {Array<[string, string, number]>} */
   const rules = [];
   const seen = new Set();
@@ -53,6 +54,16 @@ export function redirectRules({ hvac }) {
   };
 
   add('/index', '/', 301, ['.html']);
+  // The prototype's sitemap URL (Search Console / Bing submissions) -> the new index.
+  add('/sitemap', '/sitemap-index.xml', 301, ['.xml']);
+  // Every built page: "/x", "/x.html" and "/x/index.html" -> "/x/" with a 301. Cloudflare's
+  // auto-trailing-slash would answer them with a 307, and doc 04 §6.0.2 asks for permanent redirects.
+  for (const r of routes) {
+    if (r === '/' || !r.endsWith('/')) continue;
+    const bare = r.slice(0, -1);
+    add(bare, r, 301, ['', '.html']);
+    add(`${r}index`, r, 301, ['.html']);
+  }
   add('/san-diego', '/');
   add('/refrigerator', '/refrigerator-repair/');
   add('/washer-dryer', '/washer-repair/');

@@ -1,9 +1,14 @@
 // dist/_headers (Cloudflare Workers static assets; Netlify-compatible syntax), generated per build mode.
-// The page CSP itself is a <meta> emitted by Astro (security.csp in astro.config.mjs); frame-ancestors
-// cannot live in a meta tag, so it is sent here as a second, header-only policy.
+// Astro emits each page's hash-based CSP as a <meta> (security.csp in astro.config.mjs); at build end the
+// integration moves it into a per-route rule here (plus frame-ancestors, which a meta cannot carry).
+// 404.html keeps its meta. The site-wide frame-ancestors policy covers every other response.
 
-/** @param {{ preview: boolean }} opts */
-export function headersFile({ preview }) {
+/**
+ * @param {{ preview: boolean, csp?: [string, string][] }} o csp: [route, policy] pairs moved out of each
+ *   page's <meta> at build end (astro.config.mjs). Cloudflare joins a repeated header with a comma, so the
+ *   page policy and the site-wide frame-ancestors policy are both enforced.
+ */
+export function headersFile({ preview, csp = [] }) {
   const all = [
     'X-Content-Type-Options: nosniff',
     'Referrer-Policy: strict-origin-when-cross-origin',
@@ -20,6 +25,19 @@ export function headersFile({ preview }) {
     block('/*', all),
     // Hashed build output (JS, CSS, fonts, images): content-addressed, cache forever.
     block('/_astro/*', ['Cache-Control: public, max-age=31536000, immutable']),
-    block('/site.webmanifest', ['Content-Type: application/manifest+json']),
+    // Fetched JSON fragments: every page requests them with ?v=<build id>, so they can be immutable.
+    // Not pages: keep them out of the index (do not Disallow them: Googlebot may need them to render).
+    block('/fragments/*', ['Cache-Control: public, max-age=31536000, immutable', 'X-Robots-Tag: noindex']),
+    block('/diagnose/*', ['Cache-Control: public, max-age=31536000, immutable', 'X-Robots-Tag: noindex']),
+    // Unhashed static files: a day, then revalidate in the background.
+    ...['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/icon-*', '/og/*'].map((p) =>
+      block(p, ['Cache-Control: public, max-age=86400, stale-while-revalidate=604800']),
+    ),
+    block('/site.webmanifest', [
+      'Content-Type: application/manifest+json',
+      'Cache-Control: public, max-age=86400, stale-while-revalidate=604800',
+    ]),
+    // Per-page script hashes (Cloudflare allows 100 rules: fine for the v1 page set; revisit beyond ~90 pages).
+    ...csp.map(([route, policy]) => block(route, [`Content-Security-Policy: ${policy.replace(/;?\s*$/, '')}; frame-ancestors 'none'`])),
   ].join('\n');
 }

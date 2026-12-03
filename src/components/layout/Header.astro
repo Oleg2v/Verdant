@@ -83,8 +83,8 @@ const services = await getServices();
           ))
         }
       </ul>
-      <p class="label muted site-menu__heading">Repairs</p>
-      <ul role="list" class="site-menu__services">
+      <h2 class="label muted site-menu__heading" id="menu-repairs">Repairs</h2>
+      <ul role="list" class="site-menu__services" aria-labelledby="menu-repairs">
         {
           services.map((s) => (
             <li data-temp={s.data.temp}>
@@ -110,7 +110,7 @@ const services = await getServices();
         <Fact k="phone.display" class="tnum" />
       </a>
       <a class="btn btn--signal btn--block" href={routes.book} data-book data-source="menu">
-        Book a repair<Icon name="arrow-right" size={18} />
+        Book a diagnosis<Icon name="arrow-right" size={18} />
       </a>
     </div>
   </div>
@@ -141,13 +141,13 @@ const services = await getServices();
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    height: var(--header-h);
+    min-height: var(--header-h);
     background: var(--paper);
     border-bottom: var(--hairline);
     view-transition-name: site-header;
   }
   .site-header__bar {
-    height: 100%;
+    min-height: var(--header-h);
     display: flex;
     align-items: center;
     gap: var(--space-4);
@@ -216,11 +216,37 @@ const services = await getServices();
     display: none;
   }
   .site-header__menu-btn {
+    flex: none;
     display: inline-grid;
     place-items: center;
     width: 44px;
     height: 44px;
     border-radius: var(--radius-ui);
+  }
+  /* One orange object per screen: once the mobile action bar is up, the header keeps logo + menu. */
+  .site-header__call,
+  .site-header__book {
+    transition:
+      opacity 120ms linear,
+      transform 240ms var(--ease-out),
+      visibility 0s 240ms;
+  }
+  @media (max-width: 44.99rem) and (min-height: 30.01rem) {
+    :global(html[data-sticky='on']) .site-header__call,
+    :global(html[data-sticky='on']) .site-header__book {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+    }
+  }
+  :global(html:not([data-sticky='on'])) .site-header__call,
+  :global(html:not([data-sticky='on'])) .site-header__book {
+    transition-delay: 0s;
+  }
+  @media (max-height: 30rem) {
+    .site-header {
+      position: relative;
+    }
   }
   .site-header__menu-btn:hover {
     background: var(--paper-2);
@@ -266,98 +292,5 @@ const services = await getServices();
     .site-header :global(.logo__prefix) {
       display: none;
     }
-  }
-
-  /* Full-screen menu */
-  .site-menu {
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .site-menu::backdrop {
-    background: var(--paper);
-  }
-  .site-menu[open] {
-    animation: menu-in var(--dur-ui) var(--ease-out);
-  }
-  @keyframes menu-in {
-    from {
-      transform: translateY(-8px);
-    }
-  }
-  .site-menu__inner {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
-  }
-  .site-menu__top {
-    height: var(--header-h);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: var(--hairline);
-  }
-  .site-menu__close {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-ui);
-  }
-  .site-menu__primary a {
-    display: flex;
-    align-items: center;
-    min-height: 56px;
-    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
-    font-weight: 720;
-    font-stretch: 104%;
-    letter-spacing: -0.015em;
-    text-decoration: none;
-    border-bottom: var(--hairline);
-  }
-  .site-menu__primary a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-color: var(--signal);
-    text-decoration-thickness: 3px;
-  }
-  .site-menu__heading {
-    margin-top: var(--space-6);
-    margin-bottom: var(--space-2);
-  }
-  .site-menu__services {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    column-gap: var(--gutter);
-  }
-  .site-menu__services a,
-  .site-menu__company a {
-    display: flex;
-    align-items: center;
-    min-height: var(--tap);
-    font-weight: 560;
-    text-decoration: none;
-  }
-  .site-menu__services li {
-    border-left: 2px solid var(--accent);
-    padding-left: var(--space-3);
-  }
-  .site-menu__company {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--space-5);
-    margin-top: var(--space-5);
-  }
-  .site-menu__foot {
-    margin-top: auto;
-    display: grid;
-    gap: var(--space-3);
   }
 </style>

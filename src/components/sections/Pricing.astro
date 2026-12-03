@@ -12,7 +12,7 @@ import Copy from '../ui/Copy.astro';
 import Icon from '../ui/Icon.astro';
 import { allowed, type Requires } from '../../lib/copy';
 import { routes } from '../../lib/site';
-import { hasFact, IS_PREVIEW } from '../../lib/facts';
+import { factValue, hasFact, IS_PREVIEW } from '../../lib/facts';
 
 interface Props {
   n: string;
@@ -20,7 +20,8 @@ interface Props {
 const { n } = Astro.props;
 const p = home.pricing;
 const payment = p.payment as { text: string; requires?: Requires };
-const stamp = 'Written estimate before any repair · Cal. B&P §9844 · ';
+/** A {{claim:}} line renders unless the owner answered "no" (then the claim is simply not made). */
+const said = (k: 'policies.noTripOrOtherFees' | 'policies.declineFeeOnly') => factValue(k) !== false;
 ---
 
 <section class="band price" id={p.id} aria-labelledby="pricing-h">
@@ -28,13 +29,10 @@ const stamp = 'Written estimate before any repair · Cal. B&P §9844 · ';
     <div class="price__intro">
       <SectionHead n={n} eyebrow={p.eyebrow} id="pricing-h" title={p.title} kinetic />
       <div class="price__law">
-        <svg class="price__stamp" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="price-ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
-          <circle cx="100" cy="100" r="96" />
-          <circle cx="100" cy="100" r="60" />
-          <text><textPath href="#price-ring" textLength="486" lengthAdjust="spacing">{stamp}</textPath></text>
-          <path class="price__check" d="M78 101l15 15 30-33" />
-        </svg>
+        <p class="price__plate label">
+          <span class="price__plate-k">{p.plate.label}</span>
+          <span>{p.plate.text}</span>
+        </p>
         <p class="price__lawtext">{p.lawNote.text}</p>
         <Sources items={p.lawNote.sources} />
       </div>
@@ -44,7 +42,7 @@ const stamp = 'Written estimate before any repair · Cal. B&P §9844 · ';
       <header class="price__head">
         <p class="label" id="price-fee-label">{p.feeLabel}</p>
         <p class="price__fee tnum"><Copy text={p.fee} /></p>
-        <p class="price__allin">{p.allIn}</p>
+        {said('policies.noTripOrOtherFees') && <Copy text={p.allIn} as="p" class="price__allin" />}
         {(IS_PREVIEW || hasFact('pricing.feeCreditedToRepair')) && (
           <p class="price__credit">
             <Copy text={p.credit} />
@@ -65,7 +63,7 @@ const stamp = 'Written estimate before any repair · Cal. B&P §9844 · ';
         </ul>
       </div>
       <footer class="price__foot">
-        <p class="price__decline">{p.declineNote}</p>
+        {said('policies.declineFeeOnly') && <Copy text={p.declineNote} as="p" class="price__decline" />}
         {allowed(payment) && <Copy text={payment.text} as="p" class="price__pay" />}
         <div class="price__ctas">
           <a class="btn btn--signal" href={routes.book} data-book data-source={p.cta.source}>

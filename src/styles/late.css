@@ -1,0 +1,400 @@
+/*
+ * Late chrome: styles for things never on screen at first paint (footer, full-screen menu, booking sheet
+ * frame, the mobile sticky bar, which JS keeps hidden until the hero CTAs scroll away). Linked from the body just before the footer (src/layouts/Base.astro), so they load in parallel
+ * with the page but stay out of the inlined critical CSS (home HTML budget, doc 07 §9). The two dialogs are
+ * hidden by the UA until opened, so they cannot flash unstyled. Unlayered, like component styles.
+ */
+
+/* ---------------------------------------------------------------- footer (Footer.astro) */
+.site-footer {
+  padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset-bottom));
+  font-size: var(--step-small);
+}
+.site-footer a {
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.site-footer__top {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+.site-footer__desc {
+  margin-top: var(--space-4);
+  max-width: 44ch;
+  font-size: var(--step-body);
+}
+.site-footer__hours {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: baseline;
+}
+.site-footer__hours .label {
+  color: var(--graphite-on-ink);
+}
+.site-footer__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: start;
+}
+.site-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-6) var(--gutter);
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+.site-footer__h {
+  color: var(--graphite-on-ink);
+  margin-bottom: var(--space-3);
+  font-weight: 500;
+}
+.site-footer__cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.site-footer__cols a:hover {
+  text-decoration: underline;
+}
+.site-footer__brands {
+  columns: 2;
+  column-gap: var(--gutter);
+}
+/* Legal block: one voice, 12 px mono. */
+.site-footer__legal {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--mono-s);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: var(--graphite-on-ink);
+}
+.site-footer__legal strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+.site-footer__disclaimer {
+  max-width: 90ch;
+}
+.site-footer__nap a,
+.site-footer__licences a,
+.site-footer__legal-links a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
+}
+.site-footer__licences {
+  color: var(--paper);
+}
+.site-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+.site-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+.site-footer__legal-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin-block: 0;
+  padding-block: 0;
+}
+.site-footer__preview {
+  color: var(--signal);
+}
+/* The page ends on the concept: the wordmark as an outline drawing, full bleed. */
+.site-footer__mark {
+  margin-top: var(--space-7);
+  padding-inline: var(--page-pad);
+  /* Fits the measured line ("Repair Experts" = 7.2em at this width/weight) edge to edge, scrollbar included. */
+  font-size: calc((100vw - 2 * var(--page-pad)) / 7.3);
+  font-weight: 760;
+  font-stretch: 112.5%;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  /* A quiet solid fill: an outline stroke shows the variable font's overlapping contours. */
+  color: var(--rule-on-ink);
+  user-select: none;
+}
+/* Decoration, not text: drawn from the attribute so it is never read or contrast-checked as content. */
+.site-footer__mark::before {
+  content: attr(data-mark);
+}
+@media (min-width: 48rem) {
+  .site-footer__top {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* ---------------------------------------------------------------- menu (Header.astro) */
+/* Full-screen menu */
+.site-menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-menu::backdrop {
+  background: var(--paper);
+}
+.site-menu[open] {
+  animation: menu-in var(--dur-ui) var(--ease-out);
+}
+@keyframes menu-in {
+  from {
+    transform: translateY(-8px);
+  }
+}
+.site-menu__inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+.site-menu__top {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--hairline);
+}
+.site-menu__close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-ui);
+}
+.site-menu__primary a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  font-weight: 720;
+  font-stretch: 104%;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  border-bottom: var(--hairline);
+}
+.site-menu__primary a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 3px;
+}
+.site-menu__heading {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+}
+.site-menu__services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  column-gap: var(--gutter);
+}
+.site-menu__services a,
+.site-menu__company a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 560;
+  text-decoration: none;
+}
+.site-menu__services li {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-3);
+}
+.site-menu__company {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+.site-menu__foot {
+  margin-top: auto;
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* ---------------------------------------------------------------- booking sheet frame (BookingSheet.astro) */
+.bk-sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  transform: translateY(100%);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
+}
+.bk-sheet[open] {
+  transform: none;
+}
+@starting-style {
+  .bk-sheet[open] {
+    transform: translateY(100%);
+  }
+}
+.bk-sheet::backdrop {
+  background: rgb(18 21 24 / 0.5);
+  opacity: 0;
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
+}
+.bk-sheet[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .bk-sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (min-width: 45rem) {
+  .bk-sheet {
+    inset: 0 0 0 auto;
+    width: min(560px, 100%);
+    border-left: 1px solid var(--ink);
+    transform: translateX(100%);
+  }
+  @starting-style {
+    .bk-sheet[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+.bk-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bk-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+  padding-inline: var(--space-5) var(--space-2);
+  border-bottom: var(--hairline);
+}
+.bk-sheet__count {
+  margin-inline-start: auto;
+  color: var(--graphite);
+}
+.bk-sheet__close {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--radius-ui);
+}
+.bk-sheet__close:hover {
+  background: var(--paper-2);
+}
+.bk-sheet__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* 2.4.11: a focused control never hides behind the sticky Back / Next bar (48px button + padding). */
+  scroll-padding-top: var(--space-5);
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+.bk-sheet__wait {
+  padding: var(--space-6) var(--space-5);
+  color: var(--graphite);
+}
+
+/* ---------------------------------------------------------------- sticky action bar (StickyActionBar.astro) */
+.sab {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--z-sab);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--ink);
+  border-top: 1px solid var(--ink);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    visibility 0s linear 0s;
+}
+.sab[data-cols='3'] {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sab__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--sab-h);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.sab__btn--book {
+  background: var(--signal);
+}
+/* The bar fills the screen edge to edge: draw focus inside the button (2.4.7). */
+.sab__btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -5px;
+}
+@media (scripting: enabled) {
+  .sab:not([data-visible='true']) {
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      transform var(--dur-ui) var(--ease-out),
+      visibility 0s linear var(--dur-ui);
+  }
+}
+@media (min-width: 45rem) {
+  .sab {
+    display: none;
+  }
+}
+/* Room for the bar at the end of the page, inside the (ink) footer: no paper band under it when the bar hides. */
+@media (max-width: 44.99rem) {
+  .site-footer {
+    padding-bottom: calc(var(--space-6) + var(--sab-h) + env(safe-area-inset-bottom));
+  }
+}
+/* Short viewports (landscape, 400 % zoom): no fixed bar; the header keeps Call and Book (1.4.10). */
+@media (max-height: 30rem) {
+  .sab {
+    display: none;
+  }
+  .site-footer {
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+}

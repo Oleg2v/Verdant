@@ -6,8 +6,11 @@
  * onto the diagram (likely parts get [data-on]) and announce it. `details[open]` stays the single
  * source of truth, so find-in-page, #hash links and the native `name` accordion all keep working.
  *
- * Lite machines (details[data-src]) carry only chips and short cards; their full panel (drawing +
- * check / try / stop) is fetched from /diagnose/<machine>.json on idle or when the machine is picked.
+ * Lite machines (details[data-src]) carry only chips and a short list; their full panel (drawing +
+ * check / try / stop) is fetched from /diagnose/<machine>.json when the machine is picked (hovering or
+ * focusing a tile only warms the HTTP cache; nothing is inserted until a pick).
+ * Transitions are scoped to the section (Element.startViewTransition) and skipped on low-end or touch
+ * devices, so a pick never pays for a whole-document snapshot (INP).
  */
 type Details = HTMLDetailsElement;
 
@@ -16,8 +19,12 @@ const reduced = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').ma
 export function init(root: HTMLElement, first?: Element | null): void {
   if (root.dataset.ready !== undefined) return;
   root.dataset.ready = '';
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void>; skipTransition(): void } };
-  const html = document.documentElement;
+  type VT = { finished: Promise<void>; skipTransition(): void };
+  const scoped = root as HTMLElement & { startViewTransition?: (cb: () => void) => VT };
+  const cheap =
+    (navigator.hardwareConcurrency ?? 8) <= 4 ||
+    matchMedia('(pointer: coarse)').matches ||
+    typeof scoped.startViewTransition !== 'function';
   const live = root.querySelector<HTMLElement>('[data-dx-live]');
   const $$ = <T extends Element>(sel: string, el: ParentNode = root): T[] => [...el.querySelectorAll<T>(sel)];
   const byId = (id: string | undefined): Details | null => {
@@ -27,20 +34,43 @@ export function init(root: HTMLElement, first?: Element | null): void {
   let said = '';
   let vt: { skipTransition(): void } | undefined;
 
-  /** Light up `parts` on a machine's drawing (none = assembled, nothing dimmed). */
+  const NS = 'http://www.w3.org/2000/svg';
+  /** Light up `parts` on a machine's drawing (none = assembled, nothing dimmed); letter them A, B, C… like the cause list. */
   const paint = (m: Details, parts: string[]): void => {
     const svg = m.querySelector<SVGElement>('svg.diagram');
     if (!svg) return;
     if (parts.length) svg.dataset.highlight = parts.join(' ');
     else delete svg.dataset.highlight;
     svg.classList.toggle('is-exploded', parts.length > 0);
-    for (const g of $$<SVGGElement>('[data-part]', svg)) g.toggleAttribute('data-on', parts.includes(g.dataset.part ?? ''));
+    for (const old of $$('.d-k', svg)) old.parentNode?.removeChild(old);
+    for (const g of $$<SVGGElement>('[data-part]', svg)) {
+      const i = parts.indexOf(g.dataset.part ?? '');
+      g.toggleAttribute('data-on', i >= 0);
+      const dot = g.querySelector<SVGCircleElement>('.d-d');
+      if (i < 0 || !dot || parts.length < 2) continue;
+      // The badge sits in the part's shape group, so it travels with the part when it explodes.
+      const k = document.createElementNS(NS, 'g');
+      k.setAttribute('class', 'd-k');
+      k.setAttribute('aria-hidden', 'true');
+      k.setAttribute('transform', `translate(${dot.getAttribute('cx')} ${dot.getAttribute('cy')})`);
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', '8.5');
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('dy', '0.35em');
+      t.textContent = String.fromCharCode(65 + i);
+      k.append(c, t);
+      dot.parentNode?.appendChild(k);
+    }
   };
 
   const partsOf = (s: Details | null | undefined): string[] => (s?.dataset.parts ?? '').split(' ').filter(Boolean);
 
-  /** Mirror details[open] onto buttons, drawing, accent and the live region. Idempotent. */
-  const sync = (announce = true): void => {
+  /**
+   * Mirror details[open] onto buttons, drawing, accent and the live region. Idempotent.
+   * Only a pick by the visitor (`user`) writes the #hash.
+   */
+  const sync = (announce = true, user = false): void => {
     const m = root.querySelector<Details>('.dx-m[open]');
     if (!m) return;
     const s = m.querySelector<Details>('.dx-s[open]');
@@ -59,7 +89,7 @@ export function init(root: HTMLElement, first?: Element | null): void {
     live.textContent = s
       ? `${s.dataset.title ?? s.dataset.label ?? ''}. Most likely: ${names}. What we check, what is safe to try and when to stop are below.`
       : `${m.dataset.label ?? ''}: ${$$('.dx-chip', m).length} symptoms. Pick one.`;
-    history.replaceState(history.state, '', `#${key}`);
+    if (user) history.replaceState(history.state, '', `#${key}`);
   };
 
   /** Open one <details>, close its siblings (the `name` attribute does this natively where supported). */
@@ -70,36 +100,40 @@ export function init(root: HTMLElement, first?: Element | null): void {
 
   const change = (kind: 'm' | 's', fn: () => void): void => {
     vt?.skipTransition();
-    if (!doc.startViewTransition || reduced()) {
+    if (cheap || reduced()) {
       fn();
       return;
     }
     root.dataset.vt = kind;
-    html.classList.add('dx-vt');
-    const t = doc.startViewTransition(fn);
+    root.classList.add('dx-vt');
+    const t = scoped.startViewTransition!(fn);
     vt = t;
     void t.finished.finally(() => {
       if (vt !== t) return;
-      html.classList.remove('dx-vt');
+      root.classList.remove('dx-vt');
       delete root.dataset.vt;
     });
   };
 
-  /** Swap a lite machine's plate and list for the full fragment (once). Resolves false if it failed. */
+  /** Swap a lite machine's chips, plate and list for the full fragment (once). Resolves false if it failed. */
   const jobs = new WeakMap<Details, Promise<boolean>>();
   const hydrate = (m: Details): Promise<boolean> => {
     const src = m.dataset.src;
     const running = jobs.get(m);
     if (running || !src) return running ?? Promise.resolve(true);
+    const yieldNow = (): Promise<void> =>
+      (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler?.yield?.() ?? new Promise((r) => setTimeout(r, 0));
     const job = fetch(src)
       .then((r) => (r.ok ? (r.json() as Promise<{ html: string }>) : Promise.reject(new Error(String(r.status)))))
-      .then(({ html }) => {
+      .then(async ({ html }) => {
         const t = document.createElement('template');
         t.innerHTML = html;
         const hadFocus = m.querySelector('.dx-out')?.contains(document.activeElement);
-        for (const sel of ['.dx-plate', '.dx-out']) {
+        // One insertion per task, so no single frame carries the whole panel.
+        for (const sel of ['.dx-chips', '.dx-plate', '.dx-out']) {
           const fresh = t.content.querySelector(sel);
           if (fresh) m.querySelector(sel)?.replaceWith(fresh);
+          await yieldNow();
         }
         delete m.dataset.src;
         delete m.dataset.offline;
@@ -116,26 +150,38 @@ export function init(root: HTMLElement, first?: Element | null): void {
   };
 
   /** Show a state by element id (a machine or one of its symptoms), fetching the machine first if it is lite. */
-  const show = (id: string | undefined, toggle = false): void => {
+  const show = (id: string | undefined, toggle = false, user = false): void => {
     const el = id ? document.getElementById(id) : null;
     const m = el?.closest<Details>('.dx-m');
     if (!el || !m || !root.contains(m)) return;
     const isMachine = el === m;
     if (isMachine && m.open) return void hydrate(m);
     const d = byId(id);
-    if (!d) return void hydrate(m).then((ok) => ok && byId(id) && show(id));
+    if (!d) return void hydrate(m).then((ok) => ok && byId(id) && show(id, false, user));
     change(isMachine ? 'm' : 's', () => {
       if (!isMachine && !m.open) open(m);
       open(d, isMachine || !toggle || !d.open);
-      sync();
+      sync(true, user);
     });
     void hydrate(m);
   };
 
   root.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('button[data-for]');
-    if (b && root.contains(b)) show(b.dataset.for, true);
+    if (b && root.contains(b)) show(b.dataset.for, true, true);
   });
+
+  // Hover / focus on a machine tile: warm that machine's fragment in the HTTP cache (immutable, versioned).
+  const warmed = new Set<string>();
+  const warm = (e: Event): void => {
+    const b = (e.target as Element).closest<HTMLElement>('.dx-tile[data-for]');
+    const src = b && document.getElementById(b.dataset.for ?? '')?.dataset.src;
+    if (!src || warmed.has(src) || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    warmed.add(src);
+    void fetch(src, { priority: 'low' } as RequestInit).catch(() => warmed.delete(src));
+  };
+  root.addEventListener('pointerover', warm, { passive: true });
+  root.addEventListener('focusin', warm);
 
   // Opened by something else (find-in-page, a #hash link, no `name` support): keep everything in step.
   root.addEventListener(
@@ -178,27 +224,24 @@ export function init(root: HTMLElement, first?: Element | null): void {
 
   // A click that arrived before this chunk did, or a deep link such as /#dx-dryer-not-heating.
   const b = first?.closest<HTMLElement>('button[data-for]');
-  if (b) show(b.dataset.for, true);
+  if (b) show(b.dataset.for, true, true);
   else if (location.hash.startsWith(`#${root.id}-`)) {
     show(location.hash.slice(1));
     root.scrollIntoView(); // the target may sit inside a closed <details>, which the browser cannot scroll to
+  } else if (root.dataset.start) {
+    // inline="none": apply the start state silently (no transition, no announcement, no #hash).
+    // A visitor who picked HEAT in the hero starts on the range.
+    const heat = document.documentElement.dataset.temp === 'heat' ? root.querySelector<Details>(`#${root.id}-range`) : null;
+    const id = heat ? (heat.querySelector<HTMLElement>('.dx-list li[id], .dx-s')?.id ?? heat.id) : root.dataset.start;
+    const m = document.getElementById(id)?.closest<Details>('.dx-m');
+    if (m)
+      void hydrate(m).then((ok) => {
+        const d = byId(id);
+        if (!ok || !d) return;
+        open(m);
+        if (d !== m) open(d);
+        said = d.id;
+        sync(false);
+      });
   }
-  else if (root.dataset.start) show(root.dataset.start); // inline="none": the start state is fetched too
-
-  // Once the visitor first touches the section, fetch the remaining machines one at a time while the
-  // browser is idle (never on Save-Data). Nothing is fetched or parsed during page load.
-  const idle = (cb: () => void): void => {
-    if ('requestIdleCallback' in window) requestIdleCallback(cb, { timeout: 3000 });
-    else setTimeout(cb, 300);
-  };
-  const pump = (): void => {
-    const m = root.querySelector<Details>('.dx-m[data-src]:not([data-offline])');
-    if (m) void hydrate(m).then((ok) => ok && idle(pump));
-  };
-  const warm = (): void => {
-    for (const t of ['pointerover', 'touchstart', 'focusin']) root.removeEventListener(t, warm);
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData !== true) idle(pump);
-  };
-  for (const t of ['pointerover', 'touchstart', 'focusin']) root.addEventListener(t, warm, { passive: true });
-  if (first) warm();
 }

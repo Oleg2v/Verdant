@@ -3,9 +3,11 @@
   display: grid;
   gap: var(--gutter);
 }
+/* One card = one link: text, then a drawing that fills its plate. */
 .comfort__card {
   position: relative;
   display: grid;
+  grid-template-rows: auto 1fr;
   border: 1px solid var(--rule-on-ink);
   border-radius: var(--radius-ui);
   overflow: hidden;
@@ -19,19 +21,26 @@
   outline-offset: 2px;
 }
 .comfort__plate {
-  padding: var(--space-5) var(--space-5) 0;
+  display: grid;
+  align-items: end;
+  padding: var(--space-5) var(--space-4) var(--space-4);
   background: var(--ink-2);
   --d-bg: var(--ink-2);
+  border-top: 1px solid var(--rule-on-ink);
 }
 .comfort__dia {
-  max-width: 21rem;
+  width: min(100%, 26rem);
   margin-inline: auto;
 }
 .comfort__body {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: var(--space-2) var(--space-4);
   padding: var(--space-5);
-  border-top: 1px solid var(--rule-on-ink);
+}
+.comfort__body > :not(.comfort__go) {
+  grid-column: 1;
 }
 .comfort__temp {
   display: flex;
@@ -47,6 +56,11 @@
 .comfort__title {
   font-size: var(--step-h3);
 }
+.comfort__cap {
+  color: var(--graphite-on-ink);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
 .comfort__link {
   text-decoration: none;
 }
@@ -59,7 +73,16 @@
   outline: none;
 }
 .comfort__go {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
   color: var(--accent);
+  transition: transform var(--dur-ui) var(--ease-mech);
+}
+.comfort__card:hover .comfort__go {
+  transform: translateX(6px);
 }
 .comfort__foot {
   display: grid;
@@ -72,8 +95,9 @@
   color: var(--graphite-on-ink);
 }
 .comfort__lic a {
-  display: inline-block;
-  padding-block: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--paper);
 }
 @media (min-width: 48rem) {

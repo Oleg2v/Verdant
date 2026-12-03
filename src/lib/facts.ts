@@ -38,6 +38,23 @@ export const FACT_LABELS = {
   foundedYear: 'YEAR FOUNDED',
   insured: 'INSURANCE',
   'serviceRegion.dispatchNote': 'DISPATCH NOTE',
+  'brand.confirmed': 'NAME CONFIRMED',
+  'reviews.platform': 'REVIEW PLATFORM',
+  'reviews.asOf': 'AS OF DATE',
+  'reviews.sourceUrl': 'REVIEWS LINK',
+  'warranty.exclusions': 'WARRANTY EXCLUSIONS',
+  'sms.maxPerRequest': 'MAX MESSAGES',
+  'parts.leadTime': 'PARTS LEAD TIME',
+  'team.summary': 'WHO COMES',
+  // Owner-attested policy claims: render through {{claim:KEY|TEXT}} (src/lib/copy.ts), not as chips.
+  'policies.noTripOrOtherFees': 'POLICY NO TRIP FEE',
+  'policies.declineFeeOnly': 'POLICY DECLINE = FEE ONLY',
+  'policies.repairOnly': 'POLICY REPAIR ONLY',
+  'policies.brandsConfirmed': 'POLICY BRANDS',
+  'policies.driveTimeRouting': 'POLICY DRIVE TIME',
+  'policies.returnsReplacedParts': 'POLICY PARTS RETURNED',
+  'policies.inHomeOnly': 'POLICY IN-HOME',
+  'policies.noSecondVisitFee': 'POLICY RETURN VISIT',
 } as const;
 
 export type FactKey = keyof typeof FACT_LABELS;
@@ -130,11 +147,21 @@ export function isPlaceholder(s: string): boolean {
 
 // ---------------------------------------------------------------- brand + derived helpers
 
+/**
+ * The advertised trade name. The HVAC name only while HVAC is enabled (flag + CSLB C-20 licence in
+ * production); otherwise the appliance-only name, so no page advertises HVAC without a licence
+ * (B&P §7027.1). Print the brand only through this (or `brand.name`, which is the same value).
+ */
+export function brandName(): string {
+  return hvacEnabled() ? business.brand.name : business.brand.nameApplianceOnly;
+}
+
+const advertised = brandName();
 export const brand = {
-  name: business.brand.name,
+  name: advertised,
   short: business.brand.short,
-  /** "Appliance & HVAC" (the part of the name before the short form) */
-  prefix: business.brand.name.replace(business.brand.short, '').trim(),
+  /** "Appliance & HVAC" / "Appliance": the part of the name before the short form */
+  prefix: advertised.replace(business.brand.short, '').trim(),
 } as const;
 
 export const serviceRegion = business.serviceRegion;

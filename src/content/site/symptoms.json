@@ -121,7 +121,7 @@
     "checks": [
       "Freezer temperature first: ice makers want it close to 0 °F.",
       "Water pressure at the valve, and the fill tube for an ice plug.",
-      "The module's own test cycle, and the ice-level sensor or shut-off arm."
+      "The module’s own test cycle, and the ice-level sensor or shut-off arm."
     ],
     "tryFirst": [
       "Make sure the ice maker is switched on and the shut-off arm is down and not blocked by a bag or box.",
@@ -666,8 +666,8 @@
     "machine": "dishwasher",
     "slug": "wont-start",
     "service": "dishwasher-repair",
-    "label": "Won't start",
-    "title": "Dishwasher won't start",
+    "label": "Won’t start",
+    "title": "Dishwasher won’t start",
     "summary": "No lights at all is a power question. Lights but no start is usually the door latch or a setting.",
     "parts": [
       "door-latch",
@@ -927,8 +927,8 @@
     "machine": "washer",
     "slug": "wont-start",
     "service": "washer-repair",
-    "label": "Won't start",
-    "title": "Washer won't start or door stays locked",
+    "label": "Won’t start",
+    "title": "Washer won’t start or door stays locked",
     "summary": "A dead washer is a power or control question. One that lights up but will not start is usually the door or lid lock.",
     "parts": [
       "lid-lock",
@@ -1046,7 +1046,7 @@
       "Gas: check the supply valve handle is in line with the pipe. Go no further than looking."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "The cabinet or the clothes are too hot to touch, or you smell burning: stop. Lint fires are real."
     ],
     "guideSlug": "dryer-not-heating",
@@ -1088,7 +1088,7 @@
     ],
     "stopIf": [
       "The top of the dryer or the laundry is very hot, or you smell burning: stop using it until the vent is cleared.",
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911."
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911."
     ],
     "guideSlug": "dryer-not-drying",
     "guidePublished": false,
@@ -1100,8 +1100,8 @@
     "machine": "dryer",
     "slug": "wont-start",
     "service": "dryer-repair",
-    "label": "Won't start",
-    "title": "Dryer won't start",
+    "label": "Won’t start",
+    "title": "Dryer won’t start",
     "summary": "Press start and nothing happens: the usual suspects are the door switch, a blown thermal fuse or, on many models, a broken belt tripping its safety switch.",
     "parts": [
       "door-switch",
@@ -1261,7 +1261,7 @@
     ],
     "stopIf": [
       "A vent warning with very hot laundry or a burning smell: stop using it until the vent is cleared.",
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911."
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911."
     ],
     "guideSlug": "dryer-error-code",
     "guidePublished": false,
@@ -1306,7 +1306,7 @@
       "Gas: see whether the cooktop burners light. That tells us if gas is reaching the range."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "An element is sparking or glowing white in one spot: switch off the breaker."
     ],
     "guideSlug": "oven-not-heating",
@@ -1365,8 +1365,8 @@
     "machine": "oven",
     "slug": "door-wont-close",
     "service": "oven-repair",
-    "label": "Door won't close",
-    "title": "Oven door won't close or seal",
+    "label": "Door won’t close",
+    "title": "Oven door won’t close or seal",
     "summary": "A door that sits open at the top or drops when released is a hinge problem. A door that closes but leaks heat is the gasket.",
     "parts": [
       "door-hinge",
@@ -1486,8 +1486,8 @@
     "machine": "range",
     "slug": "burner-wont-light",
     "service": "stove-cooktop-repair",
-    "label": "Burner won't light",
-    "title": "Gas burner won't light",
+    "label": "Burner won’t light",
+    "title": "Gas burner won’t light",
     "summary": "Clicking with no flame is usually a wet, dirty or badly seated burner. No clicking at all is the spark circuit.",
     "parts": [
       "burner-cap",
@@ -1519,7 +1519,7 @@
       "Check the range is plugged in: the spark needs power even on a gas cooktop."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "It hisses without lighting: turn the knob off and let the gas clear. Do not keep clicking."
     ],
     "guideSlug": "range-burner-wont-light",
@@ -1564,7 +1564,7 @@
       "Clean around the knobs with a damp cloth, never a spray."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "It will not stop clicking with all knobs off: unplug the range or switch off its breaker."
     ],
     "guideSlug": "range-keeps-clicking",
@@ -1603,7 +1603,7 @@
       "With everything cool, clean the burner head and ports and reseat the cap."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "Flames stay yellow or leave soot on pans: stop using that burner. Poor combustion makes carbon monoxide.",
       "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
     ],
@@ -1659,7 +1659,7 @@
     "slug": "burner-stuck-on-high",
     "service": "stove-cooktop-repair",
     "label": "Stuck on high",
-    "title": "Burner stuck on high or won't turn off",
+    "title": "Burner stuck on high or won’t turn off",
     "summary": "An element that goes full power at every setting has a switch with welded contacts. It is a safety fault, not a nuisance.",
     "parts": [
       "infinite-switch",
@@ -1987,8 +1987,8 @@
     "machine": "ac",
     "slug": "not-turning-on",
     "service": "ac-repair",
-    "label": "Won't turn on",
-    "title": "AC won't turn on",
+    "label": "Won’t turn on",
+    "title": "AC won’t turn on",
     "summary": "Nothing happens when the thermostat calls. The fault is usually on the low-voltage side: thermostat, a safety switch or the contactor.",
     "parts": [
       "thermostat",
@@ -2126,7 +2126,7 @@
     "service": "ac-repair",
     "label": "Thermostat blank or blinking",
     "title": "Thermostat blank, blinking or not responding",
-    "summary": "A flashing Cool On or a snowflake is usually the thermostat's built-in compressor delay, which clears in a few minutes. A blank screen means it has lost power.",
+    "summary": "A flashing Cool On or a snowflake is usually the thermostat’s built-in compressor delay, which clears in a few minutes. A blank screen means it has lost power.",
     "parts": [
       "thermostat",
       "condensate-drain"
@@ -2197,7 +2197,7 @@
       "Replace the filter and open the supply registers."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
     ],
     "guideSlug": "furnace-blowing-cold-air",
@@ -2210,8 +2210,8 @@
     "machine": "furnace",
     "slug": "not-turning-on",
     "service": "furnace-repair",
-    "label": "Won't turn on or ignite",
-    "title": "Furnace won't turn on or ignite",
+    "label": "Won’t turn on or ignite",
+    "title": "Furnace won’t turn on or ignite",
     "summary": "A furnace lights in a fixed order: inducer fan, pressure switch, igniter, gas, flame proof. We watch where the sequence stops.",
     "parts": [
       "igniter",
@@ -2243,7 +2243,7 @@
       "Look through the sight glass and count the flashes of the status light. The legend is on the door."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "Never try to light it by hand or bypass a safety switch."
     ],
     "guideSlug": "furnace-not-turning-on",
@@ -2288,7 +2288,7 @@
       "Open all supply registers and clear furniture and rugs off the return grilles."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
     ],
     "guideSlug": "furnace-short-cycling",
@@ -2334,7 +2334,7 @@
     ],
     "stopIf": [
       "A boom or bang as the burners light: switch the furnace off and call.",
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911."
     ],
     "guideSlug": "furnace-noisy",
@@ -2375,7 +2375,7 @@
     ],
     "stopIf": [
       "A carbon monoxide alarm sounds, or people feel dizzy or sick while it runs: get outside and call 911.",
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "You see soot, scorch marks or yellow flames: switch it off and do not run it again."
     ],
     "guideSlug": "furnace-smell-or-co-alarm",
@@ -2420,7 +2420,7 @@
       "Then reset once at the furnace switch: off for a minute, back on."
     ],
     "stopIf": [
-      "You smell gas: don't touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
+      "You smell gas: don’t touch switches or the appliance. Get everyone outside, then call your gas utility (SDG&E in San Diego) or 911.",
       "It locks out again after one reset: leave it off. Repeated resets can let unburnt gas build up."
     ],
     "guideSlug": "furnace-error-code",

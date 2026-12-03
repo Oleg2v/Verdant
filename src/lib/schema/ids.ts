@@ -2,9 +2,10 @@
  * Stable JSON-LD @ids (doc 05 §3.1, doc 07 §9.5). One business entity for the whole site.
  * Page-level ids hang off the canonical page URL: {url}#webpage, #breadcrumb, #service, #faq, #place.
  */
-import { absoluteUrl, canonicalUrl } from '../seo';
+import { canonicalUrl } from '../seo';
 
-export const siteUrl = (): string => absoluteUrl('/');
+/** Entity ids live on the production origin in every build mode (see CANONICAL_ORIGIN). */
+export const siteUrl = (): string => canonicalUrl('/');
 
 export const ids = {
   business: () => `${siteUrl()}#business`,

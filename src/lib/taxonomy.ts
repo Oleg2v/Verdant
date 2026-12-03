@@ -36,19 +36,33 @@ export const MACHINE_TEMP: Record<MachineId, Temp> = {
   luxury: 'neutral',
 };
 
-/** Human labels for machine pickers (Diagnose, booking). */
+/** Human labels for machine pickers: ONE label set for Services, Diagnose, booking and the footer. */
 export const MACHINE_LABEL: Record<MachineId, string> = {
   refrigerator: 'Refrigerator',
-  'wine-ice': 'Freezer, wine or ice',
+  'wine-ice': 'Freezer, wine & ice',
   dishwasher: 'Dishwasher',
   washer: 'Washer',
   dryer: 'Dryer',
   oven: 'Oven',
-  range: 'Range or cooktop',
-  luxury: 'Built-in / luxury',
+  range: 'Range & cooktop',
+  luxury: 'Built-in & luxury',
   ac: 'Air conditioner',
   furnace: 'Furnace',
 };
+
+/**
+ * The technician's grouping, in display order, used identically by Services, Diagnose and the booking
+ * sheet: cold moves heat out, heat makes heat, water washes and drains (built-in suites join it).
+ * HVAC machines are listed in their temperature group and filtered by the HVAC gate where rendered.
+ */
+export const MACHINE_GROUPS: ReadonlyArray<{ id: Temp; temp: Temp; label: string; caption: string; machines: readonly MachineId[] }> = [
+  { id: 'cold', temp: 'cold', label: 'Cold', caption: 'Moves heat out', machines: ['refrigerator', 'wine-ice', 'ac'] },
+  { id: 'heat', temp: 'heat', label: 'Heat', caption: 'Makes heat', machines: ['oven', 'range', 'dryer', 'furnace'] },
+  { id: 'neutral', temp: 'neutral', label: 'Water & built-ins', caption: 'Washes, drains, and full built-in suites', machines: ['dishwasher', 'washer', 'luxury'] },
+];
+
+/** Every machine in display order (MACHINE_GROUPS flattened). */
+export const MACHINE_ORDER: readonly MachineId[] = MACHINE_GROUPS.flatMap((g) => g.machines);
 
 /** Diagram component file name per machine: src/components/diagrams/<Name>.astro */
 export const MACHINE_COMPONENT: Record<MachineId, string> = {

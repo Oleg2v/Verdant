@@ -10,7 +10,9 @@ export function placeRef(area: Area): Node {
   };
 }
 
-/** areaServed list for the business node: the core city + launch (primary) areas. */
+/** areaServed list for the business node: the core city, launch (primary) areas and secondary cities the copy names. */
 export function areaServed(areas: Area[]): Node[] {
-  return areas.filter((a) => a.data.tier === 'core' || a.data.tier === 'primary').map(placeRef);
+  return areas
+    .filter((a) => a.data.tier === 'core' || a.data.tier === 'primary' || (a.data.tier === 'secondary' && a.data.kind === 'city'))
+    .map(placeRef);
 }

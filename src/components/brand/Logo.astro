@@ -23,8 +23,7 @@ const Tag = href ? 'a' : 'span';
 >
   <LogoMark />
   <span class="logo__words" aria-hidden={href ? 'true' : undefined}>
-    <span class="logo__prefix">{brand.prefix}</span>
-    <span class="logo__name">{brand.short}</span>
+    <span class="logo__prefix">{brand.prefix}</span>{' '}<span class="logo__name">{brand.short}</span>
   </span>
 </Tag>
 

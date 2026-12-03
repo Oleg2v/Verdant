@@ -1,17 +1,37 @@
 #!/usr/bin/env node
 // SEO lint over dist/ (doc 04 §6.0.9, doc 07 §9): per page
 //   title present and <= 60 chars · meta description present and <= 155 · exactly one <h1>
-//   canonical: present, absolute, on the build's site origin, trailing slash, self-referencing
+//   canonical: present, absolute, on the PRODUCTION origin (both modes: a preview must never
+//   canonicalise to itself), trailing slash, self-referencing
 //   robots: preview = every page noindex; production = indexable (except 404 / noindex pages)
 //   JSON-LD: every block parses, has @context, contains no placeholder
-// Site: sitemap URLs exist and self-canonicalise; titles/descriptions unique; internal links that
-// point at pages not built yet are reported (warning: other builders may still be adding them).
+//   home: the primary keyword (home.json seo.keywords.primary) appears in the title and the H1
+// Site: sitemap URLs are on the build host, exist and self-canonicalise; titles/descriptions unique;
+// one URL per FAQPage question. Internal links to pages not built yet: warning in preview, ERROR in
+// production. Production also requires the legal pages the footer and the SMS consent link to
+// (/privacy/ with the A2P + Do Not Track statements, /terms/ with #sms, /accessibility/).
 import fs from 'node:fs';
 import path from 'node:path';
-import { assertDist, attr, buildMode, decode, DIST, fileForPath, htmlPages, table } from './lib/dist.mjs';
+import { assertDist, attr, buildMode, decode, DIST, fileForPath, htmlPages, table, visibleText } from './lib/dist.mjs';
 
 assertDist();
 const mode = buildMode();
+const readJson = (f) => JSON.parse(fs.readFileSync(path.resolve(`src/content/site/${f}.json`), 'utf8'));
+const business = readJson('business');
+const home = readJson('home');
+const CANONICAL_ORIGIN = new URL(business.domain.production).origin;
+const BUILD_ORIGIN = new URL(mode === 'preview' ? business.domain.preview : business.domain.production).origin;
+const STOP = new Set(['in', 'the', 'and', 'of', 'for', 'a', 'near', 'me']);
+const keywordTokens = (k) =>
+  String(k ?? '')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w && !STOP.has(w));
+const hasTokens = (text, tokens) => {
+  const t = text.toLowerCase();
+  return tokens.every((w) => t.includes(w));
+};
+const faqOwners = new Map();
 const TITLE_MAX = 60;
 const DESC_MAX = 155;
 const errors = [];
@@ -20,7 +40,6 @@ const rows = [];
 const titles = new Map();
 const descs = new Map();
 const missingLinks = new Map();
-let origin = null;
 
 const err = (route, msg) => errors.push(`${route}: ${msg}`);
 
@@ -57,8 +76,7 @@ for (const { file, route } of htmlPages()) {
         err(route, `canonical not absolute: ${canonical}`);
       }
       if (u) {
-        origin ??= u.origin;
-        if (u.origin !== origin) err(route, `canonical origin ${u.origin} != ${origin}`);
+        if (u.origin !== CANONICAL_ORIGIN) err(route, `canonical origin ${u.origin} != production ${CANONICAL_ORIGIN}`);
         if (!u.pathname.endsWith('/')) err(route, `canonical without trailing slash: ${canonical}`);
         if (u.pathname !== route) err(route, `canonical is not self-referencing: ${u.pathname}`);
       }
@@ -73,9 +91,23 @@ for (const { file, route } of htmlPages()) {
       if (!data['@context']) err(route, 'JSON-LD block without @context');
       if (/\[(?:CLIENT FACT|PLACEHOLDER)|"\[[A-Z][A-Z0-9 #&/.-]{1,30}\]"/.test(m[1])) err(route, 'placeholder inside JSON-LD');
       if (/AggregateRating|"Review"/.test(m[1])) err(route, 'AggregateRating/Review markup (doc 05 §2.4)');
+      for (const node of [data, ...(data['@graph'] ?? [])]) {
+        if (node?.['@type'] !== 'FAQPage') continue;
+        for (const q of node.mainEntity ?? []) {
+          const name = String(q?.name ?? '');
+          faqOwners.set(name, [...new Set([...(faqOwners.get(name) ?? []), route])]);
+        }
+      }
     } catch (e) {
       err(route, `JSON-LD does not parse: ${e.message}`);
     }
+  }
+
+  if (route === '/') {
+    const kw = keywordTokens(home.seo?.keywords?.primary);
+    const h1Text = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '').replace(/<[^>]+>/g, ' '));
+    if (kw.length && !hasTokens(title, kw)) err(route, `title misses the primary keyword "${home.seo.keywords.primary}"`);
+    if (kw.length && !hasTokens(h1Text, kw)) err(route, `H1 misses the primary keyword "${home.seo.keywords.primary}"`);
   }
 
   if (!noindex || mode === 'preview') {
@@ -89,11 +121,21 @@ for (const { file, route } of htmlPages()) {
     if (!fileForPath(href)) missingLinks.set(href, (missingLinks.get(href) ?? 0) + 1);
   }
 
-  rows.push({ page: route, title: title.length, desc: desc.length, h1, canonical: canonical ? 'yes' : '-', robots: robots || '-', 'json-ld': ldCount });
+  rows.push({
+    page: route,
+    title: title.length,
+    desc: desc.length,
+    h1,
+    canonical: canonical ? 'yes' : '-',
+    robots: robots || '-',
+    'json-ld': ldCount,
+  });
 }
 
 for (const [t, r] of titles) if (r.length > 1) err(r.join(', '), `duplicate title "${t}"`);
 for (const [d, r] of descs) if (r.length > 1) err(r.join(', '), `duplicate description "${d.slice(0, 60)}…"`);
+for (const [q, r] of faqOwners)
+  if (r.length > 1) err(r.join(', '), `FAQPage question on more than one URL (mark up one owner): "${q.slice(0, 60)}"`);
 
 // Sitemap: every URL must exist and be self-canonical.
 const smFiles = fs.readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f));
@@ -102,15 +144,42 @@ for (const f of smFiles) {
   for (const m of fs.readFileSync(path.join(DIST, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     smCount++;
     const u = new URL(m[1]);
-    if (origin && u.origin !== origin) err(`sitemap ${f}`, `URL on another origin: ${u.href}`);
+    if (u.origin !== BUILD_ORIGIN) err(`sitemap ${f}`, `URL on another origin than the build host ${BUILD_ORIGIN}: ${u.href}`);
     if (!fileForPath(u.pathname)) err(`sitemap ${f}`, `URL has no page: ${u.pathname}`);
   }
 }
 
+// Legal pages: the footer (LEGAL_NAV) and the SMS consent / booking footnote link to these.
+const LEGAL = {
+  '/privacy/': [
+    [
+      /No mobile information will be shared with third parties or affiliates for marketing or promotional purposes/i,
+      'the A2P 10DLC mobile-data clause',
+    ],
+    [/do not track/i, 'the CalOPPA Do Not Track statement'],
+  ],
+  '/terms/': [[/id=["']sms["']/i, 'an element with id="sms" (SMS terms)', 'html']],
+  '/accessibility/': [[/WCAG 2\.2/i, 'the WCAG 2.2 AA target']],
+};
+if (mode === 'production') {
+  for (const [route, needs] of Object.entries(LEGAL)) {
+    const file = fileForPath(route);
+    if (!file) {
+      err(route, 'legal page missing (linked from the footer / SMS consent; CalOPPA, A2P 10DLC)');
+      continue;
+    }
+    const html = fs.readFileSync(file, 'utf8');
+    for (const [re, what, src] of needs) if (!re.test(src === 'html' ? html : visibleText(html))) err(route, `missing ${what}`);
+  }
+}
+
 if (missingLinks.size) {
-  warnings.push(
+  (mode === 'production' ? errors : warnings).push(
     `${missingLinks.size} internal link target(s) not built yet: ` +
-      [...missingLinks.entries()].sort((a, b) => b[1] - a[1]).map(([h, n]) => `${h} (${n})`).join(', '),
+      [...missingLinks.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([h, n]) => `${h} (${n})`)
+        .join(', '),
   );
 }
 

@@ -13,8 +13,8 @@
     margin: 0;
   }
   html {
-    -webkit-text-size-adjust: none;
-    text-size-adjust: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     scrollbar-gutter: stable;
     hanging-punctuation: first last;
   }
@@ -78,6 +78,22 @@
     color: var(--ink);
     color-scheme: light;
     scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  }
+  /* Focus never lands under the fixed mobile action bar (2.4.11). */
+  @media (max-width: 44.99rem) and (min-height: 30.01rem) {
+    html {
+      scroll-padding-bottom: calc(var(--sab-h) + env(safe-area-inset-bottom) + var(--space-4));
+    }
+  }
+  /* The inline booking form's sticky Back/Next bar. */
+  html:has(.bk-form[data-enhanced]) {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  /* Short viewports (landscape phones, 400 % zoom): the chrome stops being sticky (1.4.10). */
+  @media (max-height: 30rem) {
+    html {
+      scroll-padding-top: var(--space-4);
+    }
   }
   html:has(dialog[open]:modal) {
     overflow: hidden;
@@ -376,8 +392,15 @@
     letter-spacing: 0.04em;
     line-height: 1.5;
     text-transform: uppercase;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
     vertical-align: 0.06em;
+  }
+  /* Owner-attested policy text not yet confirmed (preview only; production drops or fails it). */
+  .claim {
+    text-decoration: underline dashed color-mix(in srgb, currentColor 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
 
   .visually-hidden:not(:focus-within, :active) {
@@ -387,6 +410,18 @@
     overflow: hidden;
     position: absolute;
     white-space: nowrap;
+  }
+
+  /* Preview builds only: the page is a design preview, not an offer of services (16 CCR §2711). */
+  .preview-ribbon {
+    padding: 0.4rem var(--page-pad);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-align: center;
   }
 
   .skip-link {

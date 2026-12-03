@@ -120,17 +120,33 @@ function mount(el: HTMLElement): void {
   };
 
   if (!heavyEffectsAllowed()) return;
+  // Boot only when armed (first interaction or ~5 s idle) AND the plate is on or near the screen, and
+  // never inside the input task that armed it (the setup cost must not land in that interaction).
+  let armed = false;
+  let near = false;
+  const tryBoot = () => {
+    if (armed && near && !paused && !booted) setTimeout(() => void boot(), 0);
+  };
+  new IntersectionObserver(
+    ([e]) => {
+      near = !!e?.isIntersecting;
+      tryBoot();
+    },
+    { rootMargin: '200px 0px' },
+  ).observe(el);
   onInteractionOrIdle(() => {
+    armed = true;
     btn.hidden = false;
     btn.setAttribute('aria-pressed', String(paused));
     btn.addEventListener('click', () => {
       paused = !paused;
       btn.setAttribute('aria-pressed', String(paused));
+      btn.title = paused ? 'Play background' : 'Pause background';
       store(paused ? 'off' : 'on');
       if (paused || booted) update();
-      else void boot();
+      else tryBoot();
     });
-    if (!paused) void boot();
+    tryBoot();
   });
 }
 

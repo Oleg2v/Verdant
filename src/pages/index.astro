@@ -30,17 +30,20 @@ import { faqJsonLd } from '../components/sections/faq-data';
 import belowFoldCss from '../styles/below-fold.css?url';
 import { attrText, pick } from '../lib/copy';
 import { getAreas, getServices } from '../lib/content';
-import { hasFact, hvacEnabled, IS_PREVIEW } from '../lib/facts';
+import { hvacEnabled, IS_PREVIEW } from '../lib/facts';
 import { businessNode, faqNode, governmentNodes, ids, offerCatalogNode, webPageNode } from '../lib/schema';
 
 const seo = {
   title: pick(home.seo.title),
   description: pick(home.seo.description),
   ogImageAlt: attrText(home.seo.og.imageAlt),
+  ogTitle: pick(home.seo.og.title),
+  ogDescription: pick(home.seo.og.description),
 };
 const [services, areas, faqs] = await Promise.all([getServices(), getAreas(), faqJsonLd()]);
 const hvac = hvacEnabled();
-const showReviews = IS_PREVIEW || (hasFact('reviews.rating') && hasFact('reviews.count'));
+// FTC 16 CFR 465 / doc 05 §2.4: the band exists only with real, permissioned review cards (preview shows the slot).
+const showReviews = IS_PREVIEW || home.reviews.items.length > 0;
 
 const order = [
   'services',

@@ -26,12 +26,14 @@
  *   <Diagnose machines={['dryer']} heading="What is your dryer doing?" />   service page, in full
  */
 import dxCssUrl from '../../styles/diagnose.css?url';
-import Fact from '../ui/Fact.astro';
 import DiagnosePanel from './DiagnosePanel.astro';
 import { fragmentUrl, getPanels } from './diagnose-data';
 import type { MachineId, Temp } from '../../lib/taxonomy';
 import { MACHINE_ICONS } from '../../lib/machine-icons';
-import { hasFact, IS_PREVIEW } from '../../lib/facts';
+import { MACHINE_GROUPS, MACHINE_LABEL } from '../../lib/taxonomy';
+import Copy from '../ui/Copy.astro';
+import home from '../../content/site/home.json';
+import { allowed } from '../../lib/copy';
 
 interface Props {
   /** Restrict to these machines (service pages). Default: every machine with live symptoms. */
@@ -68,28 +70,13 @@ const {
 /** One Diagnose per page: ids and #hash links are "dx-<machine>-<symptom>", shared with the fragments. */
 const id = 'dx';
 
-/** Picker tile labels (short enough for a 4-up row at 390 px). */
-const SHORT: Record<MachineId, string> = {
-  refrigerator: 'Refrigerator',
-  'wine-ice': 'Freezer, wine, ice',
-  dishwasher: 'Dishwasher',
-  washer: 'Washer',
-  dryer: 'Dryer',
-  oven: 'Oven',
-  range: 'Range, cooktop',
-  luxury: 'Built-in columns',
-  ac: 'Air conditioner',
-  furnace: 'Furnace',
-};
+/** Picker tile labels: the one label set (src/lib/taxonomy.ts), same as Services and booking. */
+const SHORT: Record<MachineId, string> = MACHINE_LABEL;
 
 /** 32 px line icons: shared with the home Services index (src/lib/machine-icons.ts). */
 const ICONS = MACHINE_ICONS;
 
-const GROUPS: { temp: Temp; label: string; note: string }[] = [
-  { temp: 'cold', label: 'Cold', note: 'moves heat out' },
-  { temp: 'heat', label: 'Heat', note: 'makes heat' },
-  { temp: 'neutral', label: 'Water + built-in', note: 'washes, or does it all' },
-];
+const GROUPS: { temp: Temp; label: string; note: string }[] = MACHINE_GROUPS.map((g) => ({ temp: g.temp, label: g.label, note: g.caption.toLowerCase() }));
 
 const panels = await getPanels(id, machines);
 const start = panels.find((p) => p.m === Astro.props.machine) ?? panels[0];
@@ -101,7 +88,8 @@ const groups = GROUPS.map((g) => ({ ...g, items: panels.filter((p) => p.temp ===
 const single = panels.length === 1;
 /** Tile numbers follow the picker's reading order (grouped by temperature), not the taxonomy order. */
 const tileNo = new Map(groups.flatMap((g) => g.items).map((p, i) => [p.m, String(i + 1).padStart(2, '0')]));
-const showFee = hasFact('pricing.diagnosticFee') || IS_PREVIEW;
+const fee = home.hero.status.fee;
+const showFee = allowed(fee);
 const H = `h${headingLevel}` as 'h2' | 'h3';
 const cardLevel = (headingLevel + 1) as 3 | 4;
 ---
@@ -138,7 +126,7 @@ const cardLevel = (headingLevel + 1) as 3 | 4;
                 <div class="dx-group" data-temp={g.temp} style={`--n:${g.items.length}`}>
                   <p class="label dx-group__label">
                     <span class="dx-dot" aria-hidden="true" />
-                    {g.label} <span class="dx-group__note">· {g.note}</span>
+                    {g.label}<span class="visually-hidden">:</span> <span class="dx-group__note">{g.note}</span>
                   </p>
                   <div class="dx-tiles">
                     {g.items.map((p) => (
@@ -175,8 +163,8 @@ const cardLevel = (headingLevel + 1) as 3 | 4;
         </div>
 
         <p class="dx-note muted">
-          This narrows it down. It is not a diagnosis: the same symptom can come from different parts, and a technician confirms the cause on site with a meter before anything is replaced.
-          {showFee && <Fragment>{' '}Diagnostic visit: <Fact k="pricing.diagnosticFee" optional />.</Fragment>}
+          {home.diagnose.disclaimer}
+          {showFee && <Fragment>{' '}<Copy text={fee.text} /></Fragment>}
         </p>
         <p class="visually-hidden" role="status" aria-live="polite" data-dx-live />
       </div>

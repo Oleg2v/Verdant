@@ -1,4 +1,4 @@
-import { factValue, hasFact } from '../facts';
+import { factValue, hasFact, hvacEnabled } from '../facts';
 import type { Area, Service } from '../content';
 import { canonicalUrl } from '../seo';
 import { routes } from '../site';
@@ -10,7 +10,7 @@ export function offerCatalogNode(services: Service[]): Node {
   return {
     '@type': 'OfferCatalog',
     '@id': ids.catalog(),
-    name: 'Home appliance repair services',
+    name: hvacEnabled() ? 'Home appliance and HVAC repair services' : 'Home appliance repair services',
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
       itemOffered: {

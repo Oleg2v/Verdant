@@ -20,7 +20,7 @@
     --signal: #ff6a2b; /* primary CTA fill only, always with ink text (6.41:1) */
     --signal-hover: #ff814c;
     --cold: #1f5f8b;
-    --heat: #b93c15;
+    --heat: #b03812;
     --cold-on-ink: #7fb3e0;
     --heat-on-ink: #ff8a5c;
     --graphite-on-ink: #a7afb6; /* secondary text on ink: 8.25:1 */
@@ -28,12 +28,16 @@
 
     /* type: fluid between 390 and 1440 px */
     --step-h1: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
-    --step-h2: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+    --step-h2: clamp(2rem, 1.5rem + 2vw, 3rem); /* <= 48 px: the H1 stays >= 1.75x */
     --step-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
     --step-lead: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
     --step-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem); /* 17 -> 18 px */
     --step-small: 0.9375rem;
     --step-label: 0.8125rem; /* 13 px Geist Mono caps */
+    /* Mono layer: only these sizes (spec-sheet discipline). */
+    --mono-xs: 0.6875rem; /* 11 px: figure captions inside drawings */
+    --mono-s: 0.75rem; /* 12 px: sources, labels inside components */
+    --mono-m: 0.8125rem; /* 13 px: eyebrows */
     --leading-body: 1.55;
     --leading-tight: 1.05;
     --tracking-label: 0.08em;
@@ -65,7 +69,9 @@
     --space-8: 4rem;
     --space-9: 6rem;
     --space-10: 8rem;
-    --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);
+    --section-y: clamp(4rem, 2.5rem + 6vw, 8rem); /* --section-m */
+    --section-s: clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    --section-l: clamp(5rem, 3rem + 8vw, 11rem);
 
     /* layout: 12-column grid */
     --page-max: 90rem; /* 1440 px */
@@ -75,8 +81,8 @@
     --measure: 66ch;
 
     /* chrome */
-    --header-h: 56px;
-    --sab-h: 64px; /* sticky mobile action bar, excluding the safe area */
+    --header-h: 3.5rem; /* rem: grows with the user's text size (1.4.4) */
+    --sab-h: 3.5rem; /* sticky mobile action bar, excluding the safe area */
     --tap: 48px; /* min tap target (>= 44 px rule, doc 06 §8.6) */
 
     /* stacking */
@@ -90,7 +96,7 @@
 
   @media (min-width: 60rem) {
     :root {
-      --header-h: 64px;
+      --header-h: 4rem;
     }
   }
 
