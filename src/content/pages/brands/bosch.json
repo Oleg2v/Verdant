@@ -96,7 +96,7 @@
       "id": "refrigerators",
       "h2": "Bosch refrigerator repair: French door, bottom-freezer and Benchmark built-ins",
       "eyebrow": "02 / Refrigerators",
-      "intro": "When a Bosch refrigerator runs warm, its display often points to the cause. The line runs from the 100 Series bottom-freezer (B33CM10SNS) to the 800 Series French door (B36CL81ENW; glass-door B36CL81ENG).",
+      "intro": "When a Bosch refrigerator runs warm, its display often points to the cause. The line runs from the 100 Series bottom-freezer (B33CM10SNS) to the 800 Series glass-door French door (B36CL81ENW in white, B36CL81ENG in brushed steel).",
       "blocks": [
         {
           "type": "p",
@@ -104,7 +104,7 @@
         },
         {
           "type": "p",
-          "text": "Two display states catch owners out. Lights on but no cooling can mean demo mode, and an “E” or “d” in the temperature display means the electronics found a fault. Both are in the code table below. After a move, Bosch says the first ice takes about 4 hours. More on our [refrigerator repair page](/refrigerator-repair/)."
+          "text": "Two display states catch owners out. Lights on but no cooling can mean demo mode, and an “E” or “d” in the temperature display means the electronics found a fault. On a newly connected fridge, Bosch says the first ice takes about 4 hours. More on our [refrigerator repair page](/refrigerator-repair/)."
         }
       ]
     },
@@ -120,7 +120,7 @@
         },
         {
           "type": "p",
-          "text": "Some fan noise is normal: Bosch says the cooling fan can keep running after the oven is off. On an induction top, a flashing zone display often means the electronics are shielding themselves from heat, so move hot pans off the controls. See our [oven repair page](/oven-repair/) and [stove and cooktop repair page](/stove-cooktop-repair/)."
+          "text": "Some fan noise is normal: Bosch says the cooling fan can keep running after the oven is off. On an induction top, a symbol flashing in turn with the power level means hot cookware is near the controls; move it. See our [oven repair page](/oven-repair/) and [stove and cooktop repair page](/stove-cooktop-repair/)."
         }
       ]
     },
@@ -418,7 +418,7 @@
       "id": "hard-water",
       "h2": "How to set a Bosch dishwasher for San Diego’s hard water",
       "eyebrow": "07 / Hard water",
-      "intro": "If your Bosch has a salt dispenser, set it to H:04 on City of San Diego water and H:03 on Olivenhain or Poway water. Every model ships at H:00, which switches the softener off, and Bosch says water above 9 Clark degrees (°E) must be softened.",
+      "intro": "If your Bosch has a salt dispenser, set it to H:04 on City of San Diego water and H:03 on Olivenhain or Poway water. Bosch’s manual lists H:00, softener off, as the out-of-box setting, and says water above 9 Clark degrees (°E) must be softened.",
       "blocks": [
         {
           "type": "table",
@@ -433,8 +433,8 @@
             [
               "H:00 (softener off)",
               "0–8 °E",
-              "Carlsbad desalinated water, 60.5 ppm (4.2 °E)",
-              "Parts of Carlsbad, on desalinated supply"
+              "Carlsbad MWD desalinated source, 60.5 ppm (4.2 °E)",
+              "Carlsbad MWD, when it delivers desalinated water (about 18% of its supply)"
             ],
             [
               "H:03",
@@ -446,7 +446,7 @@
               "H:04",
               "16–20 °E",
               "City of San Diego 242 ppm (17.0); Santa Fe ID and San Dieguito WD 235 (16.5); Carlsbad imported 230 (16.1)",
-              "La Jolla, Carmel Valley, Rancho Bernardo, Del Mar, Solana Beach, Cardiff, Leucadia, most of Carlsbad"
+              "La Jolla, Carmel Valley, Rancho Bernardo, Del Mar, Solana Beach, Cardiff, Leucadia; Carlsbad MWD on imported water"
             ],
             [
               "H:05",
@@ -500,7 +500,7 @@
         },
         {
           "type": "p",
-          "text": "Water bills quote grains per gallon, but Bosch uses Clark degrees. City water at 242 ppm is 14.1 grains, which looks like H:03, yet 17.0 °E, which is H:04. Divide ppm by 14.25 to convert. Poway and Vista sit near the H:03–H:04 line."
+          "text": "Water bills quote grains per gallon, but Bosch uses Clark degrees. City water at 242 ppm is 14.1 grains, which looks like H:03, yet 17.0 °E, which is H:04. Divide ppm by 14.25 to convert. Poway and Vista sit near the H:03–H:04 line. Carlsbad MWD can deliver either source and publishes no blend, so Bosch’s other option fits there: a water hardness tester."
         },
         {
           "type": "p",
@@ -529,7 +529,7 @@
         },
         {
           "type": "p",
-          "text": "Bosch’s refrigerator and washer manuals say function-relevant spare parts stay available for up to 15 years after a model launches, so the E-Nr. and FD matter more than age. {{claim:policies.returnsReplacedParts|You get the replaced parts back unless they go back under a warranty claim.}}"
+          "text": "Bosch’s refrigerator and washer manuals say function-relevant spare parts stay available for up to 15 years after launch. So the E-Nr. and FD matter more than age. {{claim:policies.returnsReplacedParts|You get the replaced parts back unless they go back under a warranty claim.}}"
         }
       ]
     },
@@ -544,8 +544,7 @@
           "items": [
             "The assembly. Clearing a pump or filter is labor; a heat pump or control board is a part.",
             "The install. Panel-ready dishwashers and stacked washers may need to come out.",
-            "The FD number. It decides which part version fits, and some ship from a warehouse.",
-            "Return trips. A part that isn’t on the van means a second visit."
+            "The FD number. It decides which part version fits, and so which part we quote."
           ]
         },
         {
@@ -566,7 +565,7 @@
     },
     {
       "q": "Why is there a flashing light on the floor under my Bosch dishwasher?",
-      "a": "That’s InfoLight. During a cycle, Bosch projects a steady spot onto the floor, and it flashes when the door isn’t fully closed. Close the door firmly. If it keeps flashing, the latch or a custom panel may be out of line."
+      "a": "That’s InfoLight. During a cycle, Bosch projects a steady spot onto the floor, and it flashes when the door isn’t fully closed. Close the door firmly. If it still flashes with the door shut, Bosch says the dishwasher has hit a fault, so check the display for a code."
     },
     {
       "q": "My Bosch refrigerator lights are on but it isn’t cooling. What should I check?",
@@ -574,7 +573,7 @@
     },
     {
       "q": "Can I reset a Bosch E15 code by tilting the dishwasher?",
-      "a": "We don’t recommend it. E15 means water reached the base, and Bosch’s first step is to turn off the water supply. Tipping the unit can clear the sensor while the leak continues. Fix the leak first; the sensor resets once the base is dry."
+      "a": "We don’t recommend it. E15 means the leak protection found water in the base, and Bosch says to turn off the water inflow and get help. Tilting may empty the base, but it doesn’t fix the leak that filled it."
     }
   ],
   "related": {
@@ -676,5 +675,5 @@
     }
   ],
   "author": null,
-  "_notes": "Brand page, mass-market tier (brands.json tier premium; word range 1,200–2,000). Title, meta, H1 and primary keyword from master strategy §4 row 30, verbatim. Codes verified 2026-12-03 against bosch-home.com/us owner-support error-code pages (dishwashers, freestanding ranges, ovens/microwaves, washers) and the BSH-hosted manuals listed in sources. Series table from Bosch's own dishwasher step-up chart (SM121225). Hardness table: Bosch's Clark-degree bands (SHV78B73UC manual §9.1) against doc 14 values (docs/research/data/14-city-facts.json; settings use the nearest whole °E, as doc 14 does). Refrigerator rating-label location read from the 800 Series manual's figure (item 13, right inner wall). Dishwasher rating plate: manual text says 'inside the appliance door'; the figure points to the door's side edge. Wall-oven rating plate not verified, so not listed. Bosch customer-support phone numbers deliberately omitted. FAQ topics avoid poway.json's 'Does a Bosch dishwasher in Poway need salt?' and thermador.json's salt question."
+  "_notes": "Brand page, mass-market tier (brands.json tier premium; word range 1,200–2,000). Title, meta, H1 and primary keyword from master strategy §4 row 30, verbatim. Codes verified 2026-12-03 against bosch-home.com/us owner-support error-code pages (dishwashers, freestanding ranges, ovens/microwaves, washers) and the BSH-hosted manuals listed in sources. Series table from Bosch's own dishwasher step-up chart (SM121225). Hardness table: Bosch's Clark-degree bands (SHV78B73UC manual §9.1) against doc 14 values (docs/research/data/14-city-facts.json; settings use the nearest whole °E, as doc 14 does). Refrigerator rating-label location read from the 800 Series manual's figure (item 13, right inner wall). Dishwasher rating plate: manual text says 'inside the appliance door'; the figure points to the door's side edge. Wall-oven rating plate not verified, so not listed. Bosch customer-support phone numbers deliberately omitted. FAQ topics avoid poway.json's 'Does a Bosch dishwasher in Poway need salt?' and thermador.json's salt question. Fact-check 2026-12-03: B36CL81ENW and B36CL81ENG are both glass-door (white and brushed steel) per bosch-home.com/us; 'after a move' changed to the manual's 'only recently been connected'; 'every model ships at H:00' changed to the SHV78B73UC manual's factory setting; Carlsbad rows describe CMWD sources, not areas (doc 14: CMWD can deliver Skinner, Twin Oaks or desal water, no blend published, boundaries unmapped); water hardness tester option from the same manual §9.1; induction flashing wording from the HII8057U manual troubleshooting table; cost list no longer mentions warehouse shipping or van stock (implied parts stock and second-visit cost)."
 }

@@ -1,7 +1,8 @@
 ---
 /**
  * Brand index (doc 06 §7.1 band 5): a typographic wall, luxury first, no logos (trademarks, doc 05 §5.7).
- * Each name links to its brand hub (anchor text = the name only; the ordinal is a CSS counter).
+ * Each name links to its brand page (anchor text = the name only; the ordinal is a CSS counter). Links go
+ * through linker(): a brand whose page is not built (or is noindex in production) prints as plain text.
  * The H2 stays (SEO) but steps back: the oversized index is the visual header of this band.
  * Independence disclaimer always visible.
  */
@@ -9,6 +10,7 @@ import home from '../../content/site/home.json';
 import SectionHead from './SectionHead.astro';
 import { getBrands } from '../../lib/content';
 import { routes } from '../../lib/site';
+import { linker } from '../../lib/pages';
 
 interface Props {
   n: string;
@@ -16,6 +18,7 @@ interface Props {
 const { n } = Astro.props;
 const b = home.brands;
 const brands = await getBrands();
+const link = await linker();
 const TIERS = ['luxury', 'premium', 'standard'] as const;
 const tiers = TIERS.map((t) => ({
   id: t,
@@ -40,9 +43,13 @@ const tiers = TIERS.map((t) => ({
             <ul role="list" class="brands__list">
               {t.items.map((x) => (
                 <li class="rv-up">
-                  <a href={routes.brand(x.id)} class="brands__name">
-                    {x.data.name}
-                  </a>
+                  {link(routes.brand(x.id)) ? (
+                    <a href={routes.brand(x.id)} class="brands__name">
+                      {x.data.name}
+                    </a>
+                  ) : (
+                    <span class="brands__name">{x.data.name}</span>
+                  )}
                 </li>
               ))}
             </ul>

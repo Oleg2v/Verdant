@@ -4,13 +4,15 @@
  * Several sources stack one per line: inline " · " separators stranded on their own lines once long
  * labels wrapped inside their inline-block tap targets.
  */
+import { allowed, type Requires } from '../../lib/copy';
 import type { Source } from '../../lib/pages';
 
 interface Props {
   items?: Source[] | undefined;
   class?: string | undefined;
 }
-const { items = [], class: cls } = Astro.props;
+const { items: all = [], class: cls } = Astro.props;
+const items = all.filter((s) => allowed(s as { requires?: Requires }));
 ---
 
 {

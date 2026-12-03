@@ -1,20 +1,58 @@
 // dist/_headers (Cloudflare Workers static assets; Netlify-compatible syntax), generated per build mode.
 // Astro emits each page's hash-based CSP as a <meta> (security.csp in astro.config.mjs); at build end the
-// integration moves it into a per-route rule here (plus frame-ancestors, which a meta cannot carry).
-// 404.html keeps its meta. The site-wide frame-ancestors policy covers every other response.
+// integration strips it and the union of every page's hashes becomes one site-wide header policy here (plus
+// frame-ancestors, which a meta cannot carry). 404.html keeps its meta; its hashes are in the union too.
+
+/**
+ * One site-wide policy from the per-page ones. Every page policy has the same directives and differs only
+ * in its script-src hashes (Astro hashes each page's inline scripts), so the union of those hashes on `/*`
+ * is one _headers rule however many pages ship (Cloudflare allows 100 rules; per-route rules would pass that
+ * limit in wave 2). Still hash-only: a hash allows one of our own inline scripts, now on any of our pages.
+ * Returns null when the policies differ in any other directive (then the per-route rules are kept).
+ * @param {[string, string][]} csp
+ * @returns {string | null}
+ */
+export function mergeCsp(csp) {
+  if (!csp.length) return null;
+  const parse = (/** @type {string} */ p) =>
+    p
+      .split(';')
+      .map((d) => d.trim())
+      .filter(Boolean)
+      .map((d) => {
+        const [name = '', ...values] = d.split(/\s+/);
+        return /** @type {[string, string[]]} */ ([name.toLowerCase(), values]);
+      });
+  const base = parse(csp[0][1]);
+  const shape = (/** @type {[string, string[]][]} */ ds) =>
+    ds.map(([n, v]) => (n === 'script-src' ? `${n} ${v.filter((x) => !x.startsWith("'sha")).join(' ')}` : `${n} ${v.join(' ')}`)).join(';');
+  const want = shape(base);
+  /** @type {Set<string>} */
+  const hashes = new Set();
+  for (const [, policy] of csp) {
+    const ds = parse(policy);
+    if (shape(ds) !== want) return null;
+    for (const [n, v] of ds) if (n === 'script-src') for (const x of v) if (x.startsWith("'sha")) hashes.add(x);
+  }
+  return base
+    .map(([n, v]) => (n === 'script-src' ? `${n} ${[...v.filter((x) => !x.startsWith("'sha")), ...[...hashes].sort()].join(' ')}` : `${n} ${v.join(' ')}`))
+    .join('; ');
+}
 
 /**
  * @param {{ preview: boolean, csp?: [string, string][] }} o csp: [route, policy] pairs moved out of each
- *   page's <meta> at build end (astro.config.mjs). Cloudflare joins a repeated header with a comma, so the
- *   page policy and the site-wide frame-ancestors policy are both enforced.
+ *   page's <meta> at build end (astro.config.mjs). Merged into one site-wide rule (mergeCsp); if they cannot
+ *   be merged, one rule per route. Cloudflare joins a repeated header with a comma, so a per-route page
+ *   policy and the site-wide frame-ancestors policy are both enforced.
  */
 export function headersFile({ preview, csp = [] }) {
+  const merged = mergeCsp(csp);
   const all = [
     'X-Content-Type-Options: nosniff',
     'Referrer-Policy: strict-origin-when-cross-origin',
     'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
     'X-Frame-Options: DENY',
-    "Content-Security-Policy: frame-ancestors 'none'",
+    `Content-Security-Policy: ${merged ? `${merged}; ` : ''}frame-ancestors 'none'`,
     'Cross-Origin-Opener-Policy: same-origin',
     'Strict-Transport-Security: max-age=31536000',
   ];
@@ -37,7 +75,7 @@ export function headersFile({ preview, csp = [] }) {
       'Content-Type: application/manifest+json',
       'Cache-Control: public, max-age=86400, stale-while-revalidate=604800',
     ]),
-    // Per-page script hashes (Cloudflare allows 100 rules: fine for the v1 page set; revisit beyond ~90 pages).
-    ...csp.map(([route, policy]) => block(route, [`Content-Security-Policy: ${policy.replace(/;?\s*$/, '')}; frame-ancestors 'none'`])),
+    // Fallback only (policies that differ beyond their script hashes): one rule per page.
+    ...(merged ? [] : csp.map(([route, policy]) => block(route, [`Content-Security-Policy: ${policy.replace(/;?\s*$/, '')}; frame-ancestors 'none'`]))),
   ].join('\n');
 }

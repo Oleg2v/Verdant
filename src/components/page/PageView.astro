@@ -24,11 +24,12 @@ import MachineFigure from './MachineFigure.astro';
 import BrandPlate from './BrandPlate.astro';
 import AreaFigure from './AreaFigure.astro';
 import SpecSheet from './SpecSheet.astro';
-import { faqId, faqLd, getData, num, toc, viewFaq, viewSections, type Ctx } from './model';
+import { faqId, faqLd, getData, globalFaqs, num, toc, viewFaq, viewSections, viewSources, type Ctx } from './model';
 import { attrText, plainText } from '../../lib/copy';
 import { IS_PREVIEW } from '../../lib/facts';
 import { noindexReason, routeOf, type PageEntry } from '../../lib/pages';
 import { routes } from '../../lib/site';
+import { absoluteUrl, CANONICAL_ORIGIN, DEFAULT_OG_IMAGE } from '../../lib/seo';
 import { MACHINE_LABEL, MACHINE_TEMP, type MachineId, type Temp } from '../../lib/taxonomy';
 import {
   areaServed,
@@ -62,14 +63,17 @@ const pinned = machine && (fam === 'service' || fam === 'guide' || fam === 'cost
 const ctx: Ctx = { family: fam, path, pinned, area, brand, service };
 
 const sections = viewSections(d, p, ctx);
-const faq = viewFaq(p);
+// /faq/ also carries the faqs.json "global" questions (they are on no other URL).
+const global = p.id === 'faq' && fam === 'page' ? await globalFaqs() : { items: [], sources: [] };
+const faq = [...viewFaq(p), ...global.items];
+const sources = viewSources(p.sources, global.sources);
 const tocItems = (p.toc ?? sections.length >= 4) ? toc(sections, p, faq) : [];
 let n = sections.length;
 const next = () => num(++n);
 const faqN = faq.length ? next() : '';
 const hasRelated = Boolean(p.related && Object.values(p.related).some((v) => Array.isArray(v) && v.length));
 const relN = hasRelated ? next() : '';
-const srcN = p.sources.length ? next() : '';
+const srcN = sources.length ? next() : '';
 const discN = brand ? next() : '';
 
 const temp: Temp = p.temp ?? (machine ? MACHINE_TEMP[machine] : fam === 'area' ? 'cold' : 'neutral');
@@ -135,8 +139,11 @@ const meta =
           : undefined;
 
 // ------------------------------------------------------------------ JSON-LD
+// Area pages are about the place (strategy §5.4); the topic Service is a mention.
 const about =
-  fam === 'service' || fam === 'brand' || fam === 'area'
+  fam === 'area'
+    ? ids.place(path)
+    : fam === 'service' || fam === 'brand'
     ? ids.service(path)
     : fam === 'guide' || fam === 'cost'
       ? `${ids.webpage(path).replace('#webpage', '')}#article`
@@ -146,7 +153,16 @@ const about =
 const type = p.id === 'about' ? 'AboutPage' : p.id === 'contact' ? 'ContactPage' : 'WebPage';
 const description = leadPlain ?? seo.description;
 const nodes: Array<Node | undefined> = [
-  webPageNode({ path, name: seo.title, description: seo.description, type, about, breadcrumb: true, dateModified: p.updatedAt }),
+  webPageNode({
+    path,
+    name: seo.title,
+    description: seo.description,
+    type,
+    about,
+    ...(area ? { mentions: [ids.service(path)] } : {}),
+    breadcrumb: true,
+    dateModified: p.updatedAt,
+  }),
   breadcrumbNode(path, trail),
   service ? serviceNode(service, d.areas, description) : undefined,
   brand
@@ -164,6 +180,7 @@ const nodes: Array<Node | undefined> = [
         datePublished: p.publishedAt ?? p.updatedAt,
         dateModified: p.updatedAt,
         author: p.author ?? null,
+        image: absoluteUrl(DEFAULT_OG_IMAGE, CANONICAL_ORIGIN),
       })
     : undefined,
   faqNode(path, faqLd(faq)),
@@ -202,6 +219,6 @@ const nodes: Array<Node | undefined> = [
   {sections.map((s) => <Section section={s} ctx={ctx} />)}
   {faq.length > 0 && <FaqList id={faqId(p)} n={faqN} items={faq} />}
   {hasRelated && p.related && <Related n={relN} related={p.related} />}
-  {p.sources.length > 0 && <SourcesList n={srcN} items={p.sources} />}
+  {sources.length > 0 && <SourcesList n={srcN} items={sources} />}
   {brand && <BrandDisclaimer n={discN} brand={brand} />}
 </PageLayout>

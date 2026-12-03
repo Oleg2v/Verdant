@@ -28,7 +28,9 @@ const {
 } = Astro.props;
 
 const canonicalHref = canonical === false ? null : canonicalUrl(canonical ?? Astro.url.pathname);
-const robots = IS_PREVIEW || noindex ? 'noindex, nofollow' : null;
+// Preview: nothing on the host is for search. Production noindex pages (gated city pages, /thanks/) still
+// link to live pages, so crawlers may follow them.
+const robots = IS_PREVIEW ? 'noindex, nofollow' : noindex ? 'noindex, follow' : null;
 const ogUrl = canonicalHref ?? absoluteUrl(Astro.url.pathname);
 const ogImageUrl = absoluteUrl(ogImage);
 ---

@@ -4,11 +4,11 @@
  * TOC entry exists only for a section that renders).
  */
 import home from '../../content/site/home.json';
-import { allowed, factsKnown, plainText, attrText } from '../../lib/copy';
-import { getAreas, getBrands, getServices, getSymptoms, type Area, type Brand, type Service, type Symptom } from '../../lib/content';
-import { IS_PREVIEW } from '../../lib/facts';
+import { allowed, factsKnown, plainText, attrText, type Requires } from '../../lib/copy';
+import { getAreas, getBrands, getFaqs, getServices, getSymptoms, type Area, type Brand, type Service, type Symptom } from '../../lib/content';
+import { hvacEnabled, IS_PREVIEW } from '../../lib/facts';
 import { jobsFor } from '../../lib/jobs';
-import { getPages, linker, routeOf, type Block, type FaqItem, type Page, type Section } from '../../lib/pages';
+import { getPages, linker, routeOf, type Block, type FaqItem, type Page, type Section, type Source } from '../../lib/pages';
 import { routes } from '../../lib/site';
 import type { MachineId } from '../../lib/taxonomy';
 
@@ -133,9 +133,50 @@ export function viewSections(d: Data, page: Page, ctx: Ctx): ViewSection[] {
   return out;
 }
 
-/** FAQ items that render (gate: requires). */
+/**
+ * FAQ items that render. Gates: `requires`, and in production the item's own `facts` (an answer with an
+ * unknown fact is dropped, not parsed: its token would throw MissingFactError while rendering).
+ */
 export function viewFaq(page: Page): FaqItem[] {
-  return page.faq.filter((q) => allowed(q));
+  return page.faq.filter((q) => allowed(q) && (IS_PREVIEW || factsKnown(q.facts)));
+}
+
+type GlobalFaq = { question: string; answer: string; questionHvac?: string; answerHvac?: string; facts?: string[]; requires?: Requires; group?: string; sources?: Source[] };
+
+/**
+ * faqs.json items with scope "global" (general questions kept out of the home FAQ): rendered on /faq/ only,
+ * so each question still lives on exactly one URL. `group` (optional in faqs.json) joins a page group.
+ */
+export async function globalFaqs(): Promise<{ items: FaqItem[]; sources: Source[] }> {
+  const hvac = hvacEnabled();
+  const all = (await getFaqs('global')).map((f) => f.data as unknown as GlobalFaq);
+  const items: FaqItem[] = all.map((d) => ({
+    q: hvac && d.questionHvac ? d.questionHvac : d.question,
+    a: hvac && d.answerHvac ? d.answerHvac : d.answer,
+    facts: d.facts ?? [],
+    group: d.group ?? 'Good to know',
+    ...(d.requires ? { requires: d.requires } : {}),
+  }));
+  const live = items.filter((q) => allowed(q) && (IS_PREVIEW || factsKnown(q.facts)));
+  const sources = all.filter((_, i) => live.includes(items[i]!)).flatMap((d) => d.sources ?? []);
+  return { items: live, sources };
+}
+
+/**
+ * Sources that render: `requires` honoured, deduplicated by URL. While HVAC is off (production without a CSLB
+ * licence) the page's contractor-licence citations (CSLB, C-20) drop with the HVAC-gated copy they support.
+ * `extra` (sources of visible template content, e.g. the /faq/ global questions) is never HVAC-filtered.
+ */
+export function viewSources(list: readonly Source[], extra: readonly Source[] = []): Source[] {
+  const hvac = hvacEnabled();
+  const seen = new Set<string>();
+  const keep = (s: Source, licenceGate: boolean) => {
+    if (!allowed(s as { requires?: Requires }) || seen.has(s.url)) return false;
+    if (licenceGate && !hvac && /\bCSLB\b|\bC-20\b/.test(s.label)) return false;
+    seen.add(s.url);
+    return true;
+  };
+  return [...list.filter((s) => keep(s, true)), ...extra.filter((s) => keep(s, false))];
 }
 
 /** FAQPage entries: visible items whose text has no unknown fact (never a placeholder in JSON-LD). */

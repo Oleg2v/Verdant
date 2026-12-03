@@ -89,6 +89,8 @@ export interface ArticleOpts {
   dateModified: string;
   /** A consenting technician; omitted = the business is the author. Never invent a person. */
   author?: { name: string; role?: string | undefined } | null;
+  /** Absolute image URL (Google's Article rich result wants one): the page's OG image. */
+  image?: string | undefined;
 }
 
 /** Article for guides and the cost guide (doc 05 §3.5). Publisher and default author: the business. */
@@ -100,6 +102,7 @@ export function articleNode(o: ArticleOpts): Node {
     ...(o.description ? { description: o.description } : {}),
     url: canonicalUrl(o.path),
     mainEntityOfPage: ref(ids.webpage(o.path)),
+    ...(o.image ? { image: o.image } : {}),
     datePublished: o.datePublished,
     dateModified: o.dateModified,
     author: o.author

@@ -112,8 +112,34 @@ function diagnosticOffer(): Node {
   };
 }
 
+const logoNode = (): Node => ({
+  '@type': 'ImageObject',
+  '@id': ids.logo(),
+  url: absoluteUrl('/icon-512.png', CANONICAL_ORIGIN),
+  width: 512,
+  height: 512,
+});
+
 /**
- * Full business node (home page). Other pages reference it by @id only.
+ * Compact business node for every page except home (Base.astro adds it when the page graph has no
+ * business node). Validators do not follow @id across URLs, so the page's own refs (WebSite.publisher,
+ * Article.author/publisher, Service.provider) need the type and name on the page. Known facts only.
+ */
+export function businessStubNode(): Node {
+  return {
+    '@type': businessTypes(),
+    '@id': ids.business(),
+    name: brand.name,
+    url: siteUrl(),
+    logo: logoNode(),
+    image: absoluteUrl('/og/default.png', CANONICAL_ORIGIN),
+    ...(hasFact('phone.e164') ? { telephone: factValue('phone.e164') } : {}),
+    ...(addressNode() ? { address: addressNode() } : {}),
+  };
+}
+
+/**
+ * Full business node (home page). Other pages carry businessStubNode() with the same @id.
  * @param services live services (getServices()), @param areas live areas (getAreas())
  */
 export function businessNode(services: Service[], areas: Area[]): Node {
@@ -126,13 +152,7 @@ export function businessNode(services: Service[], areas: Area[]): Node {
     alternateName: brand.short,
     ...(hasFact('brand.legalName') ? { legalName: factValue('brand.legalName') } : {}),
     url: siteUrl(),
-    logo: {
-      '@type': 'ImageObject',
-      '@id': ids.logo(),
-      url: absoluteUrl('/icon-512.png', CANONICAL_ORIGIN),
-      width: 512,
-      height: 512,
-    },
+    logo: logoNode(),
     image: absoluteUrl('/og/default.png', CANONICAL_ORIGIN),
     description: businessDescription(),
     ...(hasFact('phone.e164') ? { telephone: factValue('phone.e164') } : {}),

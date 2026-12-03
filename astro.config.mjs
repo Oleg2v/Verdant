@@ -1,4 +1,5 @@
 // @ts-check
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
@@ -27,6 +28,13 @@ for (const s of readJson('services')) if (s.updatedAt) LASTMOD.set(`/${s.id}/`, 
 for (const b of readJson('brands')) if (b.updatedAt) LASTMOD.set(`/brands/${b.id}/`, b.updatedAt);
 for (const a of readJson('areas')) if (a.updatedAt) LASTMOD.set(a.id === 'san-diego' ? '/' : `/service-areas/${a.id}/`, a.updatedAt);
 LASTMOD.set('/', home.updatedAt);
+// /book/ has no content file: its last commit date (the page + the form), else the home page's date.
+try {
+  const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src/pages/book', 'src/components/forms'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  LASTMOD.set('/book/', /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : home.updatedAt);
+} catch {
+  LASTMOD.set('/book/', home.updatedAt);
+}
 // Page JSON (docs/PAGE-CONTENT-CONTRACT.md): its updatedAt counts for its route (the later date wins over the
 // entity's). Read leniently: writers' files may be half-written; the build itself validates them.
 const HUB_ROUTES = { services: '/services/', brands: '/brands/', 'service-areas': '/service-areas/', guides: '/guides/' };
@@ -70,10 +78,11 @@ function siteIntegration() {
       },
       'astro:build:done': ({ dir, pages, logger }) => {
         const out = fileURLToPath(dir);
-        const routes = pages.map((p) => `/${p.pathname}`).filter((r) => r.endsWith('/'));
-        // Astro's hash-based CSP arrives as a <meta>. For each built route, move it into a per-route
-        // _headers rule: ~0.6 KB of incompressible hashes leave the HTML, and a header policy is the
-        // stronger form. 404.html keeps its meta (it is served on any path, so no rule can target it).
+        // Directory routes only (a page written as <route>index.html): 404 is /404.html, not /404/.
+        const routes = pages.map((p) => `/${p.pathname}`).filter((r) => r.endsWith('/') && existsSync(`${out}${r}index.html`));
+        // Astro's hash-based CSP arrives as a <meta>. Strip it from each built route and send one site-wide
+        // header policy instead (src/lib/headers.mjs mergeCsp: the union of the pages' script hashes, one
+        // _headers rule): ~0.6 KB of incompressible hashes leave the HTML, and a header is the stronger form.
         const csp = [];
         for (const r of routes) {
           const f = `${out}${r}index.html`;
@@ -86,6 +95,10 @@ function siteIntegration() {
           writeFileSync(f, html.replace(m[0], ''));
           csp.push([r, m[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')]);
         }
+        // 404.html keeps its own meta (served on any path), but the site-wide header applies to it as well, so
+        // its hashes join the union.
+        const nf = existsSync(`${out}/404.html`) ? readFileSync(`${out}/404.html`, 'utf8').match(/<meta http-equiv="content-security-policy" content="([^"]*)">/i) : null;
+        if (nf) csp.push(['/404.html', nf[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')]);
         writeFileSync(`${out}/_headers`, headersFile({ preview: PREVIEW, csp }));
         writeFileSync(`${out}/_redirects`, redirectsFile({ hvac: HVAC_BUILT, routes, noindex: [...NOINDEX] }));
         logger.info(`wrote _headers (${PREVIEW ? 'preview, X-Robots-Tag noindex' : 'production'}) and _redirects`);

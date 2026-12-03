@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanClaims, strings, plainOf } from './lib/claims.mjs';
+import { KNOWN_IN_PRODUCTION } from '../src/lib/facts-guard.mjs';
 
 const ROOT = path.resolve('src/content/pages');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -133,6 +134,31 @@ function checkTokens(f, at, s) {
   }
 }
 
+/**
+ * Production gate: a {{fact:}}, {{if:}} or {{claim:}} token whose key can be null in production crashes the
+ * build (MissingFactError) unless an enclosing object hides it first. Covered keys: the facts the build
+ * guard requires (src/lib/facts-guard.mjs) plus any key in an enclosing `requires.facts` / `requires.claims`,
+ * a FAQ item's `facts`, or (licenses.cslb) a `requires.feature: "hvac"` gate.
+ */
+const KNOWN = new Set(KNOWN_IN_PRODUCTION);
+function checkGates(f, page) {
+  const visit = (v, at, gated) => {
+    if (typeof v === 'string') {
+      for (const m of v.matchAll(/\{\{(fact|if|claim):([A-Za-z.]+)/g))
+        if (!KNOWN.has(m[2]) && !gated.has(m[2]))
+          err(f, `${at || 'page'}: {{${m[1]}:${m[2]}}} can be null in production and would crash the build. Add "requires": { "facts": ["${m[2]}"] } to this block, item or section (or ask TEMPLATES to make it a required fact)`);
+      return;
+    }
+    if (Array.isArray(v)) return v.forEach((x, i) => visit(x, `${at}[${i}]`, gated));
+    if (!v || typeof v !== 'object') return;
+    const g = new Set(gated);
+    for (const k of [...(v.requires?.facts ?? []), ...(v.requires?.claims ?? []), ...(Array.isArray(v.facts) ? v.facts : [])]) g.add(k);
+    if (v.requires?.feature === 'hvac') g.add('licenses.cslb');
+    for (const [k, x] of Object.entries(v)) if (!k.startsWith('_') && k !== 'requires' && k !== 'facts') visit(x, at ? `${at}.${k}` : k, g);
+  };
+  visit(page, '', new Set());
+}
+
 // ------------------------------------------------------------------ per file
 const files = (args.length ? args.map((a) => path.resolve(a)) : walk(ROOT)).sort();
 const pages = [];
@@ -241,6 +267,7 @@ for (const file of files) {
     if (/[A-Za-z]'[A-Za-z]/.test(plainOf(s))) straight++;
   }
   if (straight) warn(f, `${straight} string(s) with a straight apostrophe (use ’)`);
+  checkGates(f, page);
 
   // words
   const text = textOf(page);

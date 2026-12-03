@@ -4,7 +4,7 @@
  *
  * A production build must not start while any fact below is null (doc 07 §11.3; BHGS 16 CCR §2751(a)
  * requires firm name, address and phone in advertising; the footer shows them on every page).
- * Other facts (fee, warranty, rating, ...) are enforced lazily: fact() throws in production the
+ * Other facts (warranty, rating, response time, ...) are enforced lazily: fact() throws in production the
  * moment a template renders a missing one.
  */
 export const REQUIRED_PRODUCTION_FACTS = [
@@ -18,7 +18,14 @@ export const REQUIRED_PRODUCTION_FACTS = [
   'hours',
   // The advertised name must match the BHGS certificate / CSLB licence / A2P brand (16 CCR §2751(a)(1)).
   'brand.confirmed',
-  // Owner-attested policy claims the home page makes (true = claim renders, false = dropped or swapped).
+  // The diagnostic fee: the home pricing card and every page's status line are built on it, so a production
+  // build can never succeed without it; failing here gives the clear message instead of a render crash.
+  'pricing.diagnosticFee',
+  // Boolean pricing policy, used as {{if:}} in page copy (cost page, home pricing card).
+  'pricing.feeCreditedToRepair',
+  // Owner-attested policy claims the home page and the v1 pages make (true = claim renders, false = dropped
+  // or swapped). Every {{claim:}} key in page copy must be listed here or gated by `requires`
+  // (scripts/check-page-content.mjs enforces it).
   'policies.noTripOrOtherFees',
   'policies.declineFeeOnly',
   'policies.repairOnly',
@@ -26,7 +33,14 @@ export const REQUIRED_PRODUCTION_FACTS = [
   'policies.driveTimeRouting',
   'policies.returnsReplacedParts',
   'policies.inHomeOnly',
+  'policies.noSecondVisitFee',
 ];
+
+/**
+ * Facts that are always known in a production build: the required list plus values derived only from
+ * required facts. Page copy may use these tokens without a `requires` gate.
+ */
+export const KNOWN_IN_PRODUCTION = [...REQUIRED_PRODUCTION_FACTS, 'address.full'];
 
 /** Words that advertise HVAC work (B&P §7027.1: needs a CSLB C-20 licence). */
 export const HVAC_WORDS = /\b(HVAC|heating|furnaces?|air[- ]?condition(ing|er|ers)?|A\/?C)\b/i;

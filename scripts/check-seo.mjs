@@ -11,7 +11,7 @@
 //   every page below home: a visible breadcrumb (<nav aria-label="Breadcrumb">) and BreadcrumbList JSON-LD
 //   FAQPage: every marked-up question is visible on the page
 // Site: sitemap URLs are on the build host, exist and self-canonicalise (production: none is noindex); titles/descriptions unique;
-// one URL per FAQPage question. Internal links to pages not built yet: warning in preview, ERROR in
+// one URL per FAQPage question; no _redirects source shadows a built file. Internal links to pages not built yet: warning in preview, ERROR in
 // production. Production also requires the legal pages the footer and the SMS consent link to
 // (/privacy/ with the A2P + Do Not Track statements, /terms/ with #sms, /accessibility/).
 import fs from 'node:fs';
@@ -209,6 +209,20 @@ for (const f of smFiles) {
     if (!page) err(`sitemap ${f}`, `URL has no page: ${u.pathname}`);
     else if (mode === 'production' && /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(fs.readFileSync(page, 'utf8')))
       err(`sitemap ${f}`, `noindex page listed: ${u.pathname}`);
+  }
+}
+
+// _redirects runs before assets on Cloudflare: no source may shadow a file that is built. Allowed: the
+// "/x/index.html -> /x/" canonical form (Cloudflare would 307 it there anyway).
+const redirectsPath = path.join(DIST, '_redirects');
+if (fs.existsSync(redirectsPath)) {
+  const isFile = (p) => fs.existsSync(path.join(DIST, p)) && fs.statSync(path.join(DIST, p)).isFile();
+  for (const line of fs.readFileSync(redirectsPath, 'utf8').split('\n')) {
+    const [src, to] = line.trim().split(/\s+/);
+    if (!src || src.startsWith('#') || !to) continue;
+    if (src.endsWith('/index.html') && to === src.slice(0, -'index.html'.length)) continue;
+    const shadowed = isFile(src) ? src : !src.endsWith('/') && isFile(`${src}.html`) ? `${src}.html` : src.endsWith('/') && isFile(`${src}index.html`) ? `${src}index.html` : null;
+    if (shadowed) err('_redirects', `"${src} -> ${to}" shadows the built file ${shadowed} (redirects run before assets)`);
   }
 }
 

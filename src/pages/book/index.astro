@@ -13,6 +13,7 @@ import Fact from '../../components/ui/Fact.astro';
 import Icon from '../../components/ui/Icon.astro';
 import BookingForm from '../../components/forms/BookingForm.astro';
 import OpenNow from '../../components/forms/OpenNow.astro';
+import Breadcrumbs from '../../components/page/Breadcrumbs.astro';
 import { factValue, hvacEnabled, serviceRegion, telHref } from '../../lib/facts';
 import { breadcrumbNode, ids, webPageNode } from '../../lib/schema';
 
@@ -25,20 +26,21 @@ const seo = {
     : 'Book appliance repair in San Diego and coastal North County online. Tell us the machine, the symptom and your ZIP; we confirm a time with you.',
 };
 const path = '/book/';
+const crumbs = [{ name: 'Book a repair', path }];
 const tel = telHref();
 const phone = factValue('phone.display') as string | null;
 const jsonLd = [
   webPageNode({ path, name: seo.title, description: seo.description, type: 'WebPage', about: ids.business(), breadcrumb: true }),
-  breadcrumbNode(path, [{ name: 'Book a repair', path }]),
+  breadcrumbNode(path, crumbs),
 ];
 ---
 
 <Base seo={seo} temp="neutral" jsonLd={jsonLd} bodyClass="bk-page">
   <div class="container bk-page__grid">
     <header class="bk-page__intro">
-      <nav class="label bk-page__crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Book a repair</span>
-      </nav>
+      <div class="bk-page__crumbs">
+        <Breadcrumbs trail={crumbs} />
+      </div>
       <h1 class="bk-page__h1">{hvac ? 'Book an appliance or HVAC repair' : 'Book an appliance repair'}</h1>
       <p class="lead bk-page__lead">
         Three short steps: what is wrong, where it is, and how to reach you. {serviceRegion.short}.
@@ -91,14 +93,9 @@ const jsonLd = [
     gap: var(--space-6) var(--gutter);
     padding-block: var(--space-6) var(--space-9);
   }
+  /* The shared visible trail (same list as the BreadcrumbList JSON-LD). */
   .bk-page__crumbs {
-    display: flex;
-    gap: var(--space-2);
     margin-bottom: var(--space-5);
-    color: var(--graphite);
-  }
-  .bk-page__crumbs a {
-    color: var(--graphite);
   }
   .bk-page__h1 {
     font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem);

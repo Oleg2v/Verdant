@@ -24,7 +24,13 @@ export const GET: APIRoute = async ({ site }) => {
   const txt = (s: string | undefined) => (s ? (plainText(s) ?? undefined) : undefined);
   const section = (title: string, lines: string[]) => (lines.length ? [`## ${title}`, ...lines, ''] : []);
   const page = async (family: 'cost' | 'page', id: string) => (await getPage(family, id))?.data;
-  const [cost, about, faq, contact] = await Promise.all([page('cost', 'appliance-repair-cost'), page('page', 'about'), page('page', 'faq'), page('page', 'contact')]);
+  const [cost, about, faq, contact, reviews] = await Promise.all([
+    page('cost', 'appliance-repair-cost'),
+    page('page', 'about'),
+    page('page', 'faq'),
+    page('page', 'contact'),
+    page('page', 'reviews'),
+  ]);
 
   const lines = [
     `# ${brand.name}`,
@@ -51,6 +57,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...section('Company', [
       ...(about ? item('About', routes.about) : []),
       ...(faq ? item('FAQ', routes.faq) : []),
+      ...(reviews ? item('Reviews', routes.reviews) : []),
       ...(contact ? item('Contact', routes.contact) : []),
     ]),
     '## Booking',

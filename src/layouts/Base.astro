@@ -18,7 +18,7 @@ import Footer from '../components/layout/Footer.astro';
 import lateCss from '../styles/late.css?url';
 import StickyActionBar from '../components/layout/StickyActionBar.astro';
 import BookingSheet from '../components/booking/BookingSheet.astro';
-import { buildGraph, websiteNode, type Node } from '../lib/schema';
+import { businessStubNode, buildGraph, ids, websiteNode, type Node } from '../lib/schema';
 import { seoWarnings, type SeoProps } from '../lib/seo';
 import type { Temp } from '../lib/taxonomy';
 import { IS_PREVIEW } from '../lib/facts';
@@ -34,6 +34,8 @@ interface Props {
 const { seo, temp = 'neutral', jsonLd = [], bodyClass } = Astro.props;
 if (import.meta.env.DEV) for (const w of seoWarnings(seo)) console.warn(`[seo] ${Astro.url.pathname}: ${w}`);
 const graph = buildGraph(websiteNode(), ...jsonLd);
+// Every @id ref to the business must resolve on the page itself (home carries the full node).
+if (!graph['@graph'].some((n) => n['@id'] === ids.business())) graph['@graph'].push(businessStubNode());
 ---
 
 <!doctype html>

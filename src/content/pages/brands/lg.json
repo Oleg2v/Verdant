@@ -31,7 +31,7 @@
       "id": "refrigerators",
       "h2": "LG refrigerator repair: French door, Craft Ice and dual ice makers",
       "eyebrow": "01 / Refrigerators",
-      "intro": "LG refrigerators report fan, sensor and defrost faults as Er codes, and you can call up a stored code yourself: hold Freezer Temperature and Express Frz together for 3 seconds.",
+      "intro": "LG refrigerators report fan, sensor and defrost faults as Er codes. To call up a stored code, hold Freezer Temperature and Express Frz together for 3 seconds.",
       "blocks": [
         {
           "type": "p",
@@ -89,11 +89,11 @@
       "id": "dishwashers",
       "h2": "LG dishwasher repair: QuadWash, TrueSteam and Dynamic Heat Dry",
       "eyebrow": "04 / Dishwashers",
-      "intro": "Many LG dishwasher codes are about water in the wrong place: too little coming in, too much staying in, or water where the leak sensor can feel it.",
+      "intro": "Many LG dishwasher codes are about water in the wrong place. Too little comes in, too much stays in, or water reaches the leak sensor.",
       "blocks": [
         {
           "type": "p",
-          "text": "LG’s line runs from the front-control LDFN4542B to the LDPH7972S with QuadWash Pro, TrueSteam and Dynamic Heat Dry, and the LG SIGNATURE LUDP8997SN. Dynamic Heat Dry models add their own codes: F31 for the dry fan, F35 for dry temperature and F37 for the auto-open door."
+          "text": "LG’s line runs from the front-control LDFN4542B to the LDPH7972S with QuadWash Pro, TrueSteam and Dynamic Heat Dry. Dynamic Heat Dry models add their own codes: F31 for the dry fan, F35 for dry temperature and F37 for the auto-open door."
         },
         {
           "type": "p",
@@ -105,7 +105,7 @@
       "id": "ranges",
       "h2": "LG oven and range repair: slide-in, induction and gas",
       "eyebrow": "05 / Ranges",
-      "intro": "LG range fault codes mostly start with F, and LG’s first step for each is the same: press CLEAR/OFF and retry, then switch the breaker off for 30 seconds.",
+      "intro": "LG range fault codes mostly start with F, and LG’s first step is the same for each. Press CLEAR/OFF and retry, then switch the breaker off for 30 seconds.",
       "blocks": [
         {
           "type": "p",
@@ -451,11 +451,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "LG says to raise the level to match your tap water, using the test strip packed with the manual. For scale, 2025 water reports put City of San Diego water at 242 ppm, Poway at 218 ppm and Olivenhain at 200 ppm. Carlsbad’s desalinated supply tested about 60 ppm."
+          "text": "LG says to raise the level to match your tap water, using the test strip packed with the manual. For scale, 2025 water reports put the City of San Diego’s Miramar plant at 242 ppm, Poway at 218 ppm and Olivenhain at 200 ppm. Carlsbad’s desalinated supply tested about 60 ppm."
         },
         {
           "type": "p",
-          "text": "To change it, LG’s steps are: power off, hold Power and Half Load together, press Delay Start to step through levels, then press Start to save. LG adds that hardness can rise in dry months. Refill with 99 percent pure dishwasher salt; table salt softens poorly. Our [San Diego hard-water guide](/guides/san-diego-hard-water-appliances/) covers washers and other appliances too."
+          "text": "To change it, power off and hold Power and Half Load together. Press Delay Start to step through levels, then press Start to save. LG adds that hardness can rise in dry months. Refill with 99 percent pure dishwasher salt; table salt softens poorly. Our [San Diego hard-water guide](/guides/san-diego-hard-water-appliances/) covers washers and other appliances too."
         }
       ]
     },
@@ -471,7 +471,7 @@
         },
         {
           "type": "p",
-          "text": "We look up LG parts by the model and serial from the silver label. When a part isn’t on hand, expect {{fact:parts.leadTime}} after you approve the estimate.",
+          "text": "We look up LG parts by the model and serial from the silver label. If a part has to be ordered, expect {{fact:parts.leadTime}} after you approve the estimate.",
           "requires": {
             "facts": [
               "parts.leadTime"
@@ -509,7 +509,7 @@
   "faq": [
     {
       "q": "What does D80 mean on an LG dryer?",
-      "a": "The dryer has measured its exhaust as about 80 percent blocked. Clean the lint filter, check the duct behind the dryer for crushing or kinks, and confirm air blows out at the outside vent while it runs. On a gas model, LG says d80 can also mean no gas is reaching the dryer; don’t touch the gas line, book service."
+      "a": "The dryer has measured its exhaust as about 80 percent blocked. Clean the lint filter and check the duct behind the dryer for crushing or kinks. Then confirm air blows out at the outside vent while it runs. On a gas model, LG says d80 can also mean no gas is reaching the dryer; don’t touch the gas line, book service."
     },
     {
       "q": "How do I take my LG refrigerator out of demo mode?",
@@ -521,7 +521,7 @@
     },
     {
       "q": "What does Er FF mean on an LG refrigerator, and how long should it defrost?",
-      "a": "Frost has stopped the freezer fan. Unplug the fridge and leave both doors open at least a full day; LG says about a day in summer and up to three in winter. Put towels down, keep food in a cooler and skip the hair dryer. Once it’s plugged back in, allow one to two days to reach temperature."
+      "a": "Frost has stopped the freezer fan. Unplug the fridge and leave both doors open for at least a full day. LG says about a day in summer and up to three in winter. Put towels down, keep food in a cooler and skip the hair dryer. Once it’s plugged back in, allow one to two days to reach temperature."
     }
   ],
   "related": {
@@ -663,5 +663,5 @@
     }
   ],
   "author": null,
-  "_notes": "All codes from LG US Help Library pages (fetched 2026-12-03). Model codes verified on lg.com/us product pages. The softener section is conditional on a Salt Refill icon because LG’s US page says the guide covers all models; not every US LG dishwasher may have a softener. LG’s US page gives no ppm-to-H-level table, so no H setting is recommended. Water numbers from doc 14 (2025 data)."
+  "_notes": "All codes from LG US Help Library pages (fetched 2026-12-03). Model codes verified on lg.com/us product pages. The softener section is conditional on a Salt Refill icon because LG’s US page says the guide covers all models; not every US LG dishwasher may have a softener. LG’s US page gives no ppm-to-H-level table, so no H setting is recommended. Water numbers from doc 14 (2025 data). Fact-check 2026-12-03: LG SIGNATURE LUDP8997SN removed (its lg.com/us page returns 404 and no LG source names it); City of San Diego figure attributed to the Miramar plant (Alvarado 237, Otay 243)."
 }

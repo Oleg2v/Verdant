@@ -10,7 +10,7 @@ import PageLayout from './PageLayout.astro';
 import Section from './Section.astro';
 import FaqList from './FaqList.astro';
 import SourcesList from './SourcesList.astro';
-import { faqId, faqLd, getData, num, viewFaq, viewSections, type Ctx } from './model';
+import { faqId, faqLd, getData, num, viewFaq, viewSections, viewSources, type Ctx } from './model';
 import { attrText } from '../../lib/copy';
 import { IS_PREVIEW } from '../../lib/facts';
 import { getPage, HUB_DEFAULTS, HUB_ROUTE, noindexReason, type HubId } from '../../lib/pages';
@@ -36,6 +36,7 @@ const def = HUB_DEFAULTS[id];
 const ctx: Ctx = { family: 'hub', path };
 const sections = p ? viewSections(d, p, ctx).map((s, i) => ({ ...s, n: num(indexSections + i + 1) })) : [];
 const faq = p ? viewFaq(p) : [];
+const sources = p ? viewSources(p.sources) : [];
 let n = indexSections + sections.length;
 const seo = {
   title: attrText(p?.seo.title ?? def.title),
@@ -68,5 +69,5 @@ const nodes = [
   <slot />
   {sections.map((s) => <Section section={s} ctx={ctx} />)}
   {faq.length > 0 && p && <FaqList id={faqId(p)} n={num(++n)} items={faq} />}
-  {p && p.sources.length > 0 && <SourcesList n={num(++n)} items={p.sources} />}
+  {sources.length > 0 && <SourcesList n={num(++n)} items={sources} />}
 </PageLayout>

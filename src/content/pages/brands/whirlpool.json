@@ -29,14 +29,10 @@
   "sections": [
     {
       "id": "washers",
-      "h2": "Whirlpool washer repair: agitator top-loaders and front-loaders",
+      "h2": "Whirlpool washer repair: top-loaders and front-loaders",
       "eyebrow": "01 / Washers",
-      "intro": "We repair both Whirlpool washer styles, agitator top-loaders and front-loaders, and the drain hose is the first thing we check on either.",
+      "intro": "We repair Whirlpool top-load and front-load washers, and the drain hose is the first thing we check on either.",
       "blocks": [
-        {
-          "type": "p",
-          "text": "Current top-loaders include the 4.7–4.8 cu. ft. WTW5057LW with the 2 in 1 Removable Agitator, and the 5.2–5.3 cu. ft. smart WTW8127LC with a Load & Go dispenser. On the front-load side, the 5.0 cu. ft. WFW6720RU adds the FreshFlow Vent System."
-        },
         {
           "type": "p",
           "text": "Whirlpool sets drain limits for its front-loaders: a standpipe between 39 and 96 inches high, with the U-shaped hose form in place. A drain that runs past eight minutes shows F9 E1. Some front-loaders show F21 or F02 for a long drain instead, and Whirlpool’s fix list is the same: hose, drainpipe, sink and detergent."
@@ -55,7 +51,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Whirlpool lists the causes as a clogged lint screen or vent, a crushed or kinked vent, or a run with too many turns. The 7.4 cu. ft. WED5605MW is a current electric model; its Wrinkle Shield option keeps tumbling for up to 150 minutes after the cycle ends, which is normal."
+          "text": "Whirlpool lists the causes as a clogged lint screen or vent, a crushed or kinked vent, or a run with too many turns."
         },
         {
           "type": "p",
@@ -71,13 +67,13 @@
     },
     {
       "id": "refrigerators",
-      "h2": "Whirlpool refrigerator repair: French door and side-by-side",
+      "h2": "Whirlpool refrigerator repair: no cooling and demo mode",
       "eyebrow": "03 / Refrigerators",
       "intro": "A Whirlpool refrigerator with working lights but no cooling may simply be in demo mode, which Whirlpool also calls showroom mode.",
       "blocks": [
         {
           "type": "p",
-          "text": "Current models include the 36-inch, 25 cu. ft. WRF555SDFZ French door with an exterior water dispenser, the WRX735SDHZ with a refrigerated exterior drawer, and the 25 cu. ft. WRS325SDHZ side-by-side."
+          "text": "In demo mode the display and interior lights work, but the compressor and fans stay off or run only in a limited way. Some models show “Demo,” “Showroom” or “Shwrm,” and the temperature won’t drop even after several hours."
         },
         {
           "type": "p",
@@ -93,7 +89,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Seven flashes, a short pause, then one flash is F7 E1. The whole pattern repeats after a pause of about 5 seconds. Current models include the 24-inch WDT750SAKZ at 47 dBA with a Sensor Cycle; it and the WDTA50SAK family have a third rack."
+          "text": "Seven flashes, a short pause, then one flash is F7 E1. The whole pattern repeats after a pause of about 5 seconds."
         },
         {
           "type": "p",
@@ -113,7 +109,7 @@
         },
         {
           "type": "p",
-          "text": "The 5.3 cu. ft. WFE505W0JZ electric range with Frozen Bake is a current model. Several display messages are settings, not faults. LOC is Control Lock, SAB is Sabbath Mode, CAL is calibration and C means Celsius. Heating faults are covered on our [oven repair](/oven-repair/) and [cooktop repair](/stove-cooktop-repair/) pages."
+          "text": "Several display messages are settings, not faults. LOC is Control Lock, SAB is Sabbath Mode, CAL is calibration and C means Celsius. Heating faults are covered on our [oven repair](/oven-repair/) and [cooktop repair](/stove-cooktop-repair/) pages."
         },
         {
           "type": "callout",
@@ -291,7 +287,7 @@
             {
               "code": "F8 E4",
               "meaning": "Water in the drip tray",
-              "check": "Check the water connections and float switch",
+              "check": "Look for leaks at the water connections",
               "part": "Leak source or float switch"
             },
             {
@@ -447,7 +443,7 @@
         },
         {
           "type": "p",
-          "text": "SDG&E’s advice during a shutoff is to keep fridge and freezer doors shut and unplug sensitive electronics against surges when power returns. If a code comes back right after a reset, Whirlpool says to schedule service."
+          "text": "During a shutoff, SDG&E advises limiting how often you open the fridge and freezer. It also suggests unplugging sensitive electronics to protect them from surges when power returns. If a code comes back right after a reset, Whirlpool says to schedule service."
         }
       ]
     },
@@ -463,7 +459,7 @@
         },
         {
           "type": "p",
-          "text": "A Whirlpool part is matched to the model from the tag, since one product line can use several part versions. If we need to order, lead time is {{fact:parts.leadTime}}.",
+          "text": "We match Whirlpool parts to the model and serial number on the tag. If a part has to be ordered, lead time is {{fact:parts.leadTime}}.",
           "requires": {
             "facts": [
               "parts.leadTime"
@@ -589,61 +585,16 @@
       "year": "2026"
     },
     {
-      "label": "Whirlpool, WTW5057LW top load washer with 2 in 1 Removable Agitator",
-      "url": "https://www.whirlpool.com/laundry/washers/top-load/p.4.7-4.8-cu.-ft.-top-load-washer-with-2-in-1-removable-agitator.wtw5057lw.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WTW8127LC top load washer",
-      "url": "https://www.whirlpool.com/laundry/washers/top-load/p.5.2-5.3-cu.-ft.-top-load-washer-with-2-in-1-removable-agitator.wtw8127lc.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WFW6720RU front load washer with FreshFlow Vent System",
-      "url": "https://www.whirlpool.com/laundry/washers/front-load/p.5.0-cu.-ft.-smart-front-load-energy-star-washer-with-the-freshflow-vent-system.wfw6720ru.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WED5605MW electric dryer",
-      "url": "https://www.whirlpool.com/laundry/dryers/electric/p.7.4-cu.-ft.-electric-wrinkle-shield-dryer.wed5605mw.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WRF555SDFZ French door refrigerator",
-      "url": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/french-door/p.36-inch-wide-french-door-refrigerator-25-cu.-ft.wrf555sdfz.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WRX735SDHZ French door refrigerator",
-      "url": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/french-door/p.36-inch-wide-french-door-refrigerator-25-cu.-ft.wrx735sdhz.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WRS325SDHZ side-by-side refrigerator",
-      "url": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/side-by-side/p.36-inch-wide-side-by-side-refrigerator-25-cu.-ft.wrs325sdhz.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WDT750SAKZ dishwasher",
-      "url": "https://www.whirlpool.com/kitchen/dishwasher-and-cleaning/dishwashers/built-in-hidden-control-console/p.24-stainless-steel-dishwasher-with-ai-intelligent-wash-47-dba.wdt750sakz.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, 3rd rack dishwashers (WDT750SAK, WDTA50SAK)",
-      "url": "https://www.whirlpool.com/kitchen/dishwasher-and-cleaning/large-capacity.html",
-      "year": "2026"
-    },
-    {
-      "label": "Whirlpool, WFE505W0JZ electric range with Frozen Bake",
-      "url": "https://www.whirlpool.com/kitchen/cooking/ranges/single-oven-freestanding/p.WFE505W0JZ.html",
-      "year": "2026"
-    },
-    {
       "label": "SDG&E, Public Safety Power Shutoffs",
       "url": "https://www.sdge.com/psps",
+      "year": "2026"
+    },
+    {
+      "label": "SDG&E, PSPS: more information and preparation tips",
+      "url": "https://www.sdge.com/wildfire-safety/psps-more-info",
       "year": "2026"
     }
   ],
   "author": null,
-  "_notes": "Codes from Whirlpool Product Help pages (re-fetched 2026-12-03). Whirlpool.com product pages returned 403 to direct fetch; model names, capacities and features (Wrinkle Shield 150 minutes, exterior dispenser on WRF555SDFZ) come from whirlpool.com search-result titles and snippets, not a full page read. Duet and Cabrio appear only in the §4 meta; no Whirlpool page fetched here names either line, so the body doesn’t. The 5d spelling of Sd was left out (not on a Whirlpool page). Local note: SDG&E PSPS plus Whirlpool outage codes (PO, PF, F9 line noise)."
+  "_notes": "Codes from Whirlpool Product Help pages (re-fetched 2026-12-03). Duet and Cabrio appear only in the §4 meta; no Whirlpool page fetched here names either line, so the body doesn’t. The 5d spelling of Sd was left out (not on a Whirlpool page). Local note: SDG&E PSPS plus Whirlpool outage codes (PO, PF, F9 line noise). Fact-check 2026-12-03: all whirlpool.com product claims removed (WTW5057LW, WTW8127LC, WFW6720RU, WED5605MW and Wrinkle Shield 150 minutes, WRF555SDFZ, WRX735SDHZ, WRS325SDHZ, WDT750SAKZ and its ‘Sensor Cycle’, WDTA50SAK, WFE505W0JZ); whirlpool.com returns 403 (Akamai) to direct fetch, so none could be read from a primary page, and the WDT750SAKZ URL slug itself contradicted the ‘Sensor Cycle’ wording. Washer H2 no longer says ‘agitator’ (it rested on the removed WTW5057LW). Refrigerator paragraph now uses Whirlpool’s demo-mode page. F8 E4 check limited to owner-level leak check. SDG&E advice re-sourced to sdge.com/wildfire-safety/psps-more-info (‘Limit opening refrigerators and freezers’, ‘Unplug sensitive electronics’); the PSPS page itself doesn’t carry it."
 }

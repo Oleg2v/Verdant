@@ -13,6 +13,7 @@ const CITY_TARGETS = {
   'fairbanks-ranch': '/service-areas/rancho-santa-fe/',
   encinitas: '/service-areas/encinitas/',
   'cardiff-by-the-sea': '/service-areas/encinitas/',
+  cardiff: '/service-areas/encinitas/',
   leucadia: '/service-areas/encinitas/',
   olivenhain: '/service-areas/encinitas/',
   carlsbad: '/service-areas/carlsbad/',
@@ -26,6 +27,7 @@ const CITY_TARGETS = {
   poway: '/service-areas/poway/',
   'san-marcos': '/service-areas/san-marcos/',
   'utc-university-city': '/service-areas/',
+  utc: '/service-areas/',
 };
 /** Owner decision pending (doc 04 §7.5): temporary. */
 const BOUNDARY_CITIES = ['escondido', 'oceanside', 'south-vista'];
@@ -74,8 +76,10 @@ export function redirectRules({ hvac, routes = [], noindex = [] }) {
   add('/sitemap', '/sitemap-index.xml', 301, ['.xml']);
   // Every built page: "/x", "/x.html" and "/x/index.html" -> "/x/" with a 301. Cloudflare's
   // auto-trailing-slash would answer them with a 307, and doc 04 §6.0.2 asks for permanent redirects.
+  // Only directory routes: 404 is written as /404.html (no /404/ directory), so "/404 -> /404/" would shadow a
+  // real file and loop with Cloudflare's auto-trailing-slash (/404/ -> 307 /404).
   for (const r of routes) {
-    if (r === '/' || !r.endsWith('/')) continue;
+    if (r === '/' || !r.endsWith('/') || /^\/(404|500)\/$/.test(r)) continue;
     const bare = r.slice(0, -1);
     add(bare, r, 301, ['', '.html'], true);
     add(`${r}index`, r, 301, ['.html'], true);

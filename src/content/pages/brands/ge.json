@@ -67,7 +67,7 @@
         },
         {
           "type": "p",
-          "text": "The ice maker must reach 16°F before it starts a cycle. By GE’s published figures for GE, Profile and Café models, a freezer-mounted ice maker makes about 3 to 4.5 pounds a day. See our [refrigerator repair](/refrigerator-repair/) and [ice maker repair](/ice-maker-repair/) pages."
+          "text": "The ice maker must reach 16°F before it starts a cycle. Some GE, Profile and Café bottom-freezer and French door models have the ice maker in the freezer. For those, GE lists about 3 to 4.5 pounds a day, depending on size. See our [refrigerator repair](/refrigerator-repair/) and [ice maker repair](/ice-maker-repair/) pages."
         }
       ]
     },
@@ -660,5 +660,5 @@
     }
   ],
   "author": null,
-  "_notes": "All how-to steps and codes come from GE Appliances support articles on products.geappliances.com (fetched 2026-12-03). Model names come from geappliances.com product page titles; feature text on those pages is script-rendered, so only title features are used. GE’s product sitemap also lists old models, so the page says ‘lineup includes’, not ‘current’. cafeappliances.com is behind a bot challenge; no Café model numbers are named. Café is mentioned only where GE’s own articles name it (ice production figures) and for the separate Café model finder. Water hardness in grains is from the City of San Diego 2025 report (Alvarado 13.8, Miramar 14.1, Otay 14.2 gr/gal). The §4 title has no ‘washer’, so the validator may warn that the primary keyword isn’t in the title/H1."
+  "_notes": "All how-to steps and codes come from GE Appliances support articles on products.geappliances.com (fetched 2026-12-03). Model names come from geappliances.com product page titles; feature text on those pages is script-rendered, so only title features are used. GE’s product sitemap also lists old models, so the page says ‘lineup includes’, not ‘current’. cafeappliances.com is behind a bot challenge; no Café model numbers are named. Café is mentioned only where GE’s own articles name it (ice production figures) and for the separate Café model finder. Water hardness in grains is from the City of San Diego 2025 report (Alvarado 13.8, Miramar 14.1, Otay 14.2 gr/gal). The §4 title has no ‘washer’, so the validator may warn that the primary keyword isn’t in the title/H1. Fact-check 2026-12-03: all 18 GE support articles re-read; every code, light pattern, figure and step matches. All 15 geappliances.com product titles re-fetched and match. Model-tag rows match GE’s per-appliance locator pages; the P001 caution-label note is on GE’s range locator page. Water figures match the City of San Diego 2025 report (Alvarado 13.8, Miramar 14.1, Otay 14.2 gr/gal). Ice-production sentence narrowed to the freezer-mounted bottom-freezer/French door rows it comes from."
 }

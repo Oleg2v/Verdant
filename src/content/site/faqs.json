@@ -26,6 +26,7 @@
     "question": "What happens during the diagnostic visit?",
     "answer": "The technician tests the appliance to find the part that failed, rather than guessing from the symptom, then gives you a written diagnosis and a written estimate covering all parts and labor. Nothing is repaired until you approve that estimate, and nothing beyond it is charged without your OK.{{claim:policies.declineFeeOnly| If you decide not to go ahead, the diagnostic fee is all you pay.}}",
     "scope": "global",
+    "group": "Fees and estimates",
     "facts": [],
     "sources": [
       {
@@ -147,7 +148,7 @@
   {
     "id": "faq-before-booking",
     "question": "What should I check before booking a repair?",
-    "answer": "Check that the appliance has power (the breaker and any nearby GFCI outlet), that the door is fully latched, that the water supply valve is open, and that a control lock isn’t on. Clean the dryer lint screen or the dishwasher filter. If you smell gas, leave the house and call your gas utility or 911 from outside; if you smell burning, switch the appliance off. The [Diagnose tool](/#diagnose) lists safe checks for each symptom.",
+    "answer": "Check that the appliance has power (the breaker and any nearby GFCI outlet), that the door is fully latched, that the water supply valve is open, and that a control lock isn’t on. Clean the dryer lint screen or the dishwasher filter. If you smell gas, leave the house and call your gas utility or 911 from outside; if you smell burning, switch the appliance off. The [Diagnose tool](/#dx) lists safe checks for each symptom.",
     "scope": "home",
     "facts": [],
     "order": 60,

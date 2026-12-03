@@ -31,15 +31,15 @@
       "id": "washers",
       "h2": "Samsung washer repair: front-load, top-load and all-in-one units",
       "eyebrow": "01 / Washers",
-      "intro": "Samsung washers name their faults on the display: 4C when water won’t come in, SC or 5C when it won’t pump out, and UE when the load is off balance.",
+      "intro": "Samsung washers name their faults on the display. 4C means water won’t come in, SC or 5C means it won’t pump out, and UE means an unbalanced load.",
       "blocks": [
         {
           "type": "p",
-          "text": "Current front-loaders run from the 4.5 cu. ft. WF45T6000AV to the 5.3 cu. ft. Bespoke WF53BB8900AD. Top-loaders include the WA47CG3500AV and the 5.5 cu. ft. WA55CG7100AV. Samsung’s code list also covers older AddWash front-loaders, with a small add-a-garment door, and FlexWash, which puts a second small washer on top."
+          "text": "Current front-loaders run from the 4.5 cu. ft. WF45T6000AV to the 5.3 cu. ft. Bespoke WF53BB8900AD. Top-loaders include the WA47CG3500AV and the 5.5 cu. ft. WA55CG7100AV. Samsung’s code list also covers AddWash front-loaders, with a door for adding clothes mid-cycle, and FlexWash, which adds a second washer on top."
         },
         {
           "type": "p",
-          "text": "For a 5C or SC drain code, Samsung’s first checks are a kinked or clogged drain hose and the debris filter behind the small cover at the bottom front of a front-loader. If the code comes back after both, the pump or a blockage deeper in the drain path is next. Our [washer repair page](/washer-repair/) covers those faults across brands."
+          "text": "For a 5C or SC drain code, Samsung first checks for a kinked or clogged drain hose. On a front-loader, it then checks the debris filter behind the small bottom-front cover. If the code comes back after both, the pump or a blockage deeper in the drain path is next. Our [washer repair page](/washer-repair/) covers those faults across brands."
         },
         {
           "type": "p",
@@ -51,7 +51,7 @@
       "id": "refrigerators",
       "h2": "Samsung refrigerator repair: French door, side-by-side and Family Hub",
       "eyebrow": "02 / Refrigerators",
-      "intro": "A Samsung refrigerator that stops cooling, or an ice maker that frosts over, usually tells you why through a code or the pattern of the frost.",
+      "intro": "When a Samsung refrigerator stops cooling or its ice maker frosts over, a code or the frost pattern usually shows why.",
       "blocks": [
         {
           "type": "p",
@@ -59,11 +59,11 @@
         },
         {
           "type": "p",
-          "text": "Samsung traces ice maker frost to warm, moist air reaching the ice compartment: a left door that doesn’t seal, a loose ice bucket seal, an open dispenser flap or long door openings. Its fixes are owner-level. Level the fridge, adjust the doors until the bucket gasket sits flush, and keep vents clear. Samsung warns that a hair dryer used to speed defrosting will damage the refrigerator."
+          "text": "Samsung traces ice maker frost to warm, moist air reaching the ice compartment. Common paths are a poorly sealed left door, a loose ice bucket seal, an open dispenser flap or long door openings. Its fixes are owner-level. Level the fridge, adjust the doors until the bucket gasket sits flush, and keep vents clear. Samsung warns that a hair dryer used to speed defrosting will damage the refrigerator."
         },
         {
           "type": "p",
-          "text": "Codes 21E and 22E point to the freezer and fridge fans. Frost from an open door or a gasket gap can freeze a fan, Samsung says, so a defrost may clear the code; a fan that still won’t run needs a motor. See our [refrigerator repair](/refrigerator-repair/) and [ice maker repair](/ice-maker-repair/) pages."
+          "text": "Codes 21E and 22E point to the freezer and fridge fans. Frost from an open door or a gasket gap can freeze a fan, Samsung says, so a defrost may clear the code. A fan that still won’t run needs a motor. See our [refrigerator repair](/refrigerator-repair/) and [ice maker repair](/ice-maker-repair/) pages."
         }
       ]
     },
@@ -71,7 +71,7 @@
       "id": "dryers",
       "h2": "Samsung dryer repair: heat, airflow and door faults",
       "eyebrow": "03 / Dryers",
-      "intro": "Samsung’s own code guide names a clogged lint screen or vent as the most common cause of both its temperature codes (tS, tC) and its overheating code (HC).",
+      "intro": "Samsung’s code guide says a clogged lint screen or vent most often causes its temperature codes (tS, tC) and its HC overheating code.",
       "blocks": [
         {
           "type": "p",
@@ -79,7 +79,7 @@
         },
         {
           "type": "p",
-          "text": "Stacked pairs with a multi-control kit have one quirk: adjust the dryer within 5 seconds of turning the washer on, and the washer may show a dryer 9C1 code. Samsung fixes it with a SmartThings software update. Our [dryer repair page](/dryer-repair/) covers vent and heat faults in depth."
+          "text": "Stacked pairs with a multi-control kit have one quirk. Adjust the dryer within 5 seconds of turning the washer on, and the washer may show a dryer 9C1 code. Samsung fixes it with a SmartThings software update. Our [dryer repair page](/dryer-repair/) covers vent and heat faults in depth."
         },
         {
           "type": "callout",
@@ -97,7 +97,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Current built-ins include the Bespoke DW80B7070US with StormWash+ and Smart Dry at 42 dBA, the DW80CG5450SR with StormWash and an AutoRelease door, and the Bespoke AI DW90F89P0USR at 38 dBA. Older WaterWall models clean with a moving reflector, so a few of their codes mean something different."
+          "text": "Current built-ins include the 42 dBA DW80B7070US with StormWash, Smart Dry and an AutoRelease door. The 46 dBA DW80CG5450SR has StormWash, and the 38 dBA Bespoke DW90F89P0USR adds Auto Open Door and a third rack. WaterWall models clean with a moving reflector, so a few of their codes mean something different."
         },
         {
           "type": "p",
@@ -113,7 +113,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Samsung recalled certain slide-in electric ranges with front-mounted knobs, sold in the US from 2013 to 2024, because a person or pet can turn a knob on by accident. Listed models include the NE63T8711SS, NE63T8511SS and NE58K9430SS. Samsung sends knob locks or covers and has begun a Wi-Fi software remedy."
+          "text": "Samsung recalled certain slide-in electric ranges with front-mounted knobs, sold in the US from 2013 to 2024. A person or pet can turn a knob on by accident. Listed models include the NE63T8711SS, NE63T8511SS and NE58K9430SS. Samsung sends knob locks or covers and has begun a Wi-Fi software remedy."
         },
         {
           "type": "p",
@@ -374,7 +374,7 @@
       "blocks": [
         {
           "type": "table",
-          "caption": "Samsung rating-label locations, with a current model as an example",
+          "caption": "Samsung rating-label locations, with an example model",
           "head": [
             "Appliance",
             "Where the label is",
@@ -440,7 +440,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Samsung’s filter light runs on a timer of about six months. Samsung calls that a guideline: local water quality and how much you dispense can move it either way. For reference, City of San Diego water averaged 242 ppm hardness in its 2025 report, within a 200 to 285 ppm range."
+          "text": "Samsung’s filter light runs on a timer of about six months. Samsung calls that a guideline: local water quality and how much you dispense can move it either way. For reference, water from the City of San Diego’s Miramar plant averaged 242 ppm hardness in 2025, within a 200 to 285 ppm range."
         },
         {
           "type": "p",
@@ -480,8 +480,7 @@
           "items": [
             "Clearing versus replacing. A defrost or a cleaned debris filter is labor; a fan motor, drain pump or board is a part.",
             "Access. Family Hub doors, a Laundry Hub stack and a slide-in range take extra time to reach.",
-            "Recall remedies. Samsung supplies knob locks or covers for a recalled range directly.",
-            "Ordered parts. A part that has to ship means a return visit."
+            "Recall remedies. Samsung supplies knob locks or covers for a recalled range directly."
           ]
         },
         {
@@ -502,7 +501,7 @@
     },
     {
       "q": "Should I unplug my Samsung refrigerator to clear an error code?",
-      "a": "Not at first. Samsung asks owners not to unplug the fridge or press panel buttons to clear a code unless its guide says to, because a cleared code is harder to diagnose. Write the code down and follow the step for it. OF OF is the exception: it’s Cooling Off mode, turned off from the panel."
+      "a": "Not at first. Samsung asks owners not to unplug the fridge or press panel buttons to clear a code unless its guide says to. Either one makes the fault harder to diagnose. Write the code down and follow the step for it. OF OF is the exception: it’s Cooling Off mode, turned off from the panel."
     },
     {
       "q": "Why does ice keep building up around my Samsung ice maker?",
@@ -510,7 +509,7 @@
     },
     {
       "q": "Is my Samsung slide-in range part of the knob recall?",
-      "a": "Enter the serial number on Samsung’s recall page to find out. The label is at the top left of the frame behind the oven door, or on the left side of the drawer frame. Samsung handles the remedy itself, not a repair shop."
+      "a": "Enter the serial number on Samsung’s recall page to find out. The page shows the label on the top frame behind the oven door, or on either side of the drawer frame. Samsung handles the remedy itself, not a repair shop."
     }
   ],
   "related": {
@@ -627,5 +626,5 @@
     }
   ],
   "author": null,
-  "_notes": "All codes from Samsung US support pages (fetched 2026-12-03). Model codes verified on samsung.com/us category pages and the range recall model list. Label locations: Samsung Canada guides (North American models) plus the US recall page for ranges. Samsung’s US oven code page lists only codes with owner steps; other codes are left out. Local note uses doc 14 City of San Diego hardness (242 ppm, 200–285). No Samsung phone numbers used; the recall helpline is left out on purpose."
+  "_notes": "All codes from Samsung US support pages (fetched 2026-12-03). Model codes verified on samsung.com/us category pages and the range recall model list. Label locations: Samsung Canada guides (North American models) plus the US recall page for ranges. Samsung’s US oven code page lists only codes with owner steps; other codes are left out. Local note uses the City of San Diego 2025 report’s Miramar plant hardness (242 ppm, 200–285). Fact-check 2026-12-03: dishwasher feature names corrected to samsung.com/us titles (DW80B7070US is not Bespoke and has StormWash, not StormWash+; DW80CG5450SR is 46 dBA, AutoRelease not shown; DW90F89P0USR is Bespoke Auto Open Door with a 3rd rack, no ‘AI’); ‘older’ dropped from AddWash and WaterWall (not stated by Samsung); recall label spots read from the three recall-page diagrams; ‘current model’ caption softened; cost list no longer implies parts stock or a return-visit cost. No Samsung phone numbers used; the recall helpline is left out on purpose."
 }
