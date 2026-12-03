@@ -1,0 +1,27 @@
+---
+/** Picks a machine's line drawing (src/components/diagrams) by taxonomy id. Same props as every diagram. */
+import Refrigerator from '../diagrams/Refrigerator.astro';
+import WineIce from '../diagrams/WineIce.astro';
+import Dishwasher from '../diagrams/Dishwasher.astro';
+import Washer from '../diagrams/Washer.astro';
+import Dryer from '../diagrams/Dryer.astro';
+import Oven from '../diagrams/Oven.astro';
+import Range from '../diagrams/Range.astro';
+import Luxury from '../diagrams/Luxury.astro';
+import Ac from '../diagrams/Ac.astro';
+import Furnace from '../diagrams/Furnace.astro';
+import type { MachineId } from '../../lib/taxonomy';
+
+interface Props {
+  machine: MachineId;
+  id?: string | undefined;
+  exploded?: boolean | undefined;
+  class?: string | undefined;
+  highlight?: string[] | undefined;
+}
+const { machine, ...rest } = Astro.props;
+const DIAGRAMS = { refrigerator: Refrigerator, 'wine-ice': WineIce, dishwasher: Dishwasher, washer: Washer, dryer: Dryer, oven: Oven, range: Range, luxury: Luxury, ac: Ac, furnace: Furnace } as const;
+const D = DIAGRAMS[machine];
+---
+
+<D {...rest} />

@@ -1,0 +1,72 @@
+---
+/**
+ * Hub frame (/services/, /brands/, /service-areas/, /guides/). The template generates the index (default
+ * slot, from the collections); the intro copy comes from src/content/pages/hubs/<id>.json when it exists
+ * (its sections render after the index, its FAQ after that). Without the JSON the hub still renders, with
+ * the master-strategy §4 title, description and H1 (HUB_DEFAULTS).
+ * JSON-LD: CollectionPage + ItemList of the pages the hub links, BreadcrumbList, FAQPage (visible only).
+ */
+import PageLayout from './PageLayout.astro';
+import Section from './Section.astro';
+import FaqList from './FaqList.astro';
+import SourcesList from './SourcesList.astro';
+import { faqId, faqLd, getData, num, viewFaq, viewSections, type Ctx } from './model';
+import { attrText } from '../../lib/copy';
+import { IS_PREVIEW } from '../../lib/facts';
+import { getPage, HUB_DEFAULTS, HUB_ROUTE, noindexReason, type HubId } from '../../lib/pages';
+import { breadcrumbNode, faqNode, itemListNode, webPageNode, type ListEntry } from '../../lib/schema';
+import type { Temp } from '../../lib/taxonomy';
+
+interface Props {
+  id: HubId;
+  /** Crumb name. */
+  name: string;
+  /** Pages the index links (ItemList). */
+  items: ListEntry[];
+  /** Number of generated index sections (JSON sections are numbered after them). */
+  indexSections: number;
+  temp?: Temp;
+}
+const { id, name, items, indexSections, temp = 'neutral' } = Astro.props;
+const d = await getData();
+const path = HUB_ROUTE[id];
+const entry = await getPage('hub', id);
+const p = entry?.data;
+const def = HUB_DEFAULTS[id];
+const ctx: Ctx = { family: 'hub', path };
+const sections = p ? viewSections(d, p, ctx).map((s, i) => ({ ...s, n: num(indexSections + i + 1) })) : [];
+const faq = p ? viewFaq(p) : [];
+let n = indexSections + sections.length;
+const seo = {
+  title: attrText(p?.seo.title ?? def.title),
+  description: attrText(p?.seo.description ?? def.description),
+  noindex: !IS_PREVIEW && (await noindexReason(path)) !== null,
+};
+const trail = [{ name, path }];
+const nodes = [
+  webPageNode({ path, name: seo.title, description: seo.description, type: 'CollectionPage', breadcrumb: true, dateModified: p?.updatedAt }),
+  { ...itemListNode(path, items, name) },
+  breadcrumbNode(path, trail),
+  faqNode(path, faqLd(faq)),
+].filter((x) => x && Object.keys(x).length);
+---
+
+<PageLayout
+  seo={seo}
+  temp={p?.temp ?? temp}
+  jsonLd={nodes}
+  family="hub"
+  trail={trail}
+  eyebrow={p?.eyebrow ?? def.eyebrow}
+  meta={`${String(items.length).padStart(2, '0')} pages`}
+  h1={p?.h1 ?? def.h1}
+  lead={p?.lead ?? def.lead}
+  book={{ source: `hub-${id}-hero` }}
+  status={id !== 'guides'}
+  wide
+>
+  <slot />
+  {sections.map((s) => <Section section={s} ctx={ctx} />)}
+  {faq.length > 0 && p && <FaqList id={faqId(p)} n={num(++n)} items={faq} />}
+  {p && p.sources.length > 0 && <SourcesList n={num(++n)} items={p.sources} />}
+</PageLayout>

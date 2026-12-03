@@ -1,0 +1,55 @@
+---
+/**
+ * Renders one page-JSON copy string (src/lib/copy.ts tokens) for the page templates:
+ *   facts through <Fact>, unconfirmed claims (preview) dashed, brand constants, `\n\n` paragraphs,
+ *   internal links through the link resolver (a target that is not built, or is noindex in production,
+ *   prints as plain text), external links with rel="noopener".
+ *
+ *   <Text text={page.lead} as="p" class="lead" />        one element
+ *   <Text text={block.text} as="p" paras />              one <p> per paragraph
+ *   <Text text={s.h2} />                                  inline
+ */
+import Fact from '../ui/Fact.astro';
+import { paragraphs, parse, type Seg } from '../../lib/copy';
+import { getData } from './model';
+
+interface Props {
+  text: string;
+  as?: 'p' | 'span' | 'div' | 'li' | 'dd' | 'figcaption';
+  paras?: boolean;
+  class?: string | undefined;
+}
+const { text, as: Tag, paras = false, class: cls } = Astro.props;
+const { link } = await getData();
+const blocks = (paras && Tag ? paragraphs(text) : [text]).map(parse);
+type Flat = Extract<Seg, { t: 'text' | 'link' }>;
+const inner = (segs: Seg[]) => segs.filter((s): s is Flat => s.t === 'text' || s.t === 'link');
+const href = (s: Extract<Seg, { t: 'link' }>) => (s.external ? s.href : link(s.href));
+---
+
+{
+  blocks.map((segs) => {
+    const one = (s: Seg) =>
+      s.t === 'text' ? (
+        s.v
+      ) : s.t === 'fact' ? (
+        <Fact k={s.k} />
+      ) : s.t === 'link' ? (
+        href(s) ? (
+          <a href={href(s)} rel={s.external ? 'noopener' : undefined}>
+            {s.label}
+          </a>
+        ) : (
+          s.label
+        )
+      ) : s.t === 'claim' ? (
+        <span class="claim" data-claim={s.k} title="Policy awaiting owner confirmation">
+          {inner(s.segs).map((c) => (c.t === 'text' ? c.v : href(c) ? <a href={href(c)}>{c.label}</a> : c.label))}
+        </span>
+      ) : (
+        <span data-run={s.name} />
+      );
+    const out = segs.map(one);
+    return Tag ? <Tag class={cls}>{out}</Tag> : <Fragment>{out}</Fragment>;
+  })
+}

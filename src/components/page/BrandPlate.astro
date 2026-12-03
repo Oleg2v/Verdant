@@ -1,0 +1,52 @@
+---
+/**
+ * Brand pages, aside: a typographic nameplate (no logos, doc 05 §5.7): the brand name set large, the tier,
+ * and the product-line index from brands.json, each line linking to the service page that covers it.
+ * Luxury brands get the ink plate. "Independent service" is stated here and in the closing disclaimer.
+ */
+import home from '../../content/site/home.json';
+import { getData } from './model';
+import { routes } from '../../lib/site';
+import type { Brand } from '../../lib/content';
+
+interface Props {
+  brand: Brand;
+}
+const { brand } = Astro.props;
+const d = await getData();
+const lines = brand.data.products.map((p, i) => {
+  const svc = d.services.find((s) => s.id === p.service.id);
+  return {
+    n: String(i + 1).padStart(2, '0'),
+    label: p.label ?? svc?.data.name ?? p.service.id,
+    service: svc?.data.navLabel ?? svc?.data.name,
+    href: svc ? d.link(routes.service(svc.id)) : null,
+  };
+});
+const ink = brand.data.tier === 'luxury';
+---
+
+<div class="bp" data-tier={brand.data.tier} data-surface={ink ? 'ink' : undefined}>
+  <p class="bp__top label">
+    <span>{home.brands.tierLabels[brand.data.tier]}</span>
+    <span class="tnum">{String(lines.length).padStart(2, '0')} lines</span>
+  </p>
+  <p class="bp__name" aria-hidden="true">{brand.data.name}</p>
+  <p class="label bp__k" id="bp-lines">Product lines we service</p>
+  <ol role="list" class="bp__lines" aria-labelledby="bp-lines">
+    {
+      lines.map((l) => (
+        <li>
+          <span class="bp__n tnum label" aria-hidden="true">
+            {l.n}
+          </span>
+          <span class="bp__l">
+            {l.href ? <a href={l.href}>{l.label}</a> : l.label}
+            {l.service && <span class="bp__s label">{l.service}</span>}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="bp__ind label">Independent service · not the manufacturer</p>
+</div>

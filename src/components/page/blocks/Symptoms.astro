@@ -1,0 +1,119 @@
+---
+/**
+ * Service pages: one card per symptom (src/content/site/symptoms.json). The card's anchor is the symptom
+ * slug, so the home Diagnose links (/<service>/#<slug>) land on it. It shows the summary, the likely parts
+ * (A, B, C, most likely first; each one lights its part on the pinned drawing), the page's own `more`
+ * text, then three columns: what the technician checks, safe things to try first (symptom + page `check`),
+ * when to stop and call. "Book this diagnosis" opens the booking sheet prefilled with machine + symptom.
+ * Column headings and stop-list copy come from home.json diagnose (one wording site-wide).
+ */
+import home from '../../../content/site/home.json';
+import Text from '../Text.astro';
+import { getData, symptomItems } from '../model';
+import { routes } from '../../../lib/site';
+import { partLabel } from '../../../lib/taxonomy';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'symptoms'>;
+}
+const { block: b } = Astro.props;
+const d = await getData();
+const dx = home.diagnose;
+interface Cause {
+  part: string;
+  why?: string;
+}
+const items = symptomItems(d, b).map(({ s, more, check }, i) => {
+  const x = s.data as typeof s.data & { slug?: string; causes?: Cause[]; guideSlug?: string; guidePublished?: boolean };
+  const slug = x.slug ?? s.id.replace(`${b.machine}-`, '');
+  const causes: Cause[] = x.causes ?? x.parts.map((part) => ({ part }));
+  const guideId = x.guide ?? x.guideSlug;
+  const guide = x.guidePublished === true && guideId ? d.link(routes.guide(guideId)) : null;
+  return { id: s.id, n: String(i + 1).padStart(2, '0'), slug, x, causes, more, check: check ?? [], guide };
+});
+const letter = (i: number) => String.fromCharCode(65 + i);
+---
+
+<ol role="list" class="b-sym">
+  {
+    items.map(({ id, n, slug, x, causes, more, check, guide }) => (
+      <li class="sym" id={slug} data-hl={causes.map((c) => c.part).join(' ')}>
+        <p class="sym__idx label">
+          <span class="tnum">{n}</span>
+          <span aria-hidden="true">·</span>
+          <span>{x.label}</span>
+        </p>
+        <h3 class="sym__title" id={`${slug}-h`}>
+          {x.title ?? x.label}
+        </h3>
+        {x.summary && <p class="sym__sum">{x.summary}</p>}
+        <p class="sym__k label">{dx.partsHeading}</p>
+        <ol role="list" class="sym__causes">
+          {causes.map((c, k) => (
+            <li data-hl={c.part}>
+              <span class="sym__letter label" aria-hidden="true">
+                {letter(k)}
+              </span>
+              <span>
+                <strong class="sym__part">{partLabel(c.part)}</strong>
+                {c.why && <span class="sym__why">{c.why}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+        {more && <Text text={more} as="p" paras class="sym__more" />}
+        <div class="sym__cols">
+          {x.checks.length > 0 && (
+            <div class="sym__col">
+              <h4 class="sym__h label">{dx.checksHeading}</h4>
+              <ul class="sym__list">
+                {x.checks.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {x.tryFirst.length + check.length > 0 && (
+            <div class="sym__col">
+              <h4 class="sym__h label">{dx.tryFirstHeading}</h4>
+              <ul class="sym__list">
+                {x.tryFirst.map((t) => (
+                  <li>{t}</li>
+                ))}
+                {check.map((t) => (
+                  <Text text={t} as="li" />
+                ))}
+              </ul>
+            </div>
+          )}
+          {x.stopIf.length > 0 && (
+            <div class="sym__col sym__col--stop" data-temp="heat">
+              <h4 class="sym__h label">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M8 1.75 15 14H1zM8 6.5v3.5M8 12v.25" />
+                </svg>
+                {dx.stopIfHeading}
+              </h4>
+              <ul class="sym__list">
+                {x.stopIf.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        <p class="sym__cta">
+          <a class="btn btn--signal" href={routes.book} data-book data-machine={b.machine} data-symptom={id} data-source={`svc-${b.machine}-${slug}`}>
+            Book this diagnosis<span class="visually-hidden">: {(x.title ?? x.label).toLowerCase()}</span>
+          </a>
+          {guide && (
+            <a class="more" href={guide}>
+              Guide: {(x.title ?? x.label).toLowerCase()}
+            </a>
+          )}
+        </p>
+      </li>
+    ))
+  }
+</ol>

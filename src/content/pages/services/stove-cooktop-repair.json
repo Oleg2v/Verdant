@@ -1,0 +1,249 @@
+{
+  "id": "stove-cooktop-repair",
+  "family": "service",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Stove, Range & Cooktop Repair in San Diego",
+    "description": "Gas, electric and induction range and cooktop repair in San Diego: burners that click but won’t light, dead elements, induction errors, rangetops."
+  },
+  "h1": "Stove, range and cooktop repair in San Diego",
+  "primaryKeyword": "gas stove repair",
+  "eyebrow": "Heat · Ranges & cooktops · San Diego",
+  "lead": "We repair gas, electric and induction ranges, cooktops and rangetops, including pro-style sealed-burner models. You get a written diagnosis, and the price in writing, before any part is replaced.",
+  "hero": {
+    "machine": "range",
+    "highlight": ["igniter", "spark-module", "infinite-switch"],
+    "book": { "machine": "range", "brand": null, "symptom": null }
+  },
+  "temp": "heat",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "h2": "Common stove and cooktop problems we fix",
+      "eyebrow": "01 / Problems",
+      "intro": "Start with the card that matches what the burner or zone is doing. Gas, electric and induction tops fail in different parts, so each card names its own.",
+      "blocks": [
+        {
+          "type": "symptoms",
+          "machine": "range",
+          "items": [
+            {
+              "symptom": "range-burner-wont-light",
+              "more": "SDG&E warns that aluminum foil on a range top can interfere with burner ignition, so take out any liners first. If every burner clicks and none lights, we check whether gas is reaching the range at all.",
+              "check": [
+                "Remove foil or burner liners from around the burners.",
+                "See whether your other gas appliances, like the water heater, are working."
+              ]
+            },
+            {
+              "symptom": "range-keeps-clicking",
+              "more": "Some clicking is by design. Thermador says its ExtraLow burners cycle the flame on and off automatically at the lowest settings, and calls that normal. A burner that relights on that rhythm is working; clicking with every knob off is not.",
+              "check": [
+                "After a spill, let the top dry for a day before you book.",
+                "Wipe around the knobs with a damp cloth rather than a spray cleaner."
+              ]
+            },
+            {
+              "symptom": "range-weak-flame",
+              "more": "SDG&E describes a healthy burner flame as clear blue and says a soft yellow flame can indicate carbon monoxide. It recommends a CO detector on each floor, and California law requires one in homes with gas appliances.",
+              "check": [
+                "With the burner cool, clear the ports with a dry brush and reseat the cap.",
+                "Look for soot on pan bottoms, a sign of poor combustion."
+              ]
+            },
+            {
+              "symptom": "range-element-not-heating",
+              "more": "A radiant element that glows red, goes dark and glows again is normal. GE says its radiant elements stay on about 75% of the time on HIGH, 50% on MEDIUM and 25% on LOW. An element that never glows at any setting is the fault.",
+              "check": [
+                "Watch one full minute on HIGH before deciding an element is dead."
+              ]
+            },
+            {
+              "symptom": "range-burner-stuck-on-high",
+              "more": "Keep the range breaker off until the switch is replaced. We also check the element and its terminals, which carried full power the whole time the switch was stuck."
+            },
+            {
+              "symptom": "range-induction-not-working",
+              "more": "HUD’s induction guide gives the quickest pan test: if a magnet sticks to the base, the pan is induction-compatible. Cast iron and magnetic stainless steel work; pans a magnet will not grip stay cold.",
+              "check": [
+                "Try a cast-iron pan on the zone that seems dead.",
+                "Turn off the control lock and dry the touch panel."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "If you smell gas at the stove",
+          "text": "Don’t touch light switches, the knobs or anything that could spark. Get everyone out of the home, then call SDG&E at 1-800-411-7343 or 911 from outside."
+        },
+        { "type": "h3", "id": "range-tips-forward", "text": "Range rocks or tips when the oven door is open" },
+        {
+          "type": "p",
+          "text": "A freestanding or slide-in range should not move when you lean on the open oven door. If it rocks, the anti-tip bracket is missing or no longer engaged. A 2011 CPSC staff report estimated about 1,700 hospital-treated injuries a year from appliances tipping over. It counted 13 deaths from 2000 to 2008, mostly children under 10.\n\nIn the range incidents it reviewed, the range was not secured and weight on the open door tipped it forward. Most makers supply a bracket that ties the range to the floor, wall or cabinets. If your range has been moved, ask us to check it at the visit.",
+          "source": [
+            { "label": "U.S. CPSC, Range Tipovers: An Evaluation of Range Stability", "url": "https://www.cpsc.gov/s3fs-public/pdfs/blk_media_rangestability.pdf", "year": "2011" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside-the-range",
+      "h2": "Inside a range: three ways to make heat",
+      "eyebrow": "02 / Parts",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "range",
+          "exploded": true,
+          "highlight": ["burner-cap", "igniter", "spark-module", "infinite-switch", "induction-coil"],
+          "caption": "Exploded range. Gas tops: burner cap, igniter electrode, spark module and gas valve. Electric tops: each element and the infinite switch behind its knob. Induction tops: a coil under each zone."
+        },
+        {
+          "type": "p",
+          "text": "A gas burner needs three things at once: gas from the valve, air through the ports and a spark at the electrode. An electric element needs power through its switch. An induction zone needs a magnetic pan over a working coil. Most diagnoses start by finding which of those is missing, then testing the part that supplies it."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "h2": "Ranges, cooktops and rangetops we service",
+      "eyebrow": "03 / Types",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            { "name": "Gas ranges and cooktops", "text": "Sealed burners with electronic ignition. We work through the burner, the spark circuit and the valve, and check the flame at high and low." },
+            { "name": "Pro-style rangetops and ranges", "text": "Wolf, Thermador, Viking and Dacor. Higher-output sealed burners and low-simmer systems such as Thermador’s ExtraLow, which has five levels on cooktops and two on ranges and rangetops." },
+            { "name": "Electric coil and radiant glass-tops", "text": "Coil elements plug into a socket; radiant elements sit under the glass. Knob models use an infinite switch per element, while touch models switch through a control board." },
+            { "name": "Induction cooktops and ranges", "text": "A coil under each zone heats the pan itself. The power board, its cooling fan and the touch control all sit under the glass." },
+            { "name": "Dual-fuel ranges", "text": "A gas cooktop over an electric oven. Oven faults are covered on our [oven repair page](/oven-repair/)." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "h2": "Range and cooktop brands we repair",
+      "eyebrow": "04 / Brands",
+      "intro": "Pro-style rangetops and everyday ranges get the same testing. We’re independent and not affiliated with any of these makers.",
+      "blocks": [
+        { "type": "links", "kind": "brands", "ids": ["wolf", "thermador", "viking", "dacor", "bosch", "ge", "whirlpool"] }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "h2": "How a stove repair visit works, and what it costs",
+      "eyebrow": "05 / Visit",
+      "blocks": [
+        { "type": "shared", "block": "process" },
+        { "type": "shared", "block": "pricing" },
+        {
+          "type": "p",
+          "text": "Stove repair cost depends on the fuel and the part. A spark switch, electrode, burner head or coil element is a small part. A glass top, an induction power board or a pro-style burner valve costs more. A slide-in range also has to come out for rear access. See [what appliance repairs cost in San Diego](/appliance-repair-cost/)."
+        },
+        { "type": "shared", "block": "warranty" }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "h2": "Repair or replace your range or cooktop?",
+      "eyebrow": "06 / Decide",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The National Association of Home Builders puts a gas range at about 15 years and an electric range at about 13, assuming first-owner use. Range hoods came in at about 14. Our [lifespan guide](/guides/appliance-lifespan/) explains why real numbers vary.",
+          "source": [
+            { "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On a cooktop, the [50/50 rule](/guides/repair-or-replace-appliance/) usually favors repair, because switches, electrodes, igniters and elements are small parts. The costly failures are cracked glass and induction power boards. For those, compare the written estimate with the price of a new cooktop that fits your counter cutout before you decide."
+        }
+      ]
+    },
+    {
+      "id": "gas-safety-sdge",
+      "h2": "Gas cooktop safety with SDG&E",
+      "eyebrow": "07 / San Diego",
+      "intro": "SDG&E supplies gas to most of the region, and its own safety pages answer the questions we hear most about gas cooktops.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Smell gas: get out first", "text": "SDG&E says to evacuate right away, then call 1-800-411-7343 or 911 from a safe place. Don’t light a flame or switch lights or appliances on or off." },
+            { "title": "Watch the flame color", "text": "A clear blue flame is healthy. A soft yellow flame can indicate carbon monoxide, so stop using that burner and book a check." },
+            { "title": "Fit CO detectors", "text": "SDG&E recommends one on each floor and a yearly test. California requires a listed CO device in homes with gas appliances, a fireplace or an attached garage." },
+            { "title": "Use the yearly gas check", "text": "SDG&E gas customers can schedule a no-cost annual safety check of their gas appliances. It is a safety inspection, not a repair visit." }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "SDG&E also warns never to heat a home with a range or oven. If you are cold, our team can look at the furnace instead.",
+          "requires": { "feature": "hvac" }
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "h2": "Recent stove and cooktop repairs",
+      "eyebrow": "08 / Jobs",
+      "blocks": [{ "type": "jobs", "machine": "range" }]
+    },
+    {
+      "id": "coverage",
+      "h2": "Stove and cooktop repair across San Diego and North County",
+      "eyebrow": "09 / Area",
+      "intro": "City pages cover local water, climate and the age of the housing.",
+      "blocks": [
+        { "type": "links", "kind": "areas", "ids": ["la-jolla", "del-mar", "rancho-santa-fe", "encinitas", "carlsbad", "carmel-valley", "rancho-bernardo", "rancho-penasquitos", "poway", "san-marcos"] },
+        { "type": "cta", "text": "Burner won’t light, won’t stop clicking or a zone stays cold? Book a range diagnosis and tell us gas, electric or induction.", "machine": "range", "source": "svc-range-bottom" }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it normal for a Thermador burner to turn off and on at low heat?",
+      "a": "Yes, on the ExtraLow settings. Thermador says the flame cycles on and off automatically there, so food can simmer without scorching. The higher the XLO setting, the longer the flame stays on. Cycling at medium or high heat is a different matter and worth a diagnosis."
+    },
+    {
+      "q": "Which pans work on an induction cooktop?",
+      "a": "Pans with a magnetic base. Hold a magnet to the bottom: if it sticks, the pan will heat. Cast iron and most magnetic stainless steel work. If a magnet-friendly pan still won’t heat on one zone, that zone needs testing."
+    },
+    {
+      "q": "Why is my gas burner flame yellow instead of blue?",
+      "a": "Usually the gas and air are not mixing well at that burner, often from blocked ports or a cap out of place. SDG&E notes that a soft yellow flame can indicate carbon monoxide. If cleaning and reseating the cap doesn’t bring back a blue flame, stop using that burner."
+    },
+    {
+      "q": "Does my range need an anti-tip bracket?",
+      "a": "Freestanding and slide-in ranges should have one. CPSC staff found that unsecured ranges tipped forward when weight went on the open oven door, injuring young children and older adults. Most makers include a bracket with the range; if yours is missing, mention it when you book."
+    },
+    {
+      "q": "Why does my radiant cooktop element keep turning off?",
+      "a": "That is how it holds a setting. GE says its radiant elements cycle on and off, glowing red and then going dark, and stay on longer at higher settings. If the element never glows at all, the element or its switch has failed."
+    }
+  ],
+  "related": {
+    "services": ["oven-repair", "luxury-appliance-repair"],
+    "brands": ["wolf", "thermador", "viking", "ge"],
+    "areas": [],
+    "guides": ["repair-or-replace-appliance", "appliance-lifespan"]
+  },
+  "sources": [
+    { "label": "SDG&E, Gas appliance safety", "url": "https://www.sdge.com/safety/gas-safety/gas-appliance-safety" },
+    { "label": "SDG&E, Gas leaks", "url": "https://www.sdge.com/safety/gas-safety/gas-leaks" },
+    { "label": "SDG&E, Carbon monoxide", "url": "https://www.sdge.com/safety/gas-safety/carbon-monoxide" },
+    { "label": "Cal. Health & Safety Code §17926, carbon monoxide devices", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17926" },
+    { "label": "Thermador, How to use ExtraLow burners", "url": "https://www.thermador.com/us/support/gas-cooktops/appliance-features/how-to-use-extralow-burners" },
+    { "label": "GE Appliances, Radiant top surface burner turns on and off", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17102" },
+    { "label": "HUD and PNNL Building America Solution Center, Induction cooking", "url": "https://basc.pnnl.gov/sites/default/files/resource/HUD-Induction%20Cooking_HUD%20Poster%20TG%20SG_5-30-24.pdf", "year": "2024" },
+    { "label": "U.S. CPSC, Range Tipovers: An Evaluation of Range Stability", "url": "https://www.cpsc.gov/s3fs-public/pdfs/blk_media_rangestability.pdf", "year": "2011" },
+    { "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components", "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf", "year": "2007" }
+  ],
+  "author": null,
+  "_notes": "services-2 copywriter. primaryKeyword is services.json’s “gas stove repair”; the verbatim §4 title and H1 do not contain “gas”, so the validator warns. Brands linked are published brands.json entries that make ranges or cooktops (Monogram is status review). Section 07 is a gas-safety section built on SDG&E’s own pages, not a doc 14 city fact: master strategy §5.2 gives ranges no local factor without a job log. The furnace line in section 07 is gated on the HVAC feature. SDG&E’s phone number is the utility’s published gas-leak line. Nothing here states a business fact; pricing and warranty come from shared blocks."
+}

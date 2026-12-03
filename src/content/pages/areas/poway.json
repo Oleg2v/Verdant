@@ -1,0 +1,247 @@
+{
+  "id": "poway",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Poway, CA | Fridge, Washer, Oven",
+    "description": "Appliance repair in Poway (92064): refrigerators, laundry, ovens and dishwashers in an inland climate zone, with the setting for Poway’s own water."
+  },
+  "h1": "Appliance repair in Poway",
+  "primaryKeyword": "appliance repair poway",
+  "eyebrow": "Service area · Poway · 92064",
+  "lead": "We repair refrigerators, freezers, washers, dryers, dishwashers and gas or electric ranges across Poway’s ZIP code, 92064, including its unincorporated parts. Each visit opens with a written diagnosis ({{fact:pricing.diagnosticFee}}) from an independent repair company.",
+  "temp": "heat",
+  "toc": true,
+  "spec": [
+    { "value": "92064", "label": "One ZIP, 88.5% City of Poway land", "text": "Another 11.4% is unincorporated county land.", "source": [ { "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt", "year": "2020" } ] },
+    { "value": "218 ppm", "label": "Imported water hardness, 2025", "text": "12.7 grains per gallon, at the H:03/H:04 line on a Bosch.", "source": [ { "label": "City of Poway 2025 Consumer Confidence Report (PWS CA3710015)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false", "year": "2025" } ] },
+    { "value": "Zone 10", "label": "CEC building climate zone", "text": "The center of 92064 is 14.8 miles from the coast.", "source": [ { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" }, { "label": "U.S. Census Bureau, TIGER/Line 2024 coastline", "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip", "year": "2024" } ] },
+    { "value": "1978", "label": "Median year built", "text": "36.6% of homes in 92064 date from the 1970s.", "source": [ { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034 and B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" } ] }
+  ],
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Poway, ZIP 92064",
+      "eyebrow": "01 / Coverage",
+      "intro": "Poway has a single ZIP code, 92064. City of Poway land makes up 88.5% of it, and nearly all the rest, 11.4%, is unincorporated county land.",
+      "blocks": [
+        { "type": "zips" },
+        { "type": "map", "area": "poway" },
+        {
+          "type": "p",
+          "text": "We cover the whole ZIP, city and county land alike. {{claim:policies.driveTimeRouting|Routes are planned by drive time, so Poway visits are grouped with nearby inland stops.}}"
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": { "facts": ["serviceRegion.dispatchNote"] }
+        }
+      ]
+    },
+    {
+      "id": "recent-work",
+      "h2": "Recent Poway repairs and reviews",
+      "eyebrow": "02 / Local work",
+      "blocks": [
+        { "type": "jobs", "area": "poway" },
+        { "type": "reviews", "area": "poway" }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Poway’s own water system and your dishwasher",
+      "eyebrow": "03 / Water",
+      "intro": "The City of Poway runs its own water system (PWS CA3710015). Its 2025 report gives hardness for its two sources: imported water averaged 218 ppm, and Lake Poway water measured 237 ppm.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Imported water made up 99.5% of Poway’s raw supply. It arrives from the Northern California Aqueduct and Colorado River systems through the San Diego County Water Authority. It is pumped to the Lester J. Berglund treatment plant and to Lake Poway for storage."
+        },
+        {
+          "type": "table",
+          "caption": "Poway source water, 2025, and the matching dishwasher settings",
+          "head": ["Source", "Hardness, ppm", "Grains per gallon", "Bosch / Thermador", "Miele (°d)"],
+          "rows": [
+            ["Imported water, average", "218", "12.7", "H:03, at the H:04 line", "13"],
+            ["Imported water, highest", "223", "13.0", "H:04", "13"],
+            ["Lake Poway water", "237", "13.8", "H:04", "14"]
+          ],
+          "numeric": [1, 2],
+          "source": [
+            { "label": "City of Poway 2025 Consumer Confidence Report (PWS CA3710015)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false", "year": "2025" },
+            { "label": "Bosch SHV78B73UC use and care manual, section 9.1 water hardness table", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf" },
+            { "label": "Thermador DWHD661EFM use and care manual, water hardness table", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf" },
+            { "label": "Miele G 6830/6835 operating instructions, water hardness", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Set a Bosch or Thermador to H:04. The imported average sits right on the H:03 line, while the top reading and Lake Poway water both call for H:04. Miele’s manual gives the rule for water like this: program the higher value. On a Miele, that means 14 °d.\n\nBosch says water above 9 Clark degrees must be softened. Poway’s source water measured about 15 to 17 in 2025. Keep the salt topped up when the refill light comes on. Our [Bosch](/brands/bosch/) and [Miele](/brands/miele/) pages show where each hardness menu lives."
+        }
+      ]
+    },
+    {
+      "id": "inland-heat",
+      "h2": "Inland heat: Poway between two weather stations",
+      "eyebrow": "04 / Local specialism",
+      "intro": "All of 92064 lies in CEC climate zone 10, and its center is 14.8 miles from the coast. NOAA’s Poway Valley station publishes no temperature normals, so the nearest stations that do set the range.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Nearest NOAA stations with temperature normals (1991–2020)",
+          "head": ["Station", "Miles from the 92064 center", "Days a year at 90°F or more", "July mean high", "August mean high"],
+          "rows": [
+            ["Rancho Bernardo (estimated normals)", "4.7", "21.0", "81.5°F", "82.8°F"],
+            ["Ramona Fire Department", "6.3", "74.9", "90.3°F", "92.3°F"]
+          ],
+          "numeric": [1, 2],
+          "source": [
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (USC00047248)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv", "year": "1991–2020" },
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Ramona Fire Dept (USC00047228)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047228.csv", "year": "1991–2020" },
+            { "label": "NOAA NCEI, monthly normals, Ramona Fire Dept", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047228.csv", "year": "1991–2020" },
+            { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "That is about three weeks of 90°F days to the west and more than ten weeks to the east. Neither station is in Poway, so read the two as a range rather than a forecast.\n\nFor a refrigerator or freezer in a Poway garage, the hot end is the risk. KitchenAid warns that in hot weather, garage heat can overwork the cooling system. It does not recommend garages unless they are insulated and climate-controlled. GE does not recommend its refrigerators above 110°F, where compressor oil may overheat and break down."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Condenser coils: GE says to clean them more often in a dusty spot such as a garage. Unplug the refrigerator first.",
+            "Dryers: Whirlpool says a dryer that heats but takes a long time to dry likely has a venting problem. Keep the outside hood clear.",
+            "Freezer chest or upright in the garage: tell us when you book, and note whether the garage is insulated."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "1970s homes and older gas connectors",
+      "eyebrow": "05 / Housing stock",
+      "intro": "More of Poway’s homes date from the 1970s than from any other decade. In ZIP 92064, the median build year is 1978, and 55.6% of homes predate 1980.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Year built, ZIP 92064 (ACS 2020–2024, 16,939 housing units)",
+          "head": ["Built", "Share of homes"],
+          "rows": [
+            ["Before 1960", "6.9%"],
+            ["1960–1969", "12.1%"],
+            ["1970–1979", "36.6%"],
+            ["1980–1989", "21.7%"],
+            ["1990–1999", "10.8%"],
+            ["2000 or later", "11.9%"]
+          ],
+          "numeric": [1],
+          "source": [
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" },
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In a house this age, the flexible gas line behind a range or dryer deserves a look by a professional. The CPSC warns that some older uncoated brass connectors can come apart and leak. It says any uncoated brass connector should be replaced with a plastic-coated brass or stainless steel one."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Leave the gas connector to a professional",
+          "items": [
+            "The CPSC says only a qualified professional should check or replace a gas connector.",
+            "Do not pull the range or dryer out to look. Even a slight move can make an old connector fail, per the CPSC.",
+            "The CPSC also says to replace the connector whenever the appliance is replaced or moved.",
+            "If you smell gas, leave the house and call SDG&E or 911 from outside."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Scheduling a Poway visit",
+      "eyebrow": "06 / Access",
+      "intro": "We have not found a City of Poway rule that sets hours for in-home appliance repair. On the county land inside 92064, County Code 36.408 applies.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "That code bars construction equipment from 7 p.m. to 7 a.m., on Sundays and on six listed holidays. Our visits keep to booking hours: {{fact:hours}}."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Gate or HOA entry: put the code or instructions in your booking notes.",
+            "Appliance in the garage: say so, and add a photo of the model tag if you can reach it.",
+            "Gas or electric: tell us which, since the parts differ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "h2": "Air conditioning repair in Poway",
+      "requires": { "feature": "hvac" },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nearby stations average 21 to 74.9 days a year at 90°F or more, so air conditioners work hard here. Our [AC repair service](/ac-repair/) covers 92064 under CSLB C-20 license {{fact:licenses.cslb}}.",
+          "requires": { "feature": "hvac", "facts": ["licenses.cslb"] }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book an appliance repair in Poway",
+      "eyebrow": "07 / Book",
+      "blocks": [
+        { "type": "links", "kind": "services", "ids": ["refrigerator-repair", "washer-repair", "dryer-repair", "dishwasher-repair", "oven-repair", "stove-cooktop-repair"], "intro": "What we fix in Poway:" },
+        { "type": "links", "kind": "brands", "ids": ["bosch", "miele"], "intro": "Dishwasher brands with hardness settings covered above:" },
+        { "type": "cta", "text": "Book with your Poway address and the symptom, and say whether the range or dryer runs on gas. We confirm a window and price the repair in writing before work starts.", "area": "poway", "source": "area-poway-bottom" }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What dishwasher setting suits Poway water?",
+      "a": "H:04 on a Bosch or Thermador, and 14 °d on a Miele. Poway’s imported water averaged 218 ppm in 2025, right at the H:03/H:04 line. Lake Poway water measured 237 ppm. Miele’s manual says to set the higher value when hardness varies."
+    },
+    {
+      "q": "Does a Bosch dishwasher in Poway need salt?",
+      "a": "Yes. Bosch says water above 9 Clark degrees must be softened, and Poway’s 2025 source water ran about 15 to 17. Refill the salt when the indicator lights."
+    },
+    {
+      "q": "Is a Poway garage too hot for a second refrigerator?",
+      "a": "It can be. KitchenAid does not recommend garages unless they are insulated and climate-controlled. GE does not recommend its refrigerators above 110°F. The nearest NOAA stations average 21 and 74.9 days a year at 90°F or more."
+    },
+    {
+      "q": "Should I check the gas connector behind my older range?",
+      "a": "Not yourself. The CPSC says only a qualified professional should check or replace a gas connector, and moving the appliance can make an old one fail. Mention the connector when you book a range or dryer visit."
+    }
+  ],
+  "related": { "services": ["refrigerator-repair", "dishwasher-repair"], "brands": ["bosch", "miele"], "areas": ["rancho-bernardo", "rancho-penasquitos"], "guides": ["san-diego-hard-water-appliances"] },
+  "sources": [
+    { "label": "City of Poway 2025 Consumer Confidence Report (PWS CA3710015), State Water Board eAR viewer", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false", "year": "2025" },
+    { "label": "Bosch SHV78B73UC use and care manual (water hardness, salt, troubleshooting)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf" },
+    { "label": "Thermador DWHD661EFM use and care manual", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf" },
+    { "label": "Miele G 6830/6835 operating instructions", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf" },
+    { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
+    { "label": "CEC GIS, California Building Climate Zones", "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112" },
+    { "label": "U.S. Census Bureau, TIGER/Line 2024 coastline", "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip", "year": "2024" },
+    { "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt", "year": "2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (annual)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (monthly)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Ramona Fire Dept (annual)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047228.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Ramona Fire Dept (monthly)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047228.csv", "year": "1991–2020" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" },
+    { "label": "San Diego County Code sec. 36.408 (hours of operation of construction equipment)", "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086" },
+    { "label": "U.S. Consumer Product Safety Commission, Certain Older Gas Connectors May Be Dangerous", "url": "https://www.cpsc.gov/s3fs-public/gas.pdf" },
+    { "label": "KitchenAid, What is the proper location and environment for a refrigerator", "url": "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator" },
+    { "label": "GE Appliances, Refrigerator installation location and temperature", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910" },
+    { "label": "GE Appliances, Refrigerator cleaning condenser coils", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16266" },
+    { "label": "Whirlpool, How to check venting (dryers)", "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting" }
+  ],
+  "author": null,
+  "_notes": "areas-2 copy, 2026-12-03. Numbers from doc 14 (poway entry) and the Poway CCR text (99.5% imported raw water; Northern California Aqueduct and Colorado River; Berglund WTP and Lake Poway storage; hardness listed for Lake Poway and imported source water, distribution system NA). 'Before 1960' 6.9% = 1950s 5.5 + 1940s 0.6 + pre-1940 0.8. Clark degrees 15.3 (218), 15.6 (223), 16.6 (237), per doc 14. H:04 recommendation follows Miele's 'program the higher value' rule; Bosch salt rule: above 9 °E must be softened. No City of Poway hours rule verified (municipal code host blocked scripted access); County Code 36.408 text from doc 14 [H7]. Doc 14 'larger lots / garage appliances' hypothesis not used."
+}

@@ -1,0 +1,501 @@
+{
+  "id": "del-mar",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Del Mar & Solana Beach",
+    "description": "Appliance repair in Del Mar and Solana Beach: built-ins, laundry and dishwashers, with the right hardness setting for each city’s own water supplier."
+  },
+  "h1": "Appliance repair in Del Mar and Solana Beach",
+  "primaryKeyword": "appliance repair del mar",
+  "eyebrow": "Service area · Del Mar 92014 · Solana Beach 92075",
+  "lead": "We repair refrigerators, dishwashers, ranges, ovens and laundry in Del Mar (92014) and Solana Beach (92075). Each city has its own water supplier, yet both average about 14 grains per gallon: H:04 on a Bosch or Thermador dishwasher.",
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Del Mar, Solana Beach and the rest of 92014",
+      "eyebrow": "01 / Coverage",
+      "intro": "ZIP 92014 reaches well past the city of Del Mar. By land area it is 27.2% Del Mar, 49.5% City of San Diego and 7.5% Solana Beach.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The San Diego share takes in half of the Torrey Pines community plan area and all of Via de la Valle. Del Mar itself, founded as a seaside resort in 1885, is home to the Del Mar Fairgrounds. Fewer than 4,000 people lived there in 2020.\n\nSolana Beach has its own ZIP, 92075, which is 86.0% Solana Beach and 13.3% Encinitas by land."
+        },
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "del-mar"
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Which water you have decides the dishwasher setting",
+      "eyebrow": "02 / Water",
+      "intro": "Most homes here belong on H:04, but the supplier changes at the city line. Your water bill names it.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Water suppliers in Del Mar, Solana Beach and the San Diego part of 92014, with 2025 hardness and dishwasher settings",
+          "head": [
+            "Where you live",
+            "Supplier (state system)",
+            "2025 hardness",
+            "Bosch / Thermador",
+            "Miele"
+          ],
+          "rows": [
+            [
+              "City of Del Mar",
+              "City of Del Mar (CA3710004), treated at San Diego’s Miramar plant",
+              "242 ppm, 14.1 gpg (range 200–285)",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ],
+            [
+              "Solana Beach, most homes",
+              "Santa Fe Irrigation District (CA3710023), R.E. Badger plant",
+              "235 ppm, 13.7 gpg (range 200–280)",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ],
+            [
+              "Solana Beach, the Olivenhain portion",
+              "Olivenhain MWD (CA3710029)",
+              "200 ppm, 11.7 gpg (single value)",
+              "H:03; H:04 on its own 250 ppm guidance",
+              "12 °dH"
+            ],
+            [
+              "Torrey Pines and Via de la Valle (City of San Diego)",
+              "City of San Diego PUD (CA3710020), Miramar area",
+              "242 ppm, 14.1 gpg (range 200–285)",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ]
+          ],
+          "source": [
+            {
+              "label": "City of Del Mar, 2025 Consumer Confidence Report (State Water Board eAR, PWS CA3710004)",
+              "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false",
+              "year": "2025"
+            },
+            {
+              "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+              "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, Potable Water (appliance hardness guidance)",
+              "url": "https://www.olivenhain.com/your-water-supplies/potable-water/",
+              "year": "2026"
+            },
+            {
+              "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+              "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC and Thermador DWHD661EFM manuals, hardness tables",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Miele G 6830/6835 Operating Instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+              "year": "2016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Del Mar doesn’t treat its own water. It buys untreated water from the San Diego County Water Authority, and San Diego treats it at Miramar. Del Mar’s 2024 report listed 229 ppm, so the figure moves year to year."
+        },
+        {
+          "type": "p",
+          "text": "Santa Fe Irrigation District filters Solana Beach’s water at the R.E. Badger plant, co-owned with San Dieguito Water District. Olivenhain MWD reports 200 ppm for 2025, but its website tells appliance owners to use values up to about 250 ppm."
+        },
+        {
+          "type": "p",
+          "text": "Bosch and Thermador ship at H:00, so every new install here needs a change. Miele asks for the higher value when hardness varies. Our [hard water guide](/guides/san-diego-hard-water-appliances/) shows the conversions."
+        }
+      ]
+    },
+    {
+      "id": "coast",
+      "h2": "About a mile from the surf, in climate zone 7",
+      "eyebrow": "03 / Coast",
+      "intro": "Both ZIPs are in California Energy Commission climate zone 7. Their centers sit about a mile from the ocean: 1.0 mile for 92014 and 0.9 for 92075.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No NOAA 1991–2020 normals station lies within 9 miles of either ZIP, so we don’t quote a heat-day count for Del Mar."
+        },
+        {
+          "type": "h3",
+          "text": "Salt air a mile from the water"
+        },
+        {
+          "type": "p",
+          "text": "Carrier says salt water can be carried as far as two miles inland. Both ZIP centers sit about a mile from the beach, so look over outdoor units and vent hoods each spring."
+        },
+        {
+          "type": "h3",
+          "text": "Dryers: check the vent before blaming the dryer"
+        },
+        {
+          "type": "p",
+          "text": "Long dry times usually trace to airflow. Whirlpool calls for 4-inch rigid or flexible metal duct, run as short and straight as possible, and doesn’t recommend foil or plastic. The outside hood should sit at least 12 inches above the ground, clear of debris. If the vent is clear and loads stay damp, book [dryer repair](/dryer-repair/)."
+        },
+        {
+          "type": "p",
+          "text": "Outdoor AC condensers near the beach face the same salt. Our [air conditioner repair page](/ac-repair/) covers the symptoms.",
+          "requires": {
+            "feature": "hvac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Housing: three in four Del Mar homes predate 1980",
+      "eyebrow": "04 / Housing",
+      "intro": "The city of Del Mar has a median build year of 1971 (±4 years). Of its homes, 75.4% were built before 1980.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Housing age in Del Mar and Solana Beach (ACS 2020–2024)",
+          "head": [
+            "Area",
+            "Median year built",
+            "Built before 1980",
+            "Built 2000 or later",
+            "Housing units"
+          ],
+          "rows": [
+            [
+              "Del Mar (city)",
+              "1971",
+              "75.4%",
+              "9.7%",
+              "2,550"
+            ],
+            [
+              "ZIP 92014",
+              "1975",
+              "68.0%",
+              "8.3%",
+              "6,670"
+            ],
+            [
+              "Solana Beach (city)",
+              "1976",
+              "68.8%",
+              "7.2%",
+              "6,624"
+            ],
+            [
+              "ZIP 92075",
+              "1976",
+              "72.7%",
+              "7.2%",
+              "6,209"
+            ]
+          ],
+          "numeric": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "source": [
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2024"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Solana Beach is a 1970s town in census terms: 53.2% of homes in 92075 went up in that one decade. The next-highest 1970s share among the 29 North County and San Diego ZIPs we checked is 39.5%, in Del Mar’s own 92014."
+        },
+        {
+          "type": "h3",
+          "text": "Dryer and range outlets in pre-1996 homes"
+        },
+        {
+          "type": "p",
+          "text": "GE notes that since January 1, 1996, the National Electrical Code has required four-wire connections for dryers, ranges, wall ovens and cooktops. That applies to new construction and remodels. Replacements in older homes may keep a three-prong cord, so match the cord to the outlet. Changing the outlet is electrician work."
+        }
+      ]
+    },
+    {
+      "id": "built-ins",
+      "h2": "Built-in refrigerators, dishwashers and ranges in Del Mar",
+      "eyebrow": "05 / Built-ins",
+      "intro": "We repair built-in and freestanding refrigerators, dishwashers, ranges and wall ovens here, including Sub-Zero, Wolf, Thermador and Miele. We’re independent, not affiliated with or authorized by any manufacturer.",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Refrigerator repair in Del Mar"
+        },
+        {
+          "type": "p",
+          "text": "Warm compartments and a compressor that never rests are the usual calls for [refrigerator repair](/refrigerator-repair/). On a built-in, start with the condenser; Sub-Zero lists it first for a warm unit. Model faults are on our [Sub-Zero refrigerator repair](/brands/sub-zero/) page."
+        },
+        {
+          "type": "h3",
+          "text": "Dishwasher repair in Del Mar"
+        },
+        {
+          "type": "p",
+          "text": "A film on glasses in either city usually means the softener is set below H:04 or the salt has run out. Miele’s troubleshooting table lists both, along with low rinse aid. Brand settings are on our [Miele dishwasher](/brands/miele/), [Thermador](/brands/thermador/) and [Bosch dishwasher](/brands/bosch/) pages. For leaks or draining, see [dishwasher repair](/dishwasher-repair/)."
+        },
+        {
+          "type": "p",
+          "text": "For gas ranges, rangetops and wall ovens, see [Wolf range and oven repair](/brands/wolf/). If your appliance is still under the manufacturer’s warranty, call the manufacturer first."
+        }
+      ]
+    },
+    {
+      "id": "solana-beach",
+      "h2": "Solana Beach",
+      "eyebrow": "06 / Sub-area",
+      "intro": "Most of Solana Beach is on Santa Fe Irrigation District water at 235 ppm: H:04 on Bosch and Thermador. The part Olivenhain MWD serves averages 200 ppm.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The city incorporated in 1986 and had about 12,900 residents in 2020. Large condominium buildings stand on its sandstone bluffs. Its ZIP center is 0.9 miles from the ocean, and 72.7% of homes in 92075 predate 1980.\n\nSanta Fe Irrigation District says its Lake Hodges supply has been unreliable since 2022 under a state dam-safety mandate. New figures come out each summer.\n\nAbout 13% of 92075’s land lies inside Encinitas. If that’s you, our [Encinitas page](/service-areas/encinitas/) shows its two water districts."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Access and scheduling in Del Mar and Solana Beach",
+      "eyebrow": "07 / Access",
+      "intro": "We found no published gate or contractor rules for Del Mar or Solana Beach neighborhoods. One public rule does apply to part of 92014.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Torrey Pines and Via de la Valle sit inside the City of San Diego. There, SDMC 59.5.0404 bars disturbing construction noise from 7 p.m. to 7 a.m., on Sundays and on listed holidays without a permit.\n\nFor a condo, note the parking spot, loading area or elevator booking in the ‘Anything else?’ box when you book."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book a repair in Del Mar or Solana Beach",
+      "eyebrow": "08 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": [
+            "refrigerator-repair",
+            "dishwasher-repair",
+            "oven-repair",
+            "stove-cooktop-repair",
+            "washer-repair",
+            "dryer-repair",
+            "luxury-appliance-repair"
+          ],
+          "intro": "What we fix in Del Mar and Solana Beach"
+        },
+        {
+          "type": "jobs",
+          "area": "del-mar"
+        },
+        {
+          "type": "reviews",
+          "area": "del-mar"
+        },
+        {
+          "type": "cta",
+          "text": "Book a diagnosis in Del Mar or Solana Beach. Add your water supplier if you know it.",
+          "area": "del-mar",
+          "source": "area-del-mar-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Del Mar get its water from Santa Fe Irrigation District?",
+      "a": "No. Del Mar buys untreated water from the San Diego County Water Authority, and the City of San Diego treats it at the Miramar plant. Santa Fe Irrigation District serves Solana Beach and parts of Rancho Santa Fe and Fairbanks Ranch."
+    },
+    {
+      "q": "Is Solana Beach water harder or softer than Del Mar water?",
+      "a": "Slightly softer. Santa Fe Irrigation District averaged 235 ppm in 2025, against 242 ppm for Del Mar. Both put a Bosch or Thermador dishwasher on H:04. Homes on Olivenhain MWD water average 200 ppm, which is H:03."
+    },
+    {
+      "q": "Will a new dryer plug into the outlet in my 1970s Del Mar home?",
+      "a": "Often, with the right cord. GE says replacements in homes wired before 1996 may use a three-prong cord, while new construction and remodels need four wires. Match the cord to the outlet you have, and leave outlet changes to an electrician."
+    },
+    {
+      "q": "Do you cover Solana Beach and Torrey Pines as well as Del Mar?",
+      "a": "Yes. This page covers Del Mar, Solana Beach and the City of San Diego land in 92014, including Torrey Pines and Via de la Valle. Enter your ZIP when you book."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "dishwasher-repair",
+      "dryer-repair"
+    ],
+    "brands": [
+      "sub-zero",
+      "wolf",
+      "thermador",
+      "miele"
+    ],
+    "areas": [
+      "encinitas",
+      "la-jolla",
+      "rancho-santa-fe"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances"
+    ]
+  },
+  "sources": [
+    {
+      "label": "City of Del Mar, 2025 Consumer Confidence Report (State Water Board eAR, PWS CA3710004)",
+      "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false",
+      "year": "2025"
+    },
+    {
+      "label": "City of Del Mar, 2024 Consumer Confidence Report",
+      "url": "https://www.delmar.ca.us/DocumentCenter/View/12477",
+      "year": "2024"
+    },
+    {
+      "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+      "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+      "year": "2025"
+    },
+    {
+      "label": "Santa Fe Irrigation District, home page (service area)",
+      "url": "https://www.sfidwater.org/",
+      "year": "2026"
+    },
+    {
+      "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC Use and Care Manual",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Thermador DWHD661EFM Use and Care Guide",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Miele G 6830/6835 Operating Instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+      "year": "2016"
+    },
+    {
+      "label": "Census 2020 ZCTA to place relationship file",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+      "year": "2020"
+    },
+    {
+      "label": "City of San Diego DSD Planning GIS, community plan boundaries",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2",
+      "year": "2026"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "Census TIGER/Line 2024 coastline (distance from 2020 ZCTA internal points)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020 (station list)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+      "year": "2021"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+      "year": "2024"
+    },
+    {
+      "label": "Carrier, Coastal heating and air",
+      "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/"
+    },
+    {
+      "label": "Whirlpool, How to check venting (dryers)",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting"
+    },
+    {
+      "label": "GE Appliances, NEC requirements for 240/208-volt products",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=22446"
+    },
+    {
+      "label": "Sub-Zero, Condenser cleaning instructions",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser"
+    },
+    {
+      "label": "Sub-Zero, Classic Series Refrigeration Use and Care Guide (troubleshooting)",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "San Diego Municipal Code §59.5.0404 (construction noise)",
+      "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf"
+    },
+    {
+      "label": "Wikipedia, Del Mar, California",
+      "url": "https://en.wikipedia.org/wiki/Del_Mar,_California"
+    },
+    {
+      "label": "Wikipedia, Solana Beach, California",
+      "url": "https://en.wikipedia.org/wiki/Solana_Beach,_California"
+    }
+  ],
+  "author": null,
+  "_notes": "Numbers from doc 14 §5.6 (Del Mar) and §5.7 (Solana Beach) and data/14-city-facts.json. Doc 04’s ‘Del Mar = SFID’ is wrong (doc 14 E2); this page follows doc 14. SFID Miele max = 280/17.85 → 16; OMWD 250 ppm guidance = 17.5 °E → H:04. Torrey Pines / Via de la Valle on City of SD PUD water per the doc 14 JSON note (Miramar treatment area north of SR-52). ‘29 ZIPs we checked’ = the 29 ZCTAs in doc 14’s study area. No heat-day figure: master strategy §6.3 says quote CZ and coast distance only. Doc 14 found no published HOA/contractor rules for Del Mar or Solana Beach; Del Mar and Solana Beach municipal noise ordinances were not verified (sites blocked automated access), so they are omitted."
+}

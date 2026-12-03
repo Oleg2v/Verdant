@@ -1,0 +1,271 @@
+{
+  "id": "san-marcos",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in San Marcos, CA & San Elijo Hills",
+    "description": "Appliance repair in San Marcos and San Elijo Hills: fridges, washers, dryers and dishwashers in a hot inland climate zone with three water districts."
+  },
+  "h1": "Appliance repair in San Marcos",
+  "primaryKeyword": "appliance repair san marcos",
+  "eyebrow": "Service area · San Marcos · 92069 · 92078",
+  "lead": "We repair refrigerators, washers, dryers, dishwashers and ranges in both San Marcos ZIP codes, 92069 and 92078. That includes San Elijo Hills, Lake San Marcos and the county land around the city. Every visit starts with a written diagnosis ({{fact:pricing.diagnosticFee}}) from an independent company.",
+  "temp": "heat",
+  "toc": true,
+  "spec": [
+    { "value": "92069 · 92078", "label": "Two ZIPs, city and county land", "text": "City land is 55.9% of 92069 and 78.7% of 92078.", "source": [ { "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt", "year": "2020" } ] },
+    { "value": "3 districts", "label": "Water suppliers in one city", "text": "Vallecitos, Vista Irrigation and Olivenhain.", "source": [ { "label": "Vallecitos Water District, 2025 Annual Water Quality Report", "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000", "year": "2025" }, { "label": "Vista Irrigation District, service area", "url": "https://www.vidwater.org/vista-irrigation-district-looks-to-fill-board-of-directors-vacancy-march-25-2025", "year": "2025" }, { "label": "Olivenhain MWD, 2025 Urban Water Management Plan", "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf", "year": "2025" } ] },
+    { "value": "3.0 to 53.9", "label": "Days at 90°F or more, nearest stations", "text": "Palomar Airport to the west, Escondido to the east.", "source": [ { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/", "year": "1991–2020" } ] },
+    { "value": "2000", "label": "Median year built, 92078", "text": "49.2% of its homes date from 2000 or later.", "source": [ { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034 and B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" } ] }
+  ],
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "San Marcos ZIP codes and the county land around them",
+      "eyebrow": "01 / Coverage",
+      "intro": "San Marcos spans two ZIP codes, and neither is all city. City land is 78.7% of 92078 and only 55.9% of 92069, where 44.1% lies outside any city.",
+      "blocks": [
+        { "type": "zips" },
+        { "type": "map", "area": "san-marcos" },
+        {
+          "type": "p",
+          "text": "Two unincorporated communities also take up part of 92078: Lake San Marcos covers 10.2% of its land and Harmony Grove 6.2%. We cover both ZIPs in full. {{claim:policies.driveTimeRouting|Visits are routed by drive time, so San Marcos stops are grouped with nearby North County inland calls.}}",
+          "source": [
+            { "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt", "year": "2020" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": { "facts": ["serviceRegion.dispatchNote"] }
+        }
+      ]
+    },
+    {
+      "id": "recent-work",
+      "h2": "Recent San Marcos repairs and reviews",
+      "eyebrow": "02 / Local work",
+      "blocks": [
+        { "type": "jobs", "area": "san-marcos" },
+        { "type": "reviews", "area": "san-marcos" }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Three water districts, one dishwasher question",
+      "eyebrow": "03 / Water",
+      "intro": "Vallecitos Water District serves most of San Marcos and Lake San Marcos. Vista Irrigation District and Olivenhain MWD each serve portions of the city, so your water bill, not your ZIP, decides which row applies.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "San Marcos water by district and source, 2025, with dishwasher settings",
+          "head": ["District and source", "Serves", "Hardness, ppm", "Grains per gallon", "Bosch / Thermador", "Miele (°d)"],
+          "rows": [
+            ["Vallecitos: Skinner plant water", "Most of the city, Lake San Marcos", "230", "13.4", "H:04", "13"],
+            ["Vallecitos: Carlsbad desalination plant", "Most of the city, Lake San Marcos", "61 (54–69)", "3.6", "H:00", "4"],
+            ["Vallecitos: Olivenhain treatment plant", "Most of the city, Lake San Marcos", "200", "11.7", "H:03", "12"],
+            ["Vallecitos: R.A. Weese plant", "Most of the city, Lake San Marcos", "226 (160–310)", "13.2", "H:04 (H:05 at 310)", "13 (18 at 310)"],
+            ["Vista Irrigation District", "Portions of the city", "215 (54–310)", "12.6 (3.2–18.1)", "H:03 (H:05 at 310)", "13 (18 at 310)"],
+            ["Olivenhain MWD (PWS CA3710029)", "Portions of the city", "200", "11.7", "H:03", "12"]
+          ],
+          "numeric": [2, 3],
+          "source": [
+            { "label": "Vallecitos Water District, 2025 Annual Water Quality Report", "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000", "year": "2025" },
+            { "label": "Vista Irrigation District, 2026 Consumer Confidence Report (2025 data)", "url": "https://www.vidwater.org/files/f6d11041c/2026+CCR+English+Web+Version.pdf", "year": "2025" },
+            { "label": "Vista Irrigation District, service area (news release, March 25, 2025)", "url": "https://www.vidwater.org/vista-irrigation-district-looks-to-fill-board-of-directors-vacancy-march-25-2025", "year": "2025" },
+            { "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)", "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf", "year": "2025" },
+            { "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)", "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf", "year": "2025" },
+            { "label": "Bosch SHV78B73UC use and care manual, section 9.1 water hardness table", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf" },
+            { "label": "Miele G 6830/6835 operating instructions, water hardness", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vallecitos has taken water straight from the Carlsbad desalination plant since 2016. Its 2025 report lists each source separately and gives no blended average. The Vista Irrigation District average is for local water treated at the Escondido-Vista plant. Its systemwide range runs from 54 to 310 ppm."
+        },
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Find your district", "text": "The name is on your water bill. The Vallecitos report gives hardness for four sources; the other two districts have one row each." },
+            { "title": "Set for the harder water", "text": "Miele’s manual says to program the higher value when hardness varies. The highest source average here is 230 ppm: H:04 on a Bosch or Thermador, 13 °d on a Miele." },
+            { "title": "Watch the glasses", "text": "Bosch says a white coating usually means the setting needs to go up. With water near 310 ppm, that is H:05 or 18 °d." }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Our [Miele](/brands/miele/) and [Bosch](/brands/bosch/) pages cover the hardness menus. The [hard water guide](/guides/san-diego-hard-water-appliances/) explains scale across the county."
+        }
+      ]
+    },
+    {
+      "id": "inland-heat",
+      "h2": "Inland heat between Palomar and Escondido",
+      "eyebrow": "04 / Local specialism",
+      "intro": "Both San Marcos ZIPs are in CEC climate zone 10, though the CEC map puts 14.7% of 92078 in zone 7.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Nearest NOAA stations with temperature normals (1991–2020)",
+          "head": ["Station", "Distance", "Days a year at 90°F or more", "July mean high", "August mean high"],
+          "rows": [
+            ["McClellan-Palomar Airport, Carlsbad", "5.7 mi from the 92078 center", "3.0", "74.2°F", "75.8°F"],
+            ["Vista", "6.0 mi from the 92069 center", "18.7", "78.9°F", "80.7°F"],
+            ["Escondido #2", "5.3 mi from the 92078 center", "53.9", "87.2°F", "89.0°F"]
+          ],
+          "numeric": [2],
+          "source": [
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (USW00003177)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv", "year": "1991–2020" },
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Vista (USC00049378)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00049378.csv", "year": "1991–2020" },
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Escondido #2 (USC00042863)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv", "year": "1991–2020" },
+            { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
+            { "label": "CEC GIS, California Building Climate Zones", "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The ZIP centers sit 7.9 miles (92078) and 10.6 miles (92069) from the coast. Palomar, 2.8 miles from the shore, averages 3.0 days a year at 90°F or more; Escondido averages 53.9. Neither station is in San Marcos, so treat them as bounds, not a forecast.\n\nKitchenAid warns that garage heat can overwork a refrigerator’s cooling system. Coils matter too: Whirlpool says routine coil cleaning isn’t usually needed in a normal home. With pets, heavy foot traffic or construction dust, it suggests every three to six months."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Before you clean condenser coils",
+          "items": [
+            "Unplug the refrigerator or switch off its breaker, as Whirlpool directs.",
+            "Don’t bend the fins or tubing.",
+            "Some models can only be cleaned by a technician. If you can’t reach the coils without taking panels off, book a visit."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For dryers, Whirlpool says to keep the vent run as straight and short as possible. A dryer that heats but takes a long time to dry likely has a vent issue."
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Housing: a 1980s ZIP and a 2000s ZIP",
+      "eyebrow": "05 / Housing stock",
+      "intro": "The two ZIPs differ by 13 years in median build year. The median home in 92078 dates from 2000; in 92069 it dates from 1987, and 29.1% of homes there are from the 1970s.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Year built, ACS 2020–2024",
+          "head": ["Area", "Median year built", "Built before 1980", "Built 2000 or later", "Housing units"],
+          "rows": [
+            ["92069", "1987", "37.4%", "30.6%", "15,711"],
+            ["92078", "2000", "22.6%", "49.2%", "19,339"],
+            ["City of San Marcos", "1996", "27.3%", "42.9%", "32,557"]
+          ],
+          "numeric": [1, 2, 3, 4],
+          "source": [
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" },
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Newer does not mean new. In 92078, 32.7% of homes were built in 2000–2009, so any original appliances are at least 17 years old. Whirlpool says to replace washer inlet hoses after five years of use. A house from 2005 with its original hoses is long past that."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Visit hours, city and county",
+      "eyebrow": "06 / Access",
+      "intro": "We have not found a City of San Marcos rule that sets hours for in-home appliance repair. Unincorporated land follows County Code 36.408, which bars construction equipment from 7 p.m. to 7 a.m., on Sundays and on six listed holidays.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "That county rule covers Lake San Marcos, Harmony Grove and the 44.1% of 92069 outside any city. Our visits keep to booking hours: {{fact:hours}}. For a gated street or HOA entry, add the instructions to your booking notes."
+        }
+      ]
+    },
+    {
+      "id": "communities",
+      "h2": "San Elijo Hills and Lake San Marcos",
+      "eyebrow": "07 / Areas",
+      "blocks": [
+        { "type": "h3", "text": "San Elijo Hills" },
+        {
+          "type": "p",
+          "text": "We repair appliances throughout San Elijo Hills, a planned community in the City of San Marcos. We have not confirmed which district serves each street there. Check the district named on your water bill and use that row above."
+        },
+        { "type": "h3", "text": "Lake San Marcos" },
+        {
+          "type": "p",
+          "text": "Lake San Marcos is an unincorporated community covering 10.2% of 92078’s land. Vallecitos names it in its service area, so the Vallecitos rows apply, and H:04 is the starting setting. County Code 36.408, not city rules, governs work hours here."
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "h2": "Air conditioning in San Marcos",
+      "requires": { "feature": "hvac" },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Escondido’s station, 5.3 miles from the 92078 center, averages 53.9 days a year at 90°F or more. Our [AC repair service](/ac-repair/) works here under CSLB C-20 license {{fact:licenses.cslb}}.",
+          "requires": { "feature": "hvac", "facts": ["licenses.cslb"] }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book an appliance repair in San Marcos",
+      "eyebrow": "08 / Book",
+      "blocks": [
+        { "type": "links", "kind": "services", "ids": ["refrigerator-repair", "washer-repair", "dryer-repair", "dishwasher-repair", "oven-repair", "ice-maker-repair"], "intro": "Repairs we handle in 92069 and 92078:" },
+        { "type": "links", "kind": "brands", "ids": ["miele", "bosch"], "intro": "Dishwasher brands whose hardness settings appear above:" },
+        { "type": "cta", "text": "Book with your San Marcos address, the appliance and what it’s doing. Add your water district if you know it. We confirm a window and price the repair in writing before work starts.", "area": "san-marcos", "source": "area-san-marcos-bottom" }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which water district serves my San Marcos home?",
+      "a": "Vallecitos Water District serves most of the city and Lake San Marcos. Vista Irrigation District and Olivenhain MWD serve portions of the city. Your water bill names the district."
+    },
+    {
+      "q": "What dishwasher hardness setting should I use in San Marcos?",
+      "a": "On Vallecitos or Vista Irrigation water, start at H:04 on a Bosch or Thermador and 13 °d on a Miele. Both districts report peaks near 310 ppm, which call for H:05 or 18 °d. On Olivenhain water, at 200 ppm, H:03 and 12 °d fit."
+    },
+    {
+      "q": "Is San Marcos hot enough to strain a garage refrigerator?",
+      "a": "It can be. Escondido, 5.3 miles from the 92078 center, averages 53.9 days a year at 90°F or more. Keep the condenser coils clean, and tell us the appliance is in the garage when you book."
+    },
+    {
+      "q": "Do you cover Lake San Marcos, Harmony Grove and other county areas?",
+      "a": "Yes. We cover all of 92069 and 92078, city and county land alike. Lake San Marcos and Harmony Grove are unincorporated communities with land in 92078."
+    }
+  ],
+  "related": { "services": ["refrigerator-repair", "washer-repair"], "brands": ["miele", "bosch"], "areas": ["carlsbad", "poway"], "guides": ["san-diego-hard-water-appliances"] },
+  "sources": [
+    { "label": "Vallecitos Water District, 2025 Annual Water Quality Report", "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000", "year": "2025" },
+    { "label": "Vista Irrigation District, 2026 Consumer Confidence Report (2025 data)", "url": "https://www.vidwater.org/files/f6d11041c/2026+CCR+English+Web+Version.pdf", "year": "2025" },
+    { "label": "Vista Irrigation District, service area (news release, March 25, 2025)", "url": "https://www.vidwater.org/vista-irrigation-district-looks-to-fill-board-of-directors-vacancy-march-25-2025", "year": "2025" },
+    { "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)", "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf", "year": "2025" },
+    { "label": "Olivenhain MWD, 2025 Urban Water Management Plan", "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf", "year": "2025" },
+    { "label": "Bosch SHV78B73UC use and care manual (water hardness, troubleshooting)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf" },
+    { "label": "Thermador DWHD661EFM use and care manual", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf" },
+    { "label": "Miele G 6830/6835 operating instructions", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf" },
+    { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
+    { "label": "CEC GIS, California Building Climate Zones", "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112" },
+    { "label": "U.S. Census Bureau, TIGER/Line 2024 coastline", "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip", "year": "2024" },
+    { "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt", "year": "2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (annual)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (monthly)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Vista (annual)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00049378.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Vista (monthly)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00049378.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Escondido #2 (annual)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00042863.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Escondido #2 (monthly)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00042863.csv", "year": "1991–2020" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" },
+    { "label": "San Diego County Code sec. 36.408 (hours of operation of construction equipment)", "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086" },
+    { "label": "Whirlpool, How and when to safely clean the condenser coils", "url": "https://producthelp.whirlpool.com/Refrigeration/Full-size_Refrigerators/Cleaning_and_Care/How_and_When_to_Safely_Clean_the_Condenser_Coils" },
+    { "label": "Whirlpool, How to check venting (dryers)", "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting" },
+    { "label": "Whirlpool, Non-usage or vacation care for a washing machine (inlet hose replacement)", "url": "https://producthelp.whirlpool.com/Laundry/Commercial_Laundry/Washer/Commercial_Grade_Residential_Washer/Cleaning_and_Maintenance/Non_Usage_or_Vacation_Care_for_a_Washing_Machine_-_Commerical_Grade_Washer" }
+  ],
+  "author": null,
+  "_notes": "areas-2 copy, 2026-12-03. Numbers from doc 14 (san-marcos entry; Vista station row from doc 14 section 4, re-checked against the NOAA CSV: 18.7 R, July 78.9, Aug 80.7). Vallecitos PWS id not looked up in doc 14, so none is shown. Vista ID average is the Escondido-Vista WTP value; range is systemwide (doc 14). San Elijo Hills ZIP and water supplier not verified: copy names neither (areas.json lists it under 92078). Harmony Grove CDP water supplier not verified: no water line given. No City of San Marcos hours rule verified (municipal code host blocked scripted access); County Code 36.408 from doc 14 [H7]."
+}

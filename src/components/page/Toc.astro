@@ -1,0 +1,35 @@
+---
+/**
+ * "On this page": a list of the H2s that actually render (model.toc()). Desktop: a sticky list in the
+ * page aside. Mobile: a horizontal strip under the hero. No script: plain anchors (scroll-padding in
+ * base.css keeps the heading clear of the sticky header).
+ */
+import type { TocEntry } from './model';
+
+interface Props {
+  items: TocEntry[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 1 && (
+    <nav class="toc" aria-labelledby="toc-h">
+      <p class="label toc__h" id="toc-h">
+        On this page
+      </p>
+      <ol role="list" class="toc__list">
+        {items.map((t, i) => (
+          <li>
+            <a href={`#${t.id}`}>
+              <span class="toc__n tnum" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span>{t.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

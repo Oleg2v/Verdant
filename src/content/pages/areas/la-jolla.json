@@ -1,0 +1,268 @@
+{
+  "id": "la-jolla",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in La Jolla | Built-In & Luxury Brands",
+    "description": "Appliance repair in La Jolla (92037): built-in refrigeration, ranges and laundry in homes near the coast, plus the dishwasher setting for 14 gpg water."
+  },
+  "h1": "Appliance repair in La Jolla",
+  "primaryKeyword": "appliance repair la jolla",
+  "eyebrow": "Service area · La Jolla 92037",
+  "lead": "We repair refrigerators, ranges, wall ovens, dishwashers and laundry across La Jolla’s one ZIP code, 92037, from Bird Rock to La Jolla Shores. City water here averaged 242 ppm hardness in 2025, so a Bosch or Thermador dishwasher belongs on H:04, not its factory H:00.",
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Where we work in La Jolla",
+      "eyebrow": "01 / Coverage",
+      "intro": "All of La Jolla is one ZIP: City of San Diego planning maps put 99.5% of the La Jolla community plan area inside 92037.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La Jolla is a community of the City of San Diego, not a separate city, so city water and the city noise code apply. We cover the Village, Bird Rock, the Beach-Barber Tract, Muirlands, La Jolla Shores, La Jolla Heights and La Jolla Farms. Homes climb from the beach toward Mount Soledad, which tops out at 822 feet."
+        },
+        { "type": "zips" },
+        { "type": "map", "area": "la-jolla" },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": { "facts": ["serviceRegion.dispatchNote"] }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "La Jolla water: 242 ppm, so set dishwashers to H:04",
+      "eyebrow": "02 / Water",
+      "intro": "La Jolla drinks City of San Diego water (state system CA3710020), which averaged 14.1 grains per gallon in 2025.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The city’s 2025 water quality report maps La Jolla into the strip where the Miramar and Alvarado treatment plants overlap. Their averages differ by just 5 ppm, so the dishwasher setting is the same from either plant."
+        },
+        {
+          "type": "table",
+          "caption": "2025 hardness of the two plants that can serve La Jolla, and the dishwasher setting each one implies",
+          "head": ["Plant", "2025 average", "2025 range", "Bosch / Thermador", "Miele"],
+          "rows": [
+            ["Miramar", "242 ppm (14.1 gpg)", "200–285 ppm (11.7–16.6 gpg)", "H:04", "14 °dH; 16 at the top of the range"],
+            ["Alvarado", "237 ppm (13.8 gpg)", "203–270 ppm (11.9–15.8 gpg)", "H:04", "14 °dH; 16 at the top of the range"]
+          ],
+          "source": [
+            { "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+            { "label": "Bosch SHV78B73UC Use and Care Manual, §9.1 water hardness table", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+            { "label": "Thermador DWHD661EFM Use and Care Guide, water hardness table", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
+            { "label": "Miele G 6830/6835 Operating Instructions, water hardness", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bosch and Thermador print their hardness table in Clark degrees (°E), not US grains. At 242 ppm the water is 17 °E, which lands on H:04. Reading 14.1 grains against that column gives H:03 and leaves the water under-softened.\n\nBoth brands ship at H:00 and say water above 9 °E must be softened. So a new install in La Jolla needs its setting changed on day one."
+        },
+        {
+          "type": "p",
+          "text": "Miele ships at 1 gr/gal and tells owners to program the higher value when hardness varies. La Jolla’s 2025 range peaked at 285 ppm, which is 16 on Miele’s °dH scale."
+        },
+        {
+          "type": "p",
+          "text": "A white coating inside the tub or on glasses usually means the setting is too low. Bosch’s manual says that in most cases the softener setting needs to go up. Fill its salt dispenser with special dishwasher salt only, never table salt or tablets. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) lists the setting for every local district."
+        }
+      ]
+    },
+    {
+      "id": "coast-climate",
+      "h2": "Coast and climate: zone 7, 0.4 miles from the ocean",
+      "eyebrow": "03 / Climate",
+      "intro": "La Jolla is coastal by every official measure. The California Energy Commission puts 92037 in building climate zone 7, and the ZIP’s center sits 0.4 miles from the Pacific.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "0.4 mi",
+              "label": "ZIP center to the Pacific",
+              "text": "The nearest edge of 92037 touches the shoreline.",
+              "source": [{ "label": "Census TIGER/Line 2024 coastline, distance from the 2020 ZCTA internal point", "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip", "year": "2024" }]
+            },
+            {
+              "value": "0.3 days",
+              "label": "a year at 90°F or hotter",
+              "text": "NOAA’s SeaWorld station, 6.3 miles south; its July mean high is 72.2°F.",
+              "source": [{ "label": "NOAA NCEI U.S. Climate Normals 1991–2020, San Diego SeaWorld (USC00047741)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047741.csv", "year": "1991–2020" }]
+            },
+            {
+              "value": "47.1°F",
+              "label": "January mean low",
+              "text": "Same station. Miramar, 6.9 miles inland, averages 20.4 days a year at 90°F or more.",
+              "source": [{ "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly, San Diego SeaWorld (USC00047741)", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047741.csv", "year": "1991–2020" }]
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Garage refrigerators: cold nights matter more than heat"
+        },
+        {
+          "type": "p",
+          "text": "Heat rarely pushes a La Jolla refrigerator past its limits; winter cold can. GE advises against a standard refrigerator anywhere that drops below 60°F, and rates its garage-ready models for 38–110°F. Sub-Zero designs its indoor units for 60–90°F. With January lows near 47°F, an unheated garage here can fall below 60°F overnight."
+        },
+        {
+          "type": "h3",
+          "text": "Condenser coils and salt"
+        },
+        {
+          "type": "p",
+          "text": "Sub-Zero asks owners to clean the condenser every six to twelve months, more often with pets, without bending the aluminum fins. Outdoors, Carrier notes that salt water can be carried as far as two miles inland. Most of 92037 sits well inside that band, so check outdoor equipment for crust or pitting."
+        },
+        {
+          "type": "p",
+          "text": "Air conditioners get the worst of it. For an outdoor condenser this close to the water, see our [air conditioner repair page](/ac-repair/).",
+          "requires": { "feature": "hvac" }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "La Jolla homes: median year built 1975",
+      "eyebrow": "04 / Housing",
+      "intro": "Two in three La Jolla homes predate 1980. In ZIP 92037, 65.6% of the 19,688 housing units were built before 1980, and 11.9% in 2000 or later.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "When La Jolla’s homes were built (ZIP 92037, share of housing units)",
+          "head": ["Built", "Share of homes"],
+          "rows": [
+            ["Before 1940", "5.4%"],
+            ["1940–1959", "16.1%"],
+            ["1960–1979", "44.2%"],
+            ["1980–1999", "22.5%"],
+            ["2000 or later", "11.9%"]
+          ],
+          "numeric": [1],
+          "source": [
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2024" },
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Census data can’t tell you what’s in a kitchen, and we won’t guess. It does say the house is far older than any appliance in it. What an older house keeps is the hookups: the gas stub, the 240-volt outlet and the water valve may date from the original build."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Older gas connectors: don’t move the range to look",
+          "text": "The U.S. Consumer Product Safety Commission warns that some older uncoated brass gas connectors can separate and leak. It says not to move the appliance to check one, and to have a qualified professional inspect and replace it. If you smell gas, leave the house and call SDG&E or 911 from outside."
+        }
+      ]
+    },
+    {
+      "id": "built-ins",
+      "h2": "Sub-Zero, Wolf, Thermador and Miele in La Jolla",
+      "eyebrow": "05 / Built-ins",
+      "intro": "We repair built-in refrigeration, pro-style ranges, wall ovens and panel-ready dishwashers here. We’re an independent service company, not affiliated with or authorized by any manufacturer.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "[Sub-Zero refrigerator repair](/brands/sub-zero/): indoor units are built for 60–90°F rooms, and the condenser needs cleaning every six to twelve months.",
+            "[Wolf ranges and ovens](/brands/wolf/): ignition, convection and control faults, with the brand’s own codes on its page.",
+            "[Thermador dishwasher and range repair](/brands/thermador/): its dishwashers use the same H:00–H:07 table as Bosch, so H:04 on La Jolla water.",
+            "[Miele dishwasher repair](/brands/miele/): Miele suggests noting your water hardness for the service technician. Here that’s 14 °dH, or 16 at the 2025 peak.",
+            "[Built-in and luxury appliance repair](/luxury-appliance-repair/): column refrigerators, wine storage and pro cooking suites in one place."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If your appliance is still under the manufacturer’s warranty, contact the manufacturer first."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Work hours, gates and parking in La Jolla",
+      "eyebrow": "06 / Access",
+      "intro": "La Jolla follows the City of San Diego noise code, which sets these public limits.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Construction noise: not allowed from 7 p.m. to 7 a.m., on Sundays or on listed holidays without a city noise permit (SDMC 59.5.0404).",
+            "One-hour sound limits at a single-family property line (SDMC 59.5.0401): 50 dB by day, 45 dB to 10 p.m., 40 dB overnight."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A repair visit is far quieter than a build. These windows matter when appliance work rides along with a kitchen remodel.\n\nWe found no published contractor rules for La Jolla’s private enclaves, La Jolla Farms included. If your street has a gate or your building books its elevator, note it in the ‘Anything else?’ box when you book."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book an appliance repair in La Jolla",
+      "eyebrow": "07 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": ["refrigerator-repair", "oven-repair", "stove-cooktop-repair", "dishwasher-repair", "washer-repair", "dryer-repair", "luxury-appliance-repair"],
+          "intro": "Repairs we handle in La Jolla homes"
+        },
+        { "type": "jobs", "area": "la-jolla" },
+        { "type": "reviews", "area": "la-jolla" },
+        {
+          "type": "cta",
+          "text": "Book a diagnosis in La Jolla. Tell us the appliance, the brand and what it’s doing.",
+          "area": "la-jolla",
+          "source": "area-la-jolla-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which dishwasher hardness setting should I use in La Jolla?",
+      "a": "Use H:04 on a Bosch or Thermador, and 14 °dH on a Miele. City of San Diego water averaged 242 ppm in 2025, which is 17 on the Clark scale those brands use. Miele says to program the higher value when hardness varies; the 2025 peak of 285 ppm is 16 °dH."
+    },
+    {
+      "q": "Does La Jolla get water from the Miramar or the Alvarado plant?",
+      "a": "It can get either. The city’s 2025 report maps La Jolla where the two plants’ service areas overlap. Miramar averaged 242 ppm and Alvarado 237 ppm, and both put a Bosch or Thermador dishwasher on H:04."
+    },
+    {
+      "q": "Can a Sub-Zero refrigerator go in a La Jolla garage?",
+      "a": "Only an outdoor model is designed for it. Sub-Zero rates its indoor units for 60–90°F. La Jolla almost never hits 90°F. But NOAA’s nearby SeaWorld station averages a January low of 47.1°F, so an unheated garage can be too cold."
+    },
+    {
+      "q": "Why does my dishwasher leave a white film in La Jolla?",
+      "a": "Most often the softener is set too low for 242 ppm water, or the salt dispenser is empty. Bosch’s manual says that in most cases you need to raise the setting. Miele lists the same cause and fix. If the film stays after a few cycles at the right setting, book a diagnosis."
+    }
+  ],
+  "related": {
+    "services": ["luxury-appliance-repair", "refrigerator-repair", "dishwasher-repair"],
+    "brands": ["sub-zero", "wolf", "thermador", "miele"],
+    "areas": ["del-mar", "carmel-valley"],
+    "guides": ["san-diego-hard-water-appliances"]
+  },
+  "sources": [
+    { "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+    { "label": "Bosch SHV78B73UC Use and Care Manual (hardness table, salt, troubleshooting)", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf", "year": "2024" },
+    { "label": "Thermador DWHD661EFM Use and Care Guide", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf", "year": "2024" },
+    { "label": "Miele G 6830/6835 Operating Instructions", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+    { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
+    { "label": "NOAA NCEI U.S. Climate Normals 1991–2020 (SeaWorld USC00047741; Miramar USW00093107)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/", "year": "2021" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/", "year": "2024" },
+    { "label": "City of San Diego DSD Planning GIS, community plan boundaries", "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2", "year": "2026" },
+    { "label": "San Diego Municipal Code ch. 5, art. 9.5, div. 4 (§59.5.0401, §59.5.0404)", "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf" },
+    { "label": "U.S. CPSC, Certain Older Gas Connectors May Be Dangerous (publication 5135)", "url": "https://www.cpsc.gov/s3fs-public/gas.pdf", "year": "2010" },
+    { "label": "GE Appliances, Refrigerator installation location and temperature", "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910" },
+    { "label": "Sub-Zero, Indoor unit temperature range for installation", "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/sub-zero-indoor-unit-temperature-range-for-installation" },
+    { "label": "Sub-Zero, Condenser cleaning instructions", "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser" },
+    { "label": "Carrier, Coastal heating and air", "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/" },
+    { "label": "Wikipedia, La Jolla (neighborhoods; Mount Soledad)", "url": "https://en.wikipedia.org/wiki/La_Jolla" }
+  ],
+  "author": null,
+  "_notes": "All local numbers from docs/research/14-city-fact-sheet-verified.md §5.1 and data/14-city-facts.json (W1, S1–S9, N1, H6). Year-built table sums ACS B25034 decades: 1940–59 = 4.2+11.9; 1960–79 = 14.0+30.2; 1980–99 = 14.5+8.0; 2000+ = 8.1+3.4+0.4. Alvarado gpg range = 203/17.12 and 270/17.12. Miele °dH = ppm/17.85 rounded up (Miele G6830 table: 16 °d = 17 gr/gal). Neighborhood names from Wikipedia’s La Jolla article. Do not add ‘La Jolla kitchens are full of Sub-Zero’ or HOA/elevator rules until the job log supports them (doc 14 open items)."
+}

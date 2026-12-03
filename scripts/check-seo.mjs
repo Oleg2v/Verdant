@@ -6,7 +6,11 @@
 //   robots: preview = every page noindex; production = indexable (except 404 / noindex pages)
 //   JSON-LD: every block parses, has @context, contains no placeholder
 //   home: the primary keyword (home.json seo.keywords.primary) appears in the title and the H1
-// Site: sitemap URLs are on the build host, exist and self-canonicalise; titles/descriptions unique;
+//   pages built from src/content/pages/** (docs/PAGE-CONTENT-CONTRACT.md): primaryKeyword tokens in the
+//   title and the H1 (warning in preview, ERROR in production)
+//   every page below home: a visible breadcrumb (<nav aria-label="Breadcrumb">) and BreadcrumbList JSON-LD
+//   FAQPage: every marked-up question is visible on the page
+// Site: sitemap URLs are on the build host, exist and self-canonicalise (production: none is noindex); titles/descriptions unique;
 // one URL per FAQPage question. Internal links to pages not built yet: warning in preview, ERROR in
 // production. Production also requires the legal pages the footer and the SMS consent link to
 // (/privacy/ with the A2P + Do Not Track statements, /terms/ with #sms, /accessibility/).
@@ -22,15 +26,47 @@ const home = readJson('home');
 const CANONICAL_ORIGIN = new URL(business.domain.production).origin;
 const BUILD_ORIGIN = new URL(mode === 'preview' ? business.domain.preview : business.domain.production).origin;
 const STOP = new Set(['in', 'the', 'and', 'of', 'for', 'a', 'near', 'me']);
-const keywordTokens = (k) =>
-  String(k ?? '')
+// Case, accents and hyphens folded: "rancho penasquitos" matches "Rancho Peñasquitos", "sub zero" matches "Sub-Zero".
+const fold = (s) =>
+  String(s ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/[-‐–—]/g, ' ');
+const keywordTokens = (k) =>
+  fold(k)
     .split(/\s+/)
     .filter((w) => w && !STOP.has(w));
 const hasTokens = (text, tokens) => {
-  const t = text.toLowerCase();
+  const t = fold(text);
   return tokens.every((w) => t.includes(w));
 };
+const squash = (s) => decode(String(s)).replace(/\s+/g, '');
+
+// Page JSON: route -> primaryKeyword (same route rules as src/lib/pages.ts routeOf). Lenient read: writers'
+// files may be half-written; the build validates them.
+const HUB_ROUTES = { services: '/services/', brands: '/brands/', 'service-areas': '/service-areas/', guides: '/guides/' };
+const pageRoute = (family, id) =>
+  family === 'brand' ? `/brands/${id}/`
+  : family === 'area' ? `/service-areas/${id}/`
+  : family === 'guide' ? `/guides/${id}/`
+  : family === 'hub' ? HUB_ROUTES[id]
+  : `/${id}/`;
+const PAGE_KEYWORDS = new Map();
+const PAGES_DIR = path.resolve('src/content/pages');
+for (const dir of fs.existsSync(PAGES_DIR) ? fs.readdirSync(PAGES_DIR, { withFileTypes: true }) : []) {
+  if (!dir.isDirectory()) continue;
+  for (const f of fs.readdirSync(path.join(PAGES_DIR, dir.name)).filter((x) => x.endsWith('.json'))) {
+    try {
+      const p = JSON.parse(fs.readFileSync(path.join(PAGES_DIR, dir.name, f), 'utf8'));
+      const r = typeof p.id === 'string' ? pageRoute(p.family, p.id) : undefined;
+      if (r && p.primaryKeyword) PAGE_KEYWORDS.set(r, p.primaryKeyword);
+    } catch {
+      // unreadable: the build reports it
+    }
+  }
+}
+const BREADCRUMB_EXEMPT = new Set(['/', '/404.html']);
 const faqOwners = new Map();
 const TITLE_MAX = 60;
 const DESC_MAX = 155;
@@ -84,6 +120,8 @@ for (const { file, route } of htmlPages()) {
   }
 
   let ldCount = 0;
+  let hasCrumbLd = false;
+  const faqNames = [];
   for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     ldCount++;
     try {
@@ -92,15 +130,35 @@ for (const { file, route } of htmlPages()) {
       if (/\[(?:CLIENT FACT|PLACEHOLDER)|"\[[A-Z][A-Z0-9 #&/.-]{1,30}\]"/.test(m[1])) err(route, 'placeholder inside JSON-LD');
       if (/AggregateRating|"Review"/.test(m[1])) err(route, 'AggregateRating/Review markup (doc 05 §2.4)');
       for (const node of [data, ...(data['@graph'] ?? [])]) {
+        if (node?.['@type'] === 'BreadcrumbList') hasCrumbLd = true;
         if (node?.['@type'] !== 'FAQPage') continue;
         for (const q of node.mainEntity ?? []) {
           const name = String(q?.name ?? '');
+          faqNames.push(name);
           faqOwners.set(name, [...new Set([...(faqOwners.get(name) ?? []), route])]);
         }
       }
     } catch (e) {
       err(route, `JSON-LD does not parse: ${e.message}`);
     }
+  }
+
+  if (faqNames.length) {
+    const text = squash(visibleText(html));
+    for (const q of faqNames) if (!text.includes(squash(q))) err(route, `FAQPage question not visible on the page: "${q.slice(0, 60)}"`);
+  }
+
+  if (!BREADCRUMB_EXEMPT.has(route)) {
+    if (!/<nav\b[^>]*aria-label=["']Breadcrumb["']/i.test(html)) err(route, 'no visible breadcrumb (<nav aria-label="Breadcrumb">)');
+    if (!hasCrumbLd) err(route, 'no BreadcrumbList JSON-LD');
+  }
+
+  if (PAGE_KEYWORDS.has(route)) {
+    const k = PAGE_KEYWORDS.get(route);
+    const kw = keywordTokens(k);
+    const h1Text = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '').replace(/<[^>]+>/g, ' '));
+    const miss = [!hasTokens(title, kw) && 'title', !hasTokens(h1Text, kw) && 'H1'].filter(Boolean);
+    if (miss.length) (mode === 'production' ? errors : warnings).push(`${route}: ${miss.join(' and ')} miss(es) primaryKeyword "${k}"`);
   }
 
   if (route === '/') {
@@ -145,7 +203,10 @@ for (const f of smFiles) {
     smCount++;
     const u = new URL(m[1]);
     if (u.origin !== BUILD_ORIGIN) err(`sitemap ${f}`, `URL on another origin than the build host ${BUILD_ORIGIN}: ${u.href}`);
-    if (!fileForPath(u.pathname)) err(`sitemap ${f}`, `URL has no page: ${u.pathname}`);
+    const page = fileForPath(u.pathname);
+    if (!page) err(`sitemap ${f}`, `URL has no page: ${u.pathname}`);
+    else if (mode === 'production' && /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(fs.readFileSync(page, 'utf8')))
+      err(`sitemap ${f}`, `noindex page listed: ${u.pathname}`);
   }
 }
 

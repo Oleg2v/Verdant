@@ -1,0 +1,285 @@
+{
+  "id": "miele",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Miele Dishwasher & Appliance Repair in San Diego",
+    "description": "Miele dishwasher, washer, dryer and oven repair in San Diego: F70, F78 and F11 faults, drain and water-intake problems, steam oven issues."
+  },
+  "h1": "Miele dishwasher, laundry and oven repair in San Diego",
+  "primaryKeyword": "miele dishwasher repair",
+  "eyebrow": "Brand · Miele · Independent service",
+  "lead": "We repair Miele dishwashers, W1 washers, T1 heat-pump dryers, and wall and combi-steam ovens across San Diego. We’re not part of Miele, and every repair starts with a written diagnosis and estimate you approve.",
+  "hero": {
+    "machine": "dishwasher",
+    "highlight": ["circulation-pump", "drain-pump"],
+    "book": { "machine": "dishwasher", "brand": "miele", "symptom": null }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "dishwashers",
+      "h2": "Miele dishwasher repair: G 7000, G 5000 and G 6000 models",
+      "eyebrow": "01 / Dishwashers",
+      "intro": "Miele dishwasher repair usually starts with one of three messages: Drain, Waterproof or F78. Each names a different system, so the message on your display is the most useful thing to tell us.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Recent Miele dishwashers belong to the G 7000 and G 5000 series. Older G 6000 models, such as the G 6830, use the same messages. Miele prints words for most faults, not just numbers. “Drain” means water stayed in the cabinet. “Waterproof” means the leak protection tripped. “F78” is the circulation pump, which pushes water through the spray arms."
+        },
+        {
+          "type": "p",
+          "text": "When the Waterproof system reacts, Miele says the program stops and the drain pump switches on to empty the tub. That protects the floor, but the cause is still there: a leaking hose, seal or valve. G 7000 models add AutoOpen and, on some, AutoDos dispensing, each with its own parts. Our [dishwasher repair page](/dishwasher-repair/) explains how we trace drain and leak faults."
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "h2": "Miele washer and dryer repair: W1 and T1",
+      "eyebrow": "02 / Laundry",
+      "intro": "Most Miele laundry calls come down to drainage on the W1 washer and airflow on the T1 heat-pump dryer. Both machines tell you which one with a message or an indicator light.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "W1 front-loaders such as the WWB020WCS stop with a drainage fault when the drain hose sits too high. Miele sets the maximum drain height at 1 meter, about 39 inches. That matters in laundry rooms with a tall standpipe. More on our [washer repair page](/washer-repair/)."
+        },
+        {
+          "type": "p",
+          "text": "T1 heat-pump dryers such as the TWB120WP don’t vent outside. They pass air through a heat exchanger, so lint must be caught first. Two filters sit in the door and a plinth filter sits at the bottom front. Miele says to clean the door filters after every cycle. The heat pump itself is a sealed refrigerant circuit, and its hum is normal. See our [dryer repair page](/dryer-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "ovens",
+      "h2": "Miele oven and combi-steam oven repair",
+      "eyebrow": "03 / Ovens",
+      "intro": "Miele combi-steam ovens fail differently from regular ovens, because they boil water. Most of their F codes point to the water side: the container, the drain hoses or limescale in the steam generator.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In the US manual for the DGC 7370, 7440 and 7470, F10 means the suction hose in the water container is out of place. F11 and F20 mean the drain hoses are blocked, and Miele’s fix is to descale. In hard water, that makes descaling a repair step, not only upkeep."
+        },
+        {
+          "type": "p",
+          "text": "We also work on Miele convection wall ovens. Note any F code and the model on the data plate before you book. Our [oven repair page](/oven-repair/) covers elements, sensors and door locks."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "Miele fault codes and messages",
+      "eyebrow": "04 / Codes",
+      "intro": "These are Miele’s own meanings for common messages. Each row adds a check you can safely make and the part a technician tests next. Turn the appliance off before any check.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "miele",
+          "appliance": "Dishwasher",
+          "rows": [
+            { "code": "Waterproof · F70", "meaning": "The water protection system has reacted. The program is canceled and the drain pump runs.", "check": "Switch the dishwasher off and turn off the water supply. Miele says to call for service.", "part": "Whatever leaked: inlet hose, door seal, valve or pump seal." },
+            { "code": "Drain · F11", "meaning": "Water drainage fault; water may be left in the cabinet. On 2019-and-later G 7000 and G 5000 models, a drain pump cover out of place can cause F11.", "check": "Unplug it. Lift out the filter combination, scoop out the water, press the pump cover catch and rinse the cover. Straighten any kink in the drain hose.", "part": "Drain pump or non-return valve." },
+            { "code": "F78", "meaning": "Fault in the circulation pump.", "check": "Turn it off for at least 30 seconds, then restart the program. If F78 comes back, it’s a technical fault.", "part": "Circulation pump or its wiring." },
+            { "code": "Intake · Open water supply", "meaning": "Water isn’t coming in, or the pressure is too low.", "check": "Open the supply valve fully and clean the filter in the water intake.", "part": "Inlet valve or the Waterproof hose valve." },
+            { "code": "F24", "meaning": "Heating relay contact fault. Miele says you can’t remedy it yourself.", "check": "None beyond switching off. Book a diagnosis.", "part": "Control electronics." },
+            { "code": "F18 · other FXX", "meaning": "A technical fault.", "check": "Switch off, wait a few seconds and restart. If it repeats, turn off the water and call.", "part": "Depends on the number; we test from the code." }
+          ],
+          "source": [
+            { "label": "Miele G 7106 Operating instructions, en-CA, M.-Nr. 11 859 131, problem solving guide", "url": "https://media.miele.com/downloads/c7/21/00_F61547C6F7151EEDB7BBD8C9070EC721.pdf", "year": "2023" },
+            { "label": "Miele G 6830/6835 Operating Instructions (US)", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+            { "label": "Miele Canada, Fault F70 Waterproof system", "url": "https://www.miele.ca/en/support/customer-assistance/dishwashing-1316/all/fault_f70_waterproof_system-92659753867", "year": "2026" },
+            { "label": "Miele Canada, Fault F11, G 7xxx and G 5xxx from year of manufacture 2019", "url": "https://www.miele.ca/en/support/customer-assistance/dishwashing-1316/all/fault_f11_g_7xxx_and_g_5xxx_discovery_from_year_of_manufacture_2019_onward-92912294795", "year": "2026" },
+            { "label": "Miele USA, Fault F24", "url": "https://www.mieleusa.com/support/customer-assistance/dishwashing-1316/all/fault_f24-92837473803", "year": "2026" }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "miele",
+          "appliance": "W1 washer",
+          "rows": [
+            { "code": "Drainage fault · F11", "meaning": "The drain is blocked or restricted, or the drain hose is fixed too high.", "check": "Clean the drain filter and pump. Keep the hose end no higher than 1 meter (39 inches).", "part": "Drain pump, if it’s clear and still faults." },
+            { "code": "Water intake fault", "meaning": "The water inlet is blocked or restricted.", "check": "Make sure the tap is fully open, the hose isn’t kinked, and clean the inlet filter.", "part": "Inlet valve." },
+            { "code": "Waterproof system activated", "meaning": "The water protection system has reacted.", "check": "Turn off the tap and call for service.", "part": "Leak source or the Waterproof inlet hose." },
+            { "code": "Fault F (other)", "meaning": "A fault in the machine.", "check": "Switch it off at the breaker, wait at least 2 minutes, then restart the program.", "part": "Depends on the code." },
+            { "code": "Door will not lock", "meaning": "The door isn’t closed properly, so the lock can’t engage.", "check": "Close the door firmly and restart.", "part": "Door lock, if it repeats." }
+          ],
+          "source": [
+            { "label": "Miele WWB020WCS Quick Guide (US), hosted by AJ Madison", "url": "https://assets.ajmadison.com/ajmadison/itemdocs/WWB020WCS_Owners_Guide.pdf", "year": "2020" },
+            { "label": "Miele W1 washing machine Operating instructions (WWV 980), problem solving guide", "url": "https://media.miele.com/downloads/00/28/03_C7F128282CD61EDFA1A776942ADB0028.pdf", "year": "2024" },
+            { "label": "Miele USA, Washer Fault F11", "url": "https://mieleusa.com/support/customer-assistance/washer-1323/all/fault_f11-93199759115", "year": "2026" }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "miele",
+          "appliance": "T1 heat-pump dryer",
+          "rows": [
+            { "code": "Condensed water light (after a cancel)", "meaning": "The condensed water container is full, or the drain hose is kinked.", "check": "Empty the container and check the hose. Open and close the door to clear the light.", "part": "Condensate pump or hose, if it keeps returning." },
+            { "code": "Airways light (end of program)", "meaning": "Lint is building up in the airways.", "check": "Clean both lint filters and the plinth filter.", "part": "Usually none." },
+            { "code": "Both lights (after a cancel)", "meaning": "Too much lint has built up.", "check": "Clean the lint filters, the plinth filter and the area under the plinth filter, including the heat exchanger face.", "part": "Heat exchanger cleaning; rarely a sensor." },
+            { "code": "Number combination flashes", "meaning": "A fault with no obvious cause.", "check": "Switch the dryer off and on, then start a program. If it repeats, call.", "part": "Depends on the code." }
+          ],
+          "source": [
+            { "label": "Miele TWB120WP heat-pump dryer Operating instructions, en-CA, M.-Nr. 10 994 801 (copy hosted by Concord Pacific)", "url": "https://www.concordpacific.com/wp-content/uploads/2021/09/Miele-Dryer-TWB120WP-Use-Care-Manual.pdf", "year": "2020" }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "miele",
+          "appliance": "Combi-steam oven",
+          "rows": [
+            { "code": "F10", "meaning": "The suction hose in the water container isn’t inserted correctly or isn’t vertical.", "check": "Seat the suction hose straight down in the container.", "part": "Water container or hose." },
+            { "code": "F11 · F20", "meaning": "The drain hoses are blocked.", "check": "Descale the oven. If the code comes back, call for service.", "part": "Drain path or steam generator, scaled up." },
+            { "code": "F44", "meaning": "A technical fault.", "check": "Switch off, wait a few minutes, switch back on.", "part": "Electronics or a sensor." },
+            { "code": "F55", "meaning": "The oven ran longer than its maximum time on one function and shut itself off.", "check": "Switch it off and on again. It’s ready to use.", "part": "None." },
+            { "code": "F196", "meaning": "A fault, or the drain filter isn’t inserted correctly.", "check": "Switch off, refit the drain filter, switch on.", "part": "Drain filter." }
+          ],
+          "source": [
+            { "label": "Miele DGC 7370, DGC 7440, DGC 7470 Combi-Steam Ovens, Operating and Installation Instructions, en-US, M.-Nr. 11 923 940", "url": "https://media.miele.com/downloads/86/5a/03_C7F138384A9E1EDFA4D7CFFD4F35865A.pdf", "year": "2024" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-plate",
+      "h2": "Where to find the Miele model and serial number",
+      "eyebrow": "05 / Data plate",
+      "intro": "Miele calls its rating label the data plate, and it sits in a different spot on each appliance. A clear photo of it lets us check parts for your model before the visit.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Miele data plate locations",
+          "head": ["Appliance", "Where to look"],
+          "rows": [
+            ["Dishwasher (G 6830)", "On the right side of the door."],
+            ["W1 washer", "Above the porthole glass, with the door open."],
+            ["T1 dryer", "Visible when you open the door. Miele asks you not to remove it."],
+            ["Combi-steam oven (DGC 7000)", "At the top of the control panel, once it’s opened."]
+          ],
+          "source": [
+            { "label": "Miele G 6830/6835 Operating Instructions (US)", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+            { "label": "Miele W1 washing machine Operating instructions (WWV 980)", "url": "https://media.miele.com/downloads/00/28/03_C7F128282CD61EDFA1A776942ADB0028.pdf", "year": "2024" },
+            { "label": "Miele TWB120WP Operating instructions (copy hosted by Concord Pacific)", "url": "https://www.concordpacific.com/wp-content/uploads/2021/09/Miele-Dryer-TWB120WP-Use-Care-Manual.pdf", "year": "2020" },
+            { "label": "Miele DGC 7370/7440/7470 Operating and Installation Instructions, en-US", "url": "https://media.miele.com/downloads/86/5a/03_C7F138384A9E1EDFA4D7CFFD4F35865A.pdf", "year": "2024" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-water",
+      "h2": "Miele hardness settings for San Diego water",
+      "eyebrow": "06 / Hard water",
+      "intro": "Set a Miele dishwasher in most of coastal San Diego to 16 °dH, because Miele says to use the higher value when hardness varies. Miele ships them at 1 gr/gal, and the G 7106 manual says water above 5 gr/gal must be softened.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Miele’s menu reads in German degrees (°dH), and its display number equals °dH. To convert a water report, divide ppm by 17.85. Districts report a yearly range, not one number, so the rule below uses the top of each 2025 range."
+        },
+        {
+          "type": "table",
+          "caption": "2025 hardness range by supplier and the Miele dishwasher setting",
+          "head": ["Supplier", "Neighborhoods", "2025 range, ppm", "Range, °dH", "Miele setting"],
+          "numeric": [4],
+          "rows": [
+            ["City of San Diego (Miramar plant)", "La Jolla, Carmel Valley, Rancho Bernardo", "200–285", "11.2–16.0", "16"],
+            ["City of Del Mar (treated at Miramar)", "Del Mar", "200–285", "11.2–16.0", "16"],
+            ["Santa Fe Irrigation District", "Solana Beach, part of Rancho Santa Fe", "200–280", "11.2–15.7", "16"],
+            ["San Dieguito Water District", "Cardiff, Leucadia", "200–280", "11.2–15.7", "16"],
+            ["Olivenhain MWD", "Olivenhain, 4S Ranch", "200 average; up to about 250", "11.2–14.0", "14"],
+            ["City of Poway", "Poway", "214–223", "12.0–12.5", "13"],
+            ["Carlsbad MWD", "Most of Carlsbad", "228–232 imported; 54–69 desalinated", "12.8–13.0", "13"]
+          ],
+          "source": [
+            { "label": "Miele G 7106 Operating instructions, en-CA, water hardness table", "url": "https://media.miele.com/downloads/c7/21/00_F61547C6F7151EEDB7BBD8C9070EC721.pdf", "year": "2023" },
+            { "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+            { "label": "City of Del Mar 2025 Consumer Confidence Report (State Water Board eAR)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710004&Year=2025&isCert=false", "year": "2025" },
+            { "label": "Santa Fe Irrigation District, 2025 Water Quality Report", "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web", "year": "2025" },
+            { "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)", "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000", "year": "2025" },
+            { "label": "Olivenhain MWD, Potable Water page (hardness up to about 250 ppm)", "url": "https://www.olivenhain.com/your-water-supplies/potable-water/", "year": "2026" },
+            { "label": "City of Poway 2025 CCR (State Water Board eAR)", "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false", "year": "2025" },
+            { "label": "Carlsbad MWD, 2025 Water Quality Report", "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000", "year": "2025" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Carlsbad blends imported and desalinated water, so use the imported figure. Steam ovens need the same care: the DGC manual ships them at 21 °dH and says harder water means more frequent descaling. With a whole-house softener, match the oven to the softener’s setting. Our [hard water guide](/guides/san-diego-hard-water-appliances/) lists every local district."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Miele repairs",
+      "eyebrow": "07 / Job log",
+      "intro": "Miele jobs from our log show up here once completed: the series, the message on the display and the part that fixed it.",
+      "blocks": [
+        { "type": "jobs", "brand": "miele" },
+        {
+          "type": "p",
+          "text": "Miele parts are ordered after you approve the estimate. Current lead time on Miele parts: {{fact:parts.leadTime}}.",
+          "requires": { "facts": ["parts.leadTime"] }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "What drives the cost of a Miele repair",
+      "eyebrow": "08 / Cost",
+      "intro": "The cost of a Miele repair is the diagnostic visit, {{fact:pricing.diagnosticFee}}, plus the parts and labor on a written estimate. Nothing beyond the diagnosis happens until you approve that estimate.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Cleaning versus a part: a Drain message is often a blocked filter or pump cover; F78 or F24 means a component.",
+            "Integrated installs: a fully integrated dishwasher or a stacked W1 and T1 pair takes longer to reach.",
+            "The heat pump: T1 dryer airflow faults are usually filters, while a sealed-circuit fault is a much larger job.",
+            "Scale: a steam oven that needs repeated descaling may need a cleared drain path, not a new generator."
+          ]
+        },
+        { "type": "shared", "block": "pricing" },
+        {
+          "type": "p",
+          "text": "Local repair ranges by appliance are in our [San Diego repair cost guide](/appliance-repair-cost/). For a sense of how long a Miele should last, see the [appliance lifespan guide](/guides/appliance-lifespan/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does my Miele dishwasher door open by itself at the end?",
+      "a": "That’s AutoOpen. In some programs the door opens slightly to help drying, and you can switch it off in Settings. Miele warns that steam can damage the edges of delicate countertops. If you turn AutoOpen off, open the door fully at the end."
+    },
+    {
+      "q": "Do I need Miele dishwasher salt if I use all-in-one tablets?",
+      "a": "Maybe not. Miele says salt may not be required below 22 gr/gal (21 °dH) if you use combination detergents. Local districts run about 12 to 17 gr/gal. If you switch back to plain detergent, refill the salt and turn the salt reminder back on."
+    },
+    {
+      "q": "What hardness should a Miele steam oven be set to with reverse osmosis water?",
+      "a": "Not zero. Miele says the treated water must still conduct at least 100 μS/cm so the steam generator can sense its fill level. For most water, that means leaving at least 3.1 gpg (3 °dH). Then set the oven to match."
+    },
+    {
+      "q": "Is it normal for a Miele heat-pump dryer to hum?",
+      "a": "Yes. Miele says humming from the heat pump during drying is normal. After installation, Miele says to wait 1 hour before connecting power, or the heat pump could be damaged. Clean the door lint filters after every cycle, as Miele directs."
+    },
+    {
+      "q": "How high can a Miele washer drain hose go?",
+      "a": "Miele lists a maximum drain height of 1 meter, about 39 inches. A higher standpipe or hose loop can trigger a drainage fault even when the pump is fine. Clean the drain filter first, then check the hose height."
+    }
+  ],
+  "related": {
+    "services": ["dishwasher-repair", "washer-repair", "dryer-repair", "oven-repair"],
+    "brands": ["bosch", "thermador", "wolf"],
+    "areas": ["carlsbad", "encinitas", "poway", "la-jolla"],
+    "guides": ["san-diego-hard-water-appliances", "appliance-lifespan"]
+  },
+  "sources": [
+    { "label": "Miele G 7106 Operating instructions, en-CA, M.-Nr. 11 859 131", "url": "https://media.miele.com/downloads/c7/21/00_F61547C6F7151EEDB7BBD8C9070EC721.pdf", "year": "2023" },
+    { "label": "Miele G 6830/6835 Operating Instructions (US)", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf", "year": "2016" },
+    { "label": "Miele DGC 7370/7440/7470 Combi-Steam Ovens, Operating and Installation Instructions, en-US", "url": "https://media.miele.com/downloads/86/5a/03_C7F138384A9E1EDFA4D7CFFD4F35865A.pdf", "year": "2024" },
+    { "label": "Miele WWB020WCS Quick Guide (US), hosted by AJ Madison", "url": "https://assets.ajmadison.com/ajmadison/itemdocs/WWB020WCS_Owners_Guide.pdf", "year": "2020" },
+    { "label": "Miele TWB120WP heat-pump dryer Operating instructions (copy hosted by Concord Pacific)", "url": "https://www.concordpacific.com/wp-content/uploads/2021/09/Miele-Dryer-TWB120WP-Use-Care-Manual.pdf", "year": "2020" },
+    { "label": "Miele USA, Steam oven Fault F11 (limescale in the drain)", "url": "https://www.mieleusa.com/support/customer-assistance/steam_oven-1310/all/fault_f11-91730238091", "year": "2026" }
+  ],
+  "author": null,
+  "_notes": "Brand page, luxury tier. Dishwasher faults from Miele's own G 7106 (en-CA) and G 6830 (US) manuals; F70, F11 (dishwasher) and F24 meanings from Miele support pages, read via search-result text because miele.ca and mieleusa.com return 403 to automated fetches; recheck in a browser. Washer messages from the US WWB020WCS quick guide and an official W1 manual; dryer indicators from the TWB120WP en-CA manual (third-party copy). Combi-steam F codes, data plate and 21 dH default from the en-US DGC 7370/7440/7470 manual. Miele setting = top of each district's 2025 range in dH (ppm / 17.85), rounded up, matched to Miele's table, following Miele's 'program to the higher value' rule. No CTA block: the validator reads cta.source as a Source[] (see templateRequests)."
+}

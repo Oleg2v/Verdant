@@ -1,0 +1,570 @@
+{
+  "id": "rancho-santa-fe",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Rancho Santa Fe | Sub-Zero, Wolf",
+    "description": "Appliance repair in Rancho Santa Fe, Fairbanks Ranch and The Crosby: Sub-Zero, Wolf and estate built-ins, plus what to know about gate access."
+  },
+  "h1": "Appliance repair in Rancho Santa Fe",
+  "primaryKeyword": "appliance repair rancho santa fe",
+  "eyebrow": "Service area · Rancho Santa Fe 92067 · 92091",
+  "lead": "We repair Sub-Zero, Wolf, Thermador and Miele built-ins, plus laundry and dishwashers, across Rancho Santa Fe’s two ZIPs, 92067 and 92091. Two water districts serve the area, and both point a Bosch or Thermador dishwasher to H:04 in practice.",
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Rancho Santa Fe, Fairbanks Ranch and the gated estates",
+      "eyebrow": "01 / Coverage",
+      "intro": "Rancho Santa Fe is unincorporated San Diego County, so county rules apply, not city ones. By land, ZIP 92067 is 30.0% Rancho Santa Fe and 22.6% Fairbanks Ranch.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nearly all of 92091 lies outside any Census place. The community grew from a 1920s master plan by architect Lilian Rice, and its Covenant has been a California Historical Landmark since 1989."
+        },
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "rancho-santa-fe"
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Two water districts, one practical dishwasher setting",
+      "eyebrow": "02 / Water",
+      "intro": "Santa Fe Irrigation District and Olivenhain MWD both serve parts of Rancho Santa Fe and Fairbanks Ranch. We found no street-level map of the line, so check the name on your water bill.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Water suppliers in Rancho Santa Fe and Fairbanks Ranch, with 2025 hardness and dishwasher settings",
+          "head": [
+            "Supplier (state system)",
+            "Serves",
+            "2025 hardness",
+            "Bosch / Thermador",
+            "Miele"
+          ],
+          "rows": [
+            [
+              "Santa Fe Irrigation District (CA3710023)",
+              "Parts of Rancho Santa Fe and Fairbanks Ranch",
+              "235 ppm, 13.7 gpg (range 200–280)",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ],
+            [
+              "Olivenhain MWD (CA3710029)",
+              "All or parts of Rancho Santa Fe, Fairbanks Ranch and Santa Fe Valley",
+              "200 ppm, 11.7 gpg (single value)",
+              "H:03; H:04 on its own 250 ppm guidance",
+              "12 °dH"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+              "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+              "year": "2025"
+            },
+            {
+              "label": "Santa Fe Irrigation District, home page (service area)",
+              "url": "https://www.sfidwater.org/",
+              "year": "2026"
+            },
+            {
+              "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, Potable Water (appliance hardness guidance)",
+              "url": "https://www.olivenhain.com/your-water-supplies/potable-water/",
+              "year": "2026"
+            },
+            {
+              "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC and Thermador DWHD661EFM manuals, hardness tables",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Miele G 6830/6835 Operating Instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+              "year": "2016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Both districts land on H:04 in practice. Santa Fe Irrigation District gets there by its average. Olivenhain gets there by its advice to use values up to about 250 ppm. If you can’t tell which district you’re on, use H:04."
+        },
+        {
+          "type": "p",
+          "text": "Olivenhain treated about 78% of its 2025 water at its own David C. McCollom plant. Our [guide to hard water and appliances](/guides/san-diego-hard-water-appliances/) explains the settings."
+        },
+        {
+          "type": "h3",
+          "text": "If the house has a whole-house softener"
+        },
+        {
+          "type": "p",
+          "text": "Bosch allows switching off a dishwasher’s own softener in only two cases. The water must test 0–8 °E (Clark degrees), or at most 26 °E with combined detergents containing salt substitutes. Otherwise Bosch warns of damage, so leave it on and keep the salt filled."
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "h2": "Between the coast and the inland heat",
+      "eyebrow": "03 / Climate",
+      "intro": "Both ZIPs are mostly California Energy Commission climate zone 7, but 17.5% of 92067 maps to the warmer zone 10. The center of 92067 is 5.2 miles from the ocean; the center of 92091 is 6.3.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "21.0",
+              "label": "days a year at 90°F or more in Rancho Bernardo",
+              "text": "NOAA 1991–2020 normal (estimated), 6.3 miles from the 92067 center. July average high: 81.5°F.",
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, Rancho Bernardo (USC00047248)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+                  "year": "2021"
+                }
+              ]
+            },
+            {
+              "value": "3.0",
+              "label": "days a year at 90°F or more in Carlsbad",
+              "text": "Carlsbad Palomar Airport, the coastal station 9.0 miles away. July average high: 74.2°F.",
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (USW00003177)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+                  "year": "2021"
+                }
+              ]
+            },
+            {
+              "value": "17.5%",
+              "label": "of ZIP 92067 in climate zone 10",
+              "text": "Energy Commission climate zone map. The rest of 92067 is zone 7.",
+              "source": [
+                {
+                  "label": "California Energy Commission GIS, California Building Climate Zones",
+                  "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112",
+                  "year": "2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No normals station sits inside Rancho Santa Fe, so read it as between those two. Sub-Zero notes that warmer rooms make compressors run longer. It designs indoor units for rooms of 60°F to 90°F; outdoor models are the exception."
+        },
+        {
+          "type": "h3",
+          "text": "A refrigerator in the garage, barn or pool house"
+        },
+        {
+          "type": "p",
+          "text": "A detached building that tops 90°F on a summer afternoon is outside that range. Use an outdoor-rated or garage-rated model there, and keep its grille clear of dust and leaves."
+        },
+        {
+          "type": "h3",
+          "text": "AC repair in Rancho Santa Fe",
+          "requires": {
+            "feature": "hvac"
+          }
+        },
+        {
+          "type": "p",
+          "text": "Inland heat works air conditioners harder too. The Crosby requires AC and heating equipment to be screened and sound-insulated, never on roofs or in windows. See [air conditioner repair](/ac-repair/).",
+          "requires": {
+            "feature": "hvac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Two housing ages: the Covenant and Fairbanks Ranch",
+      "eyebrow": "04 / Housing",
+      "intro": "In the Rancho Santa Fe Census place the median home dates from 1977 (±7 years). In Fairbanks Ranch it dates from 1992 (±5).",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Housing age in Rancho Santa Fe and Fairbanks Ranch (ACS 2020–2024)",
+          "head": [
+            "Area",
+            "Median year built",
+            "Built before 1980",
+            "Built 2000 or later",
+            "Housing units"
+          ],
+          "rows": [
+            [
+              "Rancho Santa Fe (Census place)",
+              "1977",
+              "55.1%",
+              "15.9%",
+              "1,204"
+            ],
+            [
+              "Fairbanks Ranch (Census place)",
+              "1992",
+              "6.0%",
+              "27.1%",
+              "1,164"
+            ],
+            [
+              "ZIP 92067",
+              "1988",
+              "33.8%",
+              "28.2%",
+              "3,831"
+            ],
+            [
+              "ZIP 92091",
+              "1987",
+              "34.6%",
+              "33.0%",
+              "748"
+            ]
+          ],
+          "numeric": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "source": [
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2024"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Over half the homes in the older Census place predate 1980; in Fairbanks Ranch, only 6.0% do. The NAHB life-expectancy study puts gas ranges at about 15 years, refrigerators at 13 and freezers at 11."
+        },
+        {
+          "type": "p",
+          "text": "Those are averages, not deadlines. Our [repair-or-replace guide](/guides/repair-or-replace-appliance/) walks through the decision, and the [appliance lifespan guide](/guides/appliance-lifespan/) lists typical ages."
+        }
+      ]
+    },
+    {
+      "id": "built-ins",
+      "h2": "Sub-Zero, Wolf and refrigerator repair in Rancho Santa Fe",
+      "eyebrow": "05 / Built-ins",
+      "intro": "We repair luxury built-in refrigeration, ranges, wall ovens and dishwashers as an independent company. We aren’t affiliated with or authorized by Sub-Zero, Wolf, Thermador, Miele or any other maker.",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "Refrigerator repair in Rancho Santa Fe"
+        },
+        {
+          "type": "p",
+          "text": "Sub-Zero’s own checklist for a warm unit that runs nonstop is short. Make sure the condenser is clean and the door closes and seals fully. If it still runs warm, book [refrigerator repair](/refrigerator-repair/), or see our [Sub-Zero repair page](/brands/sub-zero/) for model lines."
+        },
+        {
+          "type": "h3",
+          "text": "Check the manufacturer’s warranty first"
+        },
+        {
+          "type": "p",
+          "text": "Sub-Zero’s Classic series guide lists a full two-year warranty and a five-year sealed-system warranty. Sub-Zero’s own service network does that work, so call Sub-Zero first in those years. A limited warranty then covers sealed-system parts to year 12. With an independent shop, you request those parts from Sub-Zero yourself."
+        },
+        {
+          "type": "p",
+          "text": "For ranges and ovens, see [Wolf range and oven repair](/brands/wolf/). Dishwasher owners can start at [Miele dishwasher service](/brands/miele/) or [Thermador repair](/brands/thermador/). Mixed premium kitchens are on [luxury appliance repair](/luxury-appliance-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "fairbanks-ranch",
+      "h2": "Fairbanks Ranch",
+      "eyebrow": "06 / Sub-area",
+      "intro": "Fairbanks Ranch is on Santa Fe Irrigation District water (235 ppm) or Olivenhain MWD water (200 ppm). That means H:04 or H:03 on Bosch and Thermador.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "About 3,000 people lived in its two gated communities in 2020, on either side of San Dieguito Road. The median home dates from 1992.\n\nThe association lists two main entrances, North and South, plus four gates for residents only. Residents schedule guests and vendors in its online system, so please add our visit ahead of time."
+        }
+      ]
+    },
+    {
+      "id": "santaluz",
+      "h2": "Santaluz",
+      "eyebrow": "07 / Sub-area",
+      "intro": "Santaluz lies east of Fairbanks Ranch, but it is in the City of San Diego, not Rancho Santa Fe.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It was the first stage of the Black Mountain Ranch plan area, which is 95.9% in ZIP 92127. Its North and South gates are off Camino Del Sur. Figures for 92127 are on our [Rancho Bernardo and 4S Ranch page](/service-areas/rancho-bernardo/)."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Gates, visitor passes and work hours",
+      "eyebrow": "08 / Access",
+      "intro": "County rules apply across unincorporated Rancho Santa Fe. The private communities publish their own on top.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "San Diego County Code 36.408: no construction equipment from 7 p.m. to 7 a.m. or on Sundays. The same applies on New Year’s Day, Memorial Day, July 4, Labor Day, Thanksgiving and December 25.",
+            "Rancho Santa Fe Association: owner and contractor sign standard conditions before an Association building permit. Crews are asked to respect construction-hour limits, and mechanical equipment must be screened from view.",
+            "The Crosby: nonresidents need a visitor pass, and the gate checks a contractor list each resident keeps online. Its published rules allow construction 7 a.m.–6 p.m. on weekdays and 8 a.m.–5 p.m. on Saturdays."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Crosby’s documents date from 2008 and 2013, so ask the gatehouse about current vendor hours. Whether these hours cover a repair visit is up to each association. Note your gate in the ‘Anything else?’ box when you book."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book a repair in Rancho Santa Fe",
+      "eyebrow": "09 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": [
+            "luxury-appliance-repair",
+            "refrigerator-repair",
+            "oven-repair",
+            "stove-cooktop-repair",
+            "dishwasher-repair",
+            "washer-repair",
+            "dryer-repair"
+          ],
+          "intro": "What we repair in Rancho Santa Fe"
+        },
+        {
+          "type": "jobs",
+          "area": "rancho-santa-fe"
+        },
+        {
+          "type": "reviews",
+          "area": "rancho-santa-fe"
+        },
+        {
+          "type": "cta",
+          "text": "Book a diagnosis in Rancho Santa Fe. Note your gate and your water district if you know them.",
+          "area": "rancho-santa-fe",
+          "source": "area-rancho-santa-fe-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which water district serves my Rancho Santa Fe home?",
+      "a": "Either Santa Fe Irrigation District or Olivenhain MWD. Both serve parts of Rancho Santa Fe and Fairbanks Ranch, and your water bill names yours. If you can’t tell, set a Bosch or Thermador dishwasher to H:04."
+    },
+    {
+      "q": "Is Santaluz part of Rancho Santa Fe?",
+      "a": "No. Santaluz is in the City of San Diego, in the Black Mountain Ranch plan area, mostly ZIP 92127. City rules apply there, not county ones. We cover it with Rancho Bernardo."
+    },
+    {
+      "q": "Does a repair visit in The Crosby need a gate pass?",
+      "a": "Yes. The Crosby’s rules require a visitor pass for nonresidents, and the gate checks a contractor list each resident keeps online. Add us to yours before the visit."
+    }
+  ],
+  "related": {
+    "services": [
+      "luxury-appliance-repair",
+      "refrigerator-repair",
+      "oven-repair"
+    ],
+    "brands": [
+      "sub-zero",
+      "wolf",
+      "thermador",
+      "miele"
+    ],
+    "areas": [
+      "del-mar",
+      "carmel-valley",
+      "encinitas",
+      "rancho-bernardo"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "san-diego-hard-water-appliances"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+      "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+      "year": "2025"
+    },
+    {
+      "label": "Santa Fe Irrigation District, home page (service area)",
+      "url": "https://www.sfidwater.org/",
+      "year": "2026"
+    },
+    {
+      "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, Potable Water (appliance hardness guidance)",
+      "url": "https://www.olivenhain.com/your-water-supplies/potable-water/",
+      "year": "2026"
+    },
+    {
+      "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC Use and Care Manual",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Thermador DWHD661EFM Use and Care Guide",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Miele G 6830/6835 Operating Instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+      "year": "2016"
+    },
+    {
+      "label": "Census 2020 ZCTA to place relationship file",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+      "year": "2020"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "California Energy Commission GIS, California Building Climate Zones",
+      "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112",
+      "year": "2026"
+    },
+    {
+      "label": "Census TIGER/Line 2024 coastline (distance from 2020 ZCTA internal points)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, Rancho Bernardo (USC00047248)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+      "year": "2021"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (USW00003177)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+      "year": "2021"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly files (July mean maximum)",
+      "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/",
+      "year": "2021"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+      "year": "2024"
+    },
+    {
+      "label": "Sub-Zero, Classic Series Refrigeration Use and Care Guide (troubleshooting and warranty)",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Sub-Zero, Indoor unit temperature range for installation",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/sub-zero-indoor-unit-temperature-range-for-installation"
+    },
+    {
+      "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "San Diego County Code §36.408 (hours of operation of construction equipment)",
+      "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086"
+    },
+    {
+      "label": "Rancho Santa Fe Association, Standard Conditions handout",
+      "url": "https://www.rsfassociation.org/Files/Library/STANDARDCONDITIONHANDOUT2017V2.PDF",
+      "year": "2008"
+    },
+    {
+      "label": "Fairbanks Ranch Association, Safety and Security",
+      "url": "https://members.thefairbanksranch.com/about/security"
+    },
+    {
+      "label": "The Crosby, Rules and Regulations and Safety Guidelines",
+      "url": "https://crosbyestate.org/wp-content/uploads/2014/09/Crosby-Rules-Regulations.pdf",
+      "year": "2008"
+    },
+    {
+      "label": "The Crosby Estate, Design Guidelines",
+      "url": "https://crosbyestate.org/wp-content/uploads/2014/09/Crosby-Estate-Architectural-Guidelines.pdf",
+      "year": "2013"
+    },
+    {
+      "label": "City of San Diego, Black Mountain Ranch Community Plan",
+      "url": "https://www.sandiego.gov/planning/community-plans/black-mountain-ranch"
+    },
+    {
+      "label": "City of San Diego DSD Planning GIS, community plan boundaries",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2",
+      "year": "2026"
+    },
+    {
+      "label": "Santaluz, Location (North and South gates)",
+      "url": "https://santaluzcommunity.com/location/"
+    },
+    {
+      "label": "Wikipedia, Rancho Santa Fe, California",
+      "url": "https://en.wikipedia.org/wiki/Rancho_Santa_Fe,_California"
+    },
+    {
+      "label": "Wikipedia, Fairbanks Ranch, California",
+      "url": "https://en.wikipedia.org/wiki/Fairbanks_Ranch,_California"
+    }
+  ],
+  "author": null,
+  "_notes": "Numbers from doc 14 §5.8 and data/14-city-facts.json. Water split per SFID banner (W3b) and OMWD 2025 UWMP (W5c); no street-level boundary verified, so the page sends readers to their bill. OMWD 250 ppm guidance = 17.5 °E → H:04. Bosch switch-off conditions: SHV78B73UC manual §9.4. Sub-Zero warranty terms: Classic Series UCG (2025 PDF), ‘Full two year’, ‘Full five year sealed system’, ‘Limited twelve year sealed system’; non-certified service → owner contacts Sub-Zero for parts. Fairbanks Ranch HOA page also mentions round-the-clock armed security; omitted (banned phrase, and not ours). Santaluz is in City of SD (S10) and is covered on the Rancho Bernardo page per master strategy §0.3; areas.json lists it under RSF, flagged to the integrator. Crosby ZIP not verified, so no ZIP is given. RSF Covenant construction hours not found in the current Regulatory Code (a 2011 news report is not used)."
+}

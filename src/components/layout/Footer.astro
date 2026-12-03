@@ -8,11 +8,13 @@ import Fact from '../ui/Fact.astro';
 import { COMPANY_NAV, LEGAL_NAV, routes } from '../../lib/site';
 import { brand, business, factValue, hvacEnabled, telHref, IS_PREVIEW } from '../../lib/facts';
 import { getAreas, getBrands, getServices } from '../../lib/content';
+import { linker } from '../../lib/pages';
 import { businessDescription } from '../../lib/schema/business';
 import Copy from '../ui/Copy.astro';
 import home from '../../content/site/home.json';
 
-const [services, brands, areas] = await Promise.all([getServices(), getBrands(), getAreas({ pages: true })]);
+const [services, brands, areas, link] = await Promise.all([getServices(), getBrands(), getAreas({ pages: true }), linker()]);
+// Pages not built yet (or, in production, held back by the area index gate) print as plain text (src/lib/pages.ts).
 const hvac = hvacEnabled();
 const tel = telHref();
 const phone = factValue('phone.display') as string | null;
@@ -53,9 +55,7 @@ const moreLinks = [
         <ul role="list">
           {
             services.map((s) => (
-              <li>
-                <a href={routes.service(s.id)}>{s.data.name}</a>
-              </li>
+              <li>{link(routes.service(s.id)) ? <a href={routes.service(s.id)}>{s.data.name}</a> : s.data.name}</li>
             ))
           }
           <li><a href={routes.services}>All services</a></li>
@@ -66,9 +66,7 @@ const moreLinks = [
         <ul role="list" class="site-footer__brands">
           {
             brands.map((b) => (
-              <li>
-                <a href={routes.brand(b.id)}>{b.data.name}</a>
-              </li>
+              <li>{link(routes.brand(b.id)) ? <a href={routes.brand(b.id)}>{b.data.name}</a> : b.data.name}</li>
             ))
           }
         </ul>
@@ -79,9 +77,7 @@ const moreLinks = [
           <li><a href={routes.home}>San Diego</a></li>
           {
             areas.map((a) => (
-              <li>
-                <a href={routes.area(a.id)}>{a.data.name}</a>
-              </li>
+              <li>{link(routes.area(a.id)) ? <a href={routes.area(a.id)}>{a.data.name}</a> : a.data.name}</li>
             ))
           }
           <li><a href={routes.areas}>All service areas</a></li>
@@ -91,11 +87,7 @@ const moreLinks = [
         <p id="ft-more" class="label site-footer__h">Company</p>
         <ul role="list">
           {
-            moreLinks.map((l) => (
-              <li>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))
+            moreLinks.map((l) => <li>{link(l.href) ? <a href={l.href}>{l.label}</a> : l.label}</li>)
           }
         </ul>
       </nav>
@@ -142,11 +134,7 @@ const moreLinks = [
         <p>© {year} {brand.name}</p>
         <ul role="list" class="site-footer__legal-links">
           {
-            LEGAL_NAV.map((l) => (
-              <li>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))
+            LEGAL_NAV.map((l) => <li>{link(l.href) ? <a href={l.href}>{l.label}</a> : l.label}</li>)
           }
         </ul>
         {

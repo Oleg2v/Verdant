@@ -1,0 +1,69 @@
+---
+/**
+ * /services/ hub: every live service, grouped the way a technician sees machines (cold, heat, water and
+ * built-ins; HVAC joins its group only when hvacEnabled()). Each card: line icon, name (links once the
+ * service page is built), blurb and the symptoms that page covers (anchors into its symptom cards).
+ * Intro copy: src/content/pages/hubs/services.json (optional).
+ */
+import HubView from '../../components/page/HubView.astro';
+import IndexSection from '../../components/page/IndexSection.astro';
+import { getData } from '../../components/page/model';
+import { MACHINE_ICONS } from '../../lib/machine-icons';
+import { routes } from '../../lib/site';
+import { MACHINE_GROUPS, type MachineId } from '../../lib/taxonomy';
+
+const d = await getData();
+const groups = MACHINE_GROUPS.map((g) => ({
+  ...g,
+  rows: d.services
+    .filter((s) => (g.machines as readonly string[]).includes(s.data.machine))
+    .map((s) => {
+      const href = d.link(routes.service(s.id));
+      const syms = [...d.symptoms.values()]
+        .filter((x) => x.data.service.id === s.id)
+        .map((x) => {
+          const slug = (x.data as { slug?: string }).slug ?? x.id;
+          return { label: x.data.label, href: href ? `${href}#${slug}` : null };
+        });
+      return { s, href, syms };
+    }),
+})).filter((g) => g.rows.length);
+const items = groups.flatMap((g) => g.rows.filter((r) => r.href).map((r) => ({ name: r.s.data.name, path: routes.service(r.s.id) })));
+---
+
+<HubView id="services" name="Services" items={items} indexSections={groups.length}>
+  {
+    groups.map((g, i) => (
+      <IndexSection id={`group-${g.id}`} n={String(i + 1).padStart(2, '0')} label={g.label} title={`${g.label}: ${g.caption.toLowerCase()}`} temp={g.temp}>
+        <ul role="list" class="hub-svc">
+          {g.rows.map(({ s, href, syms }) => (
+            <li class="hub-svc__item" data-temp={s.data.temp}>
+              <svg
+                class="hub-svc__icon"
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                style={`view-transition-name: machine-${s.data.machine}`}
+              >
+                <path d={MACHINE_ICONS[s.data.machine as MachineId]} />
+              </svg>
+              <h3 class="hub-svc__name">{href ? <a href={href}>{s.data.name}</a> : s.data.name}</h3>
+              <p class="hub-svc__blurb">{s.data.blurb}</p>
+              {syms.length > 0 && (
+                <ul role="list" class="hub-svc__syms label" aria-label={`${s.data.name}: symptoms covered`}>
+                  {syms.map((x) => (
+                    <li>{x.href ? <a href={x.href}>{x.label}</a> : x.label}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </IndexSection>
+    ))
+  }
+</HubView>

@@ -1,0 +1,207 @@
+---
+/**
+ * One page JSON (contract §1-§3) -> a full page. Used by every family route except the hubs:
+ *   src/pages/[slug].astro (service, cost, page, legal), brands/[brand].astro, service-areas/[area].astro,
+ *   guides/[guide].astro.
+ *
+ * Per family:
+ *   service  aside = the machine's exploded drawing (pinned; symptom cards light its parts), Service JSON-LD
+ *   brand    aside = typographic nameplate + product-line index (luxury: ink plate), disclaimer section last
+ *   area     aside = AreaMap with the area accented; hero spec sheet; Place + Service JSON-LD; index gate
+ *   guide    editorial: Updated line, optional byline, Article JSON-LD; drawing pinned if hero.machine
+ *   cost     as guide; status line with the diagnostic fee
+ *   page     faq / reviews / about / contact / thanks (thanks: noindex, no CTAs)
+ *   legal    plain prose, preview-only counsel-review marker, no CTAs
+ * After the JSON sections: FAQ (if any), related links, sources, then the brand disclaimer.
+ */
+import PageLayout, { type BookPrefill } from './PageLayout.astro';
+import Section from './Section.astro';
+import FaqList from './FaqList.astro';
+import Related from './Related.astro';
+import SourcesList from './SourcesList.astro';
+import BrandDisclaimer from './BrandDisclaimer.astro';
+import MachineFigure from './MachineFigure.astro';
+import BrandPlate from './BrandPlate.astro';
+import AreaFigure from './AreaFigure.astro';
+import SpecSheet from './SpecSheet.astro';
+import { faqId, faqLd, getData, num, toc, viewFaq, viewSections, type Ctx } from './model';
+import { attrText, plainText } from '../../lib/copy';
+import { IS_PREVIEW } from '../../lib/facts';
+import { noindexReason, routeOf, type PageEntry } from '../../lib/pages';
+import { routes } from '../../lib/site';
+import { MACHINE_LABEL, MACHINE_TEMP, type MachineId, type Temp } from '../../lib/taxonomy';
+import {
+  areaServed,
+  articleNode,
+  breadcrumbNode,
+  faqNode,
+  ids,
+  placeNode,
+  ref,
+  serviceNode,
+  topicServiceNode,
+  webPageNode,
+  type Crumb,
+  type Node,
+} from '../../lib/schema';
+
+interface Props {
+  entry: PageEntry;
+}
+const { entry } = Astro.props;
+const p = entry.data;
+const fam = p.family;
+const d = await getData();
+const path = routeOf(fam, p.id);
+const service = fam === 'service' ? d.services.find((s) => s.id === p.id) : undefined;
+const brand = fam === 'brand' ? d.brands.find((b) => b.id === p.id) : undefined;
+const area = fam === 'area' ? d.areas.find((a) => a.id === p.id) : undefined;
+const parentArea = area?.data.parent ? d.areas.find((a) => a.id === area.data.parent!.id) : undefined;
+const machine = (p.hero?.machine ?? service?.data.machine) as MachineId | undefined;
+const pinned = machine && (fam === 'service' || fam === 'guide' || fam === 'cost') ? machine : undefined;
+const ctx: Ctx = { family: fam, path, pinned, area, brand, service };
+
+const sections = viewSections(d, p, ctx);
+const faq = viewFaq(p);
+const tocItems = (p.toc ?? sections.length >= 4) ? toc(sections, p, faq) : [];
+let n = sections.length;
+const next = () => num(++n);
+const faqN = faq.length ? next() : '';
+const hasRelated = Boolean(p.related && Object.values(p.related).some((v) => Array.isArray(v) && v.length));
+const relN = hasRelated ? next() : '';
+const srcN = p.sources.length ? next() : '';
+const discN = brand ? next() : '';
+
+const temp: Temp = p.temp ?? (machine ? MACHINE_TEMP[machine] : fam === 'area' ? 'cold' : 'neutral');
+const h1Plain = plainText(p.h1) ?? attrText(p.h1);
+const leadPlain = p.lead ? (plainText(p.lead) ?? undefined) : undefined;
+const noindex = !IS_PREVIEW && (await noindexReason(path)) !== null;
+const seo = {
+  title: attrText(p.seo.title),
+  description: attrText(p.seo.description),
+  noindex,
+  ogType: fam === 'guide' || fam === 'cost' ? ('article' as const) : undefined,
+};
+
+const crumb = (name: string): Crumb[] => [{ name, path }];
+const trail: Crumb[] =
+  fam === 'service'
+    ? [{ name: 'Services', path: routes.services }, ...crumb(service?.data.name ?? h1Plain)]
+    : fam === 'brand'
+      ? [{ name: 'Brands', path: routes.brands }, ...crumb(brand?.data.name ?? h1Plain)]
+      : fam === 'area'
+        ? [{ name: 'Service areas', path: routes.areas }, ...crumb(area?.data.name ?? h1Plain)]
+        : fam === 'guide'
+          ? [{ name: 'Guides', path: routes.guides }, ...crumb(h1Plain)]
+          : fam === 'cost'
+            ? crumb('Repair costs')
+            : crumb(h1Plain);
+
+const hb = p.hero?.book;
+const book: BookPrefill | false =
+  fam === 'legal' || p.id === 'thanks'
+    ? false
+    : {
+        machine: hb?.machine ?? machine ?? null,
+        brand: hb?.brand ?? brand?.data.name ?? null,
+        symptom: hb?.symptom ?? null,
+        source: `${fam === 'service' ? 'svc' : fam}-${p.id}-hero`,
+      };
+const status = ['service', 'brand', 'area', 'cost'].includes(fam) || p.id === 'contact';
+
+const words = [p.h1, p.lead ?? '', ...sections.flatMap((s) => [s.h2, s.intro ?? '', ...s.blocks.map((b) => JSON.stringify(b))])]
+  .join(' ')
+  .split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 230));
+const DEFAULT_EYEBROW: Partial<Record<typeof fam, string>> = {
+  service: 'Repair service · San Diego',
+  brand: 'Brand · Independent service',
+  guide: 'Guide',
+  cost: 'Cost guide · San Diego',
+  legal: 'Legal',
+};
+const eyebrow =
+  p.eyebrow ?? (area ? `${area.data.kind === 'city' ? 'City' : 'Community'} · ${area.data.exposure === 'coastal' ? 'Coastal' : 'Inland'}` : DEFAULT_EYEBROW[fam]);
+const symptomCount = sections.flatMap((s) => s.blocks).filter((b) => b.type === 'symptoms').reduce((t, b) => t + (b as { items: unknown[] }).items.length, 0);
+const meta =
+  fam === 'service' && machine
+    ? `${MACHINE_LABEL[machine]}${symptomCount ? ` · ${symptomCount} symptoms` : ''}`
+    : brand
+      ? `${brand.data.products.length} product lines`
+      : area
+        ? `${area.data.lat.toFixed(4)}° N · ${Math.abs(area.data.lon).toFixed(4)}° W`
+        : fam === 'guide' || fam === 'cost'
+          ? `${minutes} min read`
+          : undefined;
+
+// ------------------------------------------------------------------ JSON-LD
+const about =
+  fam === 'service' || fam === 'brand' || fam === 'area'
+    ? ids.service(path)
+    : fam === 'guide' || fam === 'cost'
+      ? `${ids.webpage(path).replace('#webpage', '')}#article`
+      : p.id === 'about' || p.id === 'contact'
+        ? ids.business()
+        : undefined;
+const type = p.id === 'about' ? 'AboutPage' : p.id === 'contact' ? 'ContactPage' : 'WebPage';
+const description = leadPlain ?? seo.description;
+const nodes: Array<Node | undefined> = [
+  webPageNode({ path, name: seo.title, description: seo.description, type, about, breadcrumb: true, dateModified: p.updatedAt }),
+  breadcrumbNode(path, trail),
+  service ? serviceNode(service, d.areas, description) : undefined,
+  brand
+    ? topicServiceNode({ path, name: `${brand.data.name} appliance repair`, serviceType: 'Appliance repair', description, areaServed: areaServed(d.areas) })
+    : undefined,
+  area ? placeNode(area, parentArea, ids.place(path)) : undefined,
+  area
+    ? topicServiceNode({ path, name: `Appliance repair in ${area.data.name}`, serviceType: 'Appliance repair', description, areaServed: ref(ids.place(path)) })
+    : undefined,
+  fam === 'guide' || fam === 'cost'
+    ? articleNode({
+        path,
+        headline: h1Plain,
+        description: seo.description,
+        datePublished: p.publishedAt ?? p.updatedAt,
+        dateModified: p.updatedAt,
+        author: p.author ?? null,
+      })
+    : undefined,
+  faqNode(path, faqLd(faq)),
+];
+---
+
+<PageLayout
+  seo={seo}
+  temp={temp}
+  jsonLd={nodes}
+  family={fam}
+  trail={trail}
+  eyebrow={eyebrow}
+  meta={meta}
+  h1={p.h1}
+  lead={p.lead}
+  book={book}
+  status={status}
+  toc={tocItems}
+  asideLabel={pinned ? 'Parts diagram' : brand ? `${brand.data.name} product lines` : area ? `${area.data.name} on the service-area map` : undefined}
+  updated={fam === 'guide' || fam === 'cost' || fam === 'legal' ? p.updatedAt : undefined}
+  author={fam === 'guide' ? p.author : undefined}
+>
+  {area && <SpecSheet slot="hero-after" area={area} spec={p.spec} />}
+  {pinned && <MachineFigure slot="aside" machine={pinned} highlight={p.hero?.highlight} />}
+  {brand && <BrandPlate slot="aside" brand={brand} />}
+  {area && <AreaFigure slot="aside" area={area} />}
+
+  {
+    fam === 'legal' && IS_PREVIEW && (
+      <p class="pg-flag label" role="note">
+        Preview: legal text awaiting counsel review before launch
+      </p>
+    )
+  }
+  {sections.map((s) => <Section section={s} ctx={ctx} />)}
+  {faq.length > 0 && <FaqList id={faqId(p)} n={faqN} items={faq} />}
+  {hasRelated && p.related && <Related n={relN} related={p.related} />}
+  {p.sources.length > 0 && <SourcesList n={srcN} items={p.sources} />}
+  {brand && <BrandDisclaimer n={discN} brand={brand} />}
+</PageLayout>

@@ -1,0 +1,58 @@
+---
+/**
+ * /guides/ hub: live guides (H1, lead, Updated date) and the cost guide. With no guide live it still
+ * builds (footer and home link here), says so plainly, and is noindex in production (pages.ts).
+ * Intro copy: src/content/pages/hubs/guides.json (optional).
+ */
+import HubView from '../../components/page/HubView.astro';
+import IndexSection from '../../components/page/IndexSection.astro';
+import Text from '../../components/page/Text.astro';
+import { getData } from '../../components/page/model';
+import { getPage, longDate } from '../../lib/pages';
+import { routes } from '../../lib/site';
+
+const d = await getData();
+const cost = await getPage('cost', 'appliance-repair-cost');
+const guides = d.guides
+  .map((g) => ({ ...g, href: d.link(routes.guide(g.id)) }))
+  .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+const costCard = cost ? { id: cost.data.id, h1: cost.data.h1, lead: cost.data.lead ?? '', updatedAt: cost.data.updatedAt, href: d.link(routes.pricing) } : null;
+const all = [...guides, ...(costCard ? [costCard] : [])];
+const items = all.filter((g) => g.href).map((g) => ({ name: g.h1, path: g.id === 'appliance-repair-cost' ? routes.pricing : routes.guide(g.id) }));
+---
+
+<HubView id="guides" name="Guides" items={items} indexSections={1}>
+  <IndexSection id="all-guides" n="01" label="Library" title={all.length ? 'Guides and cost guides' : 'Guides are being written'}>
+    {
+      all.length ? (
+        <ol role="list" class="hub-guides">
+          {all.map((g, i) => (
+            <li class="hub-guides__item">
+              <p class="label tnum hub-guides__meta">
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  Updated <time datetime={g.updatedAt}>{longDate(g.updatedAt)}</time>
+                </span>
+              </p>
+              <h3 class="hub-guides__name">
+                {g.href ? (
+                  <a href={g.href}>
+                    <Text text={g.h1} />
+                  </a>
+                ) : (
+                  <Text text={g.h1} />
+                )}
+              </h3>
+              {g.lead && <Text text={g.lead} as="p" class="hub-guides__lead" />}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="b-p">
+          No guide is published yet. Until then, each <a href={routes.services}>repair service page</a> lists the common symptoms, what the
+          technician checks and what is safe to try first.
+        </p>
+      )
+    }
+  </IndexSection>
+</HubView>

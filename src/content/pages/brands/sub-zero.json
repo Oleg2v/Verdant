@@ -1,0 +1,533 @@
+{
+  "id": "sub-zero",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Sub-Zero Refrigerator Repair in San Diego",
+    "description": "Sub-Zero refrigerator, freezer and wine storage repair in San Diego: service light, warm compartments, ice makers and sealed-system diagnosis."
+  },
+  "h1": "Sub-Zero refrigerator, freezer and wine storage repair in San Diego",
+  "primaryKeyword": "sub zero refrigerator repair",
+  "eyebrow": "Brand · Sub-Zero · Independent service",
+  "lead": "We repair Sub-Zero Classic, Designer and PRO refrigeration, older 600 and 700 series units, undercounter ice machines and wine storage across San Diego. We’re independent of Sub-Zero, and you see the diagnosis in writing before you approve a repair.",
+  "hero": {
+    "machine": "luxury",
+    "highlight": [
+      "column-fridge",
+      "sealed-system"
+    ],
+    "book": {
+      "machine": "refrigerator",
+      "brand": "sub-zero",
+      "symptom": null
+    }
+  },
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "built-in-refrigerators",
+      "h2": "Sub-Zero built-in refrigerator and freezer repair",
+      "eyebrow": "01 / Built-in",
+      "intro": "Sub-Zero sells full-size refrigeration in three families today: Classic, Designer and PRO. Older 500, 600 and 700 series units use different parts, so the model number matters from the first call.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Classic (CL; older BI)",
+              "text": "Built-in over-and-under, side-by-side and French-door units. The number in the model is the width, so a CL3650 is 36 inches wide."
+            },
+            {
+              "name": "Designer (DET, DEC; older IT, IC)",
+              "text": "Panel-ready columns and tall units that sit flush with the cabinetry. Column models come as refrigerator, freezer or wine units."
+            },
+            {
+              "name": "PRO (PRO3650, PRO4850, 648PRO)",
+              "text": "The Professional series. The freezer sits in drawers, and the serial tag is mounted beside them."
+            },
+            {
+              "name": "600 and 700 series",
+              "text": "Earlier built-ins such as the 601R, 611, 650 and 685, and integrated units such as the 700TC, 700TR and 736TR."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A warm compartment can trace to a dirty condenser, a fan, a temperature sensor, the defrost system, the control board or the sealed system. Sub-Zero’s current Classic guide lists the owner checks in order: a clean condenser, a door that closes, and a door that wasn’t left ajar. It also notes that higher room temperatures make the compressors run longer."
+        },
+        {
+          "type": "h3",
+          "text": "Sub-Zero not cooling? Two things that aren’t a breakdown",
+          "id": "sub-zero-not-cooling"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The display reads 38° and 0° but nothing is cold. Sub-Zero says the unit may be in Showroom Mode and asks owners to call its Customer Care line.",
+            "The interior lights are out after a door was left open. The control turns the lights off to cut heat. Close the door for one hour before you book."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sealed-system faults are the expensive ones, so they deserve a careful diagnosis. On current Classic models, Sub-Zero covers the compressor, condenser, evaporator, drier and tubing for 12 years from installation. Years one to five include labor; after that, parts only. If your unit is inside that window, call Sub-Zero first. With an independent servicer in years six to twelve, the parts must come from Sub-Zero, which won’t repay parts bought elsewhere.\n\nOur [refrigerator repair](/refrigerator-repair/) visits cover the diagnosis and the rest of the system. The written report says plainly when the sealed system is the problem."
+        }
+      ]
+    },
+    {
+      "id": "ice-makers",
+      "h2": "Sub-Zero ice maker repair",
+      "eyebrow": "02 / Ice",
+      "intro": "Sub-Zero makes ice two ways: an ice maker inside the freezer of most full-size units, and standalone undercounter machines such as the UC-15I.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When a freezer ice maker stops, Sub-Zero’s guide asks owners to check a short list before calling. Most of it takes a minute."
+        },
+        {
+          "type": "list",
+          "items": [
+            "The ice cube indicator shows on the control panel.",
+            "The ice maker has been on for at least a full day.",
+            "The freezer is near 0°F.",
+            "The ice bin is seated and the ice maker arm is down.",
+            "Water reaches the unit, and the filter was changed within 12 months.",
+            "If the house has reverse osmosis, the unit’s own filter is removed."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The ice itself tells you a lot. Hollow cubes point to a dirty condenser. Blue or green ice suggests copper corrosion in the supply line, which is a plumber’s job. Black flecks mean stop using the ice and book service."
+        },
+        {
+          "type": "h3",
+          "text": "UC-15I and undercounter ice machines",
+          "id": "sub-zero-uc-15i"
+        },
+        {
+          "type": "p",
+          "text": "The UC-15I has its own lights. CLEAN flashes when it’s time to add cleaner or sanitizer, and REPLACE FILTER turns red after 8,000 cycles. Sub-Zero asks for cleaning and sanitizing every six months, and more often with poor water quality. The machine also needs 20 to 80 psi of water pressure and a room between 50°F and 100°F.\n\nFor poor ice, Sub-Zero’s own fixes start with a cleaning, a new filter and a look at the water softener. On an [ice maker repair](/ice-maker-repair/) visit we rule those out first, then test the water valve, sensors and controls."
+        }
+      ]
+    },
+    {
+      "id": "wine-and-columns",
+      "h2": "Sub-Zero wine cooler, column and drawer repair",
+      "eyebrow": "03 / Wine and columns",
+      "intro": "Sub-Zero wine storage spans the 315W, UW-24, BW-30 and 400 series, plus Designer wine units in the DET, DEC and IW lines.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Designer wine units hold two temperature zones, but the parts are familiar: compressor, evaporator, fans, sensors and a control board. If a Designer wine unit shows 55° and 45° but won’t cool, Sub-Zero says it may be in Showroom Mode. Condensation on the glass sends you to the condenser, the door and the gasket first."
+        },
+        {
+          "type": "p",
+          "text": "The Designer wine condenser sits behind the kickplate, and Sub-Zero asks for a cleaning every 6 to 12 months. Designer columns and drawers are built into the cabinetry. A repair may mean sliding the unit forward, with care for the panels and stone. That work sits under our [luxury appliance repair](/luxury-appliance-repair/) service."
+        }
+      ]
+    },
+    {
+      "id": "service-light",
+      "h2": "Sub-Zero service light flashing? Indicators and what they mean",
+      "eyebrow": "04 / Indicators",
+      "intro": "Sub-Zero’s owner guides use indicator lights rather than numbered error codes. The service light means the control found a temperature or ice maker problem, or a condenser that needs cleaning.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "sub-zero",
+          "appliance": "Built-in refrigerator and freezer",
+          "rows": [
+            {
+              "code": "Service light, steady (BI Classic)",
+              "meaning": "The control found a temperature or ice maker problem, or a condenser that needs cleaning.",
+              "check": "Touch POWER off, check the condenser is clean, then power back on. If it stays lit, book service.",
+              "part": "Condenser coil or fan, temperature sensor"
+            },
+            {
+              "code": "Service light flashing, or flashing with a chime (BI Classic)",
+              "meaning": "A fault the owner can’t clear from the panel.",
+              "check": "Note which section is warm, then book service. The guide treats a flashing light as a service call.",
+              "part": "Diagnosed on site: fan, sensor, defrost part or sealed system"
+            },
+            {
+              "code": "SERVICE flashing (600 series, 700TCI, UC-24)",
+              "meaning": "A temperature problem, or a condenser that needs cleaning. On the 600 series it can also flag the ice maker.",
+              "check": "With power off, clean the condenser behind the grille or kickplate. On 700 series units, also switch off and on at the control panel. Book service if it keeps flashing.",
+              "part": "Condenser coil or fan, temperature sensor, ice maker"
+            },
+            {
+              "code": "Air purifier indicator flashing (BI Classic)",
+              "meaning": "The air purification cartridge is due.",
+              "check": "Replace the cartridge, then hold PURE AIR for 5 seconds to reset.",
+              "part": "Air purification cartridge"
+            },
+            {
+              "code": "Filter indicator flashing (BI Classic)",
+              "meaning": "The water filter is due.",
+              "check": "Replace the filter. Sub-Zero also suggests a new one when ice tastes bad, looks off-color or comes out small.",
+              "part": "Water filter"
+            },
+            {
+              "code": "Door indicator flashing with a chime (BI Classic)",
+              "meaning": "A door has been open more than 60 seconds.",
+              "check": "Close the door and make sure nothing blocks it.",
+              "part": "Door gasket or hinge, if it keeps happening"
+            },
+            {
+              "code": "Display shows 38° and 0°, no cooling (Classic)",
+              "meaning": "The unit may be in Showroom Mode.",
+              "check": "Call Sub-Zero Customer Care, as the guide directs.",
+              "part": "None; a setting, not a failure"
+            }
+          ],
+          "source": [
+            {
+              "label": "Sub-Zero Classic Series Use & Care Guide",
+              "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Sub-Zero legacy Classic (BI) Use & Care Guide",
+              "url": "https://www.subzero-wolf.com/szg-api/spec-library/commerce/products/sub-zero/legacy-guides/use-and-care-guides/classic-use-and-care-guide.pdf",
+              "year": "2020"
+            },
+            {
+              "label": "Sub-Zero 600 Series Use & Care Guide",
+              "url": "https://www.subzero-wolf.com/szg-api/spec-library/commerce/products/sub-zero/legacy-guides/use-and-care-guides/600-series-ucg.pdf",
+              "year": "2005"
+            },
+            {
+              "label": "Sub-Zero Integrated (700 series) Use & Care Guide",
+              "url": "https://www.subzero-wolf.com/-/media/687aa76fdda84c89853a09cff832a47e.ashx",
+              "year": "2013"
+            },
+            {
+              "label": "Sub-Zero Undercounter Use & Care Guide",
+              "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/undercounter-ucg.ashx",
+              "year": "2018"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "sub-zero",
+          "appliance": "UC-15I ice machine",
+          "rows": [
+            {
+              "code": "CLEAN green",
+              "meaning": "A clean cycle is running.",
+              "check": "Let the cycle finish.",
+              "part": "None"
+            },
+            {
+              "code": "CLEAN flashing",
+              "meaning": "Time to add ice machine cleaner or sanitizer.",
+              "check": "Follow the cleaning steps in the guide. Plan on every six months, sooner with poor water quality.",
+              "part": "None; a maintenance reminder"
+            },
+            {
+              "code": "REPLACE FILTER red",
+              "meaning": "8,000 cycles since the last filter change.",
+              "check": "Replace the filter, then hold CLEAN for 6 seconds to reset.",
+              "part": "Water filter"
+            }
+          ],
+          "source": [
+            {
+              "label": "Sub-Zero UC-15I Use & Care Guide",
+              "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/uc-15i-ucg.pdf",
+              "year": "2018"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Stop and book service if…",
+          "items": [
+            "The service light keeps flashing after the condenser is clean and the unit has been switched off and on.",
+            "You find black flecks in the ice.",
+            "Frost or ice builds up and the door gasket is torn.",
+            "You smell burning near the grille. Switch the unit off at the breaker before you call."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where to find the Sub-Zero model and serial tag",
+      "eyebrow": "05 / Model tag",
+      "intro": "The serial tag lists the model, serial number, manufacture date and refrigerant. Add a photo of it when you book, so the parts check starts before the visit.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Sub-Zero serial tag locations by product",
+          "head": [
+            "Product",
+            "Where the tag is"
+          ],
+          "rows": [
+            [
+              "Classic, BI, 500 and 600 series, over-and-under",
+              "Inside the refrigerator door, near the top hinge"
+            ],
+            [
+              "Side-by-side",
+              "Inside the freezer door, near the top hinge"
+            ],
+            [
+              "Classic French door",
+              "Inside the left-hand door, near the top hinge"
+            ],
+            [
+              "All-refrigerator or all-freezer",
+              "Inside the door, near the top hinge"
+            ],
+            [
+              "Designer column (DEC, IC)",
+              "Near the drawer guide opposite the hinge, inside the middle drawer; on DEC, behind the middle two drawers"
+            ],
+            [
+              "Designer tall (DET, IT), drawers (ID), 700 series",
+              "Inside the cabinet, left of the upper drawer"
+            ],
+            [
+              "PRO3650",
+              "Left of the freezer drawer"
+            ],
+            [
+              "PRO4850 and 648PRO",
+              "Left of the upper freezer drawer"
+            ],
+            [
+              "315W wine",
+              "On the compartment divider, behind the kickplate"
+            ],
+            [
+              "UW-24, BW-30, 400 series wine",
+              "Interior ceiling or under the control panel"
+            ],
+            [
+              "Designer wine (DET, DEC, IW)",
+              "Handle-side wall, below the control panel"
+            ],
+            [
+              "Undercounter refrigerator (UC; DEU)",
+              "Upper-left interior; on DEU, the ceiling near the left"
+            ],
+            [
+              "Ice machines (UC-15I, DEU1550I, 315I, 506, 235)",
+              "Left inside wall; some older units use the right"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Sub-Zero, Serial tag locations",
+              "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero-serial-tag-locations",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The model number decodes the unit. CL is Classic, DE is Designer and PRO is Professional. Older BI, IT, IC, ID and IW models belong to the earlier Classic and Designer lines. The type letters are R for refrigerator, F for freezer, C for combination, W for wine and I for ice."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Sub-Zero repairs",
+      "eyebrow": "06 / Job log",
+      "intro": "Recent Sub-Zero jobs from our log appear here, each with the series, the symptom, the failed part and the number of visits.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "sub-zero"
+        },
+        {
+          "type": "p",
+          "text": "We order parts after you approve the written estimate. Typical lead time on Sub-Zero parts: {{fact:parts.leadTime}}.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "If a sealed-system part is still inside Sub-Zero’s 12-year coverage, it has to come from Sub-Zero. Check your installation date before you approve an independent repair, because it can change who pays for the part."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "What a Sub-Zero repair costs",
+      "eyebrow": "07 / Cost",
+      "intro": "There’s no single Sub-Zero price. You pay the diagnostic visit, then the parts and labor on a written estimate that you approve first.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The diagnostic visit is {{fact:pricing.diagnosticFee}}.",
+          "requires": {
+            "facts": [
+              "pricing.diagnosticFee"
+            ]
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            "Which system failed. A fan or sensor is a short job; a compressor or evaporator is a sealed-system repair.",
+            "Warranty status. A sealed-system part inside the 12-year window comes from Sub-Zero, which changes who pays for it.",
+            "How the unit is built in. A Designer column behind custom panels takes longer to reach than a freestanding refrigerator.",
+            "The water supply. An ice fault can sit in the line, the valve or the filter rather than the ice maker."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Our [San Diego appliance repair cost guide](/appliance-repair-cost/) breaks down what moves the price by repair type. If the unit is old and the quote is large, the [guide to repairing or replacing an appliance](/guides/repair-or-replace-appliance/) shows how to weigh it."
+        }
+      ]
+    },
+    {
+      "id": "coastal",
+      "h2": "Sub-Zero kitchens from La Jolla to Rancho Santa Fe",
+      "eyebrow": "08 / Local",
+      "intro": "Two local facts shape Sub-Zero care here: hard tap water and very different summer heat a few miles apart.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Homes in [La Jolla](/service-areas/la-jolla/), [Del Mar](/service-areas/del-mar/) and [Carmel Valley](/service-areas/carmel-valley/) all get water treated by the City of San Diego. Its 2025 report puts average hardness at 242 ppm, about 14 grains per gallon. Sub-Zero’s ice machine guide says poor water quality may call for more frequent cleaning, so keep to the schedule. The [hard water guide](/guides/san-diego-hard-water-appliances/) explains the numbers."
+        },
+        {
+          "type": "p",
+          "text": "[Rancho Santa Fe](/service-areas/rancho-santa-fe/) draws on Santa Fe Irrigation District water at 235 ppm, or Olivenhain at 200 ppm. It also runs hotter. NOAA’s Rancho Bernardo station averages 21 days a year at 90°F or above. The SeaWorld station on the coast averages 0.3. Sub-Zero notes that heat makes compressors run longer, so an inland condenser earns its cleaning schedule."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a Sub-Zero refrigerator be rebuilt?",
+      "a": "In practice, yes: the failed part is replaced, not the whole unit. Fans, sensors, control boards, gaskets, ice makers and sealed-system parts can all be changed one at a time. Whether a large repair makes sense depends on the unit’s age and the quote. The written estimate gives you the number to decide with."
+    },
+    {
+      "q": "How long do Sub-Zero refrigerators last?",
+      "a": "Sub-Zero says it tests every component so its refrigeration can handle at least 20 years of everyday use. Owners control two things that help: a clean condenser and a door gasket that seals. Our [appliance lifespan guide](/guides/appliance-lifespan/) compares other machines."
+    },
+    {
+      "q": "How do I reset the service light on a Sub-Zero?",
+      "a": "On BI Classic models, Sub-Zero says to touch POWER off, make sure the condenser is clean, then turn the unit back on. On 600 series, 700 series and undercounter units, start with a condenser cleaning. If the light stays on or flashes again, the control has found a fault an owner can’t clear."
+    },
+    {
+      "q": "Is my Sub-Zero still covered by the manufacturer?",
+      "a": "Current Classic models carry a full two-year warranty, a full five-year sealed-system warranty and a limited 12-year sealed-system warranty, counted from installation. Check your dates with Sub-Zero before booking anyone. If it’s covered, Sub-Zero’s own service network is the right first call."
+    },
+    {
+      "q": "Why are my Sub-Zero ice cubes hollow?",
+      "a": "Sub-Zero’s first fix for hollow cubes is a condenser cleaning. Turn the power off at the control panel, flip up the grille, and brush and vacuum in the direction of the fins. Sub-Zero also suggests a new water filter when cubes turn hollow. If the cubes stay hollow after both, the cause is deeper in the system."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "ice-maker-repair",
+      "luxury-appliance-repair"
+    ],
+    "brands": [
+      "wolf",
+      "viking",
+      "thermador"
+    ],
+    "areas": [
+      "la-jolla",
+      "del-mar",
+      "rancho-santa-fe",
+      "carmel-valley"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "appliance-lifespan",
+      "repair-or-replace-appliance"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Sub-Zero Classic Series Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Sub-Zero legacy Classic (BI) Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/szg-api/spec-library/commerce/products/sub-zero/legacy-guides/use-and-care-guides/classic-use-and-care-guide.pdf",
+      "year": "2020"
+    },
+    {
+      "label": "Sub-Zero 600 Series Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/szg-api/spec-library/commerce/products/sub-zero/legacy-guides/use-and-care-guides/600-series-ucg.pdf",
+      "year": "2005"
+    },
+    {
+      "label": "Sub-Zero Integrated (700 series) Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/687aa76fdda84c89853a09cff832a47e.ashx",
+      "year": "2013"
+    },
+    {
+      "label": "Sub-Zero Undercounter Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/undercounter-ucg.ashx",
+      "year": "2018"
+    },
+    {
+      "label": "Sub-Zero UC-15I Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/uc-15i-ucg.pdf",
+      "year": "2018"
+    },
+    {
+      "label": "Sub-Zero Designer Wine Storage Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/designer-series-wine-use-and-care-guide.pdf",
+      "year": "2022"
+    },
+    {
+      "label": "Sub-Zero, Serial tag locations",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero-serial-tag-locations",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, Model number key",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/sub-zero-model-number-key",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, Discover Sub-Zero refrigeration",
+      "url": "https://www.subzero-wolf.com/refrigeration/discover-sub-zero",
+      "year": "2026"
+    },
+    {
+      "label": "City of San Diego, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+      "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain Municipal Water District, Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 (annual/seasonal)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+      "year": "2021"
+    }
+  ],
+  "author": null,
+  "_notes": "Luxury brand page. Indicators, tag locations, model key, warranty terms and lifespan verified 2026-12-03 against subzero-wolf.com guides and answer pages (see sources). Sub-Zero shows indicator lights, not numbered codes, in its owner guides; no numbered codes were published. Wine 'Showroom Mode' and condenser interval from the Designer wine guide. Hardness from doc 14 (City of SD 242 ppm / 14.1 gpg; SFID 235; OMWD 200); NOAA ≥90°F days: SeaWorld 0.3, Rancho Bernardo 21.0 (doc 14). 'Counted from installation' in the warranty FAQ reflects the guide's 'date of original installation' wording; recheck if Sub-Zero changes terms. Owner to confirm: UC-15I and wine units are serviced; whether sealed-system repair (EPA 608) is done in-house or referred."
+}

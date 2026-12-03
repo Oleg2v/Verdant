@@ -1,0 +1,611 @@
+{
+  "id": "wolf",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Wolf Oven, Range & Cooktop Repair in San Diego",
+    "description": "Wolf oven, range, cooktop and steam oven repair in San Diego: no heat, ignition faults, error codes such as 4910, control boards. Written estimate first."
+  },
+  "h1": "Wolf oven, range and cooktop repair in San Diego",
+  "primaryKeyword": "wolf oven repair",
+  "eyebrow": "Brand · Wolf · Independent service",
+  "lead": "We repair Wolf wall ovens, steam ovens, dual-fuel and gas ranges, rangetops, cooktops and warming drawers across San Diego. We work independently of Wolf, and every repair starts with a written diagnosis.",
+  "hero": {
+    "machine": "oven",
+    "highlight": [
+      "cooling-fan",
+      "temp-sensor"
+    ],
+    "book": {
+      "machine": "oven",
+      "brand": "wolf",
+      "symptom": null
+    }
+  },
+  "temp": "heat",
+  "toc": true,
+  "sections": [
+    {
+      "id": "wall-ovens",
+      "h2": "Wolf oven repair: E Series and M Series wall ovens",
+      "eyebrow": "01 / Wall ovens",
+      "intro": "Wolf wall ovens come as singles (SO) and doubles (DO). The letters before the size give the family. TE, PE and CE are E Series. TM, PM and CM are M Series, in transitional, professional and contemporary trim.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "E Series (SO30, DO30, SO3050, DO3050)",
+              "text": "Touchscreen wall ovens. Codes such as 4021, 3311 and 4910 come from this family."
+            },
+            {
+              "name": "M Series (TM, PM, CM)",
+              "text": "Wolf’s other current wall oven family. Wolf lists the 4910 and 4A10 fan codes for it too."
+            },
+            {
+              "name": "Convection steam (CSO) and speed ovens",
+              "text": "Built-in ovens with their own messages. The steam oven runs from a water tank and a boiler."
+            },
+            {
+              "name": "Legacy L Series and older E Series",
+              "text": "Earlier wall ovens with their own codes, such as COOL FAN on the L Series."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "When a Wolf oven won’t heat, we test a short list of parts. Those are the bake and broil elements, temperature sensor, thermal cutoff, cooling fans and control board. Wolf’s own codes point at the same parts. A 4021 flags a missing bake element load, a 3311 an open thermal cutoff, a 3222 an open lower-oven sensor."
+        },
+        {
+          "type": "h3",
+          "text": "Wolf oven not heating or not responding: owner checks",
+          "id": "wolf-oven-not-heating"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Check the clock. E Series ovens switch off after 12 hours of continuous use, except in Dehydration and Sabbath.",
+            "Look for the Sabbath icon. While Sabbath is on, the controls won’t respond in the usual way.",
+            "If the touchscreen ignores you, touch and hold LOCK for three seconds. Use a clean, warm fingertip, not a nail.",
+            "On a double oven, the second cavity can’t run while the first is cleaning.",
+            "Turn the oven’s breaker off for 30 seconds, then back on, and test again."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If the oven preheats but food stays underdone, or turning the heat up changes nothing, Wolf says that needs a service call. Popping or banging in a new oven is normal expansion, and Wolf says it can take several uses to fade. Our [oven repair](/oven-repair/) visits test the elements, sensors and cooling fans before anything is ordered."
+        }
+      ]
+    },
+    {
+      "id": "steam-ovens",
+      "h2": "Wolf convection steam oven repair",
+      "eyebrow": "02 / Steam ovens",
+      "intro": "A Wolf convection steam oven boils water from a tank into a boiler. Most of its messages are about that water.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wolf says the steam oven needs minerals in its water. Use fresh, cold tap water, never demineralized, filtered or distilled. If the house has whole-home filtration, use bottled drinking water instead. Before first use, test the water with the strip in the box and enter the hardness; the oven defaults to hard."
+        },
+        {
+          "type": "p",
+          "text": "Descaling takes about 45 minutes, and Wolf calls for it every 6 to 18 months depending on the water. It specifies Durgol Swiss Steamer solution. When the screen reads “Boiler Scaled Up, Please Descale!”, the fix is a descale cycle, not a repair. “Appliance Blocked, Descaling Necessary” that stays after descaling is a service call."
+        },
+        {
+          "type": "p",
+          "text": "Some messages look worse than they are. “Do Not Remove Water Tank” only means the boiler is still above 175°F, and it pumps out once the water cools. E78 with F24 points to the drain. Wolf’s fix is to pour water down the drain and clean the drain filter."
+        }
+      ]
+    },
+    {
+      "id": "ranges-cooktops",
+      "h2": "Wolf range, rangetop and cooktop repair",
+      "eyebrow": "03 / Ranges and cooktops",
+      "intro": "Wolf model codes name the fuel. DF is dual fuel, GR is gas, IR is induction and SRT is a rangetop. CG, CI and CE are gas, induction and electric cooktops.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wolf lists why a gas burner clicks or won’t light. Causes include a spillover, a cap or ring out of place, or pan size. Others are the spark module, switch or igniter, the gas supply, or outlet wiring and polarity. Running the oven can also affect surface burners on R Series gas ranges."
+        },
+        {
+          "type": "h3",
+          "text": "Wolf burner clicking or won’t light",
+          "id": "wolf-burner-clicking"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Let it dry",
+              "text": "After a spill, let the burner dry fully. Wolf allows a hair dryer on low."
+            },
+            {
+              "title": "Clean the ports and igniter",
+              "text": "Clear the ring holes with a toothpick, and brush the igniter gently with a dry toothbrush."
+            },
+            {
+              "title": "Seat the parts",
+              "text": "Center the cap and ring on the burner base so they sit flat."
+            },
+            {
+              "title": "Reset the power",
+              "text": "Turn the range’s breaker off for 30 seconds, then on. If it sparks while the burners are off, Wolf says to call an electrician."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "If you smell gas",
+          "text": "Don’t touch switches or try to light a burner. Leave the home, then call SDG&E or 911 from outside."
+        },
+        {
+          "type": "p",
+          "text": "On legacy dual-fuel ranges, ERR OC in the oven selector window means the range lost contact with the oven controller. Wolf’s fix is owner-level. Turn the breaker off, pull the selector knob, then clean and dry the contacts on its stem. Push it back firmly and restore power.\n\nInduction tops are a different job. There are no flames, but there are coils, a generator and a glass top. Wolf’s residential warranty lists induction generators among the parts it covers for five years. Burners, igniters and induction work all fall under our [stove and cooktop repair](/stove-cooktop-repair/) service."
+        }
+      ]
+    },
+    {
+      "id": "warming-drawers",
+      "h2": "Wolf warming drawer repair",
+      "eyebrow": "04 / Warming drawers",
+      "intro": "Wolf warming drawers carry WWD model numbers, and the drawer has to come out to read its tag.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Inside, a warming drawer is mostly a heating element, a temperature sensor, the controls and the drawer slides. When it stops warming, check the breaker and the setting first; then the element and sensor get tested. The serial tag sits on the left front floor of the inner cabinet. Built-in suite work is part of our [luxury appliance repair](/luxury-appliance-repair/) service."
+        }
+      ]
+    },
+    {
+      "id": "error-codes",
+      "h2": "Wolf error codes: 4910, 4021, E49 and more",
+      "eyebrow": "05 / Codes",
+      "intro": "Wolf publishes its codes with a cause and, sometimes, one owner step. Where Wolf gives no owner step, the only safe move is to stop using the oven and book service.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "wolf",
+          "appliance": "E Series and M Series wall ovens",
+          "rows": [
+            {
+              "code": "4910",
+              "meaning": "Upper cooling fan stall detected by its hall-effect sensor.",
+              "check": "None for owners. Wolf says service is required.",
+              "part": "Upper cooling fan or its sensor"
+            },
+            {
+              "code": "4A10",
+              "meaning": "Lower cooling fan stall detected (SO3050, DO3050 and M Series).",
+              "check": "None for owners. Wolf says service is required.",
+              "part": "Lower cooling fan or its sensor"
+            },
+            {
+              "code": "4021",
+              "meaning": "Bake element load missing, upper or single oven.",
+              "check": "Breaker off for 30 seconds, then retest. Book service if it returns.",
+              "part": "Bake element or its connection"
+            },
+            {
+              "code": "3311",
+              "meaning": "Thermal cutoff (TCO) open, upper or single oven.",
+              "check": "Breaker off for 30 seconds, then retest. Book service if it returns.",
+              "part": "Thermal cutoff; the cause of the overheat is checked too"
+            },
+            {
+              "code": "3222",
+              "meaning": "Lower oven temperature sensor (RTD) open.",
+              "check": "None for owners. Book service.",
+              "part": "Lower oven temperature sensor"
+            },
+            {
+              "code": "6120",
+              "meaning": "Control network (CAN) fault on newer E Series ovens.",
+              "check": "If it doesn’t come back, Wolf says no action is needed.",
+              "part": "Control board or harness, if it repeats"
+            },
+            {
+              "code": "6020 / 6030",
+              "meaning": "Control network (RS485) fault on SO3050 and DO3050.",
+              "check": "Breaker off for 30 seconds, then retest.",
+              "part": "Control board or harness, if it repeats"
+            }
+          ],
+          "source": [
+            {
+              "label": "Wolf, E Series oven 4910 error",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/e-series-oven-upper-cooling-fan-hes-stall-detected--4910-error",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, M Series wall oven fault code 4910",
+              "url": "https://subzero-wolf.com/assistance/answers/wolf/m-series-oven/m-series-wall-oven-fault-code-4910",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, E Series lower oven 4A10 error",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/e-series-lower-oven-cooling-fan-hes-stall-detected---4a10-error",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, M Series wall oven fault code 4A10",
+              "url": "https://subzero-wolf.com/assistance/answers/wolf/m-series-oven/m-series-wall-oven-fault-code-4a10",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, E Series error code 4021",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/e-series-error-code-4021",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, E Series 3311 error",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/e-series-oven-upper-or-single-oven-tco-open---3311-error",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, E Series error code 3222",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/wolf-e-series-oven-error-code-3222",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, E Series error code 6120",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/wolf-e-series-oven-error-code-6120",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, SO3050/DO3050 6020 error",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/e-series-oven/e-series--so3050--do3050--oven-mcb-rs485-network-fault---6020-er",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "wolf",
+          "appliance": "Convection steam oven",
+          "rows": [
+            {
+              "code": "E49 (F10)",
+              "meaning": "A touch key is jammed, moisture is on the control, or the element or relay board has failed.",
+              "check": "Wipe the control panel dry. Book service if the code returns.",
+              "part": "Control panel or relay board"
+            },
+            {
+              "code": "E33 (F12)",
+              "meaning": "Processor fault, moisture on the relay board, or a shorted power-unit temperature sensor.",
+              "check": "Book service.",
+              "part": "Relay board or temperature sensor"
+            },
+            {
+              "code": "E48 (F8)",
+              "meaning": "A relay is stuck, or the relay board or its supply plug has failed.",
+              "check": "Book service.",
+              "part": "Relay board"
+            },
+            {
+              "code": "E98",
+              "meaning": "Operating system issue.",
+              "check": "Book service.",
+              "part": "Control electronics"
+            },
+            {
+              "code": "E78 with F24",
+              "meaning": "Wolf’s fix points to the drain.",
+              "check": "Pour water down the drain and clean the drain filter.",
+              "part": "Drain filter; drain pump if it persists"
+            },
+            {
+              "code": "Boiler Scaled Up, Please Descale!",
+              "meaning": "Mineral scale in the boiler.",
+              "check": "Run a descale cycle with Durgol Swiss Steamer.",
+              "part": "None; maintenance"
+            },
+            {
+              "code": "Appliance Blocked, Descaling Necessary",
+              "meaning": "Scale has blocked operation.",
+              "check": "Descale. If the message stays, book service.",
+              "part": "Boiler or water path, if descaling fails"
+            }
+          ],
+          "source": [
+            {
+              "label": "Wolf Convection Steam Oven Use & Care Guide",
+              "url": "https://mx.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/wolf/convection-steam-oven-use-and-care-guide.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Wolf, Convection steam oven error code E49",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/convection-steam-oven/convection-steam-oven-error-code-e49",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, Convection steam oven error code E33",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/convection-steam-oven/convection-steam-oven-error-code-e33",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, Convection steam oven error code E48",
+              "url": "https://subzero-wolf.com/assistance/answers/wolf/convection-steam-oven/convection-steam-oven-error-code-e48",
+              "year": "2026"
+            },
+            {
+              "label": "Wolf, Convection steam oven error code E98",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/convection-steam-oven/convection-steam-oven-error-code-e98",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "wolf",
+          "appliance": "Legacy dual-fuel range",
+          "rows": [
+            {
+              "code": "ERR OC",
+              "meaning": "The range lost communication with the oven controller.",
+              "check": "Breaker off. Remove the selector knob, clean and dry the stem contacts, reseat it firmly, then restore power.",
+              "part": "Selector knob contacts; controller if it repeats"
+            }
+          ],
+          "source": [
+            {
+              "label": "Wolf, Dual fuel displays ERR OC",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/legacy-dual-fuel-range/dual-fuel-displays-err-oc",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where to find the Wolf model and serial number",
+      "eyebrow": "06 / Model tag",
+      "intro": "Every Wolf product has a rating plate with the model and serial number. A photo of it with your booking lets us check part numbers before the visit.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Wolf rating plate locations by product",
+          "head": [
+            "Product",
+            "Where the plate is"
+          ],
+          "rows": [
+            [
+              "Dual-fuel, gas (GR) and induction ranges",
+              "Bottom of the control panel, far right; open the oven door"
+            ],
+            [
+              "R Series gas range and RT rangetop",
+              "Under the left burner pan, on the left side wall"
+            ],
+            [
+              "SRT rangetop",
+              "Bottom of the control panel, far right"
+            ],
+            [
+              "Induction cooktop",
+              "Bottom of the cooktop"
+            ],
+            [
+              "M Series and E Series SO3050 / DO3050 ovens",
+              "Near the bottom trim on the left; lower oven on doubles"
+            ],
+            [
+              "E Series SO30 / DO30 ovens",
+              "Below the control panel, on the right"
+            ],
+            [
+              "Convection steam and speed ovens",
+              "Left side of the front face frame"
+            ],
+            [
+              "Warming drawer",
+              "Left front floor of the inner cabinet"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Wolf, Serial tag locations",
+              "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-serial-tag-locations",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Model numbers end with useful letters. On a range or rangetop, G means griddle, C charbroiler and F French top, and -LP marks a propane model. That suffix matters, because burner orifices differ between natural gas and propane."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Wolf repairs",
+      "eyebrow": "07 / Job log",
+      "intro": "Wolf jobs from our log appear here: the model family, the code or symptom, the failed part and the number of visits.",
+      "blocks": [
+        {
+          "type": "jobs",
+          "brand": "wolf"
+        },
+        {
+          "type": "p",
+          "text": "Once you approve the estimate, we order the part. Typical lead time on Wolf parts: {{fact:parts.leadTime}}.",
+          "requires": {
+            "facts": [
+              "parts.leadTime"
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "During Wolf’s five-year parts coverage, an independent servicer can’t supply a covered burner, element, control board or induction generator. That part has to come from Wolf. Labor is yours either way after year two."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "What a Wolf repair costs",
+      "eyebrow": "08 / Cost",
+      "intro": "A Wolf repair costs the diagnostic visit plus the parts and labor on a written estimate. You approve that number before any work starts.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The diagnostic visit is {{fact:pricing.diagnosticFee}}.",
+          "requires": {
+            "facts": [
+              "pricing.diagnosticFee"
+            ]
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            "The fault. Cleaning a burner or reseating a knob is quick; a control board or cooling fan means a part and more labor.",
+            "Fuel and build. A dual-fuel range has both gas and electric systems to test.",
+            "Installation. Some wall oven repairs mean sliding the oven out of its cabinet.",
+            "Warranty. Wolf supplies covered parts for five years, which can take the part off your bill."
+          ]
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "See typical figures by repair type in our [appliance repair cost breakdown for San Diego](/appliance-repair-cost/). For an older range facing a large repair, our [repair-or-replace guide](/guides/repair-or-replace-appliance/) helps you compare."
+        }
+      ]
+    },
+    {
+      "id": "coastal",
+      "h2": "Wolf ovens and ranges in coastal San Diego homes",
+      "eyebrow": "09 / Local",
+      "intro": "Local water matters more to a Wolf steam oven than to almost anything else in the kitchen.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In [La Jolla](/service-areas/la-jolla/), [Del Mar](/service-areas/del-mar/) and [Carmel Valley](/service-areas/carmel-valley/), tap water comes from the City of San Diego at 242 ppm hardness on average. That’s the mineral content a Wolf steam oven expects, as long as the hardness setting matches. Enter it from the test strip once, and the descale reminder follows your real water. Our [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) has the numbers by supplier."
+        },
+        {
+          "type": "p",
+          "text": "[Rancho Santa Fe](/service-areas/rancho-santa-fe/) is served by the Santa Fe Irrigation District at 235 ppm or Olivenhain at 200 ppm. Homes there with whole-house filtration should fill the steam oven with bottled drinking water, as Wolf directs. Gated neighborhoods have their own vendor rules: Fairbanks Ranch schedules service visits online, and The Crosby issues visitor passes. Put the gate details in your booking notes."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do you reset a Wolf oven?",
+      "a": "Turn the oven’s circuit breaker off for 30 seconds, then back on, and test it again. That’s Wolf’s first step for most E Series and M Series codes. If the touchscreen is unresponsive, touch and hold LOCK for three seconds and check for the Sabbath icon. A code that comes back after a reset needs service."
+    },
+    {
+      "q": "What does error 4910 mean on a Wolf oven?",
+      "a": "It means the upper cooling fan has stalled, as detected by its hall-effect sensor. Wolf offers no owner fix for 4910 and says service is required. Stop using the oven until it’s checked, because that fan keeps the electronics cool."
+    },
+    {
+      "q": "Why won’t my Wolf burner stop clicking?",
+      "a": "Wolf’s first suspects are a spill or moisture on the igniter, or a cap and ring that aren’t seated flat. Let the burner dry, clear the ports with a toothpick, brush the igniter with a dry toothbrush and recenter the cap. If it clicks with every knob off, Wolf points to outlet wiring and an electrician."
+    },
+    {
+      "q": "What water should go in a Wolf steam oven?",
+      "a": "Fresh, cold tap water. Wolf says the oven needs minerals to work, so don’t use distilled, demineralized or filtered water. If your home has whole-house filtration, use bottled drinking water. Set the hardness from the supplied test strip before first use."
+    },
+    {
+      "q": "Does Wolf still cover parts after the first two years?",
+      "a": "For five years from installation, Wolf covers certain parts: gas burners, electric heating elements, control boards, magnetron tubes and induction generators. Labor is the owner’s cost after year two. With an independent servicer, Wolf requires you to get those parts from Wolf, and it won’t repay parts bought elsewhere."
+    }
+  ],
+  "related": {
+    "services": [
+      "oven-repair",
+      "stove-cooktop-repair",
+      "luxury-appliance-repair"
+    ],
+    "brands": [
+      "sub-zero",
+      "thermador",
+      "viking"
+    ],
+    "areas": [
+      "la-jolla",
+      "del-mar",
+      "rancho-santa-fe",
+      "carmel-valley"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "repair-or-replace-appliance"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Wolf E Series Oven Use & Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/wolf/e-series-oven-use-and-care-guide.pdf",
+      "year": "2021"
+    },
+    {
+      "label": "Wolf Convection Steam Oven Use & Care Guide",
+      "url": "https://mx.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/wolf/convection-steam-oven-use-and-care-guide.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Wolf, L Series wall oven error code COOL FAN",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/l-series-wall-oven/l-series-wall-oven-error-code-cool-fan",
+      "year": "2026"
+    },
+    {
+      "label": "Wolf, Gas surface burner not operating due to spillover",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/gas-surface-burner-not-operating-due-to-spillover",
+      "year": "2026"
+    },
+    {
+      "label": "Wolf, Gas surface burner clicking",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/gas-surface-burner-clicking",
+      "year": "2026"
+    },
+    {
+      "label": "Wolf, R Series gas range burners click or don’t ignite during oven use",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/r-series-gas-range-surface-burners-click-or-do-not-ignite-during-oven-use",
+      "year": "2026"
+    },
+    {
+      "label": "Wolf, Serial tag locations",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-serial-tag-locations",
+      "year": "2026"
+    },
+    {
+      "label": "Wolf, Model number key",
+      "url": "https://www.subzero-wolf.com/assistance/answers/wolf/common/wolf-model-number-key",
+      "year": "2026"
+    },
+    {
+      "label": "City of San Diego, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+      "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain Municipal Water District, Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Fairbanks Ranch Association, Security and vendor access",
+      "url": "https://members.thefairbanksranch.com/about/security",
+      "year": "2026"
+    },
+    {
+      "label": "The Crosby Estate, Rules and Regulations",
+      "url": "https://crosbyestate.org/wp-content/uploads/2014/09/Crosby-Rules-Regulations.pdf",
+      "year": "2014"
+    }
+  ],
+  "author": null,
+  "_notes": "Luxury brand page. Codes verified 2026-12-03 on subzero-wolf.com answer pages (4910, 4A10, 4021, 3311, 3222, 6120, 6020/6030, CSO E49/E33/E48/E98, legacy DF ERR OC) and in the E Series and CSO use and care guides (E78/F24, descale messages, water rules). E49 owner step combines Wolf's 'moisture on the control' cause with the generic breaker reset; tech reviewer to confirm. Warranty terms from the E Series guide (full 2-year; limited 5-year parts; non-certified service must source parts from Wolf). Microwave drawers deliberately omitted: brands.json does not list Wolf microwaves as a serviced product. Hardness from doc 14. Owner to confirm: convection steam ovens, speed ovens and induction are serviced."
+}

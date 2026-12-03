@@ -9,7 +9,7 @@
  * read it without editing this file. Validate anything structural here, though.
  */
 import { defineCollection, reference } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MACHINE_IDS, MACHINE_PARTS, type MachineId } from './lib/taxonomy';
 
@@ -89,6 +89,9 @@ const areas = defineCollection({
     lon: z.number().min(-117.6).max(-116.8),
     /** true = gets /service-areas/<id>/ (still subject to the doc 04 §7.4 uniqueness gate). */
     page: z.boolean(),
+    /** Area index gate (src/lib/pages.ts areaIndexable): the owner confirms they work this city. Production
+     *  city pages are indexed only with this flag, a valid page JSON and at least one real job. */
+    ownerConfirmed: z.boolean().optional(),
     wikipedia: z.url().optional(),
     seo: seo.optional(),
     water: z.array(water).optional(),
@@ -146,4 +149,157 @@ const symptoms = defineCollection({
     }),
 });
 
-export const collections = { services, brands, areas, faqs, symptoms };
+// ---------------------------------------------------------------- page content (docs/PAGE-CONTENT-CONTRACT.md)
+/**
+ * Every v1 page except home and /book/: one JSON file in src/content/pages/<folder>/<id>.json, written by
+ * copywriters and checked by scripts/check-page-content.mjs. The schema mirrors the contract loosely:
+ * unknown keys are kept (writers may add `_notes` or new optional fields), required fields fail the build
+ * with the file and path in the message. Gates (status, requires, HVAC, the area index gate) live in
+ * src/lib/pages.ts, never here.
+ */
+const PAGE_FAMILIES = ['service', 'brand', 'area', 'guide', 'cost', 'hub', 'page', 'legal'] as const;
+const kebab = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case (a-z, 0-9, single hyphens)');
+const copy = z.string().min(1, 'must not be empty');
+/** Optional `requires` gate on any object (src/lib/copy.ts Requires). */
+const requires = z
+  .looseObject({
+    facts: z.array(z.string()).optional(),
+    claims: z.array(z.string()).optional(),
+    feature: z.literal('hvac').optional(),
+    sms: z.boolean().optional(),
+    mode: z.literal('preview').optional(),
+  })
+  .optional();
+const source = z.looseObject({
+  label: copy,
+  url: z.url({ protocol: /^https?$/, message: 'source url must be absolute (https://…)' }),
+  year: z.coerce.string().optional(),
+});
+const sources = z.array(source);
+/** Booking pre-fill: machine (or service id), brand id/name, symptom id or slug. */
+const prefill = {
+  machine: z.string().nullish(),
+  brand: z.string().nullish(),
+  symptom: z.string().nullish(),
+};
+const item = <T extends z.ZodRawShape>(shape: T) => z.looseObject({ ...shape, requires });
+
+const block = z.discriminatedUnion('type', [
+  item({ type: z.literal('p'), text: copy }),
+  item({ type: z.literal('h3'), text: copy, id: kebab.optional() }),
+  item({ type: z.literal('list'), items: z.array(copy).min(1), ordered: z.boolean().optional() }),
+  item({
+    type: z.literal('table'),
+    caption: copy,
+    head: z.array(z.string()).min(1),
+    rows: z.array(z.array(z.coerce.string())).min(1),
+    source: sources.optional(),
+    numeric: z.array(z.number().int().min(0)).optional(),
+  }),
+  item({ type: z.literal('callout'), tone: z.enum(['safety', 'stop', 'note']), title: copy, text: z.string().optional(), items: z.array(copy).optional() }),
+  item({
+    type: z.literal('symptoms'),
+    machine,
+    items: z.array(item({ symptom: z.string(), more: z.string().optional(), check: z.array(copy).optional() })).min(1),
+  }),
+  item({ type: z.literal('diagram'), machine, exploded: z.boolean().optional(), highlight: z.array(z.string()).optional(), caption: copy }),
+  item({ type: z.literal('types'), items: z.array(item({ name: copy, text: z.string().default('') })).min(1) }),
+  item({
+    type: z.literal('codes'),
+    brand: copy,
+    appliance: copy,
+    caption: z.string().optional(),
+    rows: z.array(z.looseObject({ code: z.coerce.string(), meaning: copy, check: copy, part: copy })).min(1),
+    source: sources.min(1, 'codes need the manufacturer source'),
+  }),
+  item({ type: z.literal('steps'), items: z.array(item({ title: copy, text: z.string().default('') })).min(1) }),
+  item({
+    type: z.literal('stats'),
+    items: z.array(item({ value: z.coerce.string(), label: copy, text: z.string().optional(), source: sources.optional() })).min(1),
+  }),
+  item({ type: z.literal('links'), kind: z.enum(['services', 'brands', 'areas', 'guides']), ids: z.array(z.string()).min(1), intro: z.string().optional() }),
+  item({ type: z.literal('jobs'), machine: z.string().optional(), brand: z.string().optional(), area: z.string().optional() }),
+  item({ type: z.literal('reviews'), area: z.string().optional() }),
+  item({ type: z.literal('shared'), block: z.enum(['process', 'pricing', 'warranty']) }),
+  item({ type: z.literal('cta'), text: copy, label: z.string().optional(), ...prefill, area: z.string().nullish(), source: copy }),
+  item({ type: z.literal('zips') }),
+  item({ type: z.literal('map'), area: z.string().optional() }),
+  item({ type: z.literal('legal'), text: copy }),
+]);
+
+const section = item({
+  id: kebab,
+  h2: copy,
+  eyebrow: z.string().optional(),
+  intro: z.string().optional(),
+  surface: z.enum(['paper', 'paper-2', 'ink']).default('paper'),
+  temp: temp.optional(),
+  blocks: z.array(block).default([]),
+});
+
+const pages = defineCollection({
+  loader: glob({
+    pattern: '**/*.json',
+    base: './src/content/pages',
+    generateId: ({ entry }) => entry.replace(/\.json$/, ''),
+  }),
+  schema: z
+    .looseObject({
+      id: kebab,
+      family: z.enum(PAGE_FAMILIES),
+      status,
+      updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'updatedAt must be YYYY-MM-DD'),
+      /** Contract extension: first publication date (Article datePublished). Default: updatedAt. */
+      publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+      requires,
+      seo: z.looseObject({ title: copy, description: copy }),
+      h1: copy,
+      primaryKeyword: z.string().optional(),
+      eyebrow: z.string().optional(),
+      lead: z.string().optional(),
+      hero: z
+        .looseObject({
+          machine: machine.optional(),
+          highlight: z.array(z.string()).default([]),
+          book: z.looseObject(prefill).nullish(),
+        })
+        .optional(),
+      temp: temp.optional(),
+      toc: z.boolean().optional(),
+      sections: z.array(section).min(1, 'a page needs at least one section'),
+      faq: z
+        .array(item({ q: copy, a: copy, facts: z.array(z.string()).optional(), group: z.string().optional() }))
+        .default([]),
+      related: z
+        .looseObject({
+          services: z.array(z.string()).default([]),
+          brands: z.array(z.string()).default([]),
+          areas: z.array(z.string()).default([]),
+          guides: z.array(z.string()).default([]),
+        })
+        .optional(),
+      sources: sources.default([]),
+      author: z.looseObject({ name: copy, role: z.string().optional() }).nullish(),
+      /** Contract extension (area pages): the hero "city spec sheet" cards. Default: areas.json data. */
+      spec: z
+        .array(item({ value: z.coerce.string(), label: copy, text: z.string().optional(), source: sources.optional() }))
+        .optional(),
+    })
+    .superRefine((p, ctx) => {
+      const parts = (m: string | undefined) => (m ? (MACHINE_PARTS[m as MachineId] as readonly string[]) : []);
+      for (const h of p.hero?.highlight ?? []) {
+        if (!parts(p.hero?.machine).includes(h))
+          ctx.addIssue({ code: 'custom', path: ['hero', 'highlight'], message: `part "${h}" is not in MACHINE_PARTS.${p.hero?.machine ?? '(no hero.machine)'}` });
+      }
+      p.sections.forEach((s, i) =>
+        s.blocks.forEach((b, j) => {
+          if (b.type !== 'diagram') return;
+          for (const h of b.highlight ?? [])
+            if (!parts(b.machine).includes(h))
+              ctx.addIssue({ code: 'custom', path: ['sections', i, 'blocks', j, 'highlight'], message: `part "${h}" is not in MACHINE_PARTS.${b.machine}` });
+        }),
+      );
+    }),
+});
+
+export const collections = { services, brands, areas, faqs, symptoms, pages };

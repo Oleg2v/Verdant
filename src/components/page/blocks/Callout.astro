@@ -1,0 +1,38 @@
+---
+/**
+ * Boxed note. tone: safety (shut off power / gas first), stop ("Stop and call if…", heat accent), note.
+ * role="note" keeps it out of the landmark list; the icon is decorative, the title carries the meaning.
+ */
+import Text from '../Text.astro';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'callout'>;
+}
+const { block: b } = Astro.props;
+const ICON = {
+  safety: 'M8 1.5 14.5 4v4.2c0 3.3-2.7 5.6-6.5 6.3-3.8-.7-6.5-3-6.5-6.3V4zM8 5v4M8 11v.3',
+  stop: 'M8 1.75 15 14H1zM8 6.5v3.5M8 12v.25',
+  note: 'M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM8 7v4.5M8 4.75V5',
+} as const;
+const items = (b.items ?? []).filter(Boolean);
+---
+
+<div class="b-call" data-tone={b.tone} data-temp={b.tone === 'stop' ? 'heat' : undefined} role="note">
+  <p class="b-call__t">
+    <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"
+      ><path d={ICON[b.tone]}></path></svg
+    >
+    <Text text={b.title} />
+  </p>
+  {b.text && <Text text={b.text} as="p" paras class="b-call__x" />}
+  {
+    items.length > 0 && (
+      <ul class="b-call__list">
+        {items.map((t) => (
+          <Text text={t} as="li" />
+        ))}
+      </ul>
+    )
+  }
+</div>

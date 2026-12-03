@@ -1,0 +1,27 @@
+---
+/** Mono source footnote under a table, stat or code list: "Source: <label>, <year> · …" (links rel=noopener). */
+import type { Source } from '../../lib/pages';
+
+interface Props {
+  items?: Source[] | undefined;
+  class?: string | undefined;
+}
+const { items = [], class: cls } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <p class:list={['src', cls]}>
+      {items.length > 1 ? 'Sources: ' : 'Source: '}
+      {items.map((s, i) => (
+        <Fragment>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          <a href={s.url} rel="noopener">
+            {s.label}
+          </a>
+          {s.year && !s.label.includes(String(s.year)) && `, ${s.year}`}
+        </Fragment>
+      ))}
+    </p>
+  )
+}

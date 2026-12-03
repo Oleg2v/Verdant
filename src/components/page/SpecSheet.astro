@@ -1,0 +1,139 @@
+---
+/**
+ * Area pages, hero: the "city spec sheet": 2-4 cells of verified numbers (water hardness, climate zone,
+ * coast distance, median year built…). From the page JSON `spec` (contract extension, each with its
+ * source); without it, from areas.json (verified water data, exposure, ZIPs). Inline (critical) CSS:
+ * it sits in the hero.
+ */
+import Text from './Text.astro';
+import SourceLine from './SourceLine.astro';
+import { allowed } from '../../lib/copy';
+import type { Area } from '../../lib/content';
+import type { Page, Source } from '../../lib/pages';
+
+interface Props {
+  area: Area;
+  spec?: Page['spec'];
+}
+const { area, spec } = Astro.props;
+const a = area.data;
+interface Cell {
+  value: string;
+  label: string;
+  text?: string | undefined;
+  source?: Source[] | undefined;
+}
+let cells: Cell[] = (spec ?? []).filter((s) => allowed(s));
+if (!cells.length) {
+  const w = a.water?.find((x) => x.verified && x.hardness);
+  const gr = w?.hardness?.match(/(\d+(?:\.\d+)?)\s*gr\/gal/);
+  cells = [
+    ...(w && gr
+      ? [{ value: `${gr[1]} gr/gal`, label: 'Water hardness', text: w.supplier, source: w.sourceUrl ? [{ label: w.supplier, url: w.sourceUrl }] : [] }]
+      : []),
+    { value: a.exposure === 'coastal' ? 'Coastal' : 'Inland', label: 'Exposure' },
+    { value: a.zips.length === 1 ? a.zips[0]! : String(a.zips.length), label: a.zips.length === 1 ? 'ZIP code' : 'ZIP codes' },
+  ];
+}
+const sources = cells.flatMap((c) => c.source ?? []);
+const seen = new Set<string>();
+const uniq = sources.filter((s) => !seen.has(s.url) && seen.add(s.url));
+---
+
+{
+  cells.length > 0 && (
+    <div class="spec">
+      <dl class="spec__grid" data-n={cells.length}>
+        {cells.map((c) => (
+          <div class="spec__cell">
+            <dt class="label spec__l">
+              <Text text={c.label} />
+            </dt>
+            <dd class="spec__v tnum">
+              <Text text={c.value} />
+            </dd>
+            {c.text && (
+              <dd class="spec__t">
+                <Text text={c.text} />
+              </dd>
+            )}
+          </div>
+        ))}
+      </dl>
+      <SourceLine items={uniq} class="spec__src" />
+    </div>
+  )
+}
+
+<style>
+  .spec {
+    margin-top: var(--space-6);
+  }
+  .spec__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+  .spec__cell {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-3) var(--space-4) 0;
+    border-bottom: var(--hairline);
+  }
+  .spec__cell:nth-child(odd) {
+    border-right: var(--hairline);
+  }
+  .spec__cell:nth-child(even) {
+    padding-left: var(--space-3);
+  }
+  .spec__l {
+    color: var(--graphite);
+    font-size: var(--mono-s);
+  }
+  .spec__v {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .spec__t {
+    font-size: var(--step-small);
+    color: var(--graphite);
+    line-height: 1.4;
+  }
+  /* The source line renders in the hero, before page.css loads: styled here so nothing shifts. */
+  .spec :global(.spec__src) {
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--mono-s);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--graphite);
+  }
+  .spec :global(.spec__src a) {
+    display: inline-block;
+    padding-block: 0.625rem;
+    margin-block: -0.3rem;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 48rem) {
+    .spec__grid[data-n='3'],
+    .spec__grid[data-n='4'] {
+      grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    }
+    .spec__grid[data-n='3'] {
+      --n: 3;
+    }
+    .spec__grid .spec__cell {
+      border-right: var(--hairline);
+      padding-left: var(--space-3);
+    }
+    .spec__grid .spec__cell:first-child {
+      padding-left: 0;
+    }
+    .spec__grid .spec__cell:last-child {
+      border-right: 0;
+    }
+  }
+</style>

@@ -1,0 +1,664 @@
+{
+  "id": "carlsbad",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Carlsbad, CA | Fridge, Washer, Oven",
+    "description": "Appliance repair across Carlsbad, 92008 to 92011: refrigerators, laundry, ovens and dishwashers, and what Carlsbad’s mix of desalinated water means."
+  },
+  "h1": "Appliance repair in Carlsbad",
+  "primaryKeyword": "appliance repair carlsbad",
+  "eyebrow": "Service area · Carlsbad · 92008–92011",
+  "lead": "We repair refrigerators, washers, dryers, dishwashers, ovens and cooktops in all four Carlsbad ZIP codes: 92008, 92009, 92010 and 92011. Each visit starts with a written diagnosis ({{fact:pricing.diagnosticFee}}), and we are an independent company with no tie to any appliance maker.",
+  "temp": "cold",
+  "toc": true,
+  "spec": [
+    {
+      "value": "92008–92011",
+      "label": "Four ZIP codes",
+      "text": "Each is at least 99.5% City of Carlsbad land.",
+      "source": [
+        {
+          "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file",
+          "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+          "year": "2020"
+        }
+      ]
+    },
+    {
+      "value": "230 / 60.5 ppm",
+      "label": "Imported vs desalinated water, 2025",
+      "text": "Carlsbad MWD by source: H:04 vs H:00 on Bosch and Thermador.",
+      "source": [
+        {
+          "label": "Carlsbad Municipal Water District, 2025 Water Quality Report",
+          "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+          "year": "2025"
+        }
+      ]
+    },
+    {
+      "value": "Zone 7",
+      "label": "CEC building climate zone",
+      "text": "3.0 days a year at 90°F or more at Palomar Airport.",
+      "source": [
+        {
+          "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+          "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+          "year": "2020"
+        },
+        {
+          "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport",
+          "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+          "year": "1991–2020"
+        }
+      ]
+    },
+    {
+      "value": "1989",
+      "label": "Median year built, citywide",
+      "text": "92008 is the oldest ZIP, at 1980.",
+      "source": [
+        {
+          "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+          "year": "2020–2024"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Carlsbad ZIP codes we cover",
+      "eyebrow": "01 / Coverage",
+      "intro": "We cover the whole city. The edges of 92008 and 92011 reach the beach, while the centers of 92009 and 92010 sit about four miles inland.",
+      "blocks": [
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "carlsbad"
+        },
+        {
+          "type": "p",
+          "text": "Each of the four ZIPs is at least 99.5% City of Carlsbad land. Even so, three water districts serve the city, so your water bill, not your ZIP, tells you which row of the water table applies.",
+          "source": [
+            {
+              "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file",
+              "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+              "year": "2020"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recent-work",
+      "h2": "Recent repairs and reviews from Carlsbad homes",
+      "eyebrow": "02 / Local work",
+      "blocks": [
+        {
+          "type": "jobs",
+          "area": "carlsbad"
+        },
+        {
+          "type": "reviews",
+          "area": "carlsbad"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Carlsbad water: imported, desalinated and three districts",
+      "eyebrow": "03 / Water",
+      "intro": "Most Carlsbad homes are on Carlsbad Municipal Water District (PWS CA3710005), and its hardness depends on which source reaches your tap. In 2025 the district imported 82% of its water; the Carlsbad Desalination Plant supplied the other 18%.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Carlsbad water hardness by supplier and source, 2025, with the dishwasher setting each figure calls for",
+          "head": [
+            "Supplier and source",
+            "Where",
+            "Hardness, ppm (range)",
+            "Grains per gallon",
+            "Bosch / Thermador",
+            "Miele (°d, at least)"
+          ],
+          "rows": [
+            [
+              "Carlsbad MWD, imported water (Skinner plant)",
+              "82% of the district’s supply",
+              "230 (228–232)",
+              "13.4",
+              "H:04",
+              "13"
+            ],
+            [
+              "Carlsbad MWD, Carlsbad Desalination Plant",
+              "18% of the district’s supply",
+              "60.5 (54.4–69)",
+              "3.5",
+              "H:00",
+              "4"
+            ],
+            [
+              "Olivenhain MWD (PWS CA3710029)",
+              "Part of Carlsbad",
+              "200 (single reported value)",
+              "11.7",
+              "H:03",
+              "12"
+            ],
+            [
+              "Vallecitos Water District",
+              "Part of Carlsbad",
+              "By source: 61 desalinated to 230 imported; Weese plant up to 310",
+              "3.6 to 18.1",
+              "H:00 to H:05",
+              "4 to 18"
+            ]
+          ],
+          "source": [
+            {
+              "label": "Carlsbad Municipal Water District, 2025 Water Quality Report",
+              "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+              "year": "2025"
+            },
+            {
+              "label": "Carlsbad MWD 2025 Consumer Confidence Report, State Water Board (PWS CA3710005)",
+              "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710005&Year=2025&isCert=false",
+              "year": "2025"
+            },
+            {
+              "label": "City of Carlsbad, Water (served by three water districts)",
+              "url": "https://www.carlsbadca.gov/departments/utilities/water"
+            },
+            {
+              "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Vallecitos Water District, 2025 Annual Water Quality Report",
+              "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC use and care manual, section 9.1 water hardness table",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
+            },
+            {
+              "label": "Thermador DWHD661EFM use and care manual, water hardness table",
+              "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf"
+            },
+            {
+              "label": "Miele G 6830/6835 operating instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The two Carlsbad MWD sources sit at opposite ends of the scale: imported water is hard and desalinated water is soft. The district publishes no blended figure, so the report can’t tell you which mix reached your dishwasher on a given day.\n\nOlivenhain MWD reports one value, 200 ppm, but its website tells dishwasher owners to expect up to about 250 ppm."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Settings use each manual’s own unit",
+          "text": "Bosch and Thermador read hardness in Clark degrees, not US grains, so a grains figure read against their table under-sets the machine. We converted ppm to Clark degrees (÷ 14.25) and to the German degrees Miele displays (÷ 17.85, rounded up).",
+          "source": [
+            {
+              "label": "Olivenhain MWD, Potable Water (dishwasher hardness guidance)",
+              "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dishwashers",
+      "h2": "Setting a dishwasher when the water source changes",
+      "eyebrow": "04 / Local specialism",
+      "intro": "In Carlsbad, set the dishwasher for the hard end of your supply, not the soft end. Miele’s manual says that where hardness fluctuates, you should always program the higher value.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Find your district",
+              "text": "Carlsbad MWD, Olivenhain MWD or Vallecitos WD: the name is on your water bill."
+            },
+            {
+              "title": "Use the hard figure",
+              "text": "On Carlsbad MWD water, set H:04 on a Bosch or Thermador with a salt dispenser, and at least 13 °d on a Miele."
+            },
+            {
+              "title": "Watch the glasses",
+              "text": "Bosch’s troubleshooting table says a white coating inside the tub usually means the setting should go up."
+            },
+            {
+              "title": "Keep salt in it",
+              "text": "The softener runs on dishwasher salt. Bosch says to add salt when the refill indicator lights."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bosch says water from 0 to 8 Clark degrees needs no dishwasher salt, and desalinated water, at about 4 degrees, falls in that band. It still doesn’t justify H:00, because the same pipes carry imported water at about 16 degrees.\n\nModel menus and codes are on our [Bosch dishwasher repair page](/brands/bosch/) and [Thermador repair page](/brands/thermador/). The [San Diego hard water guide](/guides/san-diego-hard-water-appliances/) covers ice makers and steam ovens."
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "h2": "Coastal climate: mild summers, cool garage nights",
+      "eyebrow": "05 / Climate and coast",
+      "intro": "Carlsbad is one of the mildest places we work, so heat is rarely what stops an appliance here. NOAA’s McClellan-Palomar Airport station, 2.8 miles from the coast, averages only 3.0 days a year at 90°F or more.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "Zone 7",
+              "label": "CEC building climate zone",
+              "text": "92008 and 92009 are zone 7 on the CEC’s ZIP list. 92010 and 92011 are missing from it, but the CEC’s map puts both wholly in zone 7.",
+              "source": [
+                {
+                  "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+                  "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+                  "year": "2020"
+                },
+                {
+                  "label": "CEC GIS, California Building Climate Zones",
+                  "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112"
+                }
+              ]
+            },
+            {
+              "value": "3.0 days",
+              "label": "a year at 90°F or more",
+              "text": "McClellan-Palomar Airport, 1991–2020 normals. July’s mean high there is 74.2°F.",
+              "source": [
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (USW00003177)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+                  "year": "1991–2020"
+                }
+              ]
+            },
+            {
+              "value": "47.8°F",
+              "label": "January mean low at Palomar",
+              "text": "Below the 55°F minimum room temperature KitchenAid gives for its refrigerators.",
+              "source": [
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 monthly, Carlsbad Palomar Airport",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+                  "year": "1991–2020"
+                }
+              ]
+            },
+            {
+              "value": "1.4–3.9 mi",
+              "label": "ZIP center to the coast",
+              "text": "92011 is closest at 1.4 miles; 92009 and 92010 are farthest at 3.9 miles.",
+              "source": [
+                {
+                  "label": "U.S. Census Bureau, TIGER/Line 2024 coastline and 2020 ZCTAs",
+                  "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+                  "year": "2024"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For a garage refrigerator here, the cold end matters more than the hot end. KitchenAid rates its refrigerators for rooms from 55°F to 110°F. GE advises against spots below 60°F and says that at 32°F a refrigerator may not cool at all.\n\nKitchenAid notes that garages often fall outside ideal ranges. If a garage freezer softens in January, say where it stands when you book."
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Carlsbad homes by age, ZIP by ZIP",
+      "eyebrow": "06 / Housing stock",
+      "intro": "Half the homes in 92008 were built before 1980. In the other three ZIPs, the median home dates from the early 1990s, and 92010 has the largest share built since 2000.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Year built, Carlsbad ZIP codes (ACS 2020–2024 five-year estimates)",
+          "head": [
+            "ZIP",
+            "Median year built",
+            "Built before 1980",
+            "Built 2000 or later",
+            "Housing units"
+          ],
+          "rows": [
+            [
+              "92008",
+              "1980",
+              "50.9%",
+              "18.1%",
+              "13,056"
+            ],
+            [
+              "92009",
+              "1991",
+              "26.5%",
+              "39.3%",
+              "17,014"
+            ],
+            [
+              "92010",
+              "1992",
+              "16.8%",
+              "45.7%",
+              "7,219"
+            ],
+            [
+              "92011",
+              "1994",
+              "17.1%",
+              "32.5%",
+              "10,025"
+            ],
+            [
+              "City of Carlsbad",
+              "1989",
+              "29.8%",
+              "33.0%",
+              "47,314"
+            ]
+          ],
+          "numeric": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "source": [
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2020–2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2020–2024"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Age tells us more about the hookups than the appliance. In a 1970s laundry room, the dryer duct may be decades old. Whirlpool recommends 4-inch metal duct, as straight and short as possible, and advises against foil or plastic, which can crush.\n\nWhirlpool also says a dryer that heats but dries slowly usually has a vent problem, so check the outside hood for lint first."
+        }
+      ]
+    },
+    {
+      "id": "by-zip",
+      "h2": "Carlsbad, one ZIP at a time",
+      "eyebrow": "07 / Areas",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "92008: the oldest housing, closest to the water",
+          "id": "zip-92008"
+        },
+        {
+          "type": "p",
+          "text": "Its center is 1.5 miles from the coast and 2.2 miles from the Palomar station. A quarter of its homes (25.0%) went up in the 1970s, the most of any Carlsbad ZIP."
+        },
+        {
+          "type": "h3",
+          "text": "92009: built mostly from the 1970s to the 2000s",
+          "id": "zip-92009"
+        },
+        {
+          "type": "p",
+          "text": "The largest ZIP, with 17,014 housing units, centered 3.9 miles inland. Its busiest building decade was 2000 to 2009, with 31.1% of homes."
+        },
+        {
+          "type": "h3",
+          "text": "92010: the newest homes, and missing from the CEC list",
+          "id": "zip-92010"
+        },
+        {
+          "type": "p",
+          "text": "22.6% of homes here date from 2010 to 2019. The CEC’s ZIP list leaves 92010 out, but its zone map shows the whole ZIP in zone 7."
+        },
+        {
+          "type": "h3",
+          "text": "92011: a 1990s ZIP on the coast",
+          "id": "zip-92011"
+        },
+        {
+          "type": "p",
+          "text": "Its edge touches the coastline and its center is 1.4 miles inland. Almost a third of homes (31.3%) were built in the 1990s."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Arranging a repair visit in Carlsbad",
+      "eyebrow": "08 / Access",
+      "intro": "We found no published Carlsbad rule that limits when an in-home appliance repair can happen. Your access details and our booking hours shape the visit.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Booking hours: {{fact:hours}}.",
+            "Gated community: add the gate instructions to your booking notes.",
+            "Condo or shared garage: tell us where the appliance is and where a van can stop.",
+            "Built-in or panel-ready unit: a photo of the model tag helps us plan parts."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "{{claim:policies.driveTimeRouting|We plan routes by drive time, so a Carlsbad visit is scheduled alongside other North County coast stops.}}"
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "h2": "Air conditioning in Carlsbad",
+      "requires": {
+        "feature": "hvac"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our [air conditioner repair service](/ac-repair/) covers Carlsbad homes too: warm air, short cycling or a condenser that won’t start. Work is done under CSLB C-20 license {{fact:licenses.cslb}}.",
+          "requires": {
+            "feature": "hvac",
+            "facts": [
+              "licenses.cslb"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book appliance repair in Carlsbad",
+      "eyebrow": "09 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": [
+            "refrigerator-repair",
+            "washer-repair",
+            "dryer-repair",
+            "dishwasher-repair",
+            "oven-repair",
+            "stove-cooktop-repair"
+          ],
+          "intro": "What we repair in Carlsbad homes:"
+        },
+        {
+          "type": "links",
+          "kind": "brands",
+          "ids": [
+            "bosch",
+            "thermador"
+          ],
+          "intro": "Brands whose dishwasher settings matter most on Carlsbad water:"
+        },
+        {
+          "type": "cta",
+          "text": "Tell us the machine, the symptom and your Carlsbad ZIP, and pick a window. We confirm the visit and price the repair in writing before any work starts.",
+          "area": "carlsbad",
+          "source": "area-carlsbad-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What dishwasher hardness setting should I use with Carlsbad water?",
+      "a": "On Carlsbad Municipal Water District water, use H:04 on a Bosch or Thermador and at least 13 °d on a Miele. That matches the district’s imported water, 230 ppm in 2025. Its desalinated water is softer, but Miele says to program the higher value when hardness varies."
+    },
+    {
+      "q": "How do I know which water district serves my Carlsbad home?",
+      "a": "Check your water bill. Carlsbad Municipal Water District serves most of the city; Olivenhain MWD and Vallecitos Water District serve parts of it. Their boundaries don’t follow ZIP codes."
+    },
+    {
+      "q": "Will a regular refrigerator work in a Carlsbad garage?",
+      "a": "Heat is rarely the problem here: McClellan-Palomar Airport averages 3.0 days a year at 90°F or more. Cold is the bigger risk. January nights there average 47.8°F, and KitchenAid rates its refrigerators for rooms of 55°F to 110°F. It doesn’t recommend standard models for garages that aren’t insulated and climate-controlled."
+    },
+    {
+      "q": "Do you repair appliances in all four Carlsbad ZIP codes?",
+      "a": "Yes: 92008, 92009, 92010 and 92011. Enter your ZIP when you book, pick a window, and we confirm the visit."
+    }
+  ],
+  "related": {
+    "services": [
+      "dishwasher-repair",
+      "refrigerator-repair"
+    ],
+    "brands": [
+      "bosch",
+      "thermador"
+    ],
+    "areas": [
+      "encinitas",
+      "san-marcos"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Carlsbad Municipal Water District, 2025 Water Quality Report",
+      "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+      "year": "2025"
+    },
+    {
+      "label": "Carlsbad MWD 2025 Consumer Confidence Report, State Water Board (PWS CA3710005)",
+      "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710005&Year=2025&isCert=false",
+      "year": "2025"
+    },
+    {
+      "label": "City of Carlsbad, Water",
+      "url": "https://www.carlsbadca.gov/departments/utilities/water"
+    },
+    {
+      "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, Potable Water",
+      "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+    },
+    {
+      "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Vallecitos Water District, 2025 Annual Water Quality Report",
+      "url": "https://www.vwd.org/home/showpublisheddocument/16054/639173888512500000",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC use and care manual (water hardness, troubleshooting)",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
+    },
+    {
+      "label": "Thermador DWHD661EFM use and care manual",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf"
+    },
+    {
+      "label": "Miele G 6830/6835 operating instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "CEC GIS, California Building Climate Zones",
+      "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (annual)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+      "year": "1991–2020"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (monthly)",
+      "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+      "year": "1991–2020"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+      "year": "2020–2024"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+      "year": "2020–2024"
+    },
+    {
+      "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+      "year": "2020"
+    },
+    {
+      "label": "U.S. Census Bureau, TIGER/Line 2024 coastline",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "KitchenAid, What is the proper location and environment for a refrigerator",
+      "url": "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator"
+    },
+    {
+      "label": "GE Appliances, Refrigerator installation location and temperature",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910"
+    },
+    {
+      "label": "Whirlpool, How to check venting (dryers)",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting"
+    }
+  ],
+  "author": null,
+  "_notes": "areas-2 copy, 2026-12-03. Every number is from docs/research/14 (doc 14 JSON carlsbad entry; Palomar January mean low 47.8°F is jan_tmin in the station record). Manufacturer statements checked on the cited pages 2026-12-03. Sub-area H2s are by ZIP because areas.json has no Carlsbad sub-areas and doc 14 keeps La Costa, Aviara and Bressi Ranch out until the job log supports them. No published Carlsbad construction-hour rule was verified (ecode360 blocks scripted access); the access block therefore states only that none was found. The stray empty 'source' on the climate section is harmless."
+}

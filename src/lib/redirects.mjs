@@ -35,19 +35,35 @@ const CITY_SERVICES = ['refrigerator', 'oven', 'cooktop', 'dishwasher', 'washer'
 const SAME_SLUG_PAGES = ['about', 'contact', 'reviews', 'privacy', 'terms', 'service-areas'];
 
 /**
- * @param {{ hvac: boolean, routes?: string[] }} opts hvac = HVAC pages are built (preview flag, or flag +
- *   CSLB in production); routes = every built page path ("/about/"), from astro:build:done
+ * Where a redirect lands when its page is not built (no page JSON yet, entity not live) or, in production,
+ * is built but noindex (area index gate): the family hub, with a 302 so the rule can turn into the 301
+ * once the page ships.
+ * @param {string} to
+ */
+const hubFor = (to) => (to.startsWith('/service-areas/') ? '/service-areas/' : to.startsWith('/brands/') ? '/brands/' : to.startsWith('/guides/') ? '/guides/' : '/services/');
+
+/**
+ * @param {{ hvac: boolean, routes?: string[], noindex?: string[] }} opts hvac = HVAC pages are built (preview
+ *   flag, or flag + CSLB in production); routes = every built page path ("/about/"), from astro:build:done;
+ *   noindex = built routes whose robots meta says noindex (production only)
  * @returns {Array<[string, string, number]>}
  */
-export function redirectRules({ hvac, routes = [] }) {
+export function redirectRules({ hvac, routes = [], noindex = [] }) {
   /** @type {Array<[string, string, number]>} */
   const rules = [];
   const seen = new Set();
-  // "/x", "/x/" and "/x.html" all go to the target.
-  const add = (from, to, status = 301, forms = ['', '/', '.html']) => {
+  const built = new Set(routes);
+  const hidden = new Set(noindex);
+  // Without a route list (unit use), every target counts as built.
+  const live = (to) => !routes.length || to === '/' || !to.endsWith('/') || (built.has(to) && !hidden.has(to));
+  // "/x", "/x/" and "/x.html" all go to the target. A target that is not live goes to its hub (302).
+  // A source that is itself a built page is never redirected (_redirects runs before assets).
+  // `exact` (canonical forms of a built page) skips the live check: a noindex page still answers its own URL.
+  const add = (from, to, status = 301, forms = ['', '/', '.html'], exact = false) => {
+    if (!exact && !live(to)) [to, status] = [hubFor(to), 302];
     for (const f of forms) {
       const src = from === '/' ? '/' : `${from}${f}`;
-      if (src === to || seen.has(src)) continue;
+      if (src === to || seen.has(src) || built.has(src)) continue;
       seen.add(src);
       rules.push([src, to, status]);
     }
@@ -61,8 +77,8 @@ export function redirectRules({ hvac, routes = [] }) {
   for (const r of routes) {
     if (r === '/' || !r.endsWith('/')) continue;
     const bare = r.slice(0, -1);
-    add(bare, r, 301, ['', '.html']);
-    add(`${r}index`, r, 301, ['.html']);
+    add(bare, r, 301, ['', '.html'], true);
+    add(`${r}index`, r, 301, ['.html'], true);
   }
   add('/san-diego', '/');
   add('/refrigerator', '/refrigerator-repair/');
@@ -71,7 +87,8 @@ export function redirectRules({ hvac, routes = [] }) {
   add('/oven-range-cooktop', '/oven-repair/');
   add('/luxury-appliances', '/luxury-appliance-repair/');
   add('/premium-service-candidates', '/luxury-appliance-repair/');
-  for (const p of SAME_SLUG_PAGES) add(`/${p}`, `/${p}/`, 301, ['.html']);
+  // Only once the page exists: a .html form must not bounce to a hub.
+  for (const p of SAME_SLUG_PAGES) if (live(`/${p}/`)) add(`/${p}`, `/${p}/`, 301, ['.html']);
 
   if (hvac) {
     add('/ac-repair', '/ac-repair/', 301, ['.html']);

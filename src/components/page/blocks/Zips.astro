@@ -1,0 +1,40 @@
+---
+/** Area pages: the area's ZIP codes and its sub-areas (areas.json), set as a mono spec list. */
+import { getData, type Ctx } from '../model';
+
+interface Props {
+  ctx: Ctx;
+}
+const { ctx } = Astro.props;
+const d = await getData();
+const area = ctx.area;
+const subs = area ? d.areas.filter((a) => a.data.parent?.id === area.id) : [];
+---
+
+{
+  area && (
+    <div class="b-zips">
+      <div class="b-zips__col">
+        <p class="label b-zips__k">ZIP codes</p>
+        <ul role="list" class="b-zips__list tnum">
+          {area.data.zips.map((z) => (
+            <li>{z}</li>
+          ))}
+        </ul>
+      </div>
+      {subs.length > 0 && (
+        <div class="b-zips__col">
+          <p class="label b-zips__k">Also covered from this page</p>
+          <ul role="list" class="b-zips__subs">
+            {subs.map((s) => (
+              <li>
+                {s.data.name}
+                <span class="label tnum b-zips__z">{s.data.zips.join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}

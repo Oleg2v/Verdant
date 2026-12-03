@@ -1,0 +1,66 @@
+---
+/**
+ * Visible breadcrumb trail (mirrors the BreadcrumbList JSON-LD from breadcrumbNode()).
+ * Pass the trail WITHOUT Home; the last crumb is the current page (aria-current, not a link).
+ * Styles: PageLayout (critical, it sits in the hero).
+ */
+import { getData } from './model';
+import type { Crumb } from '../../lib/schema';
+
+interface Props {
+  trail: Crumb[];
+}
+const { trail } = Astro.props;
+const { link } = await getData();
+const items = [{ name: 'Home', path: '/' }, ...trail];
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol role="list">
+    {
+      items.map((c, i) =>
+        i === items.length - 1 ? (
+          <li aria-current="page">{c.name}</li>
+        ) : (
+          <li>{link(c.path) ? <a href={c.path}>{c.name}</a> : c.name}</li>
+        ),
+      )
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs {
+    padding-top: var(--space-3);
+  }
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--mono-s);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    color: var(--graphite);
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 1.75rem;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    content: '/' / '';
+    color: var(--rule);
+  }
+  .crumbs a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    color: inherit;
+  }
+  .crumbs [aria-current] {
+    color: var(--ink);
+  }
+</style>

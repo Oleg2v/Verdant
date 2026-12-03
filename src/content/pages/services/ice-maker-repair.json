@@ -1,0 +1,445 @@
+{
+  "id": "ice-maker-repair",
+  "family": "service",
+  "status": "review",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Ice Maker Repair in San Diego | Built-In & Undercounter",
+    "description": "Ice maker repair in San Diego for in-door, freezer and undercounter units, including built-in models. We find the fault and price it in writing first."
+  },
+  "h1": "Ice maker repair in San Diego",
+  "primaryKeyword": "ice maker repair",
+  "eyebrow": "Cold · Ice makers · San Diego",
+  "lead": "We repair ice makers in San Diego homes: the one in your refrigerator door or freezer, and undercounter clear-ice machines. We also fix the built-in freezers and wine units that share their parts. Every fault is tested and priced in writing before work starts.",
+  "hero": {
+    "machine": "wine-ice",
+    "highlight": [
+      "ice-maker",
+      "water-valve",
+      "drain-pump"
+    ],
+    "book": {
+      "machine": "wine-ice",
+      "brand": null,
+      "symptom": null
+    }
+  },
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "eyebrow": "01 / Problems",
+      "h2": "Common ice maker problems we fix",
+      "intro": "Most ice faults come down to water in, cold, or water out. Here are the common ones, with what you can safely check first.",
+      "blocks": [
+        {
+          "type": "symptoms",
+          "machine": "wine-ice",
+          "items": [
+            {
+              "symptom": "wine-ice-freezer-not-freezing",
+              "more": "Sub-Zero presets its Classic freezers to 0 °F. A freezer that holds that mark but makes little ice usually has a water problem, not a cooling one.",
+              "check": [
+                "Put an appliance thermometer between frozen packages and read it after a few hours. Compare it with the display."
+              ]
+            },
+            {
+              "symptom": "wine-ice-wine-cooler-not-cooling",
+              "more": "Give a new or restarted unit a full day. Sub-Zero says a new wine unit may cool only one zone at a time at first. On Sub-Zero 400 Series wine storage, EC 10 and EC 12 are warm alarms for the upper and lower cabinet.",
+              "check": [
+                "Note how much room-temperature wine went in recently. Sub-Zero says recovery time depends on the amount added."
+              ]
+            },
+            {
+              "symptom": "wine-ice-ice-machine-not-making-ice",
+              "more": "On a Sub-Zero UC-15I, a flashing blue ice light means the machine shut itself off. It does that after two 55-minute maximum freeze and harvest cycles in a row, or 120 cycles without filling the bin. Sub-Zero’s first steps are to confirm the water is on, allow an hour, then test without the filter.",
+              "check": [
+                "Look for a Clean light or a cleaning reminder on the display before you book."
+              ]
+            },
+            {
+              "symptom": "wine-ice-ice-machine-leaking",
+              "more": "Undercounter machines drain one of two ways. Sub-Zero’s UC-15I uses gravity and needs a drain lower than its outlet; the UC-15IP adds a pump for a higher drain. Both must empty into an open drain with no backflow, and pump models may need an air gap under local code.",
+              "check": [
+                "Use a flashlight to see whether water gathers at the front, the back or inside the bin. It tells us which side to open first."
+              ]
+            },
+            {
+              "symptom": "wine-ice-error-code",
+              "more": "Ice machines often flash a light pattern instead of showing a code. Send a short phone video of the panel and a photo of the model label. That tells us which sensor or board to test first."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "fridge-ice-maker-stopped",
+          "text": "Refrigerator ice maker stopped making ice"
+        },
+        {
+          "type": "p",
+          "text": "Start with the reset. Samsung puts a Test or Reset button on or behind the ice maker, often behind the bucket. Hold it for 3 to 10 seconds, until it chimes or starts a cycle. Models with two ice makers have a separate reset for each. If a cycle runs but no water arrives, the fill tube or water valve is next."
+        },
+        {
+          "type": "h3",
+          "id": "ice-clumped-dispenser",
+          "text": "Ice clumped in the bucket or jammed in the dispenser"
+        },
+        {
+          "type": "p",
+          "text": "A jammed bucket can stop production even when the ice maker works. Samsung says clumped ice can block the bucket and dispenser and keep new cubes from forming. Its fix is to empty the bucket, throw out stuck cubes and refit it. If clumps come back within days, we check the freezer temperature, the door seal and the dispenser flap."
+        },
+        {
+          "type": "h3",
+          "id": "small-hollow-cubes",
+          "text": "Small, hollow or slow ice cubes"
+        },
+        {
+          "type": "p",
+          "text": "Hollow or undersized cubes usually mean low water pressure. Whirlpool lists hollow, small or irregular cubes among the signs. Its range is 30 to 120 psi at the supply, and a reverse-osmosis system needs 40 to 60 psi at the inlet valve. A clogged filter or a pinched line causes the same thing."
+        }
+      ]
+    },
+    {
+      "id": "inside-ice-machine",
+      "eyebrow": "02 / Parts",
+      "h2": "Inside an ice machine: water in, cold plate, water out",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "wine-ice",
+          "exploded": true,
+          "highlight": [
+            "ice-maker",
+            "water-valve",
+            "drain-pump",
+            "thermistor"
+          ],
+          "caption": "Exploded cooling column. The evaporator sits above the bottle racks and a thermistor reads the cabinet. Below are the ice maker and its water valve, and at the base the compressor, condenser fan and drain pump."
+        },
+        {
+          "type": "p",
+          "text": "Every ice maker repeats one loop: fill, freeze, release. A refrigerator ice maker freezes cubes in a tray and frees them with a small heater or by twisting the tray. A clear-ice machine runs water over a chilled plate until a slab forms, then drops it onto a cutter grid. Scale, a weak valve or a bad sensor breaks the loop at a different point, so the symptom tells us where to look."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "eyebrow": "03 / Types",
+      "h2": "Ice makers, freezers and wine units we service",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "In-door ice makers",
+              "text": "They dispense without opening the freezer but hold less ice, Samsung notes. The door seal and the cold-air path matter as much as the maker."
+            },
+            {
+              "name": "Freezer ice makers",
+              "text": "A tray, an ejector and a bin inside the freezer. The fill tube passes through the cabinet wall, so we check it for ice when no water reaches the tray."
+            },
+            {
+              "name": "Dual ice makers",
+              "text": "Select Samsung Bespoke models make cubes and nugget-style Ice Bites from two makers, each with its own reset. One can fail while the other keeps working."
+            },
+            {
+              "name": "Undercounter clear-ice machines",
+              "text": "Standalone units such as Sub-Zero’s UC-15I and Designer DEU1550I, with their own refrigeration, water supply and drain. Hard water makes cleaning part of every repair."
+            },
+            {
+              "name": "Undercounter freezers and drawers",
+              "text": "Built-in freezer drawers and columns, many with their own ice maker. They breathe through the toe-kick grille, so dust there warms the whole unit."
+            },
+            {
+              "name": "Wine storage and beverage centers",
+              "text": "Small compressor refrigerators with one or more zones and a sensor in each. We read every zone against a thermometer, because one drifting sensor can leave a single zone warm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "eyebrow": "04 / Brands",
+      "h2": "Sub-Zero ice maker repair and the other brands we see",
+      "intro": "Built-in undercounter machines and the ice makers inside everyday refrigerators are both regular work. Each brand page covers that maker’s models and codes.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "brands",
+          "ids": [
+            "sub-zero",
+            "thermador",
+            "viking",
+            "samsung",
+            "lg",
+            "whirlpool",
+            "ge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "eyebrow": "05 / Visit",
+      "h2": "Ice maker repair cost and what a visit includes",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Ice maker repair cost depends on which part of the loop failed and where the machine sits. A water valve or a refrigerator ice maker module is a short job. An undercounter machine may have to slide out of its cabinet, and heavy scale can mean a cleaning cycle before testing. A failed compressor or refrigerant leak is the costly end. See [typical ice maker and refrigerator repair costs](/appliance-repair-cost/)."
+        },
+        {
+          "type": "shared",
+          "block": "warranty"
+        }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "eyebrow": "06 / Decide",
+      "h2": "Repair or replace an ice maker?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Repair it in most cases, because the ice maker is rarely the expensive part. In a refrigerator it is usually a self-contained assembly that can be changed without touching the cooling system. The 50/50 rule matters when an undercounter machine or wine unit has a failed compressor. Say the repair tops half the price of a comparable new unit, and the unit is past half its expected life. Then replacing usually makes more sense."
+        },
+        {
+          "type": "p",
+          "text": "A 2007 National Association of Home Builders study gave freezers about 11 years and compact refrigerators about 9. It didn’t list undercounter ice machines, so we judge those on condition, scale and parts supply. Read [when the 50/50 rule says replace](/guides/repair-or-replace-appliance/) and [how long freezers and other appliances last](/guides/appliance-lifespan/)."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-hard-water",
+      "eyebrow": "07 / San Diego",
+      "h2": "The San Diego factor: hard water and scale",
+      "intro": "San Diego’s water is hard, and an ice machine leaves its minerals on the plate, the valve screen and the water distributor. That puts local cleaning schedules at the short end of the maker’s range.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "242 ppm",
+              "label": "average hardness of City of San Diego water from the Miramar plant, 2025",
+              "text": "Range 200–285 ppm, or 14.1 grains per gallon. Miramar water serves Carmel Valley, Rancho Bernardo, Rancho Peñasquitos and part of La Jolla, and Del Mar’s water is treated there.",
+              "source": [
+                {
+                  "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+                  "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+                  "year": "2025"
+                }
+              ]
+            },
+            {
+              "value": "200 ppm",
+              "label": "average hardness from Olivenhain Municipal Water District, 2025",
+              "text": "11.7 grains per gallon. Olivenhain serves 4S Ranch, Olivenhain and parts of Encinitas, Carlsbad and Rancho Santa Fe.",
+              "source": [
+                {
+                  "label": "Olivenhain Municipal Water District, 2026 Consumer Confidence Report (2025 data)",
+                  "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+                  "year": "2025"
+                }
+              ]
+            },
+            {
+              "value": "180 mg/L",
+              "label": "the level above which the USGS calls water “very hard”",
+              "text": "One milligram per liter equals one part per million, so both supplies above sit over that line.",
+              "source": [
+                {
+                  "label": "USGS Water Science School, Hardness of Water",
+                  "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+                  "year": "2026"
+                }
+              ]
+            },
+            {
+              "value": "3–6 months",
+              "label": "Sub-Zero’s cleaning interval for its DEU1550I ice maker",
+              "text": "Set by water hardness. Sub-Zero says a hard water supply may need more frequent cleaning.",
+              "source": [
+                {
+                  "label": "Sub-Zero, Designer Undercounter Ice Maker (DEU1550I) cleaning instructions",
+                  "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/designer-undercounter/designer-undercounter-ice-maker-deu1550i-cleaning-instructions",
+                  "year": "2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sub-Zero says to use only the ice maker cleaner and sanitizer made for the unit, not a general descaler. Find your supplier and its hardness in [our San Diego hard water guide](/guides/san-diego-hard-water-appliances/). A machine that scales up quickly between cleanings is worth a look at the water valve screen and the filter."
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "eyebrow": "08 / Jobs",
+      "h2": "Recent ice maker repairs",
+      "blocks": [
+        {
+          "type": "jobs",
+          "machine": "wine-ice"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "eyebrow": "09 / Area",
+      "h2": "Ice maker repair across San Diego and North County",
+      "intro": "Book from any of these communities, or from the City of San Diego neighborhoods around them.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "areas",
+          "ids": [
+            "la-jolla",
+            "del-mar",
+            "rancho-santa-fe",
+            "encinitas",
+            "carlsbad",
+            "carmel-valley",
+            "rancho-bernardo",
+            "rancho-penasquitos",
+            "poway",
+            "san-marcos"
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "No ice, slow ice or water under the machine? Book an ice maker diagnosis and include the model number.",
+          "machine": "wine-ice",
+          "source": "svc-ice-maker-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does a new or reset ice maker take to make ice?",
+      "a": "Longer than most people expect. Whirlpool’s guidance is about a full day before the first cubes and roughly three days before the bin fills at a normal rate. Book a diagnosis if nothing has dropped after that first day."
+    },
+    {
+      "q": "Can I clean an undercounter ice machine with vinegar?",
+      "a": "Use the cleaner the manufacturer names instead. Sub-Zero says to use only the ice maker cleaner and sanitizer specific to the unit. On the UC-15I the clean cycle runs over an hour and can’t be canceled once it starts, so plan for it."
+    },
+    {
+      "q": "How often should an ice machine be cleaned in San Diego?",
+      "a": "Sub-Zero gives every three to six months for the DEU1550I, depending on hardness, and every six months for the UC-15I. City of San Diego water averaged 242 ppm in 2025, so start at the short end. Stretch the interval only if the plate stays clean."
+    },
+    {
+      "q": "Why does my wine cooler run warm on hot days?",
+      "a": "Room heat is the first suspect. For its EC 10 and EC 12 alarms, Sub-Zero’s first step is to check that the room sits between 60 °F and 90 °F. Inland garages and sunny bar areas can pass that. Clear the grille, then book a diagnosis if one zone stays warm on a mild day."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "luxury-appliance-repair"
+    ],
+    "brands": [
+      "sub-zero",
+      "samsung",
+      "lg"
+    ],
+    "areas": [
+      "la-jolla",
+      "carmel-valley",
+      "encinitas"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "repair-or-replace-appliance"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Whirlpool Product Help, Low Ice Production (Top Freezer Refrigerator)",
+      "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Top_Freezer_Refrigerator/Ice_Concerns/Ice_and_Dispenser_Concerns/Ice_Production/Low_Ice_Production/Low_Ice_Production_-_Top_Freezer_Refrigerator",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Ensuring Correct Water Pressure",
+      "url": "https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Tips_and_Tricks/Ensuring_Correct_Water_Pressure",
+      "year": "2026"
+    },
+    {
+      "label": "Samsung US, Refrigerator ice makers buying guide",
+      "url": "https://www.samsung.com/us/home-appliances/buying-guide/refrigerator-ice-makers/",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, Designer Undercounter Ice Maker (DEU1550I) cleaning instructions",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/designer-undercounter/designer-undercounter-ice-maker-deu1550i-cleaning-instructions",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, How to clean the UC-15I undercounter ice maker",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/undercounter-ice-makers/how-to-clean-uc-15i-undercounter-icemaker",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, UC-15I ice maker not running with ice indicator flashing",
+      "url": "https://subzero-wolf.com/assistance/answers/sub-zero/undercounter-ice-makers/uc15i-ice-maker-not-running-with-ice-indicator-flashing",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, UC-15I gravity drain or pump selection considerations",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/undercounter-ice-makers/uc-15i-gravity-drain-or-pump-selection-considerations",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, Classic Series Refrigeration Use and Care Guide",
+      "url": "https://www.subzero-wolf.com/-/media/files/united-states/product-downloads/sub-zero-wolf/use-and-care/sub-zero/classic_ucg.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, Warm wine unit troubleshooting",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/warm-wine-unit-troubleshooting",
+      "year": "2026"
+    },
+    {
+      "label": "Sub-Zero, Wine storage error code EC 10 or EC 12",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/400-series/sub-zero-wine-storage-error-code-ec-10-or-ec-12",
+      "year": "2026"
+    },
+    {
+      "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain Municipal Water District, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "USGS Water Science School, Hardness of Water",
+      "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+      "year": "2026"
+    },
+    {
+      "label": "FDA, Refrigerator Thermometers: Cold Facts About Food Safety",
+      "url": "https://www.fda.gov/media/80676/download",
+      "year": "2026"
+    }
+  ],
+  "author": null,
+  "_notes": "services-1 copywriter. Status review to match services.json (owner decision: own page only if undercounter ice machines are confirmed; otherwise fold into refrigerator-repair). Machine wine-ice covers ice machines, undercounter freezers and wine units, so all five wine-ice symptoms are listed. Hardness values copied from docs/research/14-city-fact-sheet-verified.md (City of SD Miramar 242 ppm; OMWD 200 ppm). Monogram and Fisher & Paykel not linked (status review). Whirlpool’s ‘24 hours’ is written as ‘a full day’ because the claims scanner bans that phrase. No business facts; pricing and warranty come from shared blocks."
+}

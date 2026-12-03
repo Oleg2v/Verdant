@@ -1,0 +1,378 @@
+{
+  "id": "dryer-repair",
+  "family": "service",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Dryer Repair in San Diego | Gas & Electric Dryers",
+    "description": "Gas and electric dryer repair in San Diego: no heat, long dry times, won’t start or spin, noise. We find the fault and put the price in writing first."
+  },
+  "h1": "Dryer repair in San Diego",
+  "primaryKeyword": "dryer repair",
+  "eyebrow": "Heat · Gas & electric dryers · San Diego",
+  "lead": "We repair gas and electric dryers in San Diego and North County homes. No heat, slow drying, a dead start button or a drum that won’t turn usually comes down to a few parts. We find which one, and price it in writing first.",
+  "hero": {
+    "machine": "dryer",
+    "highlight": [
+      "heating-element",
+      "thermal-fuse",
+      "belt"
+    ],
+    "book": {
+      "machine": "dryer",
+      "brand": null,
+      "symptom": null
+    }
+  },
+  "temp": "heat",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "eyebrow": "01 / Problems",
+      "h2": "Common dryer problems we fix",
+      "intro": "Most dryer faults fall into heat, airflow or motion. Here is what fails in each, with the safe checks to make first.",
+      "blocks": [
+        {
+          "type": "symptoms",
+          "machine": "dryer",
+          "items": [
+            {
+              "symptom": "dryer-not-heating",
+              "more": "Gas and electric dryers fail differently. On electric models we meter the element, the thermal fuse and the thermostats. On gas models we watch the igniter glow and the flame light through a full heat cycle."
+            },
+            {
+              "symptom": "dryer-not-drying",
+              "more": "Whirlpool’s airflow test is simple. Run the dryer for 5 to 10 minutes and hold a hand under the outside hood. If the flow is weaker than a hair dryer on high, Whirlpool says to clean the whole vent and the hood.",
+              "check": [
+                "Find where your vent ends outside. Laundry rooms in the middle of a house can vent through the roof or a far wall."
+              ]
+            },
+            {
+              "symptom": "dryer-wont-start",
+              "more": "Note what happens when you press Start: nothing, a click, or a hum. Nothing points to power, the door switch or a fuse. A hum points to the motor or a jammed drum."
+            },
+            {
+              "symptom": "dryer-not-spinning",
+              "more": "A snapped belt rarely fails alone. When we fit a new one, we also check the idler pulley and the drum rollers. A seized pulley or roller is often what broke the belt."
+            },
+            {
+              "symptom": "dryer-noisy",
+              "more": "Record a short clip of the noise on your phone. A thump, a squeal and a scrape each point to different parts, and hearing it first saves time on the visit."
+            },
+            {
+              "symptom": "dryer-error-code",
+              "more": "LG’s d90 and d95 mean the dryer has measured about 90 or 95 percent blockage in the duct. Whirlpool’s version is an AF code or a Check Vent light. Both point to the vent run, not to a failed part."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "gas-dryer",
+          "text": "Gas dryer repair: what we test, and what to leave alone"
+        },
+        {
+          "type": "p",
+          "text": "A gas dryer heats with a burner lit by a glowing igniter. Coils open the gas valve once the igniter is hot. When the flame lights once and then won’t relight, the valve coils are the usual suspect. Owners can check that the supply handle sits in line with the pipe. Everything past that valve is technician work."
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Stop and leave the house if…",
+          "items": [
+            "You smell gas. Don’t touch switches or the dryer. Get everyone outside, then call SDG&E or 911 from there.",
+            "A carbon monoxide alarm sounds. Get everyone out and call 911."
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "clothes-too-hot",
+          "text": "Clothes come out scorching hot, or the top of the dryer is hot"
+        },
+        {
+          "type": "p",
+          "text": "Stop using it until the vent is checked. Very hot laundry with a slow dry means the heat can’t escape. The high-limit thermostat and thermal fuse cut the heat when that happens. A repeat trip is a warning, not a nuisance."
+        }
+      ]
+    },
+    {
+      "id": "inside-the-dryer",
+      "eyebrow": "02 / Parts",
+      "h2": "Inside a dryer: one airflow path, many safety parts",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "dryer",
+          "exploded": true,
+          "highlight": [
+            "heating-element",
+            "thermal-fuse",
+            "belt",
+            "lint-duct"
+          ],
+          "caption": "Exploded dryer, front panel off. The belt wraps the drum and runs over the idler pulley, and the drum rides on rollers. Below are the heating element and high-limit thermostat, the lint duct and blower with the thermal fuse. Gas models add the igniter and valve coils."
+        },
+        {
+          "type": "p",
+          "text": "Air is the whole job. The blower pulls room air across the heater, through the tumbling clothes, through the lint screen and out the vent. Thermostats and fuses along that path cut the heat when air stops moving. So a clogged vent can look like a heat fault, a slow dry or a blown fuse."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "eyebrow": "03 / Types",
+      "h2": "Dryer types we service",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Electric dryers",
+              "text": "Wired to a double breaker. The heating element, the thermal fuse and the thermostats are the usual heat faults."
+            },
+            {
+              "name": "Gas dryers",
+              "text": "Plug into a standard outlet for the motor and controls and burn gas for heat. The igniter and the valve coils are the usual heat faults."
+            },
+            {
+              "name": "Stacked laundry centers",
+              "text": "A dryer above a washer in one frame. Access is tight, so belt and roller jobs take longer than on a freestanding dryer."
+            },
+            {
+              "name": "Compact and ventless dryers",
+              "text": "24-inch condenser and heat-pump dryers from Miele, Bosch and others. They don’t vent outside, so their filters and condenser need regular cleaning."
+            },
+            {
+              "name": "Steam dryers",
+              "text": "These add a water hose for steam cycles. Whirlpool says to replace that inlet hose and its screen after five years of use."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "eyebrow": "04 / Brands",
+      "h2": "Dryer brands we repair",
+      "intro": "Gas or electric, vented or ventless, each brand page covers that maker’s codes and common failures.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "brands",
+          "ids": [
+            "miele",
+            "bosch",
+            "samsung",
+            "lg",
+            "whirlpool",
+            "ge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "eyebrow": "05 / Visit",
+      "h2": "Dryer repair cost and what a visit covers",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Dryer repair cost turns on the part and the access. A door switch, a thermal fuse or a thermostat is quick to change. A belt or roller job means taking the drum out, and a stacked unit adds time. A motor or control board is the high end. See [typical dryer repair costs](/appliance-repair-cost/)."
+        },
+        {
+          "type": "shared",
+          "block": "warranty"
+        }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "eyebrow": "06 / Decide",
+      "h2": "Repair or replace your dryer?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Repair it for almost any dryer fault. Belts, rollers, fuses, thermostats, heaters, igniters and switches are modest parts, and the drum and cabinet rarely wear out. The 50/50 rule comes into play for a failed motor or control board on an older dryer. Replace it if the repair tops half the price of a new one and the dryer is past half its life."
+        },
+        {
+          "type": "p",
+          "text": "A 2007 National Association of Home Builders study put both gas and electric dryers at about 13 years. It gave washers about 10, so a dryer often outlasts its matching washer. Read [our repair-or-replace guide](/guides/repair-or-replace-appliance/) and [what affects how long appliances last](/guides/appliance-lifespan/)."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-vent-rules",
+      "eyebrow": "07 / San Diego",
+      "h2": "The San Diego factor: City vent rules and long duct runs",
+      "intro": "The City of San Diego’s Technical Bulletin RESD-3-2 sets the rules for home dryer exhaust. They matter for repair, because a vent outside these limits causes the same faults as a broken dryer.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "City of San Diego dryer exhaust rules, unless the dryer’s installation instructions allow otherwise",
+          "head": [
+            "Item",
+            "Requirement"
+          ],
+          "rows": [
+            [
+              "Duct",
+              "Rigid metal with a smooth interior"
+            ],
+            [
+              "Maximum length, 4-inch duct",
+              "14 feet, including two 90° elbows"
+            ],
+            [
+              "Extra elbows",
+              "Subtract 2 feet for each 90° elbow beyond two"
+            ],
+            [
+              "End of the run",
+              "Outside the building, with a back-draft damper and no screen"
+            ],
+            [
+              "Flexible connector",
+              "6 feet or less, not hidden in a wall or ceiling, never joined to another flex duct"
+            ],
+            [
+              "Fasteners",
+              "No sheet-metal screws sticking into the airflow"
+            ]
+          ],
+          "source": [
+            {
+              "label": "City of San Diego Development Services, Technical Bulletin RESD-3-2: Exhaust System for Residential Occupancies of Non-Rated Construction",
+              "url": "https://www.sandiego.gov/development-services/forms-publications/technical-bulletins/resd-3-2",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lint is the fire risk. The U.S. Fire Administration estimated 12,700 home dryer fires a year in 2002 to 2004 and named failure to clean as the leading factor. It also noted that newer homes often place laundry away from outside walls, which means longer vent runs. If your dryer shows a vent code, have the whole run cleaned and checked against these limits before parts are replaced."
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "eyebrow": "08 / Jobs",
+      "h2": "Recent dryer repairs",
+      "blocks": [
+        {
+          "type": "jobs",
+          "machine": "dryer"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "eyebrow": "09 / Area",
+      "h2": "Dryer repair along the coast and inland",
+      "intro": "We cover the coast from La Jolla to Carlsbad and inland to Poway and San Marcos.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "areas",
+          "ids": [
+            "la-jolla",
+            "del-mar",
+            "rancho-santa-fe",
+            "encinitas",
+            "carlsbad",
+            "carmel-valley",
+            "rancho-bernardo",
+            "rancho-penasquitos",
+            "poway",
+            "san-marcos"
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "Dryer cold, slow or silent? Book a dryer diagnosis and tell us whether it runs on gas or electricity.",
+          "machine": "dryer",
+          "source": "svc-dryer-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does my dryer keep blowing its thermal fuse?",
+      "a": "Because something is making it overheat, most often poor airflow. The fuse is a one-time safety part. Replacing it without clearing the vent means it will blow again. Do the hand test at the outside hood first."
+    },
+    {
+      "q": "Can I keep using my dryer while it shows a vent warning?",
+      "a": "Not on an LG with d90 or d95: LG says not to use it until the exhaust is cleaned and repaired. A Whirlpool keeps running with AF or Check Vent lit, but dry times stretch. In both cases, have the full vent cleaned before booking a repair."
+    },
+    {
+      "q": "Can a dryer use flexible duct in San Diego?",
+      "a": "Only as a short connector. The City’s RESD-3-2 calls for rigid metal duct with a smooth interior for the run itself. A flexible connector from the dryer to the wall may be up to 6 feet long. It must stay in view and can’t be joined to another flex duct."
+    },
+    {
+      "q": "Is it safe to run a gas dryer that smells of gas only while it runs?",
+      "a": "No. Turn it off, leave the house without touching switches, and call SDG&E or 911 from outside. A gas smell always needs the utility or a technician, never a home fix."
+    }
+  ],
+  "related": {
+    "services": [
+      "washer-repair",
+      "oven-repair"
+    ],
+    "brands": [
+      "lg",
+      "whirlpool",
+      "samsung"
+    ],
+    "areas": [
+      "rancho-bernardo",
+      "carmel-valley",
+      "san-marcos"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "LG US Help Library, Understanding d90 and d95 error codes on your LG dryer",
+      "url": "https://www.lg.com/us/support/help-library/lg-dryer-understanding-d90-and-d95-error-codes--20150209089448",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, AF or “Check Vent” (Dryer)",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/AF_or_%22Check_Vent%22/AF_or_%22Check_Vent%22_-_Dryer",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, Replacing the Water Inlet Hose in a Steam Dryer",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/Replacing_the_Water_Inlet_Hose_in_a_Steam_Dryer",
+      "year": "2026"
+    },
+    {
+      "label": "City of San Diego Development Services, Technical Bulletin RESD-3-2: Exhaust System for Residential Occupancies of Non-Rated Construction",
+      "url": "https://www.sandiego.gov/development-services/forms-publications/technical-bulletins/resd-3-2",
+      "year": "2026"
+    },
+    {
+      "label": "U.S. Fire Administration, Topical Fire Research Series Vol. 7 Issue 1: Clothes Dryer Fires in Residential Buildings",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-HS5_200-PURL-gpo634/pdf/GOVPUB-HS5_200-PURL-gpo634.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    }
+  ],
+  "author": null,
+  "_notes": "services-1 copywriter. Dryer vent cleaning is NOT claimed as a service (owner question); copy tells owners to have the vent cleaned. Vent rules from City of San Diego RESD-3-2 (Feb 2026); applies inside the City of San Diego. USFA figures are 2002–2004 estimates from the 2007 report. Gas smell and CO lines follow the brief (SDG&E or 911 from outside; CO alarm: get out, call 911). Monogram and Fisher & Paykel not linked. No business facts."
+}

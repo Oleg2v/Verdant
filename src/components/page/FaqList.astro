@@ -1,0 +1,52 @@
+---
+/**
+ * The page's FAQ section: <details> per question (zero JS), grouped by `group` when the page uses groups
+ * (contract extension, /faq/). Only these visible items feed the FAQPage JSON-LD (model.faqLd()).
+ */
+import Text from './Text.astro';
+import type { FaqItem } from '../../lib/pages';
+
+interface Props {
+  id: string;
+  n: string;
+  items: FaqItem[];
+  title?: string;
+}
+const { id, n, items, title = 'Questions and answers' } = Astro.props;
+const groups: { name: string | undefined; items: FaqItem[] }[] = [];
+for (const q of items) {
+  const g = groups.find((x) => x.name === q.group);
+  if (g) g.items.push(q);
+  else groups.push({ name: q.group, items: [q] });
+}
+const grouped = groups.length > 1 || Boolean(groups[0]?.name);
+---
+
+<section class="ps ps--faq" id={id} aria-labelledby={`${id}-h`}>
+  <header class="ps__head">
+    <p class="label ps__index">
+      <span class="ps__dot" aria-hidden="true"></span>
+      <span class="ps__n tnum">{n}</span>
+      <span class="ps__slash" aria-hidden="true">/</span>
+      <span>Questions</span>
+    </p>
+    <h2 id={`${id}-h`} class="ps__h2">{title}</h2>
+  </header>
+  {
+    groups.map((g) => (
+      <div class="faq">
+        {grouped && g.name && <h3 class="faq__g label">{g.name}</h3>}
+        {g.items.map((q) => (
+          <details class="faq__item">
+            <summary class="faq__q">
+              <Text text={q.q} />
+            </summary>
+            <div class="faq__a">
+              <Text text={q.a} as="p" paras />
+            </div>
+          </details>
+        ))}
+      </div>
+    ))
+  }
+</section>

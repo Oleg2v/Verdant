@@ -1,0 +1,486 @@
+{
+  "id": "dishwasher-repair",
+  "family": "service",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Dishwasher Repair in San Diego | Bosch, Miele & More",
+    "description": "Dishwasher repair in San Diego, including Bosch, Miele, Thermador and panel-ready models: not draining, leaks, error codes, poor cleaning in hard water."
+  },
+  "h1": "Dishwasher repair in San Diego",
+  "primaryKeyword": "dishwasher repair san diego",
+  "eyebrow": "Water · Dishwashers · San Diego",
+  "lead": "We repair dishwashers across San Diego and North County, from everyday models to Bosch, Miele, Thermador and panel-ready units. Standing water, dirty dishes, leaks and codes trace to a short list of parts. We find yours and price the fix in writing first.",
+  "hero": {
+    "machine": "dishwasher",
+    "highlight": [
+      "filter",
+      "drain-pump",
+      "spray-arm"
+    ],
+    "book": {
+      "machine": "dishwasher",
+      "brand": null,
+      "symptom": null
+    }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "eyebrow": "01 / Problems",
+      "h2": "Common dishwasher problems we fix",
+      "intro": "Most dishwasher calls are about water that won’t leave, dishes that come out dirty, or water where it shouldn’t be. Here is what causes each one, and what to check first.",
+      "blocks": [
+        {
+          "type": "symptoms",
+          "machine": "dishwasher",
+          "items": [
+            {
+              "symptom": "dishwasher-not-draining",
+              "more": "On a Bosch, E24 means it isn’t draining properly, most often from a blocked filter. E25 points at the drain pump itself: something is jamming it, or the pump cover under the filter is loose.",
+              "check": [
+                "Bosch’s fix for E25 is to lift out the filter and the pump cover beneath it, then clear the debris. Wear gloves, because the debris can be sharp."
+              ]
+            },
+            {
+              "symptom": "dishwasher-not-cleaning",
+              "more": "Hard water makes this worse. Scale narrows the spray-arm jets and leaves a white film. On a model with a built-in softener, check the hardness setting: Bosch and Thermador ship at H:00, the softest setting.",
+              "check": [
+                "Hold a glass to the light after a cycle. A chalky white film points to hard water; gritty specks point to the filter or spray arms."
+              ]
+            },
+            {
+              "symptom": "dishwasher-leaking",
+              "more": "Bosch shows E15 when its sensor finds water in the base and the leak protection has switched on. Bosch’s first step is to turn off the water to the dishwasher.",
+              "check": [
+                "Note where the puddle forms. At the door corners, suspect the gasket or suds; under the machine, suspect a pump seal or a hose."
+              ]
+            },
+            {
+              "symptom": "dishwasher-not-drying",
+              "more": "Bosch introduced CrystalDry in 2019 on 800 and Benchmark Series models; Bosch says it turns moisture into heat of up to 176 °F. Models without it lean on rinse aid and a hot final rinse, so an empty dispenser can look like a fault."
+            },
+            {
+              "symptom": "dishwasher-wont-start",
+              "more": "A Delay Start countdown can look like a dishwasher that won’t start. On panel-ready models the controls sit on the door’s top edge, so check them with the door open."
+            },
+            {
+              "symptom": "dishwasher-error-code",
+              "more": "Send us the code and the model number from the door edge. On a Bosch, E24 and E25 are both drain codes but point to different parts, which changes the first test."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "air-gap-spitting",
+          "text": "Water spitting from the air gap by the faucet"
+        },
+        {
+          "type": "p",
+          "text": "The air gap is the small cap behind the sink that stops drain water from flowing back into the dishwasher. Water spitting from it during a drain means the hose past it is clogged, usually where it joins the disposer. Run the disposer first, then check that hose."
+        },
+        {
+          "type": "h3",
+          "id": "cloudy-glasses",
+          "text": "Cloudy glasses and white residue"
+        },
+        {
+          "type": "p",
+          "text": "In San Diego this is usually minerals, not dirt. Keep rinse aid topped up. If your model has a softener, set it to your water’s hardness and keep it filled with dishwasher salt. A film that stays after that can mean the softener itself needs service."
+        }
+      ]
+    },
+    {
+      "id": "inside-the-dishwasher",
+      "eyebrow": "02 / Parts",
+      "h2": "Inside a dishwasher: one small batch of water, used again and again",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "dishwasher",
+          "exploded": true,
+          "highlight": [
+            "filter",
+            "drain-pump",
+            "circulation-pump",
+            "heating-element"
+          ],
+          "caption": "Exploded dishwasher, door off. The control board and door latch sit in the top rail, with the gasket around the tub. Spray arms wash from above and below, and the filter and float switch sit on the tub floor. Under the tub are the drain pump, circulation pump and inlet valve."
+        },
+        {
+          "type": "p",
+          "text": "A dishwasher fills to the float level, then the circulation pump drives that water through the spray arms again and again. The filter catches food on every pass, and the drain pump empties the sump between washes and rinses. So most faults are that water path getting blocked, starved or overfilled."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "eyebrow": "03 / Types",
+      "h2": "Dishwasher types we service",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Standard 24-inch built-ins",
+              "text": "The common under-counter size. Filters, drain pumps, latches and door gaskets are the everyday repairs."
+            },
+            {
+              "name": "Panel-ready and integrated",
+              "text": "Hidden behind a cabinet panel, with the controls on the door’s top edge. We protect the panel and cabinetry while the machine is out."
+            },
+            {
+              "name": "European-built models",
+              "text": "Bosch, Thermador and Miele build with stainless tubs. Some of their models have a built-in water softener that takes dishwasher salt."
+            },
+            {
+              "name": "18-inch compacts",
+              "text": "Narrower models for small kitchens and bars. The same parts in less space, so access takes longer."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "panel-ready",
+          "text": "Panel-ready dishwasher repair"
+        },
+        {
+          "type": "p",
+          "text": "Most repairs on a panel-ready dishwasher start by sliding it out of the cabinet. The custom panel adds weight to the door, so the door springs and hinges get a check too. When it goes back in, we confirm the panel lines up with the drawers beside it."
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "eyebrow": "04 / Brands",
+      "h2": "Bosch, Miele, Thermador and other dishwasher brands",
+      "intro": "European-built dishwashers and everyday models get the same testing. Each brand page lists that maker’s codes and settings.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "brands",
+          "ids": [
+            "bosch",
+            "miele",
+            "thermador",
+            "samsung",
+            "lg",
+            "whirlpool",
+            "ge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "eyebrow": "05 / Visit",
+      "h2": "Dishwasher repair cost and the visit",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Dishwasher repair cost depends on the part and on getting the machine out. A latch, an inlet valve or a drain pump is a contained job. A circulation pump or a leak under the tub means pulling the dishwasher from the cabinet. Panel-ready models take longer to remove and refit. See [typical dishwasher repair costs](/appliance-repair-cost/)."
+        },
+        {
+          "type": "shared",
+          "block": "warranty"
+        }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "eyebrow": "06 / Decide",
+      "h2": "Repair or replace your dishwasher?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Repair it for drains, latches, valves, pumps and heaters. The hard call is a control board or a rusted tub on an older machine. A board can cost a large share of a new dishwasher, and a rusted or cracked tub usually means replacement. Apply the 50/50 rule there: past half its life and over half the price of a new one, replace it."
+        },
+        {
+          "type": "p",
+          "text": "A 2007 National Association of Home Builders study put dishwashers at about 9 years. The study notes that life depends heavily on use. Read [how to weigh repair against replacement](/guides/repair-or-replace-appliance/) and [how long dishwashers and other appliances last](/guides/appliance-lifespan/)."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-hard-water",
+      "eyebrow": "07 / San Diego",
+      "h2": "The San Diego factor: hard water and the softener setting",
+      "intro": "Most water suppliers in our service area reported 200 to 242 ppm average hardness in 2025. The USGS calls anything over 180 mg/L very hard. On a dishwasher with a softener, the hardness setting decides where that scale ends up.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "2025 average hardness and the matching dishwasher softener setting",
+          "head": [
+            "Water supplier",
+            "Areas served",
+            "Hardness, ppm",
+            "Bosch / Thermador",
+            "Miele, °dH"
+          ],
+          "rows": [
+            [
+              "City of San Diego, Miramar plant",
+              "Carmel Valley, Rancho Bernardo, Rancho Peñasquitos, part of La Jolla; also treats Del Mar’s water",
+              "242",
+              "H:04",
+              "14"
+            ],
+            [
+              "San Dieguito WD and Santa Fe ID, Badger plant",
+              "Leucadia, Old Encinitas, Cardiff, Solana Beach, parts of Rancho Santa Fe",
+              "235",
+              "H:04",
+              "14"
+            ],
+            [
+              "City of Poway",
+              "Poway",
+              "218",
+              "H:03",
+              "13"
+            ],
+            [
+              "Olivenhain MWD",
+              "4S Ranch, Olivenhain, parts of Encinitas, Carlsbad and Rancho Santa Fe",
+              "200",
+              "H:03",
+              "12"
+            ],
+            [
+              "Carlsbad MWD",
+              "Most of Carlsbad",
+              "230 imported; 60.5 desalinated",
+              "H:04 or H:00, by source",
+              "—"
+            ]
+          ],
+          "source": [
+            {
+              "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+              "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
+              "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000",
+              "year": "2025"
+            },
+            {
+              "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+              "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+              "year": "2025"
+            },
+            {
+              "label": "City of Poway, 2025 Consumer Confidence Report (State Water Board eAR)",
+              "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain Municipal Water District, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Carlsbad Municipal Water District, 2025 Water Quality Report",
+              "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC (800 Series) user manual, water hardness table",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+              "year": "2026"
+            },
+            {
+              "label": "Thermador DWHD661EFM user manual, water hardness table",
+              "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+              "year": "2026"
+            },
+            {
+              "label": "Miele G 6830/6835 (US) operating instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+              "year": "2026"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bosch and Thermador models with a softener ship at H:00. Their manuals say water above 9 Clark degrees, about 128 ppm, must be softened. Miele’s US manual says to program the higher value when hardness varies. Use dishwasher salt only, never table salt. Find your own supplier in [our guide to San Diego hard water](/guides/san-diego-hard-water-appliances/)."
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "eyebrow": "08 / Jobs",
+      "h2": "Recent dishwasher repairs",
+      "blocks": [
+        {
+          "type": "jobs",
+          "machine": "dishwasher"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "eyebrow": "09 / Area",
+      "h2": "Dishwasher repair near you",
+      "intro": "We repair dishwashers in every community below. Each area page lists its water supplier and hardness.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "areas",
+          "ids": [
+            "la-jolla",
+            "del-mar",
+            "rancho-santa-fe",
+            "encinitas",
+            "carlsbad",
+            "carmel-valley",
+            "rancho-bernardo",
+            "rancho-penasquitos",
+            "poway",
+            "san-marcos"
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "Standing water, cloudy glasses or a code on the door? Book a dishwasher diagnosis and send the model number from the door edge.",
+          "machine": "dishwasher",
+          "source": "svc-dishwasher-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What hardness setting should my dishwasher use in San Diego?",
+      "a": "Set it from your supplier’s hardness, not the factory value. On City of San Diego water at 242 ppm, Bosch and Thermador softener models belong at H:04 and Miele at 14. The table above covers other suppliers."
+    },
+    {
+      "q": "Does a dishwasher need an air gap in California?",
+      "a": "Yes, if it drains into the house drain or a disposer. Section 807.3 of the 2025 California Plumbing Code requires an approved air gap fitting on the discharge side. Its flood-level mark must sit at or above the flood level of the sink."
+    },
+    {
+      "q": "Can I put regular salt in my dishwasher’s softener?",
+      "a": "No. Bosch says to use only special dishwasher salt, never table salt or salt tablets. Refill it as your manual directs."
+    },
+    {
+      "q": "Why does my dishwasher leave a white film even with new detergent?",
+      "a": "Because the film is usually minerals, not detergent. Hard water leaves calcium behind as each drop dries. Check the softener setting and salt if you have one, and keep rinse aid filled. Film that remains after a few cycles is worth a service check."
+    }
+  ],
+  "related": {
+    "services": [
+      "washer-repair",
+      "luxury-appliance-repair"
+    ],
+    "brands": [
+      "bosch",
+      "miele",
+      "thermador"
+    ],
+    "areas": [
+      "del-mar",
+      "encinitas",
+      "poway"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances",
+      "repair-or-replace-appliance",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Bosch US Owner Support, Dishwasher error E15",
+      "url": "https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwasher-error-e15",
+      "year": "2026"
+    },
+    {
+      "label": "Bosch US Owner Support, Dishwasher error code E24",
+      "url": "https://www.bosch-home.com/us/owner-support/dishwashers/error-codes/e24",
+      "year": "2026"
+    },
+    {
+      "label": "Bosch US Owner Support, Dishwasher error E25",
+      "url": "https://www.bosch-home.com/us/owner-support/get-support/support-selfhelp-dishwasher-error-e25",
+      "year": "2026"
+    },
+    {
+      "label": "Bosch SHV78B73UC (800 Series) user manual, water hardness table",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "Thermador DWHD661EFM user manual, water hardness table",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "Miele G 6830/6835 (US) operating instructions, water hardness",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "Bosch Home Appliances, press release: CrystalDry",
+      "url": "https://www.bosch-home.com/us/press/pressrelease-4481",
+      "year": "2019"
+    },
+    {
+      "label": "IAPMO, 2025 California Plumbing Code, Section 807.3 (Domestic Dishwashing Machines)",
+      "url": "https://epubs.iapmo.org/2025/CPC/",
+      "year": "2025"
+    },
+    {
+      "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
+      "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000",
+      "year": "2025"
+    },
+    {
+      "label": "Santa Fe Irrigation District, 2025 Water Quality Report",
+      "url": "https://www.sfidwater.org/DocumentCenter/View/2050/2025-Water-Quality-Report-Santa-Fe-Irrigation-District-CA-Web",
+      "year": "2025"
+    },
+    {
+      "label": "City of Poway, 2025 Consumer Confidence Report (State Water Board eAR)",
+      "url": "https://ear.waterboards.ca.gov/Home/ViewCCR?PwsID=CA3710015&Year=2025&isCert=false",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain Municipal Water District, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Carlsbad Municipal Water District, 2025 Water Quality Report",
+      "url": "https://www.carlsbadca.gov/home/showpublisheddocument/26742/639148805006430000",
+      "year": "2025"
+    },
+    {
+      "label": "USGS Water Science School, Hardness of Water",
+      "url": "https://www.usgs.gov/water-science-school/science/hardness-water",
+      "year": "2026"
+    }
+  ],
+  "author": null,
+  "_notes": "services-1 copywriter. Hardness values and Bosch/Thermador/Miele settings copied from docs/research/14-city-fact-sheet-verified.md §2–3 (Bosch table is Clark degrees; 9 °E ≈ 128 ppm). Softener settings apply only to models that have a built-in softener. CPC §807.3 is the 2025 CPC, effective Jan 1, 2026. Fisher & Paykel and Monogram not linked (status review). No business facts; pricing and warranty come from shared blocks."
+}

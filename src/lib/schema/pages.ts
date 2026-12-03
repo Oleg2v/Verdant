@@ -80,3 +80,49 @@ export function faqNode(path: string, items: QA[]): Node | undefined {
     })),
   };
 }
+
+export interface ArticleOpts {
+  path: string;
+  headline: string;
+  description?: string;
+  datePublished: string;
+  dateModified: string;
+  /** A consenting technician; omitted = the business is the author. Never invent a person. */
+  author?: { name: string; role?: string | undefined } | null;
+}
+
+/** Article for guides and the cost guide (doc 05 §3.5). Publisher and default author: the business. */
+export function articleNode(o: ArticleOpts): Node {
+  return {
+    '@type': 'Article',
+    '@id': `${canonicalUrl(o.path)}#article`,
+    headline: o.headline.slice(0, 110),
+    ...(o.description ? { description: o.description } : {}),
+    url: canonicalUrl(o.path),
+    mainEntityOfPage: ref(ids.webpage(o.path)),
+    datePublished: o.datePublished,
+    dateModified: o.dateModified,
+    author: o.author
+      ? { '@type': 'Person', name: o.author.name, ...(o.author.role ? { jobTitle: o.author.role } : {}), worksFor: ref(ids.business()) }
+      : ref(ids.business()),
+    publisher: ref(ids.business()),
+    inLanguage: 'en-US',
+  };
+}
+
+export interface ListEntry {
+  name: string;
+  path: string;
+}
+
+/** ItemList for hub pages (CollectionPage mainEntity): only pages that are linked on the hub. */
+export function itemListNode(path: string, items: ListEntry[], name?: string): Node | undefined {
+  if (!items.length) return undefined;
+  return {
+    '@type': 'ItemList',
+    '@id': `${canonicalUrl(path)}#list`,
+    ...(name ? { name } : {}),
+    numberOfItems: items.length,
+    itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: canonicalUrl(x.path) })),
+  };
+}

@@ -1,0 +1,317 @@
+---
+/**
+ * The page frame for every JSON-driven page (contract §1) and the hubs.
+ *
+ *   ┌ hero (crumbs, mono meta row, H1 = LCP, lead, CTAs [data-hero-ctas], status) ┐ ┌ aside ┐
+ *   └ main: sections …                                                             ┘ └ sticky ┘
+ *
+ * Desktop (>= 64rem): a 12-column grid, hero + main in columns 1-7, the aside in 9-12 spanning both rows
+ * with a sticky inner (family figure + "On this page"). Mobile: one column in DOM order: hero, aside
+ * (figure, then the TOC as a horizontal strip), main.
+ *
+ * Critical CSS = this component (frame + hero) and Breadcrumbs. Everything after the hero waits for
+ * src/styles/page.css, linked in the body right after the hero (same pattern as the home page), so the
+ * H1 paints from inline CSS. The H1 is never animated.
+ */
+import Base from '../../layouts/Base.astro';
+import home from '../../content/site/home.json';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Text from './Text.astro';
+import Toc from './Toc.astro';
+import Fact from '../ui/Fact.astro';
+import Icon from '../ui/Icon.astro';
+import pageCss from '../../styles/page.css?url';
+import { allowed } from '../../lib/copy';
+import { hasFact, IS_PREVIEW, telHref } from '../../lib/facts';
+import { routes } from '../../lib/site';
+import { longDate } from '../../lib/pages';
+import type { Crumb, Node } from '../../lib/schema';
+import type { SeoProps } from '../../lib/seo';
+import type { Temp } from '../../lib/taxonomy';
+import type { TocEntry } from './model';
+
+export interface BookPrefill {
+  machine?: string | null | undefined;
+  brand?: string | null | undefined;
+  symptom?: string | null | undefined;
+  source: string;
+}
+
+interface Props {
+  seo: SeoProps;
+  temp?: Temp | undefined;
+  jsonLd?: Array<Node | undefined | null | false>;
+  family: string;
+  trail: Crumb[];
+  /** Mono label above the H1 (copy tokens allowed). */
+  eyebrow?: string | undefined;
+  /** Right-aligned mono meta on the eyebrow row (coordinates, figure number, date). Decorative. */
+  meta?: string | undefined;
+  h1: string;
+  lead?: string | undefined;
+  /** Hero CTAs: Book (prefilled) + Call. false = none (legal pages, thank-you page). */
+  book?: BookPrefill | false;
+  /** Fee + booking status line under the CTAs. */
+  status?: boolean;
+  toc?: TocEntry[];
+  /** Accessible name of the aside (when it holds a figure). */
+  asideLabel?: string;
+  /** Wider main column (hubs with card grids). */
+  wide?: boolean;
+  /** "Updated <date>" line under the lead (guides, cost, legal). ISO date. */
+  updated?: string | undefined;
+  /** Byline (guides): a consenting technician. null/undefined = omitted. */
+  author?: { name: string; role?: string | undefined } | null | undefined;
+}
+
+const {
+  seo,
+  temp = 'neutral',
+  jsonLd = [],
+  family,
+  trail,
+  eyebrow,
+  meta,
+  h1,
+  lead,
+  book = false,
+  status = false,
+  toc = [],
+  asideLabel = 'Page details',
+  wide = false,
+  updated,
+  author,
+} = Astro.props;
+
+const hasFigure = Astro.slots.has('aside');
+const hasToc = toc.length > 1;
+const hasAside = hasFigure || hasToc;
+const st = home.hero.status;
+const feeLine = status && allowed(st.fee) ? st.fee.text : null;
+const bookLine = hasFact('responseTime') || IS_PREVIEW ? st.book.withResponse : st.book.default;
+const tel = telHref();
+---
+
+<Base seo={seo} temp={temp} jsonLd={jsonLd} bodyClass={`pg-${family}`}>
+  <div class:list={['pg container', { 'pg--aside': hasAside, 'pg--wide': wide }]} data-family={family}>
+    <header class="pg__hero" aria-labelledby="pg-title">
+      <Breadcrumbs trail={trail} />
+      {
+        eyebrow && (
+          <p class="pg__meta label">
+            <span class="pg__dot" aria-hidden="true" />
+            <span class="pg__eyebrow">
+              <Text text={eyebrow} />
+            </span>
+            {meta && (
+              <span class="pg__coord tnum" aria-hidden="true">
+                {meta}
+              </span>
+            )}
+          </p>
+        )
+      }
+      <h1 id="pg-title" class="pg__h1"><Text text={h1} /></h1>
+      {lead && <Text text={lead} as="p" class="lead pg__lead" />}
+      {
+        (updated || author) && (
+          <p class="pg__by label">
+            {author && (
+              <span>
+                By {author.name}
+                {author.role && `, ${author.role}`}
+              </span>
+            )}
+            {updated && (
+              <span>
+                Updated <time datetime={updated}>{longDate(updated)}</time>
+              </span>
+            )}
+          </p>
+        )
+      }
+      <slot name="hero" />
+      {
+        book && (
+          <div class="pg__ctas" data-hero-ctas>
+            <a
+              class="btn btn--signal btn--xl"
+              href={routes.book}
+              data-book
+              data-machine={book.machine ?? undefined}
+              data-brand={book.brand ?? undefined}
+              data-symptom={book.symptom ?? undefined}
+              data-source={book.source}
+            >
+              {home.hero.ctas.book.label}
+              <Icon name="arrow-right" size={20} />
+            </a>
+            <a class="btn btn--line btn--xl pg__call" href={tel}>
+              <Icon name="phone" size={18} />
+              Call <Fact k="phone.display" class="tnum" />
+            </a>
+          </div>
+        )
+      }
+      {
+        book && status && (
+          <p class="pg__status">
+            {feeLine && (
+              <span class="pg__fee">
+                <Text text={feeLine} />
+              </span>
+            )}
+            <span>
+              <Text text={bookLine} />
+            </span>
+          </p>
+        )
+      }
+      <slot name="hero-after" />
+    </header>
+    <link rel="stylesheet" href={pageCss} />
+    {
+      hasAside && (
+        <aside class="pg__aside" aria-label={hasFigure ? asideLabel : 'On this page'}>
+          <div class="pg__pin">
+            <slot name="aside" />
+            {hasToc && <Toc items={toc} />}
+          </div>
+        </aside>
+      )
+    }
+    <div class="pg__main">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: var(--section-s);
+  }
+  .pg__hero,
+  .pg__aside,
+  .pg__main {
+    min-width: 0;
+  }
+  .pg__hero {
+    padding-block: var(--space-2) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+
+  /* Eyebrow row: accent dot, mono label, coordinates on the right, a hairline below (home hero language). */
+  .pg__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    margin-top: var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--hairline);
+  }
+  .pg__dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent);
+  }
+  .pg__eyebrow {
+    min-width: 0;
+  }
+  .pg__coord {
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-4);
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+  @media (max-width: 37.49rem) {
+    .pg__coord {
+      display: none;
+    }
+  }
+
+  /* H1: the LCP element. Painted from this inline CSS, never animated. */
+  .pg__h1 {
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    max-width: 18ch;
+    font-size: clamp(2.375rem, 1.45rem + 3.4vw, 4.25rem);
+    font-weight: 780;
+    font-stretch: 100%;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+  }
+  .pg__lead {
+    margin-top: var(--space-5);
+    max-width: 46ch;
+  }
+  .pg__by {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    margin-top: var(--space-5);
+    color: var(--graphite);
+  }
+  .pg__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .pg__status {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  .pg__fee {
+    color: var(--ink);
+    font-weight: 560;
+  }
+
+  @media (max-width: 29.99rem) {
+    .pg__ctas > .btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pg {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: var(--gutter);
+    }
+    .pg__hero,
+    .pg__main {
+      grid-column: 1 / span 7;
+    }
+    .pg:not(.pg--aside) .pg__main {
+      grid-column: 1 / -1;
+    }
+    .pg:not(.pg--aside) .pg__hero {
+      grid-column: 1 / span 9;
+    }
+    .pg__aside {
+      grid-column: 9 / -1;
+      grid-row: 1 / span 2;
+      padding-top: calc(var(--space-6) + 2.75rem);
+    }
+    .pg__pin {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+      display: grid;
+      gap: var(--space-6);
+      max-height: calc(100vh - var(--header-h) - var(--space-6));
+      max-height: calc(100dvh - var(--header-h) - var(--space-6));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      /* Room for focus rings inside the scroll box. */
+      padding: 4px;
+      margin: -4px;
+    }
+  }
+</style>

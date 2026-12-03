@@ -1,0 +1,82 @@
+---
+/**
+ * Client data slots: the job log (`jobs`) and reviews (`reviews`). Real data only (FTC 16 CFR 465; never a
+ * fictional job or quote). Data comes from the admin: jobs from src/lib/jobs.ts, reviews from
+ * home.json reviews.items. Preview without data: one dashed placeholder chip. Production without data:
+ * model.blockVisible() already dropped the block, so this never renders empty.
+ */
+import home from '../../../content/site/home.json';
+import { getData, type Ctx } from '../model';
+import { jobsFor } from '../../../lib/jobs';
+import { MACHINE_LABEL, type MachineId } from '../../../lib/taxonomy';
+import { longDate, type BlockOf } from '../../../lib/pages';
+
+interface Props {
+  kind: 'jobs' | 'reviews';
+  block: BlockOf<'jobs'> | BlockOf<'reviews'>;
+  ctx: Ctx;
+}
+interface Review {
+  name: string;
+  area: string;
+  appliance: string;
+  text: string;
+  url: string;
+  date?: string;
+}
+const { kind, block, ctx } = Astro.props;
+const d = await getData();
+const area = block.area ?? (ctx.family === 'area' ? ctx.area?.id : undefined);
+const jb = block as BlockOf<'jobs'>;
+const jobs =
+  kind === 'jobs'
+    ? jobsFor({ area: area ?? null, machine: jb.machine ?? (ctx.family === 'service' ? (ctx.pinned ?? null) : null), brand: jb.brand ?? ctx.brand?.id ?? null }).slice(0, 6)
+    : [];
+const areaName = (id: string) => d.areas.find((a) => a.id === id)?.data.name ?? id;
+const brandName = (id: string | null | undefined) => (id ? (d.brands.find((b) => b.id === id)?.data.name ?? '') : '');
+const reviews = kind === 'reviews' ? (home.reviews.items as unknown as Review[]).filter((r) => !area || r.area === areaName(area)).slice(0, 6) : [];
+const label = kind === 'jobs' ? '[JOB LOG] recent jobs appear here' : '[REVIEWS] customer reviews appear here';
+const note =
+  kind === 'jobs'
+    ? 'From the technician’s log: date, neighborhood, appliance and the part replaced. Real jobs only.'
+    : 'First name, neighborhood and appliance, quoted with permission and linked to the original review.';
+---
+
+{
+  kind === 'jobs' && jobs.length > 0 ? (
+    <ul role="list" class="b-jobs">
+      {jobs.map((j) => (
+        <li class="b-jobs__item">
+          <p class="label b-jobs__meta">
+            <time datetime={j.date}>{longDate(j.date)}</time> · {areaName(j.area)}
+          </p>
+          <p class="b-jobs__what">
+            {[brandName(j.brand), MACHINE_LABEL[j.machine as MachineId] ?? j.machine].filter(Boolean).join(' ')}
+          </p>
+          <p class="b-jobs__sum">{j.summary}</p>
+        </li>
+      ))}
+    </ul>
+  ) : kind === 'reviews' && reviews.length > 0 ? (
+    <ul role="list" class="b-revs">
+      {reviews.map((r) => (
+        <li class="b-revs__item">
+          <blockquote cite={r.url}>
+            <p>{r.text}</p>
+          </blockquote>
+          <p class="label b-revs__meta">
+            {r.name} · {r.area} · {r.appliance} ·{' '}
+            <a href={r.url} rel="noopener">
+              Source
+            </a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="b-slot" data-slot={kind}>
+      <p class="b-slot__chip label">{label}</p>
+      <p class="b-slot__note">{note}</p>
+    </div>
+  )
+}

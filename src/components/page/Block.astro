@@ -1,0 +1,114 @@
+---
+/**
+ * Block renderer: one contract §3 block -> markup. Simple blocks render here; the rest have their own
+ * component in ./blocks. Gates (requires, jobs/reviews availability) were applied in model.viewSections().
+ * All styles: src/styles/page.css (external, after the hero), class prefix .b-.
+ */
+import Text from './Text.astro';
+import Table from './blocks/Table.astro';
+import Callout from './blocks/Callout.astro';
+import Symptoms from './blocks/Symptoms.astro';
+import Diagram from './blocks/Diagram.astro';
+import Codes from './blocks/Codes.astro';
+import Stats from './blocks/Stats.astro';
+import Links from './blocks/Links.astro';
+import Slot from './blocks/Slot.astro';
+import Shared from './blocks/Shared.astro';
+import Cta from './blocks/Cta.astro';
+import Zips from './blocks/Zips.astro';
+import MapBlock from './blocks/MapBlock.astro';
+import { allowed } from '../../lib/copy';
+import type { Block as B } from '../../lib/pages';
+import type { Ctx } from './model';
+
+interface Props {
+  block: B;
+  ctx: Ctx;
+}
+const { block: b, ctx } = Astro.props;
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+{b.type === 'p' && <Text text={b.text} as="p" paras class="b-p" />}
+{
+  b.type === 'h3' && (
+    <h3 class="b-h3" id={b.id}>
+      <Text text={b.text} />
+    </h3>
+  )
+}
+{
+  b.type === 'list' &&
+    (b.ordered ? (
+      <ol class="b-list b-list--ol">
+        {b.items.map((t) => (
+          <Text text={t} as="li" />
+        ))}
+      </ol>
+    ) : (
+      <ul class="b-list">
+        {b.items.map((t) => (
+          <Text text={t} as="li" />
+        ))}
+      </ul>
+    ))
+}
+{b.type === 'table' && <Table block={b} />}
+{b.type === 'callout' && <Callout block={b} />}
+{b.type === 'symptoms' && <Symptoms block={b} />}
+{b.type === 'diagram' && <Diagram block={b} ctx={ctx} />}
+{
+  b.type === 'types' && (
+    <ul role="list" class="b-types" data-n={b.items.filter((i) => allowed(i)).length}>
+      {b.items
+        .filter((i) => allowed(i))
+        .map((it, i) => (
+          <li class="b-types__item">
+            <span class="b-types__n label tnum" aria-hidden="true">
+              {n2(i)}
+            </span>
+            <h3 class="b-types__name">
+              <Text text={it.name} />
+            </h3>
+            {it.text && <Text text={it.text} as="p" class="b-types__text" />}
+          </li>
+        ))}
+    </ul>
+  )
+}
+{b.type === 'codes' && <Codes block={b} />}
+{
+  b.type === 'steps' && (
+    <ol role="list" class="b-steps">
+      {b.items
+        .filter((i) => allowed(i))
+        .map((it, i) => (
+          <li class="b-steps__item">
+            <span class="b-steps__n tnum" aria-hidden="true">
+              {n2(i)}
+            </span>
+            <h3 class="b-steps__title">
+              <span class="visually-hidden">Step {i + 1}: </span>
+              <Text text={it.title} />
+            </h3>
+            {it.text && <Text text={it.text} as="p" class="b-steps__text" />}
+          </li>
+        ))}
+    </ol>
+  )
+}
+{b.type === 'stats' && <Stats block={b} />}
+{b.type === 'links' && <Links block={b} />}
+{b.type === 'jobs' && <Slot kind="jobs" block={b} ctx={ctx} />}
+{b.type === 'reviews' && <Slot kind="reviews" block={b} ctx={ctx} />}
+{b.type === 'shared' && <Shared block={b} />}
+{b.type === 'cta' && <Cta block={b} ctx={ctx} />}
+{b.type === 'zips' && <Zips ctx={ctx} />}
+{b.type === 'map' && <MapBlock block={b} ctx={ctx} />}
+{
+  b.type === 'legal' && (
+    <div class="b-legal">
+      <Text text={b.text} as="p" paras />
+    </div>
+  )
+}

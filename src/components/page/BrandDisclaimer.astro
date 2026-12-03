@@ -1,0 +1,25 @@
+---
+/** Brand pages end with this (contract §4.5, 16 CCR §2751(g)): no logos, no authorized/factory claims. */
+import home from '../../content/site/home.json';
+import type { Brand } from '../../lib/content';
+
+interface Props {
+  n: string;
+  brand: Brand;
+}
+const { n, brand } = Astro.props;
+---
+
+<section class="ps ps--disc" id="independent-service" aria-labelledby="independent-service-h">
+  <header class="ps__head">
+    <p class="label ps__index">
+      <span class="ps__dot" aria-hidden="true"></span>
+      <span class="ps__n tnum">{n}</span>
+      <span class="ps__slash" aria-hidden="true">/</span>
+      <span>Disclaimer</span>
+    </p>
+    <h2 id="independent-service-h" class="ps__h2 ps__h2--s">Independent service</h2>
+  </header>
+  <p class="disc">Independent service company. Not affiliated with or authorized by {brand.data.name}.</p>
+  <p class="disc disc--tip">{home.brands.warrantyTip}</p>
+</section>

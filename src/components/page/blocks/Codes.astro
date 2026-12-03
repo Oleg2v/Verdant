@@ -1,0 +1,57 @@
+---
+/**
+ * Brand pages: an error-code table set like a service manual page: mono code column, meaning, the safe
+ * check an owner can do, the likely part. Every code is cited (manufacturer documentation) in `source`.
+ */
+import Text from '../Text.astro';
+import SourceLine from '../SourceLine.astro';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'codes'>;
+}
+const { block: b } = Astro.props;
+const uid = `c-${Math.abs([...`${b.brand}${b.appliance}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
+const caption = b.caption ?? `${b.brand} ${b.appliance}: error codes and indicators`;
+---
+
+<figure class="b-codes">
+  <div class="b-codes__bar label" aria-hidden="true">
+    <span>Service manual</span>
+    <span class="tnum">{b.rows.length} codes</span>
+  </div>
+  <div class="b-table__scroll" role="region" aria-labelledby={`${uid}-c`} tabindex="0">
+    <table>
+      <caption id={`${uid}-c`}><Text text={caption} /></caption>
+      <thead>
+        <tr>
+          <th scope="col">Code</th>
+          <th scope="col">What it means</th>
+          <th scope="col">Safe check</th>
+          <th scope="col">Likely part</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          b.rows.map((r) => (
+            <tr>
+              <th scope="row" class="b-codes__code">
+                <code>{r.code}</code>
+              </th>
+              <td>
+                <Text text={r.meaning} />
+              </td>
+              <td>
+                <Text text={r.check} />
+              </td>
+              <td class="b-codes__part">
+                <Text text={r.part} />
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <SourceLine items={b.source} />
+</figure>

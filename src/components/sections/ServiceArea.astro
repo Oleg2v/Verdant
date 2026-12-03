@@ -13,6 +13,7 @@ import Copy from '../ui/Copy.astro';
 import Deferred from '../ui/Deferred.astro';
 import { allowed, type Requires } from '../../lib/copy';
 import { getAreas } from '../../lib/content';
+import { linker } from '../../lib/pages';
 import { routes, versioned } from '../../lib/site';
 
 interface Props {
@@ -21,6 +22,8 @@ interface Props {
 const { n } = Astro.props;
 const a = home.serviceArea;
 const areas = await getAreas();
+// A city page not built, or held back by the area index gate in production, prints as a plain name.
+const link = await linker();
 const byId = new Map(areas.map((x) => [x.id, x]));
 const groups = a.groups
   .map((g) => ({ ...g, items: g.areas.map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x)) }))
@@ -51,7 +54,7 @@ const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
                 <ul role="list">
                   {g.items.map((x) => (
                     <li data-area-id={x.id}>
-                      {x.data.page ? (
+                      {x.data.page && link(routes.area(x.id)) ? (
                         <a href={routes.area(x.id)} class="area__link">
                           {x.data.name}
                         </a>

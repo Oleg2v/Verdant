@@ -1,0 +1,56 @@
+---
+/**
+ * /brands/ hub: live brands split by tier (built-in & luxury, premium, everyday), set typographically
+ * (no logos). Each card: the name (links once the brand page is built), the blurb and its product lines.
+ * Closes with the independent-service disclaimer and the manufacturer-warranty tip (home.json brands).
+ * Intro copy: src/content/pages/hubs/brands.json (optional).
+ */
+import home from '../../content/site/home.json';
+import HubView from '../../components/page/HubView.astro';
+import IndexSection from '../../components/page/IndexSection.astro';
+import { getData } from '../../components/page/model';
+import { routes } from '../../lib/site';
+
+const d = await getData();
+const TIERS = ['luxury', 'premium', 'standard'] as const;
+const tiers = TIERS.map((t) => ({
+  t,
+  label: home.brands.tierLabels[t],
+  rows: d.brands
+    .filter((b) => b.data.tier === t)
+    .map((b) => ({
+      b,
+      href: d.link(routes.brand(b.id)),
+      blurb: (b.data as { blurb?: string }).blurb ?? '',
+      lines: b.data.products.map((p) => p.label ?? d.services.find((s) => s.id === p.service.id)?.data.name ?? p.service.id),
+    })),
+})).filter((g) => g.rows.length);
+const items = tiers.flatMap((g) => g.rows.filter((r) => r.href).map((r) => ({ name: r.b.data.name, path: routes.brand(r.b.id) })));
+const n = tiers.length + 1;
+---
+
+<HubView id="brands" name="Brands" items={items} indexSections={n}>
+  {
+    tiers.map((g, i) => (
+      <IndexSection id={`tier-${g.t}`} n={String(i + 1).padStart(2, '0')} label={`Tier ${String(i + 1).padStart(2, '0')}`} title={g.label}>
+        <ul role="list" class="hub-brands" data-tier={g.t}>
+          {g.rows.map(({ b, href, blurb, lines }) => (
+            <li class="hub-brands__item">
+              <h3 class="hub-brands__name">{href ? <a href={href}>{b.data.name}</a> : b.data.name}</h3>
+              {blurb && <p class="hub-brands__blurb">{blurb}</p>}
+              <ul role="list" class="hub-brands__lines label">
+                {lines.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </IndexSection>
+    ))
+  }
+  <IndexSection id="independent-service" n={String(n).padStart(2, '0')} label="Disclaimer" title="Independent service" class="ps--disc">
+    <p class="disc">{home.brands.disclaimer}</p>
+    <p class="disc disc--tip">{home.brands.warrantyTip}</p>
+  </IndexSection>
+</HubView>

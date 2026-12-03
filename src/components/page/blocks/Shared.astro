@@ -1,0 +1,114 @@
+---
+/**
+ * `shared` blocks: the canonical process / pricing / warranty copy (home.json, master strategy §9.4),
+ * identical on every page. Facts and claims go through the same gates as on the home page:
+ *   process  -> home.process steps 01-04 + the §9845 note (warranty title only once its terms are known)
+ *   pricing  -> home.pricing: fee (<Fact>), all-in claim, credit policy, what the visit includes,
+ *               decline note, payment methods, the §9844 / Civ. §1770 note, link to the cost guide
+ *   warranty -> the warranty sentence (only with parts days, labor days and guarantor known) and the
+ *               manufacturer-warranty tip
+ */
+import home from '../../../content/site/home.json';
+import Text from '../Text.astro';
+import SourceLine from '../SourceLine.astro';
+import { allowed, factsKnown, type Requires } from '../../../lib/copy';
+import { factValue, hasFact, IS_PREVIEW } from '../../../lib/facts';
+import { routes } from '../../../lib/site';
+import { getData } from '../model';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'shared'>;
+}
+const { block: b } = Astro.props;
+const { link } = await getData();
+interface Step {
+  n: string;
+  label: string;
+  title: string;
+  body: string;
+  detail?: { text: string; requires?: Requires };
+  sources?: { label: string; url: string }[];
+  titleWarranty?: { text: string; requires?: Requires };
+}
+const steps = home.process.steps as Step[];
+const p = home.pricing;
+const payment = p.payment as { text: string; requires?: Requires };
+const said = (k: 'policies.noTripOrOtherFees' | 'policies.declineFeeOnly') => factValue(k) !== false;
+const warranty = steps.find((s) => s.n === '04')?.detail;
+const costHref = Astro.url.pathname === routes.pricing ? null : link(routes.pricing);
+---
+
+{
+  b.block === 'process' && (
+    <div class="b-proc">
+      <ol role="list" class="b-steps b-steps--proc">
+        {steps.map((s) => (
+          <li class="b-steps__item">
+            <span class="b-steps__n tnum" aria-hidden="true">
+              {s.n}
+            </span>
+            <p class="label b-steps__k">
+              <span class="visually-hidden">Step {s.n}: </span>
+              {s.label}
+            </p>
+            <h3 class="b-steps__title">{s.titleWarranty && factsKnown(s.titleWarranty.requires?.facts) ? s.titleWarranty.text : s.title}</h3>
+            <p class="b-steps__text">{s.body}</p>
+            {s.detail && allowed(s.detail) && <Text text={s.detail.text} as="p" class="b-steps__text b-steps__detail" />}
+            <SourceLine items={s.sources} />
+          </li>
+        ))}
+      </ol>
+      <p class="b-proc__law">
+        <span class="label">Cal. B&amp;P §9845</span> {home.process.lawNote.text}
+      </p>
+      <SourceLine items={home.process.lawNote.sources} />
+    </div>
+  )
+}
+{
+  b.block === 'pricing' && (
+    <div class="b-price">
+      <div class="b-price__head">
+        <p class="label">{p.feeLabel}</p>
+        <p class="b-price__fee tnum">
+          <Text text={p.fee} />
+        </p>
+        {said('policies.noTripOrOtherFees') && <Text text={p.allIn} as="p" class="b-price__allin" />}
+        {(IS_PREVIEW || hasFact('pricing.feeCreditedToRepair')) && <Text text={p.credit} as="p" class="b-price__credit" />}
+      </div>
+      <div class="b-price__inc">
+        <p class="label">{p.includesTitle}</p>
+        <ul role="list">
+          {p.includes.map((i, k) => (
+            <li>
+              <span class="label tnum" aria-hidden="true">
+                {String(k + 1).padStart(2, '0')}
+              </span>
+              {i}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="b-price__foot">
+        {said('policies.declineFeeOnly') && <Text text={p.declineNote} as="p" />}
+        {allowed(payment) && <Text text={payment.text} as="p" />}
+        <p class="b-price__law">{p.lawNote.text}</p>
+        <SourceLine items={p.lawNote.sources} />
+        {costHref && (
+          <a class="more" href={costHref}>
+            {p.costLink.label}
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}
+{
+  b.block === 'warranty' && (
+    <div class="b-warr">
+      {warranty && allowed(warranty) && <Text text={warranty.text} as="p" class="b-warr__t" />}
+      <p class="b-warr__tip">{home.brands.warrantyTip}</p>
+    </div>
+  )
+}

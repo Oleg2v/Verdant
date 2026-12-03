@@ -1,0 +1,44 @@
+---
+/**
+ * `cta` block: a booking band. The Book link opens the booking sheet prefilled (machine, brand, symptom,
+ * attribution source); Call prints the phone through <Fact>. No new claims: the text is the writer's.
+ */
+import Text from '../Text.astro';
+import Fact from '../../ui/Fact.astro';
+import Icon from '../../ui/Icon.astro';
+import home from '../../../content/site/home.json';
+import { telHref } from '../../../lib/facts';
+import { routes } from '../../../lib/site';
+import type { BlockOf } from '../../../lib/pages';
+import type { Ctx } from '../model';
+
+interface Props {
+  block: BlockOf<'cta'>;
+  ctx: Ctx;
+}
+const { block: b, ctx } = Astro.props;
+const machine = b.machine ?? ctx.pinned ?? ctx.service?.data.machine;
+const brand = b.brand ?? ctx.brand?.id;
+---
+
+<div class="b-cta" data-surface="ink">
+  <Text text={b.text} as="p" class="b-cta__t" />
+  <div class="b-cta__go">
+    <a
+      class="btn btn--signal btn--xl"
+      href={routes.book}
+      data-book
+      data-machine={machine ?? undefined}
+      data-brand={brand ?? undefined}
+      data-symptom={b.symptom ?? undefined}
+      data-source={b.source}
+    >
+      {b.label ?? home.hero.ctas.book.label}
+      <Icon name="arrow-right" size={20} />
+    </a>
+    <a class="btn btn--line btn--xl" href={telHref()}>
+      <Icon name="phone" size={18} />
+      Call <Fact k="phone.display" class="tnum" />
+    </a>
+  </div>
+</div>

@@ -1,0 +1,448 @@
+{
+  "id": "furnace-repair",
+  "family": "service",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "requires": {
+    "feature": "hvac"
+  },
+  "seo": {
+    "title": "Furnace & Heater Repair in San Diego",
+    "description": "Furnace and heater repair in San Diego: cold air from vents, ignition lockouts, short cycling and blinking codes. CSLB C-20 contractor, written estimate."
+  },
+  "h1": "Furnace and heater repair in San Diego",
+  "primaryKeyword": "furnace repair san diego",
+  "eyebrow": "Heat · Furnaces · San Diego",
+  "lead": "We repair gas furnaces and heat pumps, and the controls that run them, under CSLB license #{{fact:licenses.cslb}} (C-20).{{claim:policies.repairOnly| We repair the heating system you have; we don’t sell or install new ones.}} Every repair starts with a written diagnosis and estimate.",
+  "hero": {
+    "machine": "furnace",
+    "highlight": [
+      "igniter",
+      "flame-sensor",
+      "pressure-switch"
+    ],
+    "book": {
+      "machine": "furnace",
+      "brand": null,
+      "symptom": null
+    }
+  },
+  "temp": "heat",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "h2": "Common furnace problems we repair",
+      "eyebrow": "01 / Problems",
+      "intro": "Pick the card that matches what your heater is doing. A furnace that fails usually stops at one step of its start-up, and each card points to the step.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Carbon monoxide alarm or gas smell",
+          "items": [
+            "CO alarm sounding: get everyone outside, then call 911. Don’t go back in to switch the furnace off.",
+            "Gas smell: leave the home without touching switches, then call SDG&E at 1-800-411-7343 or 911 from outside."
+          ]
+        },
+        {
+          "type": "symptoms",
+          "machine": "furnace",
+          "items": [
+            {
+              "symptom": "furnace-blowing-cold-air",
+              "more": "Some cool air is normal. On the Bryant 912S, for example, the blower keeps running for about 120 seconds after the burners stop. The air cools as the cycle ends. Cold air while the furnace should be heating is the fault.",
+              "check": [
+                "Set the thermostat fan to Auto, not On. On runs the blower between heating cycles.",
+                "Inspect the filter and replace it if it’s clogged."
+              ]
+            },
+            {
+              "symptom": "furnace-not-turning-on",
+              "more": "When the flame isn’t proved in time, the control closes the gas valve and tries again. On the Bryant 912S, four failed tries end in an ignition lockout, which clears after three hours or when power is interrupted.",
+              "check": [
+                "Confirm the thermostat is set to Heat and above room temperature.",
+                "Check that the furnace’s power switch, which looks like a light switch near the unit, is on.",
+                "If it locks out again after one reset, leave it off and book a visit."
+              ]
+            },
+            {
+              "symptom": "furnace-short-cycling",
+              "more": "A furnace needs airflow to carry its heat away. Closed supply vents and return grilles hidden behind furniture or rugs starve it the same way a dirty filter does.",
+              "check": [
+                "Open closed supply vents and clear the return grilles.",
+                "Inspect the filter. ENERGY STAR advises checking it once a month."
+              ]
+            },
+            {
+              "symptom": "furnace-noisy",
+              "more": "ENERGY STAR’s checklist has a contractor check gas pressure and burner combustion, and notes that a dirty burner makes a furnace run less safely. If you hear a boom at ignition, switch the furnace off and don’t keep cycling it to listen again.",
+              "check": [
+                "Note when the noise happens: at start-up, while running, or after shutdown."
+              ]
+            },
+            {
+              "symptom": "furnace-smell-or-co-alarm",
+              "more": "California requires a State Fire Marshal-listed carbon monoxide device in homes with a gas heater or appliance, a fireplace or an attached garage. SDG&E recommends one on each floor, checked every year.",
+              "check": [
+                "Test each CO alarm and replace its batteries on the maker’s schedule."
+              ]
+            },
+            {
+              "symptom": "furnace-error-code",
+              "more": "Write down the flash pattern and photograph the code label inside the furnace door, if it has one, before any reset. A reset or power cut can clear the light we need to read.",
+              "check": [
+                "Count the flashes through the door’s sight glass, if it has one, before switching anything off."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside-the-furnace",
+      "h2": "Inside a gas furnace: the start-up sequence",
+      "eyebrow": "02 / Parts",
+      "intro": "Every gas furnace lights in a fixed order, and a fault stops it at one step. These timings come from the Bryant 912S manual; other models run a similar sequence with their own timings.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "furnace",
+          "exploded": true,
+          "highlight": [
+            "inducer-motor",
+            "pressure-switch",
+            "igniter",
+            "flame-sensor"
+          ],
+          "caption": "Exploded gas furnace in start-up order: inducer motor and pressure switch, hot-surface igniter, gas valve and burners, flame sensor and heat exchanger. Then the blower, limit switch, filter and control board."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Call for heat",
+              "text": "The thermostat closes its heat circuit and the control board starts the inducer motor."
+            },
+            {
+              "title": "Prepurge",
+              "text": "Once the pressure switch proves the inducer is moving air, it runs for 15 seconds to clear the heat exchanger."
+            },
+            {
+              "title": "Igniter warm-up",
+              "text": "The hot-surface igniter heats for 17 seconds."
+            },
+            {
+              "title": "Gas and flame proof",
+              "text": "The gas valve opens and the flame sensor must prove flame within 2 seconds, or the valve closes and the control tries again."
+            },
+            {
+              "title": "Blower on",
+              "text": "About 25 seconds after the gas valve opens, the blower starts pushing warm air through the house."
+            },
+            {
+              "title": "Shutdown",
+              "text": "When the thermostat is satisfied the gas closes, and the blower runs on to cool the heat exchanger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "h2": "Heating systems we service",
+      "eyebrow": "03 / Types",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Standard-efficiency gas furnaces",
+              "text": "Forced-air furnaces that send hot combustion gases up a metal flue."
+            },
+            {
+              "name": "High-efficiency condensing furnaces",
+              "text": "They pull extra heat from the exhaust until it condenses into water. So they add plastic venting and a condensate drain that the pressure switch depends on."
+            },
+            {
+              "name": "Attic, garage and closet installations",
+              "text": "Upright or horizontal furnaces, often sharing a cabinet with the air conditioner’s indoor coil."
+            },
+            {
+              "name": "Heat pumps in heating mode",
+              "text": "Electric systems that run the cooling cycle in reverse. The cooling side is covered on our [AC repair page](/ac-repair/)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rating-plate",
+      "h2": "Brands and the rating plate",
+      "eyebrow": "04 / Brands",
+      "intro": "We’re independent of every equipment maker. Before the visit, the useful thing is the rating plate inside the furnace door.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It lists the brand, the model and serial numbers, the input rating and the gas the furnace is set up to burn. Add a photo of it, and of any flashing code label, when you book."
+        }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "h2": "How a furnace repair visit works, and what it costs",
+      "eyebrow": "05 / Visit",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Furnace repair cost depends on the part and on access. Igniters, flame sensors and pressure switches are small parts. Inducer and blower motors, gas valves and control boards cost more, and an attic furnace takes longer to reach. A cracked heat exchanger is a safety failure, and on an older furnace it is often the point to replace."
+        },
+        {
+          "type": "p",
+          "text": "Our CSLB license number is {{fact:licenses.cslb}}, in the C-20 classification. You can look it up on the Contractors State License Board website.",
+          "requires": {
+            "facts": [
+              "licenses.cslb"
+            ]
+          }
+        },
+        {
+          "type": "shared",
+          "block": "warranty"
+        }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "h2": "Repair or replace your furnace?",
+      "eyebrow": "06 / Decide",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NAHB’s 2007 study gave furnaces 15 to 20 years, with gas forced-air units at about 18. ENERGY STAR suggests weighing replacement once a furnace is more than 15 years old, especially with frequent repairs and rising bills. Our [lifespan guide](/guides/appliance-lifespan/) explains what moves those figures.",
+          "source": [
+            {
+              "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components",
+              "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+              "year": "2007"
+            },
+            {
+              "label": "ENERGY STAR, When to replace heating and cooling equipment",
+              "url": "https://www.energystar.gov/saveathome/heating-cooling/replace"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Most furnace failures are single parts in the start-up chain, which keeps the [50/50 repair-or-replace rule](/guides/repair-or-replace-appliance/) on the side of repair. The heat exchanger is the exception. If it cracks, the furnace must not run, and on a unit near the end of its life replacement is usually the better call."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-mild-winters",
+      "h2": "The San Diego factor: mild winters, long idle months",
+      "eyebrow": "07 / San Diego",
+      "intro": "San Diego furnaces work far less than most. That changes what goes wrong: start-up after months of rest, not wear from long seasons.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Heating demand, San Diego County stations against Chicago, NOAA 1991–2020 climate normals",
+          "head": [
+            "NOAA station",
+            "Heating degree days a year",
+            "Nights at 32°F or below"
+          ],
+          "rows": [
+            [
+              "San Diego Lindbergh Field",
+              "990",
+              "0"
+            ],
+            [
+              "San Diego Miramar",
+              "1,311",
+              "0.3"
+            ],
+            [
+              "Rancho Bernardo",
+              "1,474",
+              "0.6"
+            ],
+            [
+              "Carlsbad Palomar Airport",
+              "1,510",
+              "0"
+            ],
+            [
+              "San Diego SeaWorld",
+              "1,643",
+              "0.1"
+            ],
+            [
+              "Escondido",
+              "1,214",
+              "1.8"
+            ],
+            [
+              "Chicago O’Hare, for comparison",
+              "5,974",
+              "121"
+            ]
+          ],
+          "numeric": [
+            1,
+            2
+          ],
+          "source": [
+            {
+              "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, annual station files",
+              "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+              "year": "2021"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Heating degree days measure how much heating a climate needs. Local stations need a sixth to a quarter of Chicago’s, and freezing nights are rare even inland. So a San Diego furnace can sit idle for months. A fault that developed in that time shows up on the first cold night."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Run the heat for a few minutes in early fall, before you need it, and replace the filter then.",
+            "A dusty smell on that first run is normal and fades. Any other smell is a reason to stop.",
+            "Test your CO alarms while you are at it.",
+            "SDG&E gas customers can schedule a no-cost annual safety check of their gas appliances."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "h2": "Recent furnace repairs",
+      "eyebrow": "08 / Jobs",
+      "blocks": [
+        {
+          "type": "jobs",
+          "machine": "furnace"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "h2": "Furnace repair across San Diego and North County",
+      "eyebrow": "09 / Area",
+      "intro": "Each city page lists its climate zone and NOAA temperature normals.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "areas",
+          "ids": [
+            "la-jolla",
+            "del-mar",
+            "rancho-santa-fe",
+            "encinitas",
+            "carlsbad",
+            "carmel-valley",
+            "rancho-bernardo",
+            "rancho-penasquitos",
+            "poway",
+            "san-marcos"
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "No heat, cold air from the vents or a blinking light? Book a furnace diagnosis and add the flash pattern if you can see one.",
+          "machine": "furnace",
+          "source": "svc-furnace-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long should a furnace take to blow warm air after the thermostat calls?",
+      "a": "Usually about a minute. On the Bryant 912S, the inducer pre-purges for 15 seconds and the igniter warms for 17. The blower starts about 25 seconds after the gas opens. Other models differ, but several minutes of silence is worth a call."
+    },
+    {
+      "q": "Is it safe to keep resetting a furnace that locks out?",
+      "a": "One reset is reasonable. A lockout means the furnace tried to light and could not prove a flame, so repeated resets hide a real fault. If it locks out again, leave it off and book a diagnosis. If you smell gas, leave the home and call SDG&E or 911 from outside."
+    },
+    {
+      "q": "Where should carbon monoxide alarms go in a home with a gas furnace?",
+      "a": "SDG&E recommends one on each floor, checked every year, and California law requires a listed CO device in homes with gas appliances. Follow the alarm maker’s instructions for exact placement. If one sounds, get everyone outside and call 911."
+    },
+    {
+      "q": "How many years does a gas furnace last?",
+      "a": "NAHB’s 2007 study puts gas forced-air furnaces at about 18 years. ENERGY STAR suggests weighing replacement after 15. In San Diego’s mild climate a furnace runs few hours a year, so its condition matters more than its age."
+    },
+    {
+      "q": "What should a furnace safety check include?",
+      "a": "ENERGY STAR’s maintenance checklist has a contractor check gas connections, gas pressure, burner combustion and the heat exchanger. Faulty gas connections are a fire and health hazard. SDG&E gas customers can also book a no-cost annual safety check of their gas appliances."
+    }
+  ],
+  "related": {
+    "services": [
+      "ac-repair"
+    ],
+    "brands": [],
+    "areas": [
+      "rancho-bernardo",
+      "poway",
+      "san-marcos"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "Bryant 912S furnace installation, start-up and operating instructions, sequence of operation",
+      "url": "https://www.manualslib.com/manual/2734754/Bryant-912s.html?page=81"
+    },
+    {
+      "label": "ENERGY STAR, Maintenance checklist",
+      "url": "https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist"
+    },
+    {
+      "label": "ENERGY STAR, When to replace heating and cooling equipment",
+      "url": "https://www.energystar.gov/saveathome/heating-cooling/replace"
+    },
+    {
+      "label": "Cal. Health & Safety Code §17926, carbon monoxide devices",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17926"
+    },
+    {
+      "label": "SDG&E, Carbon monoxide",
+      "url": "https://www.sdge.com/safety/gas-safety/carbon-monoxide"
+    },
+    {
+      "label": "SDG&E, Gas leaks",
+      "url": "https://www.sdge.com/safety/gas-safety/gas-leaks"
+    },
+    {
+      "label": "SDG&E, Gas appliance safety",
+      "url": "https://www.sdge.com/safety/gas-safety/gas-appliance-safety"
+    },
+    {
+      "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, annual station files",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+      "year": "2021"
+    }
+  ],
+  "author": null,
+  "_notes": "services-2 copywriter. HVAC page: requires feature hvac. Title and H1 follow doc 04 §6.8 (“Furnace & Heater Repair in San Diego”); services.json still has “Furnace & Heating Repair in San Diego”, so one of the two needs aligning. License copy uses {{fact:licenses.cslb}}; repair-only wording is a policies.repairOnly claim token. No EPA or NATE claims. Ignition timings are model-specific (Bryant 912S manual) and labelled as such. NOAA HDD and freezing-night values are from the station CSVs (Chicago O’Hare USW00094846 added for comparison). No HVAC brands exist in brands.json, so section 04 has no brand links. Shared process/pricing blocks are appliance-worded (BHGS, B&P §9844); an HVAC variant needs counsel review. Wall furnaces are not mentioned; confirm scope with the owner."
+}

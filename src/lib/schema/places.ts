@@ -16,3 +16,15 @@ export function areaServed(areas: Area[]): Node[] {
     .filter((a) => a.data.tier === 'core' || a.data.tier === 'primary' || (a.data.tier === 'secondary' && a.data.kind === 'city'))
     .map(placeRef);
 }
+
+/**
+ * The city or community an area page is about (#place): its name, Wikipedia sameAs, and the City of
+ * San Diego for communities inside it. No geo: the map dot is a centroid, not a business location.
+ */
+export function placeNode(area: Area, parent: Area | undefined, id: string): Node {
+  return {
+    ...placeRef(area),
+    '@id': id,
+    ...(parent ? { containedInPlace: placeRef(parent) } : {}),
+  };
+}

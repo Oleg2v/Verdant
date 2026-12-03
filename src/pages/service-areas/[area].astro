@@ -1,0 +1,20 @@
+---
+/**
+ * /service-areas/<id>/ from src/content/pages/areas/<id>.json (family "area"). Gates: src/lib/pages.ts.
+ * Production: a city that fails areaIndexable() still builds, but noindex, out of the sitemap, and
+ * every link to it prints as plain text.
+ */
+import type { GetStaticPaths } from 'astro';
+import PageView from '../../components/page/PageView.astro';
+import { getPages, type PageEntry } from '../../lib/pages';
+
+export const getStaticPaths = (async () =>
+  (await getPages('area')).map((entry) => ({ params: { area: entry.data.id }, props: { entry } }))) satisfies GetStaticPaths;
+
+interface Props {
+  entry: PageEntry;
+}
+const { entry } = Astro.props;
+---
+
+<PageView entry={entry} />

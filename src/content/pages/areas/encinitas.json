@@ -1,0 +1,523 @@
+{
+  "id": "encinitas",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Encinitas, Cardiff & Leucadia",
+    "description": "Appliance repair in Encinitas, Cardiff, Leucadia and Olivenhain. Two water districts serve the city, so dishwasher hardness settings differ by area."
+  },
+  "h1": "Appliance repair in Encinitas, Cardiff and Leucadia",
+  "primaryKeyword": "appliance repair encinitas",
+  "eyebrow": "Service area · Encinitas 92024 · Cardiff 92007",
+  "lead": "We repair refrigerators, dishwashers, ovens, washers and dryers across Encinitas: Leucadia, Cardiff, Olivenhain, and Old and New Encinitas. Two water districts serve the city, so a Bosch dishwasher in Cardiff and one in Olivenhain can need different settings.",
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Encinitas, its five communities and two ZIPs",
+      "eyebrow": "01 / Coverage",
+      "intro": "Encinitas formed in 1986 from five communities: Old Encinitas, New Encinitas, Leucadia, Cardiff-by-the-Sea and Olivenhain. Two ZIPs cover it, 92024 and Cardiff’s 92007.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ZIP 92007 lies entirely in Encinitas. ZIP 92024 is 90.0% Encinitas by land, with small slices of Carlsbad (1.8%) and San Marcos (1.1%). In the north the land rises into bluffs above narrow beaches, and Coast Highway 101 runs through the older beach neighborhoods."
+        },
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "encinitas"
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Two water districts: find yours before setting the dishwasher",
+      "eyebrow": "02 / Water",
+      "intro": "San Dieguito Water District serves the beach side of the city. Olivenhain MWD serves Olivenhain and the rest of New Encinitas. The line runs through New Encinitas, so check your water bill.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Encinitas water by neighborhood: 2025 hardness and dishwasher settings",
+          "head": [
+            "Neighborhood",
+            "Supplier",
+            "2025 hardness",
+            "Bosch / Thermador",
+            "Miele"
+          ],
+          "rows": [
+            [
+              "Leucadia",
+              "San Dieguito Water District (R.E. Badger plant)",
+              "235 ppm, 13.7 gpg (range 200–280)",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ],
+            [
+              "Old Encinitas",
+              "San Dieguito Water District",
+              "235 ppm, 13.7 gpg",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ],
+            [
+              "Cardiff-by-the-Sea",
+              "San Dieguito Water District",
+              "235 ppm, 13.7 gpg",
+              "H:04",
+              "14 °dH; 16 at the peak"
+            ],
+            [
+              "New Encinitas",
+              "Split: San Dieguito in part, Olivenhain MWD in the rest",
+              "235 or 200 ppm",
+              "H:04 or H:03",
+              "14 or 12 °dH"
+            ],
+            [
+              "Olivenhain",
+              "Olivenhain MWD (CA3710029)",
+              "200 ppm, 11.7 gpg (single value)",
+              "H:03; H:04 on its own 250 ppm guidance",
+              "12 °dH"
+            ]
+          ],
+          "source": [
+            {
+              "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
+              "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000",
+              "year": "2025"
+            },
+            {
+              "label": "City of Encinitas, About San Dieguito Water District (service area)",
+              "url": "https://www.encinitasca.gov/government/departments/utilities-sdwd/san-dieguito-water-district/about",
+              "year": "2026"
+            },
+            {
+              "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, Potable Water (appliance hardness guidance)",
+              "url": "https://www.olivenhain.com/your-water-supplies/potable-water/",
+              "year": "2026"
+            },
+            {
+              "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC and Thermador DWHD661EFM manuals, hardness tables",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Miele G 6830/6835 Operating Instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+              "year": "2016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On the Bosch and Thermador table, San Dieguito’s 235 ppm maps to H:04 and Olivenhain’s reported 200 ppm maps to H:03. Olivenhain’s website, though, tells dishwasher owners to use values up to about 250 ppm. That also maps to H:04."
+        },
+        {
+          "type": "p",
+          "text": "So H:04 suits nearly every Encinitas home, and H:03 is reasonable only on Olivenhain water. Miele owners should pick the higher value too, as Miele’s manual advises when hardness varies. Both brands’ settings are on our [Bosch dishwasher](/brands/bosch/) and [Miele dishwasher](/brands/miele/) pages."
+        },
+        {
+          "type": "p",
+          "text": "The two districts treat water differently. San Dieguito filters at the R.E. Badger plant and reports no lead service lines in its system. Olivenhain treated about 78% of its 2025 water at its own David C. McCollom plant. Our [hard water guide](/guides/san-diego-hard-water-appliances/) has the unit conversions."
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "h2": "A mild coastal climate, with cool garage nights",
+      "eyebrow": "03 / Climate",
+      "intro": "Both ZIPs are California Energy Commission climate zone 7. The center of 92024 is 2.5 miles from the ocean; Cardiff’s 92007 center is just 0.6 miles.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "3.0",
+              "label": "days a year at 90°F or more",
+              "text": "NOAA 1991–2020 normal at Carlsbad Palomar Airport, 5.1 miles from the 92024 center.",
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (USW00003177)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+                  "year": "2021"
+                }
+              ]
+            },
+            {
+              "value": "74.2°F",
+              "label": "July average high",
+              "text": "Same station. August is only slightly warmer, at 75.8°F.",
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly, Carlsbad Palomar Airport (USW00003177)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+                  "year": "2021"
+                }
+              ]
+            },
+            {
+              "value": "47.8°F",
+              "label": "January average low",
+              "text": "Same station. Winter nights, not summer days, test a garage refrigerator here.",
+              "source": [
+                {
+                  "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly, Carlsbad Palomar Airport (USW00003177)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+                  "year": "2021"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Refrigerator repair in Encinitas: the garage question"
+        },
+        {
+          "type": "p",
+          "text": "GE says a standard refrigerator shouldn’t be installed where it gets colder than 60°F. Its garage-ready models are rated from 38°F to 110°F. An unheated garage near January’s 47.8°F average low is below the first limit but inside the second. If a garage fridge fails in winter, see [refrigerator repair](/refrigerator-repair/)."
+        },
+        {
+          "type": "h3",
+          "text": "AC repair in Encinitas",
+          "requires": {
+            "feature": "hvac"
+          }
+        },
+        {
+          "type": "p",
+          "text": "With so few hot days, an air conditioner can sit unused for months. If it won’t start or cool on the first warm day, see our [air conditioner repair page](/ac-repair/).",
+          "requires": {
+            "feature": "hvac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Housing: half of Encinitas predates 1980",
+      "eyebrow": "04 / Housing",
+      "intro": "The city’s median home dates from 1980 (±1 year), and 50.1% were built before 1980. Cardiff’s ZIP is older still.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Housing age in Encinitas (ACS 2020–2024)",
+          "head": [
+            "Area",
+            "Median year built",
+            "Built before 1980",
+            "Built in the 1970s",
+            "Built 2000 or later",
+            "Housing units"
+          ],
+          "rows": [
+            [
+              "Encinitas (city)",
+              "1980",
+              "50.1%",
+              "31.1%",
+              "15.6%",
+              "26,230"
+            ],
+            [
+              "ZIP 92024",
+              "1981",
+              "47.5%",
+              "30.3%",
+              "16.4%",
+              "21,511"
+            ],
+            [
+              "ZIP 92007 (Cardiff)",
+              "1977",
+              "61.2%",
+              "34.4%",
+              "12.0%",
+              "4,781"
+            ]
+          ],
+          "numeric": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "source": [
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2024"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The 1970s and 1980s built most of 92024: 30.3% and 27.3% of its homes. Cardiff has an older layer too, with 13.4% of its homes from the 1950s."
+        },
+        {
+          "type": "h3",
+          "text": "Oven repair in Encinitas, and the gas connector behind it"
+        },
+        {
+          "type": "p",
+          "text": "For a range that won’t heat or an oven that runs hot, see [oven repair](/oven-repair/) or [stove and cooktop repair](/stove-cooktop-repair/). In an older kitchen, the gas line behind the range matters too."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Replacing a gas range? Replace the connector too",
+          "text": "The U.S. Consumer Product Safety Commission says a gas connector should be replaced whenever the appliance is replaced or moved. Old uncoated brass connectors can fail, so have a qualified professional swap them. If you smell gas, leave the house and call SDG&E or 911 from outside."
+        }
+      ]
+    },
+    {
+      "id": "cardiff",
+      "h2": "Cardiff-by-the-Sea",
+      "eyebrow": "05 / Sub-area",
+      "intro": "Cardiff is on San Dieguito Water District water at 235 ppm: H:04 on Bosch and Thermador, and 14 °dH on Miele.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cardiff has its own ZIP, 92007, home to the Cardiff Reef surf break. Lots were first sold in 1909, and a housing boom ran from the 1920s to the 1950s. Today 61.2% of its homes predate 1980, and the ZIP center sits 0.6 miles from the ocean."
+        }
+      ]
+    },
+    {
+      "id": "leucadia",
+      "h2": "Leucadia",
+      "eyebrow": "06 / Sub-area",
+      "intro": "Leucadia is also on San Dieguito water at 235 ppm, so dishwashers there belong on H:04.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It sits on bluffs above fairly secluded beaches, along the historic Coast Highway 101 corridor. An early developer gave its streets Greco-Roman names such as Hymettus, Neptune, Phoebe and Daphne. Leucadia is in ZIP 92024."
+        }
+      ]
+    },
+    {
+      "id": "olivenhain",
+      "h2": "Olivenhain",
+      "eyebrow": "07 / Sub-area",
+      "intro": "Olivenhain is on Olivenhain MWD water. Its 2025 report lists 200 ppm, which is H:03 on Bosch and Thermador; the district’s own 250 ppm advice points to H:04.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It is the easternmost part of Encinitas, on rolling hills next to Rancho Santa Fe. German colonists settled it in the 1890s, and their meeting hall still stands. Homes are mostly custom-built on lots of half an acre to five acres. For estate built-ins, see [luxury appliance repair](/luxury-appliance-repair/)."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Booking a visit in Encinitas",
+      "eyebrow": "08 / Access",
+      "intro": "We found no published gate or vendor rules for Encinitas neighborhoods.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you book, add parking notes, a gate code or HOA vendor rules in the ‘Anything else?’ box. If the problem is film or scale, tell us your water district too."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book a repair in Encinitas",
+      "eyebrow": "09 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": [
+            "refrigerator-repair",
+            "dishwasher-repair",
+            "oven-repair",
+            "stove-cooktop-repair",
+            "washer-repair",
+            "dryer-repair"
+          ],
+          "intro": "Services across Encinitas, Cardiff and Leucadia"
+        },
+        {
+          "type": "jobs",
+          "area": "encinitas"
+        },
+        {
+          "type": "reviews",
+          "area": "encinitas"
+        },
+        {
+          "type": "cta",
+          "text": "Book a diagnosis in Encinitas. Tell us your neighborhood and the appliance’s brand.",
+          "area": "encinitas",
+          "source": "area-encinitas-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which water district serves my Encinitas home?",
+      "a": "San Dieguito Water District serves Leucadia, Old Encinitas, Cardiff and part of New Encinitas. Olivenhain MWD serves Olivenhain and the rest of New Encinitas. Your water bill names the district."
+    },
+    {
+      "q": "Do Cardiff and Olivenhain need different dishwasher settings?",
+      "a": "They can. Cardiff’s San Dieguito water averaged 235 ppm in 2025, which is H:04 on Bosch and Thermador. Olivenhain reported 200 ppm, which is H:03, but its own guidance of up to 250 ppm points to H:04."
+    },
+    {
+      "q": "Does San Dieguito Water District have lead service lines?",
+      "a": "San Dieguito reports that there are no lead service lines in its distribution system. Its annual water quality report has the details."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "dishwasher-repair",
+      "oven-repair"
+    ],
+    "brands": [
+      "bosch",
+      "miele"
+    ],
+    "areas": [
+      "carlsbad",
+      "del-mar",
+      "rancho-santa-fe"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances"
+    ]
+  },
+  "sources": [
+    {
+      "label": "San Dieguito Water District, Annual Drinking Water Quality Report (2025 data)",
+      "url": "https://www.encinitasca.gov/home/showpublisheddocument/14426/639173020950070000",
+      "year": "2025"
+    },
+    {
+      "label": "City of Encinitas, About San Dieguito Water District",
+      "url": "https://www.encinitasca.gov/government/departments/utilities-sdwd/san-dieguito-water-district/about",
+      "year": "2026"
+    },
+    {
+      "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, Potable Water (appliance hardness guidance)",
+      "url": "https://www.olivenhain.com/your-water-supplies/potable-water/",
+      "year": "2026"
+    },
+    {
+      "label": "Olivenhain MWD, 2025 Urban Water Management Plan (service area)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC Use and Care Manual",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Thermador DWHD661EFM Use and Care Guide",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Miele G 6830/6835 Operating Instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+      "year": "2016"
+    },
+    {
+      "label": "Census 2020 ZCTA to place relationship file",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+      "year": "2020"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "Census TIGER/Line 2024 coastline (distance from 2020 ZCTA internal points)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, Carlsbad Palomar Airport (USW00003177)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00003177.csv",
+      "year": "2021"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, monthly, Carlsbad Palomar Airport (USW00003177)",
+      "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00003177.csv",
+      "year": "2021"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+      "year": "2024"
+    },
+    {
+      "label": "GE Appliances, Refrigerator installation location and temperature",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910"
+    },
+    {
+      "label": "GE Appliances, Garage-ready refrigerators",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=000060547"
+    },
+    {
+      "label": "U.S. CPSC, Certain Older Gas Connectors May Be Dangerous (publication 5135)",
+      "url": "https://www.cpsc.gov/s3fs-public/gas.pdf",
+      "year": "2010"
+    },
+    {
+      "label": "Wikipedia, Encinitas, California",
+      "url": "https://en.wikipedia.org/wiki/Encinitas,_California"
+    },
+    {
+      "label": "Wikipedia, Cardiff-by-the-Sea",
+      "url": "https://en.wikipedia.org/wiki/Cardiff-by-the-Sea,_Encinitas,_California"
+    },
+    {
+      "label": "Wikipedia, Leucadia",
+      "url": "https://en.wikipedia.org/wiki/Leucadia,_Encinitas,_California"
+    },
+    {
+      "label": "Wikipedia, Olivenhain",
+      "url": "https://en.wikipedia.org/wiki/Olivenhain,_Encinitas,_California"
+    }
+  ],
+  "author": null,
+  "_notes": "Numbers from doc 14 §5.5 and data/14-city-facts.json (decade shares; Carlsbad Palomar aug_tmax 75.8 and jan_tmin 47.8, flag R). SDWD PWS id not looked up in doc 14, so none is printed. SDWD’s CCR says ‘lead-free’; the page paraphrases as ‘no lead service lines’ (the validator bans ‘free’, and the narrower claim is safer). Street-level SDWD/OMWD line not mapped; readers are sent to their bill. Encinitas noise/work-hour ordinance not verified (city code site blocked automated access), so it is omitted. CPSC: ‘Connectors should always be replaced whenever the appliance is replaced or moved’."
+}

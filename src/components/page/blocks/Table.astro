@@ -1,0 +1,56 @@
+---
+/**
+ * Spec-sheet table: <caption>, column headers with scope, the first column as row headers, numeric columns
+ * right-aligned in tabular figures, a source line under it. Scrolls inside its own focusable region on
+ * narrow screens (keyboard reachable, labelled by the caption).
+ */
+import Text from '../Text.astro';
+import SourceLine from '../SourceLine.astro';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'table'>;
+}
+const { block: b } = Astro.props;
+const uid = `t-${Math.abs([...b.caption].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
+const num = new Set(b.numeric ?? []);
+---
+
+<figure class="b-table">
+  <div class="b-table__scroll" role="region" aria-labelledby={`${uid}-c`} tabindex="0">
+    <table>
+      <caption id={`${uid}-c`}><Text text={b.caption} /></caption>
+      <thead>
+        <tr>
+          {
+            b.head.map((h, i) => (
+              <th scope="col" class:list={{ 'is-num': num.has(i) }}>
+                <Text text={h} />
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          b.rows.map((r) => (
+            <tr>
+              {r.map((c, i) =>
+                i === 0 ? (
+                  <th scope="row">
+                    <Text text={c} />
+                  </th>
+                ) : (
+                  <td class:list={{ 'is-num tnum': num.has(i) }}>
+                    <Text text={c} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <SourceLine items={b.source} />
+</figure>

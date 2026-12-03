@@ -1,0 +1,47 @@
+---
+/**
+ * `diagram` block: the machine's exploded drawing with a mono caption and a parts legend.
+ * On a service page whose pinned drawing is the same machine, the drawing is not repeated: the block
+ * becomes the legend alone, and each entry lights its part on the pinned drawing.
+ */
+import MachineDiagram from '../MachineDiagram.astro';
+import Text from '../Text.astro';
+import { MACHINE_PARTS, MACHINE_TEMP, partLabel, type MachineId } from '../../../lib/taxonomy';
+import type { BlockOf } from '../../../lib/pages';
+import type { Ctx } from '../model';
+
+interface Props {
+  block: BlockOf<'diagram'>;
+  ctx: Ctx;
+}
+const { block: b, ctx } = Astro.props;
+const m = b.machine as MachineId;
+const pinned = ctx.pinned === m;
+const on = new Set(b.highlight ?? []);
+const parts = [...(MACHINE_PARTS[m] as readonly string[])].sort((a, z) => Number(on.has(z)) - Number(on.has(a)));
+const uid = `dg-${m}-${Math.abs([...b.caption].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
+---
+
+<figure class:list={['b-dg', { 'b-dg--legend': pinned }]} data-temp={MACHINE_TEMP[m]}>
+  {
+    !pinned && (
+      <div class="b-dg__plate">
+        <MachineDiagram machine={m} id={uid} exploded={b.exploded ?? true} highlight={b.highlight} />
+      </div>
+    )
+  }
+  <figcaption class="b-dg__cap">
+    <span class="label b-dg__fig">{pinned ? 'Parts on the drawing' : 'Figure'}</span>
+    <Text text={b.caption} />
+  </figcaption>
+  <ul role="list" class="b-dg__legend label">
+    {
+      parts.map((p) => (
+        <li data-hl={pinned ? p : undefined} class:list={{ 'is-on': on.has(p) }}>
+          <span class="b-dg__dot" aria-hidden="true" />
+          {partLabel(p)}
+        </li>
+      ))
+    }
+  </ul>
+</figure>

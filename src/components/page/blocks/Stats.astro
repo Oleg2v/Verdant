@@ -1,0 +1,30 @@
+---
+/** Big-number fact cards (home "Local knowledge" language): value, mono label, a line of context, its source. */
+import Text from '../Text.astro';
+import SourceLine from '../SourceLine.astro';
+import { allowed } from '../../../lib/copy';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'stats'>;
+}
+const { block: b } = Astro.props;
+const items = b.items.filter((i) => allowed(i));
+---
+
+<ul role="list" class="b-stats" data-n={items.length}>
+  {
+    items.map((s) => (
+      <li class="b-stats__item">
+        <p class="b-stats__v tnum">
+          <Text text={s.value} />
+        </p>
+        <p class="b-stats__l label">
+          <Text text={s.label} />
+        </p>
+        {s.text && <Text text={s.text} as="p" class="b-stats__t" />}
+        <SourceLine items={s.source} />
+      </li>
+    ))
+  }
+</ul>

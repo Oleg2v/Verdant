@@ -61,3 +61,31 @@ export function serviceNode(service: Service, areas: Area[], description: string
       : {}),
   };
 }
+
+export interface TopicServiceOpts {
+  path: string;
+  /** e.g. "Sub-Zero appliance repair", "Appliance repair in La Jolla". */
+  name: string;
+  serviceType: string;
+  description?: string | null | undefined;
+  /** Place nodes or references. */
+  areaServed: Node | Node[];
+}
+
+/**
+ * Service node for brand and area pages (doc 05 §3.4): provider -> #business, no `brand` property
+ * (we are not the manufacturer's agent), no logo, no offers (the fee lives on service pages).
+ */
+export function topicServiceNode(o: TopicServiceOpts): Node {
+  return {
+    '@type': 'Service',
+    '@id': ids.service(o.path),
+    name: o.name,
+    serviceType: o.serviceType,
+    category: 'Appliance repair',
+    ...(o.description ? { description: o.description } : {}),
+    url: canonicalUrl(o.path),
+    provider: ref(ids.business()),
+    areaServed: o.areaServed,
+  };
+}

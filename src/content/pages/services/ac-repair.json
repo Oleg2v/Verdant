@@ -1,0 +1,465 @@
+{
+  "id": "ac-repair",
+  "family": "service",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "requires": {
+    "feature": "hvac"
+  },
+  "seo": {
+    "title": "AC Repair in San Diego | Air Conditioner Repair",
+    "description": "Air conditioner repair in San Diego: warm air, frozen coils, water leaks and outdoor units that won’t start. CSLB C-20 contractor, written estimate first."
+  },
+  "h1": "Air conditioner repair in San Diego",
+  "primaryKeyword": "ac repair san diego",
+  "eyebrow": "Cold · Air conditioning · San Diego",
+  "lead": "We repair central air conditioners, heat pumps and ductless mini-splits under CSLB license #{{fact:licenses.cslb}} (C-20).{{claim:policies.repairOnly| We fix the system you have; we don’t sell or install new ones.}} You get a written diagnosis and estimate before any work.",
+  "hero": {
+    "machine": "ac",
+    "highlight": [
+      "capacitor",
+      "contactor",
+      "condensate-drain"
+    ],
+    "book": {
+      "machine": "ac",
+      "brand": null,
+      "symptom": null
+    }
+  },
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "h2": "Common AC problems we repair",
+      "eyebrow": "01 / Problems",
+      "intro": "Find the card that matches what your system is doing. Each one names the parts we test first and the checks that are safe to make yourself.",
+      "blocks": [
+        {
+          "type": "symptoms",
+          "machine": "ac",
+          "items": [
+            {
+              "symptom": "ac-not-cooling",
+              "more": "Check the refrigerant named on the outdoor unit’s data plate. No new R-22 has been made or imported since January 1, 2020, so an R-22 leak means recovered or reclaimed refrigerant. EPA also says there is no drop-in replacement for it.",
+              "check": [
+                "Inspect the filter and replace it if it’s clogged.",
+                "Clear leaves and plants from around the outdoor unit.",
+                "From a safe distance, see whether the outdoor fan spins while the system runs."
+              ]
+            },
+            {
+              "symptom": "ac-not-turning-on",
+              "more": "ENERGY STAR’s maintenance checklist has a technician tighten electrical connections and measure motor voltage and current. Loose connections make a system unsafe and shorten the life of major parts. Once the thermostat and safety switches check out, that is where we look.",
+              "check": [
+                "Check the breakers for the indoor and outdoor units. If one trips again after a single reset, leave it off."
+              ]
+            },
+            {
+              "symptom": "ac-leaking-water",
+              "more": "ENERGY STAR lists the condensate drain as a routine check, because a blocked drain can cause water damage and change indoor humidity. With an attic unit, an overflow can come through the ceiling, so switch the system off as soon as you see water.",
+              "check": [
+                "Switch the system off at the thermostat to stop more water.",
+                "Move belongings away and catch the drip in a bucket."
+              ]
+            },
+            {
+              "symptom": "ac-frozen",
+              "more": "Don’t chip ice off the coil: the fins and tubing are easy to damage. The coil has to thaw completely before anyone measures the refrigerant, or the readings mean little.",
+              "check": [
+                "Switch cooling off at the thermostat and let the ice melt completely.",
+                "Inspect the filter. ENERGY STAR advises checking it once a month."
+              ]
+            },
+            {
+              "symptom": "ac-thermostat",
+              "more": "If you are swapping a thermostat yourself, switch the system off at the breaker and photograph the wiring first. A crossed low-voltage wire can blow the control fuse and leave the whole system dead.",
+              "check": [
+                "Replace the thermostat batteries if it takes them.",
+                "Confirm it is set to Cool and below the room temperature."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside-the-system",
+      "h2": "Inside a split AC system",
+      "eyebrow": "02 / Parts",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "ac",
+          "exploded": true,
+          "highlight": [
+            "capacitor",
+            "contactor",
+            "condenser-coil",
+            "evaporator-coil"
+          ],
+          "caption": "Exploded split system. Outdoors: condenser coil, fan motor, compressor, capacitor and contactor. Indoors: evaporator coil, blower, filter and condensate drain. Refrigerant lines and the thermostat wire join the two."
+        },
+        {
+          "type": "p",
+          "text": "An air conditioner moves heat rather than making cold. The indoor coil absorbs heat from your air, the refrigerant carries it outside, and the condenser releases it to the yard. A dirty filter, a weak fan or lint on the condenser slows the coils. That cuts cooling before any part has actually failed."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "h2": "Cooling systems we service",
+      "eyebrow": "03 / Types",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Central split air conditioners",
+              "text": "An outdoor condenser paired with an indoor coil on a furnace or air handler in the attic, garage or closet."
+            },
+            {
+              "name": "Heat pumps",
+              "text": "The same split layout with a reversing valve, so one system cools in summer and heats in winter."
+            },
+            {
+              "name": "Ductless mini-splits",
+              "text": "An outdoor unit feeding one or more wall, ceiling or floor heads without ducts. Each head has its own coil, fan and drain."
+            },
+            {
+              "name": "Air handlers and indoor coils",
+              "text": "The indoor half of the system: blower, evaporator coil, drain pan and float switch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-plate",
+      "h2": "Brands and the data plate",
+      "eyebrow": "04 / Brands",
+      "intro": "We’re independent of every equipment maker. What matters before the visit is the data plate on the outdoor unit.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The plate lists the brand, the model and serial numbers, and the refrigerant the system uses, such as R-22, R-410A or R-454B. Add a photo of it when you book. It tells us the parts, the refrigerant rules that apply, and roughly how old the system is."
+        }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "h2": "How an AC repair visit works, and what it costs",
+      "eyebrow": "05 / Visit",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "AC repair cost depends on the part and the refrigerant. A capacitor, a contactor or a cleared drain is a small job. A fan motor, a leak search or a compressor costs more, and R-22 is limited to recovered and reclaimed supply. Every price is in the written estimate before work starts."
+        },
+        {
+          "type": "p",
+          "text": "Our CSLB license number is {{fact:licenses.cslb}}, in the C-20 classification. You can look it up on the Contractors State License Board website.",
+          "requires": {
+            "facts": [
+              "licenses.cslb"
+            ]
+          }
+        },
+        {
+          "type": "shared",
+          "block": "warranty"
+        }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "h2": "Repair or replace your air conditioner?",
+      "eyebrow": "06 / Decide",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NAHB’s 2007 study of home components gave central air conditioners about 10 to 15 years and heat pumps about 16. ENERGY STAR suggests weighing replacement when an air conditioner is over 10 years old. Frequent repairs and climbing energy bills add to the case. Our [lifespan guide](/guides/appliance-lifespan/) explains why real numbers vary.",
+          "source": [
+            {
+              "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components",
+              "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+              "year": "2007"
+            },
+            {
+              "label": "ENERGY STAR, When to replace heating and cooling equipment",
+              "url": "https://www.energystar.gov/saveathome/heating-cooling/replace"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Refrigerant is the other half of the decision. EPA does not require owners to replace R-22 systems, but a big leak means paying for reclaimed refrigerant. R-410A systems can still be serviced. Since January 1, 2025, newly made home systems must use refrigerants under a lower global-warming limit, such as R-454B or R-32. Weigh those facts with the [50/50 repair-or-replace rule](/guides/repair-or-replace-appliance/).",
+          "source": [
+            {
+              "label": "U.S. EPA, Phasing out HCFC-22: homeowners and consumers FAQ",
+              "url": "https://www.epa.gov/ods-phaseout/homeowners-and-consumers-frequently-asked-questions"
+            },
+            {
+              "label": "U.S. EPA, Technology Transitions final rule, Federal Register",
+              "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-24/html/2023-22529.htm",
+              "year": "2023"
+            },
+            {
+              "label": "U.S. EPA, Technology Transitions final rule fact sheet",
+              "url": "https://www.epa.gov/system/files/documents/2026-05/fact-sheet-san-12166-technology-transitions-frm.pdf",
+              "year": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "san-diego-coast-inland",
+      "h2": "The San Diego factor: salt on the coast, heat inland",
+      "eyebrow": "07 / San Diego",
+      "intro": "The same air conditioner has a different life in La Jolla than in Poway. Coastal units face salt air; inland units run through hotter summers and Santa Ana days.",
+      "blocks": [
+        {
+          "type": "h3",
+          "id": "coastal-salt-air",
+          "text": "Coastal condensers and salt air"
+        },
+        {
+          "type": "p",
+          "text": "Carrier says salt water can be carried as far as two miles inland. It adds that standard copper-and-aluminum coils can suffer galvanic corrosion that leads to refrigerant leaks. The centers of ZIP codes 92037 (La Jolla), 92007 (Cardiff), 92014 (Del Mar) and 92008 (Carlsbad) all sit within 1.5 miles of the coastline.",
+          "source": [
+            {
+              "label": "Carrier, Coastal heating and air",
+              "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/"
+            },
+            {
+              "label": "U.S. Census Bureau, TIGER/Line 2024 coastline",
+              "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+              "year": "2024"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Keep plants and debris away from the outdoor unit.",
+            "Look over the coil and cabinet for crust, buildup or pitting.",
+            "Keep up with servicing on the maker’s schedule. Carrier notes that regular maintenance cannot eliminate corrosion."
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "inland-heat",
+          "text": "Inland heat and Santa Ana days"
+        },
+        {
+          "type": "table",
+          "caption": "Summer heat from the coast inland, NOAA 1991–2020 climate normals",
+          "head": [
+            "NOAA station",
+            "Miles to coast",
+            "Days at 90°F or above",
+            "July average high (°F)",
+            "Cooling degree days"
+          ],
+          "rows": [
+            [
+              "San Diego SeaWorld",
+              "1.3",
+              "0.3",
+              "72.2",
+              "452"
+            ],
+            [
+              "Carlsbad Palomar Airport",
+              "2.8",
+              "3.0",
+              "74.2",
+              "607"
+            ],
+            [
+              "San Diego Miramar",
+              "6.9",
+              "20.4",
+              "80.0",
+              "1,033"
+            ],
+            [
+              "Rancho Bernardo",
+              "11.4",
+              "21.0",
+              "81.5",
+              "924"
+            ],
+            [
+              "Escondido",
+              "13.1",
+              "53.9",
+              "87.2",
+              "1,517"
+            ]
+          ],
+          "numeric": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "source": [
+            {
+              "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, annual and monthly station files",
+              "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+              "year": "2021"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cooling degree days track how much cooling a climate demands. Rancho Bernardo’s are about double SeaWorld’s, so an inland system runs many more hours a year. The National Weather Service adds that Santa Ana winds are most common from September through May and bring warm, very dry air. So inland units can face a heat spike well after summer ends.",
+          "source": [
+            {
+              "label": "National Weather Service, Mountain and valley winds",
+              "url": "https://www.weather.gov/safety/wind-mountain-valley"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "h2": "Recent AC repairs",
+      "eyebrow": "08 / Jobs",
+      "blocks": [
+        {
+          "type": "jobs",
+          "machine": "ac"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "h2": "AC repair across San Diego and North County",
+      "eyebrow": "09 / Area",
+      "intro": "Each city page lists its climate zone, distance to the coast and NOAA heat figures.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "areas",
+          "ids": [
+            "la-jolla",
+            "del-mar",
+            "rancho-santa-fe",
+            "encinitas",
+            "carlsbad",
+            "carmel-valley",
+            "rancho-bernardo",
+            "rancho-penasquitos",
+            "poway",
+            "san-marcos"
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "Warm air, ice on the lines or water by the air handler? Book an AC diagnosis and add a photo of the outdoor unit’s data plate.",
+          "machine": "ac",
+          "source": "svc-ac-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "My air conditioner uses R-22. Can it still be repaired?",
+      "a": "Yes. EPA does not require owners to replace R-22 equipment, and recovered and reclaimed R-22 is still sold. No new R-22 has been made or imported since 2020, though, and there is no drop-in substitute. A small repair makes sense; a large leak on an old system is the moment to compare costs."
+    },
+    {
+      "q": "Can an R-410A system still be serviced after the refrigerant change?",
+      "a": "Yes. EPA’s rule limits the refrigerants allowed in newly made home systems, starting in 2025. It does not stop the repair or recharge of existing R-410A systems. EPA’s 2026 update also lets equipment made before 2025 be installed until supply runs out."
+    },
+    {
+      "q": "How often should I check my AC filter?",
+      "a": "ENERGY STAR advises inspecting it once a month and cleaning or changing it as needed. Inland homes that run the AC through long hot spells may need changes more often than coastal homes that rarely use it."
+    },
+    {
+      "q": "I live near the beach. How do I protect my outdoor AC unit?",
+      "a": "Follow Carrier’s coastal advice. Keep debris away from the unit, look over the coil and cabinet for buildup or corrosion, and keep up with servicing. Carrier also notes that maintenance cannot stop corrosion entirely, so check the coil each season."
+    },
+    {
+      "q": "How long does a central air conditioner last?",
+      "a": "NAHB’s study puts central air at about 10 to 15 years, and ENERGY STAR treats 10 years as the point to start weighing replacement."
+    }
+  ],
+  "related": {
+    "services": [
+      "furnace-repair"
+    ],
+    "brands": [],
+    "areas": [
+      "rancho-bernardo",
+      "poway",
+      "san-marcos",
+      "la-jolla"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "U.S. EPA, Phasing out HCFC-22: homeowners and consumers FAQ",
+      "url": "https://www.epa.gov/ods-phaseout/homeowners-and-consumers-frequently-asked-questions"
+    },
+    {
+      "label": "U.S. EPA, Technology Transitions final rule, Federal Register",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-24/html/2023-22529.htm",
+      "year": "2023"
+    },
+    {
+      "label": "U.S. EPA, Technology Transitions final rule fact sheet",
+      "url": "https://www.epa.gov/system/files/documents/2026-05/fact-sheet-san-12166-technology-transitions-frm.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "ENERGY STAR, Maintenance checklist",
+      "url": "https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist"
+    },
+    {
+      "label": "ENERGY STAR, When to replace heating and cooling equipment",
+      "url": "https://www.energystar.gov/saveathome/heating-cooling/replace"
+    },
+    {
+      "label": "NAHB and Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "Carrier, Coastal heating and air",
+      "url": "https://www.carrier.com/us/en/residential/hvac-resources/coastal-heating-and-air/"
+    },
+    {
+      "label": "National Weather Service, Mountain and valley winds",
+      "url": "https://www.weather.gov/safety/wind-mountain-valley"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, annual and monthly station files",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/",
+      "year": "2021"
+    },
+    {
+      "label": "U.S. Census Bureau, TIGER/Line 2024 coastline",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    }
+  ],
+  "author": null,
+  "_notes": "services-2 copywriter. HVAC page: requires feature hvac. License copy uses {{fact:licenses.cslb}}; repair-only wording is a policies.repairOnly claim token. No EPA Section 608 or NATE claims (no fact keys): EPA is cited only for refrigerant rules. No HVAC brands exist in brands.json, so section 04 has no brand links (template request filed). The shared process/pricing blocks are appliance-worded (BHGS, B&P §9844); an HVAC variant needs counsel review (§7159.10). NOAA values and ZIP coast distances are from docs/research/14-city-fact-sheet-verified.md §4 and ZIP tables (Census TIGER). Mini-splits and heat pumps are in services.json appliances; confirm the owner services both. Nothing here states a business fact beyond tokens."
+}

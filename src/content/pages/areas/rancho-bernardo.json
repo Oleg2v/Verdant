@@ -1,0 +1,626 @@
+{
+  "id": "rancho-bernardo",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Rancho Bernardo & 4S Ranch",
+    "description": "Appliance repair in Rancho Bernardo, 4S Ranch, Carmel Mountain Ranch, Sabre Springs and Santaluz, where summer averages 21 days a year at 90°F or more."
+  },
+  "h1": "Appliance repair in Rancho Bernardo and 4S Ranch",
+  "primaryKeyword": "appliance repair rancho bernardo",
+  "eyebrow": "Service area · Rancho Bernardo · 92127 / 92128",
+  "lead": "We fix refrigerators, freezers, washers, dryers, dishwashers and ovens across ZIPs 92127 and 92128. That covers Rancho Bernardo, 4S Ranch, Carmel Mountain Ranch, Sabre Springs and Santaluz. You get a written diagnosis first ({{fact:pricing.diagnosticFee}}) from an independent repair company.",
+  "temp": "heat",
+  "toc": true,
+  "spec": [
+    {
+      "value": "92127 · 92128",
+      "label": "Two ZIPs, city and county land",
+      "text": "4S Ranch is unincorporated; the rest is City of San Diego.",
+      "source": [
+        {
+          "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file",
+          "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+          "year": "2020"
+        }
+      ]
+    },
+    {
+      "value": "242 / 200 ppm",
+      "label": "Miramar vs Olivenhain water, 2025",
+      "text": "H:04 for Rancho Bernardo; Olivenhain’s own guidance also points to H:04 in 4S Ranch.",
+      "source": [
+        {
+          "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+          "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+          "year": "2025"
+        },
+        {
+          "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+          "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+          "year": "2025"
+        }
+      ]
+    },
+    {
+      "value": "21 days",
+      "label": "a year at 90°F or more",
+      "text": "NOAA Rancho Bernardo station; estimated normals.",
+      "source": [
+        {
+          "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo",
+          "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+          "year": "1991–2020"
+        }
+      ]
+    },
+    {
+      "value": "2003 / 1986",
+      "label": "Median year built, 92127 / 92128",
+      "source": [
+        {
+          "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035",
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+          "year": "2020–2024"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Rancho Bernardo, 4S Ranch and the 92127 and 92128 ZIPs",
+      "eyebrow": "01 / Coverage",
+      "intro": "Two ZIP codes cover this whole corner of northern San Diego, but they mix city and county land. City planning maps put 61.9% of the Rancho Bernardo plan area in 92128 and 38.0% in 92127.",
+      "blocks": [
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "rancho-bernardo"
+        },
+        {
+          "type": "p",
+          "text": "Carmel Mountain Ranch and Sabre Springs sit almost wholly in 92128. 92127 is the split ZIP. Just over half its land (52.4%) is City of San Diego, and nearly all the rest (47.5%) lies outside any city, including 4S Ranch."
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recent-work",
+      "h2": "Repairs and reviews from 92127 and 92128",
+      "eyebrow": "02 / Local work",
+      "blocks": [
+        {
+          "type": "jobs",
+          "area": "rancho-bernardo"
+        },
+        {
+          "type": "reviews",
+          "area": "rancho-bernardo"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Two water suppliers, two dishwasher settings",
+      "eyebrow": "03 / Water",
+      "intro": "Rancho Bernardo, Carmel Mountain Ranch and Sabre Springs drink City of San Diego water treated at the Miramar plant. 4S Ranch is in Olivenhain Municipal Water District, which reported softer water in 2025.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "2025 hardness and dishwasher settings for the Rancho Bernardo area",
+          "head": [
+            "Supplier (PWS ID)",
+            "Serves",
+            "Hardness, ppm (range)",
+            "Grains per gallon",
+            "Bosch / Thermador",
+            "Miele (°d, at least)"
+          ],
+          "rows": [
+            [
+              "City of San Diego, Miramar plant (CA3710020)",
+              "Rancho Bernardo, Carmel Mountain Ranch, Sabre Springs",
+              "242 (200–285)",
+              "14.1 (11.7–16.6)",
+              "H:04",
+              "14; 16 at the top of the range"
+            ],
+            [
+              "Olivenhain MWD (CA3710029)",
+              "4S Ranch",
+              "200 (single value)",
+              "11.7",
+              "H:03",
+              "12"
+            ],
+            [
+              "Olivenhain MWD, dishwasher guidance on its website",
+              "4S Ranch",
+              "up to about 250",
+              "about 15",
+              "H:04",
+              "15"
+            ]
+          ],
+          "source": [
+            {
+              "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+              "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Olivenhain MWD, Potable Water (dishwasher hardness guidance)",
+              "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+            },
+            {
+              "label": "Olivenhain MWD, 2025 Urban Water Management Plan (4S Ranch in service area)",
+              "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC use and care manual, section 9.1 water hardness table",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
+            },
+            {
+              "label": "Miele G 6830/6835 operating instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On Miramar water, a Bosch or Thermador with a salt dispenser belongs on H:04, even at the low end of the range. Miele owners should use 16 °d rather than 14, because Miele’s manual says to program the higher value when hardness varies.\n\nIn 4S Ranch, Olivenhain’s own advice points to H:04 rather than the H:03 its report figure suggests. The line between the two suppliers inside 92127 isn’t published by ZIP, so read the supplier off your water bill. Our [Miele dishwasher repair page](/brands/miele/) shows where the setting lives on each model."
+        }
+      ]
+    },
+    {
+      "id": "inland-heat",
+      "h2": "Inland heat and the appliances in your garage",
+      "eyebrow": "04 / Local specialism",
+      "intro": "Rancho Bernardo runs much hotter than the coast. NOAA’s Rancho Bernardo station, 11.4 miles inland, averages 21 days a year at 90°F or more, and July’s mean high is 81.5°F.",
+      "blocks": [
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "21 days",
+              "label": "a year at 90°F or more",
+              "text": "Rancho Bernardo station, 1.8 miles from the 92128 center. NOAA flags these normals as estimated.",
+              "source": [
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (USC00047248)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+                  "year": "1991–2020"
+                },
+                {
+                  "label": "NOAA NCEI, Normals 1991–2020 documentation (completeness flags)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/doc/Normals_ANN_Documentation_1991-2020.pdf",
+                  "year": "2021"
+                }
+              ]
+            },
+            {
+              "value": "81.5°F",
+              "label": "July mean high",
+              "text": "August is warmer still, at 82.8°F, at the same station.",
+              "source": [
+                {
+                  "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 monthly, Rancho Bernardo (USC00047248)",
+                  "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+                  "year": "1991–2020"
+                }
+              ]
+            },
+            {
+              "value": "Zone 10",
+              "label": "CEC building climate zone",
+              "text": "Both ZIPs are zone 10 on the CEC’s ZIP list. On the CEC’s zone map, 23.6% of 92127 falls in zone 7.",
+              "source": [
+                {
+                  "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+                  "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+                  "year": "2020"
+                },
+                {
+                  "label": "CEC GIS, California Building Climate Zones",
+                  "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Heat is hardest on a refrigerator or freezer kept in the garage. GE advises against any spot above 110°F and warns that heat can break down the compressor oil. KitchenAid says hot garages can overwork the cooling system.\n\nDust is the other garage problem. GE says condenser coils need cleaning more often in a dusty spot such as a garage, or with pets that shed. Most GE models since 2001 have a condenser that needs no cleaning, so check the manual first."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Before you clean a condenser",
+          "items": [
+            "Unplug the refrigerator or switch off its breaker first, as Whirlpool directs.",
+            "Brush or vacuum gently, and don’t bend the fins or tubing.",
+            "Sub-Zero says to clean its condensers every six to twelve months. Some other models can only be cleaned by a technician."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "1980s Rancho Bernardo and 2000s 4S Ranch homes",
+      "eyebrow": "05 / Housing stock",
+      "intro": "The two ZIPs were built a generation apart. 92128’s median home dates from 1986, while 92127’s dates from 2003.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Housing age by ZIP (ACS 2020–2024 five-year estimates)",
+          "head": [
+            "ZIP",
+            "Median year built",
+            "Built before 1980",
+            "Built 2000 or later",
+            "Peak decade",
+            "Housing units"
+          ],
+          "rows": [
+            [
+              "92127",
+              "2003",
+              "13.1%",
+              "62.4%",
+              "2000s (37.9%)",
+              "16,996"
+            ],
+            [
+              "92128",
+              "1986",
+              "27.0%",
+              "8.8%",
+              "1980s (39.0%)",
+              "21,284"
+            ]
+          ],
+          "numeric": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "source": [
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2020–2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2020–2024"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In 92128, 64.1% of homes date from the 1980s and 1990s. Unless the kitchen has been remodeled, a new appliance there must fit openings and hookups laid out decades ago.\n\nIn 92127, 23.7% of homes went up between 2010 and 2019, so some kitchens may still hold the appliances they were built with. A photo of each model tag speeds up the parts search."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Noise rules and gates: city, county and Santaluz",
+      "eyebrow": "06 / Access",
+      "intro": "City and county codes limit noisy work at night, on Sundays and on holidays. The table lists those rules, plus how the Santaluz gates are reached.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Public rules that touch a visit in 92127 and 92128",
+          "head": [
+            "Rule",
+            "Where it applies",
+            "What it limits"
+          ],
+          "rows": [
+            [
+              "SDMC 59.5.0404",
+              "Rancho Bernardo, Carmel Mountain Ranch, Sabre Springs, Santaluz",
+              "Disturbing construction noise from 7 p.m. to 7 a.m., on Sundays and most legal holidays, unless permitted"
+            ],
+            [
+              "SDMC 59.5.0401",
+              "The same City of San Diego areas",
+              "Single-family property-line sound: 50 dB 7 a.m.–7 p.m., 45 dB to 10 p.m., 40 dB overnight"
+            ],
+            [
+              "County Code 36.408",
+              "4S Ranch (unincorporated)",
+              "Construction equipment from 7 p.m. to 7 a.m., on Sundays and listed holidays"
+            ],
+            [
+              "Santaluz gates",
+              "Santaluz",
+              "North and South gates off Camino Del Sur, near SR 56; the North Gate is also reached from San Dieguito Road"
+            ]
+          ],
+          "source": [
+            {
+              "label": "San Diego Municipal Code, ch. 5, art. 9.5, div. 4 (59.5.0401, 59.5.0404)",
+              "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf",
+              "year": "2026"
+            },
+            {
+              "label": "San Diego County Code sec. 36.408, hours of operation of construction equipment",
+              "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086"
+            },
+            {
+              "label": "Santaluz community, Location",
+              "url": "https://santaluzcommunity.com/location/"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Visits run within our booking hours ({{fact:hours}}). For Santaluz, tell us which gate you use and how visitors are cleared. Put gate instructions in the booking notes, never anywhere public."
+        }
+      ]
+    },
+    {
+      "id": "neighborhoods",
+      "h2": "4S Ranch, Carmel Mountain Ranch, Sabre Springs and Santaluz",
+      "eyebrow": "07 / Areas",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4S Ranch",
+          "id": "4s-ranch"
+        },
+        {
+          "type": "p",
+          "text": "Unincorporated county land in 92127, served by Olivenhain MWD. Its 2025 report gives 200 ppm, and its website gives up to about 250 ppm as the dishwasher figure. Set Bosch and Thermador to H:04 and Miele to 15 °d."
+        },
+        {
+          "type": "h3",
+          "text": "Carmel Mountain Ranch",
+          "id": "carmel-mountain-ranch"
+        },
+        {
+          "type": "p",
+          "text": "A City of San Diego plan area that lies entirely in 92128 and entirely in climate zone 10 on the CEC map. Water comes from the Miramar plant at 242 ppm, so use H:04."
+        },
+        {
+          "type": "h3",
+          "text": "Sabre Springs",
+          "id": "sabre-springs"
+        },
+        {
+          "type": "p",
+          "text": "99.8% of the plan area is in 92128, also wholly in zone 10. Like Carmel Mountain Ranch it is on Miramar water, which ranged from 200 to 285 ppm in 2025."
+        },
+        {
+          "type": "h3",
+          "text": "Santaluz",
+          "id": "santaluz"
+        },
+        {
+          "type": "p",
+          "text": "Santaluz, a 3,690-acre development, was the first stage of the City of San Diego’s Black Mountain Ranch plan area. That plan area lies 95.9% in 92127, and the CEC map splits it almost evenly: 51.9% zone 10, 48.1% zone 7. We haven’t confirmed its water supplier, so check your bill before setting a dishwasher."
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "h2": "Air conditioning in Rancho Bernardo",
+      "requires": {
+        "feature": "hvac"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With about 21 days a year at 90°F or more, cooling matters here. Our [air conditioner repair service](/ac-repair/) covers 92127 and 92128 under CSLB C-20 license {{fact:licenses.cslb}}.",
+          "requires": {
+            "feature": "hvac",
+            "facts": [
+              "licenses.cslb"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book a Rancho Bernardo appliance repair",
+      "eyebrow": "08 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": [
+            "refrigerator-repair",
+            "ice-maker-repair",
+            "washer-repair",
+            "dryer-repair",
+            "dishwasher-repair",
+            "oven-repair"
+          ],
+          "intro": "Repairs we handle in 92127 and 92128:"
+        },
+        {
+          "type": "links",
+          "kind": "brands",
+          "ids": [
+            "miele",
+            "sub-zero"
+          ],
+          "intro": "Brand notes that match this page:"
+        },
+        {
+          "type": "cta",
+          "text": "Book with your ZIP and the symptom, and tell us if the appliance is in the garage. We confirm a window and put the repair price in writing first.",
+          "area": "rancho-bernardo",
+          "source": "area-rancho-bernardo-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 4S Ranch water different from Rancho Bernardo water?",
+      "a": "Yes. Rancho Bernardo, Carmel Mountain Ranch and Sabre Springs get City of San Diego water from the Miramar plant, which averaged 242 ppm in 2025. 4S Ranch is in Olivenhain MWD, which reported 200 ppm and tells dishwasher owners to plan for up to about 250 ppm."
+    },
+    {
+      "q": "Can you reach homes inside the Santaluz gates?",
+      "a": "Yes. Santaluz is in ZIP 92127, with North and South gates off Camino Del Sur. When you book, add the gate you use and how visitors are cleared, and we follow those instructions on the day."
+    },
+    {
+      "q": "Why does my garage freezer struggle in Rancho Bernardo summers?",
+      "a": "The nearby NOAA station averages 21 days a year at 90°F or more, and KitchenAid says garage heat can overwork a refrigerator’s cooling system. GE advises against installing one anywhere above 110°F. Dusty condenser coils add to the load, so check them before you book."
+    },
+    {
+      "q": "Is 4S Ranch part of the City of San Diego?",
+      "a": "No. 4S Ranch is unincorporated San Diego County, so county rules apply there. Rancho Bernardo, Carmel Mountain Ranch, Sabre Springs and Santaluz are in the city. It makes no difference to booking: we cover both."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "dishwasher-repair"
+    ],
+    "brands": [
+      "miele",
+      "sub-zero"
+    ],
+    "areas": [
+      "rancho-penasquitos",
+      "poway"
+    ],
+    "guides": [
+      "san-diego-hard-water-appliances"
+    ]
+  },
+  "sources": [
+    {
+      "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, 2026 Consumer Confidence Report (2025 data)",
+      "url": "https://www.olivenhain.com/wp-content/uploads/2026-CCR-2025-data.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Olivenhain MWD, Potable Water",
+      "url": "https://www.olivenhain.com/your-water-supplies/potable-water/"
+    },
+    {
+      "label": "Olivenhain MWD, 2025 Urban Water Management Plan",
+      "url": "https://www.olivenhain.com/wp-content/uploads/OMWD-2025-Final-UWMP.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC use and care manual",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf"
+    },
+    {
+      "label": "Thermador DWHD661EFM use and care manual",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf"
+    },
+    {
+      "label": "Miele G 6830/6835 operating instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (annual)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv",
+      "year": "1991–2020"
+    },
+    {
+      "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (monthly)",
+      "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv",
+      "year": "1991–2020"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "CEC GIS, California Building Climate Zones",
+      "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112"
+    },
+    {
+      "label": "City of San Diego DSD Planning GIS, community plan boundaries",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2"
+    },
+    {
+      "label": "City of San Diego, Black Mountain Ranch Community Plan",
+      "url": "https://www.sandiego.gov/planning/community-plans/black-mountain-ranch"
+    },
+    {
+      "label": "U.S. Census Bureau, 2020 ZCTA to place relationship file",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+      "year": "2020"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+      "year": "2020–2024"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+      "year": "2020–2024"
+    },
+    {
+      "label": "San Diego Municipal Code, ch. 5, art. 9.5, div. 4",
+      "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "San Diego County Code sec. 36.408",
+      "url": "https://codelibrary.amlegal.com/codes/san_diego/latest/sandiego_regs/0-0-0-76086"
+    },
+    {
+      "label": "Santaluz community, Location",
+      "url": "https://santaluzcommunity.com/location/"
+    },
+    {
+      "label": "GE Appliances, Refrigerator installation location and temperature",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910"
+    },
+    {
+      "label": "GE Appliances, Refrigerator cleaning condenser coils",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16266"
+    },
+    {
+      "label": "KitchenAid, What is the proper location and environment for a refrigerator",
+      "url": "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator"
+    },
+    {
+      "label": "Whirlpool, How and when to safely clean the condenser coils",
+      "url": "https://producthelp.whirlpool.com/Refrigeration/Full-size_Refrigerators/Cleaning_and_Care/How_and_When_to_Safely_Clean_the_Condenser_Coils"
+    },
+    {
+      "label": "Sub-Zero, Condenser cleaning instructions",
+      "url": "https://www.subzero-wolf.com/assistance/answers/sub-zero/common/clean-the-condenser"
+    }
+  ],
+  "author": null,
+  "_notes": "areas-2 copy, 2026-12-03. Numbers from doc 14 (rancho-bernardo entry). Santaluz is on this page per master strategy §0.3, but areas.json still lists santaluz with parent rancho-santa-fe, so the zips block will not show it here until areas.json is fixed. Santaluz water supplier unverified (doc 14 open item), so the copy sends owners to their bill. Rancho Bernardo NOAA normals carry flag E (estimated); the stat says so. County Code 36.408 wording is from doc 14 [H7] (amlegal blocks scripted access)."
+}

@@ -1,0 +1,23 @@
+---
+/**
+ * Area pages, aside: the AreaMap line drawing with this area's dot accented, its centroid in mono
+ * (approximate: a map dot, never a business location) and its ZIP codes.
+ */
+import AreaMap from '../diagrams/AreaMap.astro';
+import type { Area } from '../../lib/content';
+
+interface Props {
+  area: Area;
+}
+const { area } = Astro.props;
+const a = area.data;
+---
+
+<figure class="pg-map" data-temp="cold">
+  <AreaMap id="pg-map" highlight={[area.id]} />
+  <figcaption class="pg-map__cap label">
+    <span class="pg-map__name"><span class="pg-map__dot" aria-hidden="true"></span>{a.name}</span>
+    <span class="tnum">{a.lat.toFixed(4)}° N · {Math.abs(a.lon).toFixed(4)}° W</span>
+    <span class="tnum">ZIP {a.zips.join(' · ')}</span>
+  </figcaption>
+</figure>

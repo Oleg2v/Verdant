@@ -1,0 +1,432 @@
+{
+  "id": "carmel-valley",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Carmel Valley, San Diego (92130)",
+    "description": "Appliance repair in Carmel Valley, Torrey Hills and Pacific Highlands Ranch (92130), where over half the homes were built in 2000 or later."
+  },
+  "h1": "Appliance repair in Carmel Valley",
+  "primaryKeyword": "appliance repair carmel valley",
+  "eyebrow": "Service area · Carmel Valley 92130",
+  "lead": "We repair refrigerators, washers, dryers, dishwashers and ovens across ZIP 92130: Carmel Valley, Torrey Hills and Pacific Highlands Ranch. Over half the homes here date from 2000 or later, and city water averaged 242 ppm in 2025: H:04 on a Bosch dishwasher.",
+  "temp": "cold",
+  "toc": true,
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Carmel Valley and ZIP 92130",
+      "eyebrow": "01 / Coverage",
+      "intro": "Carmel Valley is a City of San Diego community, and nearly all of it sits in one ZIP. City planning maps put 99.9% of the Carmel Valley plan area inside 92130.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The same ZIP holds 99.0% of Torrey Hills, all of Pacific Highlands Ranch and 78.0% of Del Mar Mesa. The city planned the area in 1975 under the name North City West. Building began in 1983, and the Carmel Valley name returned in 1991."
+        },
+        {
+          "type": "zips"
+        },
+        {
+          "type": "map",
+          "area": "carmel-valley"
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": {
+            "facts": [
+              "serviceRegion.dispatchNote"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Housing: only 5.1% of homes predate 1980",
+      "eyebrow": "02 / Housing",
+      "intro": "That is the lowest pre-1980 share among the 29 North County and San Diego ZIPs in our local study. The median home in 92130 dates from 2001 (±2 years).",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Share of homes in ZIP 92130 by decade built (ACS 2020–2024; 23,735 housing units)",
+          "head": [
+            "Decade built",
+            "Share of homes"
+          ],
+          "rows": [
+            [
+              "2020 or later",
+              "2.8%"
+            ],
+            [
+              "2010–2019",
+              "19.7%"
+            ],
+            [
+              "2000–2009",
+              "29.7%"
+            ],
+            [
+              "1990–1999",
+              "23.6%"
+            ],
+            [
+              "1980–1989",
+              "19.2%"
+            ],
+            [
+              "1970–1979",
+              "3.0%"
+            ]
+          ],
+          "numeric": [
+            1
+          ],
+          "source": [
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
+              "year": "2024"
+            },
+            {
+              "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year built)",
+              "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat",
+              "year": "2024"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What a 2000s kitchen means for repairs"
+        },
+        {
+          "type": "p",
+          "text": "The NAHB life-expectancy study gives dishwashers about 9 years, washers 10, and dryers and refrigerators 13. A dishwasher original to a 2005 house would be more than twice that average. If yours is, weigh its age against the repair in our [repair-or-replace guide](/guides/repair-or-replace-appliance/)."
+        },
+        {
+          "type": "h3",
+          "text": "Four-wire dryer and range outlets"
+        },
+        {
+          "type": "p",
+          "text": "GE notes that since January 1, 1996, the National Electrical Code has required four-wire connections for dryers, ranges, wall ovens and cooktops. That covers all new construction. In 92130, 52.2% of homes date from 2000 or later. In those homes, a new dryer or range needs a four-wire cord to match the outlet."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Water: city supply from the Miramar plant",
+      "eyebrow": "03 / Water",
+      "intro": "Carmel Valley, Torrey Hills and Pacific Highlands Ranch all fall inside the Miramar treatment area on the city’s 2025 water report. That water averaged 242 ppm hardness, or 14.1 grains per gallon.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "City of San Diego water, Miramar treatment area (PWS CA3710020): 2025 hardness and dishwasher settings",
+          "head": [
+            "2025 reading",
+            "Hardness",
+            "Bosch / Thermador",
+            "Miele"
+          ],
+          "rows": [
+            [
+              "Average",
+              "242 ppm (14.1 gpg)",
+              "H:04",
+              "14 °dH"
+            ],
+            [
+              "Highest",
+              "285 ppm (16.6 gpg)",
+              "H:04",
+              "16 °dH"
+            ],
+            [
+              "Lowest",
+              "200 ppm (11.7 gpg)",
+              "H:03",
+              "12 °dH"
+            ]
+          ],
+          "source": [
+            {
+              "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+              "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+              "year": "2025"
+            },
+            {
+              "label": "Bosch SHV78B73UC and Thermador DWHD661EFM manuals, hardness tables",
+              "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+              "year": "2024"
+            },
+            {
+              "label": "Miele G 6830/6835 Operating Instructions, water hardness",
+              "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+              "year": "2016"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Even the highest reading stays on H:04, so that is the Bosch and Thermador setting for all of 92130. Both brands ship at H:00. Miele’s manual says to program the higher value when hardness fluctuates, which here means 16. Total dissolved solids averaged 533 ppm."
+        },
+        {
+          "type": "h3",
+          "text": "Dishwasher and refrigerator repair in Carmel Valley"
+        },
+        {
+          "type": "p",
+          "text": "If glasses come out cloudy after the setting is right, book [dishwasher repair](/dishwasher-repair/); our [Bosch dishwasher page](/brands/bosch/) covers its codes. For a fridge that runs warm or leaks under the crisper, see [refrigerator repair](/refrigerator-repair/). The [hard water guide](/guides/san-diego-hard-water-appliances/) explains the units."
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "h2": "Climate zone 7, three miles from the beach",
+      "eyebrow": "04 / Climate",
+      "intro": "The center of 92130 is 3.3 miles from the ocean, and its western edge is 1.1 miles. The Energy Commission puts all of it in climate zone 7, the coastal zone.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No NOAA 1991–2020 normals station lies within 7 miles of the ZIP center. The nearest, at Miramar, averages 20.4 days a year at 90°F or more, but it sits farther inland. So we don’t quote a heat-day count for Carmel Valley itself."
+        },
+        {
+          "type": "h3",
+          "text": "A second refrigerator in the garage"
+        },
+        {
+          "type": "p",
+          "text": "GE explains why garages matter. Below 32°F the compressor oil can thicken and stop circulating; above 110°F it can overheat and break down. GE wants a standard refrigerator in a room between 60°F and 110°F. If your garage drops below 60°F on winter nights, use a garage-ready model."
+        },
+        {
+          "type": "p",
+          "text": "Warm afternoons inland of the coast also work air conditioners hard. Our [air conditioner repair page](/ac-repair/) lists the symptoms we check.",
+          "requires": {
+            "feature": "hvac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "torrey-hills",
+      "h2": "Torrey Hills",
+      "eyebrow": "05 / Sub-area",
+      "intro": "Torrey Hills is on City of San Diego water from the Miramar plant: 242 ppm, H:04 on Bosch and Thermador.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It is its own community plan area, not part of Carmel Valley, though 99.0% of it lies in 92130. It sits between State Route 56 and Los Peñasquitos Canyon, just east of Interstate 5. Its planning began after the canyon preserve’s boundary was set in 1980."
+        }
+      ]
+    },
+    {
+      "id": "pacific-highlands-ranch",
+      "h2": "Pacific Highlands Ranch",
+      "eyebrow": "06 / Sub-area",
+      "intro": "Pacific Highlands Ranch is on the same Miramar city water: 242 ppm, H:04 on Bosch and Thermador.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "About 2,650 acres just east of Carmel Valley, it was farmed for tomatoes and strawberries before homes arrived. Development was approved in 1998, and Pardee Homes built most of it in the 2000s. All of it lies in 92130."
+        }
+      ]
+    },
+    {
+      "id": "sorrento-valley",
+      "h2": "Sorrento Valley",
+      "eyebrow": "07 / Sub-area",
+      "intro": "Sorrento Valley has its own ZIP, 92121, which the Energy Commission lists in climate zone 7. We serve its homes.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The valley was first zoned for industry and is now a center for tech, biotech and research near UC San Diego. More than 5,000 residents live in its three main single-family and condominium developments."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Work hours and booking in Carmel Valley",
+      "eyebrow": "08 / Access",
+      "intro": "Carmel Valley is in the City of San Diego, so the city noise code applies. We found no published vendor rules for its neighborhoods.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SDMC 59.5.0404 bars disturbing noise from building work between 7 p.m. and 7 a.m., on Sundays and on most legal holidays. A city permit is the only exception. The rule names building, demolition and alteration, so it matters most during a kitchen remodel.\n\nIf your community has gate codes or parking rules, add them in the ‘Anything else?’ box when you book."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book a repair in Carmel Valley",
+      "eyebrow": "09 / Book",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "services",
+          "ids": [
+            "refrigerator-repair",
+            "dishwasher-repair",
+            "washer-repair",
+            "dryer-repair",
+            "oven-repair",
+            "stove-cooktop-repair"
+          ],
+          "intro": "Repairs we handle in 92130"
+        },
+        {
+          "type": "jobs",
+          "area": "carmel-valley"
+        },
+        {
+          "type": "reviews",
+          "area": "carmel-valley"
+        },
+        {
+          "type": "cta",
+          "text": "Book a diagnosis in Carmel Valley. Include the appliance’s age if you know it.",
+          "area": "carmel-valley",
+          "source": "area-carmel-valley-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What hardness setting should a Carmel Valley dishwasher use?",
+      "a": "H:04 on Bosch and Thermador, since 2025 city water from the Miramar plant averaged 242 ppm and peaked at 285. On a Miele, use 16 °dH, the higher value its manual asks for when hardness varies."
+    },
+    {
+      "q": "Is Torrey Hills part of Carmel Valley?",
+      "a": "Not officially. Torrey Hills is its own City of San Diego community plan area next door. Both lie almost entirely in ZIP 92130, and both get Miramar water."
+    },
+    {
+      "q": "Do you cover Sorrento Valley as well as 92130?",
+      "a": "Yes, for homes. Sorrento Valley has its own ZIP, 92121, and more than 5,000 residents in three main housing developments. Book with your street address."
+    }
+  ],
+  "related": {
+    "services": [
+      "refrigerator-repair",
+      "dishwasher-repair",
+      "dryer-repair"
+    ],
+    "brands": [
+      "bosch",
+      "sub-zero"
+    ],
+    "areas": [
+      "del-mar",
+      "rancho-penasquitos",
+      "la-jolla",
+      "rancho-santa-fe"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "san-diego-hard-water-appliances"
+    ]
+  },
+  "sources": [
+    {
+      "label": "City of San Diego PUD, 2025 Annual Drinking Water Quality Report",
+      "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf",
+      "year": "2025"
+    },
+    {
+      "label": "Bosch SHV78B73UC Use and Care Manual",
+      "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Thermador DWHD661EFM Use and Care Guide",
+      "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf",
+      "year": "2024"
+    },
+    {
+      "label": "Miele G 6830/6835 Operating Instructions",
+      "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf",
+      "year": "2016"
+    },
+    {
+      "label": "U.S. Census Bureau, ACS 2020–2024 5-year, tables B25034 and B25035",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+      "year": "2024"
+    },
+    {
+      "label": "Census 2020 ZCTA to place relationship file",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt",
+      "year": "2020"
+    },
+    {
+      "label": "City of San Diego DSD Planning GIS, community plan boundaries",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2",
+      "year": "2026"
+    },
+    {
+      "label": "Census TIGERweb 2020 ZCTA polygons",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/7",
+      "year": "2020"
+    },
+    {
+      "label": "California Energy Commission, Building Climate Zones by ZIP Code",
+      "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx",
+      "year": "2020"
+    },
+    {
+      "label": "California Energy Commission GIS, California Building Climate Zones",
+      "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112",
+      "year": "2026"
+    },
+    {
+      "label": "Census TIGER/Line 2024 coastline (distance from 2020 ZCTA internal points)",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip",
+      "year": "2024"
+    },
+    {
+      "label": "NOAA NCEI U.S. Climate Normals 1991–2020, San Diego Miramar NAS (USW00093107)",
+      "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv",
+      "year": "2021"
+    },
+    {
+      "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    },
+    {
+      "label": "GE Appliances, NEC requirements for 240/208-volt products",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=22446"
+    },
+    {
+      "label": "GE Appliances, Refrigerator installation location and temperature",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16910"
+    },
+    {
+      "label": "GE Appliances, Garage-ready refrigerators",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=000060547"
+    },
+    {
+      "label": "San Diego Municipal Code §59.5.0404 (construction noise)",
+      "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf",
+      "year": "2026"
+    },
+    {
+      "label": "Wikipedia, Carmel Valley, San Diego",
+      "url": "https://en.wikipedia.org/wiki/Carmel_Valley,_San_Diego"
+    },
+    {
+      "label": "Wikipedia, Torrey Hills, San Diego",
+      "url": "https://en.wikipedia.org/wiki/Torrey_Hills,_San_Diego"
+    },
+    {
+      "label": "Wikipedia, Pacific Highlands Ranch, San Diego",
+      "url": "https://en.wikipedia.org/wiki/Pacific_Highlands_Ranch,_San_Diego"
+    },
+    {
+      "label": "Wikipedia, Sorrento Valley, San Diego",
+      "url": "https://en.wikipedia.org/wiki/Sorrento_Valley,_San_Diego"
+    }
+  ],
+  "author": null,
+  "_notes": "Numbers from doc 14 §5.2 and data/14-city-facts.json (92130 decade shares; pre-1970 rows, 2.0% combined, omitted from the table). ‘29 ZIPs in our local study’ = the 29 ZCTAs in doc 14. 285 ppm = 20.0 °E → still H:04 (band 16–20 °E). Doc 04’s ‘~16 gr/gal’ is outdated per doc 14; the page uses 14.1 gpg. Torrey Hills acreage omitted: Wikipedia says 784 acres, the city GIS polygon is 833. Sorrento Valley: no doc 14 water or ACS line (92121 is outside the study list), so none is given; ‘We serve its homes’ follows areas.json note ‘Residential only’. GE 1996 four-wire rule: GE contentId 22446. GE oil thickening below 32°F / breakdown above 110°F and the 60–110°F install range: contentId 16910; garage-ready models: contentId 000060547."
+}

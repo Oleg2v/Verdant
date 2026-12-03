@@ -8,6 +8,7 @@
  *   {{brand.name}} {{brand.short}} {{serviceRegion.short}} {{serviceRegion.long}}
  *   {{run:NAME}}            a value a script fills in; rendered as an empty <span data-run="NAME">
  *   [label](/path/)         internal link
+ *   [label](https://…)      external link (sources): rendered with rel="noopener"
  *   "\n\n"                  paragraph break (see paragraphs())
  *
  * Variants ({ default, hvac }) pick 'hvac' when hvacEnabled(). `requires` gates whole objects.
@@ -18,12 +19,12 @@ import { brand, fact, FACT_LABELS, factValue, hvacEnabled, IS_PREVIEW, MissingFa
 export type Variant<T> = T | { default: T; hvac?: T };
 
 export interface Requires {
-  facts?: string[];
+  facts?: string[] | undefined;
   /** Boolean policy facts that must be true (production). Preview renders, marked unconfirmed. */
-  claims?: string[];
-  feature?: 'hvac';
-  sms?: boolean;
-  mode?: 'preview';
+  claims?: string[] | undefined;
+  feature?: 'hvac' | undefined;
+  sms?: boolean | undefined;
+  mode?: 'preview' | undefined;
 }
 
 const isVariant = <T>(v: Variant<T>): v is { default: T; hvac?: T } =>
@@ -63,11 +64,11 @@ export type Seg =
   | { t: 'text'; v: string }
   | { t: 'fact'; k: FactKey }
   | { t: 'run'; name: string }
-  | { t: 'link'; href: string; label: string }
+  | { t: 'link'; href: string; label: string; external?: boolean }
   /** Policy claim not yet confirmed (preview only): render the text, marked. */
   | { t: 'claim'; k: FactKey; segs: Seg[] };
 
-const TOKEN = /\{\{(fact|if|run|claim):([^}]+)\}\}|\{\{(brand\.(?:name|short)|serviceRegion\.(?:short|long))\}\}|\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+const TOKEN = /\{\{(fact|if|run|claim):([^}]+)\}\}|\{\{(brand\.(?:name|short)|serviceRegion\.(?:short|long))\}\}|\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]*)\)/g;
 
 function constant(key: string): string {
   switch (key) {
@@ -97,7 +98,7 @@ export function parse(s: string): Seg[] {
     i = (m.index ?? 0) + m[0].length;
     const [, kind, body, constKey, linkLabel, href] = m;
     if (constKey) text(constant(constKey));
-    else if (linkLabel && href) out.push({ t: 'link', href, label: linkLabel });
+    else if (linkLabel && href) out.push({ t: 'link', href, label: linkLabel, ...(href.startsWith('/') ? {} : { external: true }) });
     else if (kind === 'run' && body) out.push({ t: 'run', name: body });
     else if (kind === 'fact' && body && isFactKey(body)) out.push({ t: 'fact', k: body });
     else if (kind === 'if' && body) {

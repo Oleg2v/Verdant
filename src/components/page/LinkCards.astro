@@ -1,0 +1,30 @@
+---
+/** Grid of link cards (related pages, links blocks, hubs). A card without href renders as plain text. */
+import type { LinkCard } from './model';
+
+interface Props {
+  items: LinkCard[];
+  kind?: string;
+  /** Heading level of the card names. */
+  level?: 3 | 4;
+}
+const { items, kind, level = 3 } = Astro.props;
+const H = `h${level}` as 'h3' | 'h4';
+---
+
+<ul role="list" class="lc" data-kind={kind}>
+  {
+    items.map((c) => (
+      <li class:list={['lc__item', { 'is-text': !c.href }]}>
+        {c.meta && <p class="lc__meta label">{c.meta}</p>}
+        <H class="lc__name">{c.href ? <a href={c.href}>{c.name}</a> : c.name}</H>
+        {c.text && <p class="lc__text">{c.text}</p>}
+        {c.href && (
+          <span class="lc__go" aria-hidden="true">
+            →
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ul>

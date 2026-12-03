@@ -1,0 +1,27 @@
+---
+/** A template-generated section (hub indexes): same head as Section.astro, content in the slot. */
+interface Props {
+  id: string;
+  n: string;
+  label: string;
+  title: string;
+  intro?: string | undefined;
+  temp?: string | undefined;
+  class?: string | undefined;
+}
+const { id, n, label, title, intro, temp, class: cls } = Astro.props;
+---
+
+<section class:list={['ps ps--index', cls]} id={id} aria-labelledby={`${id}-h`} data-temp={temp}>
+  <header class="ps__head">
+    <p class="label ps__index">
+      <span class="ps__dot" aria-hidden="true"></span>
+      <span class="ps__n tnum">{n}</span>
+      <span class="ps__slash" aria-hidden="true">/</span>
+      <span>{label}</span>
+    </p>
+    <h2 id={`${id}-h`} class="ps__h2">{title}</h2>
+    {intro && <p class="lead ps__intro">{intro}</p>}
+  </header>
+  <slot />
+</section>

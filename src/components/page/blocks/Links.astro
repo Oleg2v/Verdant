@@ -1,0 +1,22 @@
+---
+/**
+ * `links` block: link cards with names and blurbs from the collections (descriptive anchors: the
+ * entity's own name). A card whose page is not built (or noindex in production) prints without a link.
+ */
+import Text from '../Text.astro';
+import LinkCards from '../LinkCards.astro';
+import { cards, getData } from '../model';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'links'>;
+}
+const { block: b } = Astro.props;
+const d = await getData();
+const list = cards(d, b.kind, b.ids);
+---
+
+<div class="b-links">
+  {b.intro && <Text text={b.intro} as="p" class="b-links__intro" />}
+  <LinkCards items={list} kind={b.kind} />
+</div>

@@ -1,0 +1,47 @@
+---
+/**
+ * One contract §3 section: "02 / Problems" mono index (accent dot), H2, optional intro, then its blocks.
+ * surface: paper (default) | paper-2 (tinted plate) | ink (dark plate; tokens flip). temp overrides --accent.
+ * The running number follows the sections that render; a writer's own "NN /" prefix is replaced by it.
+ */
+import Text from './Text.astro';
+import Block from './Block.astro';
+import type { Ctx, ViewSection } from './model';
+
+interface Props {
+  section: ViewSection;
+  ctx: Ctx;
+}
+const { section: s, ctx } = Astro.props;
+const human = (id: string) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const label = (s.eyebrow ?? '').replace(/^\s*\d{1,2}\s*\/\s*/, '').trim() || human(s.id);
+---
+
+<section
+  class="ps"
+  id={s.id}
+  aria-labelledby={`${s.id}-h`}
+  data-surface={s.surface === 'ink' ? 'ink' : undefined}
+  data-plate={s.surface === 'paper-2' ? '' : undefined}
+  data-temp={s.temp}
+>
+  <header class="ps__head">
+    <p class="label ps__index">
+      <span class="ps__dot" aria-hidden="true"></span>
+      <span class="ps__n tnum">{s.n}</span>
+      <span class="ps__slash" aria-hidden="true">/</span>
+      <span>{label}</span>
+    </p>
+    <h2 id={`${s.id}-h`} class="ps__h2"><Text text={s.h2} /></h2>
+    {s.intro && <Text text={s.intro} as="p" paras class="lead ps__intro" />}
+  </header>
+  {
+    s.blocks.length > 0 && (
+      <div class="ps__body">
+        {s.blocks.map((b) => (
+          <Block block={b} ctx={ctx} />
+        ))}
+      </div>
+    )
+  }
+</section>

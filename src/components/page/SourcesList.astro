@@ -1,0 +1,34 @@
+---
+/** The page's sources: a numbered mono list (label, year), external links with rel="noopener". */
+import type { Source } from '../../lib/pages';
+
+interface Props {
+  n: string;
+  items: Source[];
+}
+const { n, items } = Astro.props;
+---
+
+<section class="ps ps--src" id="sources" aria-labelledby="sources-h">
+  <header class="ps__head">
+    <p class="label ps__index">
+      <span class="ps__dot" aria-hidden="true"></span>
+      <span class="ps__n tnum">{n}</span>
+      <span class="ps__slash" aria-hidden="true">/</span>
+      <span>Sources</span>
+    </p>
+    <h2 id="sources-h" class="ps__h2 ps__h2--s">Sources</h2>
+  </header>
+  <ol class="srcs">
+    {
+      items.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener">
+            {s.label}
+          </a>
+          {s.year && !s.label.includes(String(s.year)) && <span class="srcs__y tnum">{s.year}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</section>

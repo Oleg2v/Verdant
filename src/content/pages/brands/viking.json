@@ -1,0 +1,311 @@
+{
+  "id": "viking",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Viking Range & Refrigerator Repair in San Diego",
+    "description": "Viking range, oven, cooktop and refrigerator repair in San Diego: burners that won’t light, ovens not heating, warm refrigerators and ice makers."
+  },
+  "h1": "Viking range, oven and refrigerator repair in San Diego",
+  "primaryKeyword": "viking range repair",
+  "eyebrow": "Brand · Viking · Independent service",
+  "lead": "We repair Viking Professional gas and dual-fuel ranges, rangetops, ovens and built-in refrigerators across San Diego. We’re independent of Viking’s own service network, and you approve a written estimate before any repair begins.",
+  "hero": {
+    "machine": "range",
+    "highlight": ["igniter", "spark-module"],
+    "book": { "machine": "range", "brand": "viking", "symptom": null }
+  },
+  "temp": "heat",
+  "toc": true,
+  "sections": [
+    {
+      "id": "ranges",
+      "h2": "Viking range and rangetop repair",
+      "eyebrow": "01 / Ranges",
+      "intro": "Viking’s Professional 7 Series includes gas ranges (VGR7 models), dual-fuel ranges (VDR7) and rangetops (VRT7). The burner system is the same idea across all three.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            { "name": "Elevation Burners", "text": "Front burners rated at 23,000 BTU and rear burners at 15,000, with one 8,000 BTU burner. Every burner has a VariSimmer setting." },
+            { "name": "SureSpark ignition", "text": "Electric ignition on every burner, with automatic re-ignition if a flame goes out while gas still flows. There are no standing pilots." },
+            { "name": "Gas oven", "text": "A hidden 30,000 BTU convection burner and a 1500°F infrared broiler that works with the door closed." },
+            { "name": "Dual-fuel oven", "text": "Split bake and broil elements, with four convection modes." }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Each Viking burner knob is both a gas valve and an electric switch. Turn it and the igniters should click. Viking’s manual says that if there’s no clicking, turn the knob off and check the plug, the fuse and the breaker."
+        },
+        {
+          "type": "h3",
+          "text": "Viking burner won’t light or keeps sparking",
+          "id": "viking-burner-wont-light"
+        },
+        {
+          "type": "table",
+          "caption": "Viking surface burner problems from the owner manual, with the safe owner step",
+          "head": ["What you see", "Viking’s listed causes", "What you can do"],
+          "rows": [
+            ["No clicking at all", "Tripped breaker, blown fuse or no power to the range", "Reset the breaker or fuse and check the plug."],
+            ["Sparks, but no flame", "Gas supply valve off, or the gas supply interrupted", "Confirm the supply valve is open. If other gas appliances are out too, call SDG&E."],
+            ["Keeps sparking after it lights", "Ungrounded power, reversed polarity, or wet or dirty igniters", "Let the igniters dry and clean them. Wiring faults are for an electrician."],
+            ["Large, yellow or ragged flame", "Clogged burner ports, the wrong gas type, or air shutters out of adjustment", "Clean the ports. Gas type and shutters are technician work."]
+          ],
+          "source": [
+            { "label": "Viking Professional Freestanding Ranges and Built-In Rangetops (7 Series) Use & Care Manual", "url": "https://static.pcrichard.com/docs/VRT7486GSS_Owners-Manual_01.pdf", "year": "2022" }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Smell gas?",
+          "text": "Don’t light anything or flip a switch. Get everyone out, then call SDG&E or 911 from outside the home."
+        },
+        {
+          "type": "p",
+          "text": "Inside the range, we test the igniters, the spark module and the burner switches, plus the oven elements and controls on dual-fuel models. Viking’s manual requires a qualified technician for any gas adjustment or conversion. Our [range and cooktop repair](/stove-cooktop-repair/) visit covers ignition, burners and controls."
+        }
+      ]
+    },
+    {
+      "id": "ovens",
+      "h2": "Viking oven not heating? Oven and self-clean repair",
+      "eyebrow": "02 / Ovens",
+      "intro": "On 7 Series ranges, the knob backlights talk to you. Red means an error code, yellow means self-clean, and the rings pulse during preheat.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When there’s an error, the oven knob rings flash a set number of times for each code. Viking’s owner manual explains the colors but doesn’t list what each count means. So count the flashes and write the number in your booking; it saves time at the visit."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Oven indicator on but no heat: Viking says the oven is working and will resume heating once it has cooled.",
+            "Broil does nothing: the temperature knob may be turned past the broil position.",
+            "Self-clean won’t start: the door isn’t shut tight enough for the latch to lock.",
+            "Door locked after a self-clean cancelled in its first 30 seconds: set both knobs to SELF-CLEAN until the bezel pulses yellow. Then turn both to OFF; the door unlocks when the solid yellow goes out.",
+            "Strong smell in the first few uses: normal burn-off of insulation and oils."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If none of those apply, the fault is in the heat path. On a gas oven that means the igniter, the bake or convection burner circuit, the temperature sensor or the control. On a dual-fuel oven, it’s the elements, the sensor, the convection fan or the control. Our [oven repair service](/oven-repair/) tests each one before anything is ordered.\n\nViking’s range warranty adds parts-only coverage in years three to five for surface burners, oven burners and bake elements. Labor is the owner’s cost in those years."
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "Viking refrigerator repair",
+      "eyebrow": "03 / Refrigeration",
+      "intro": "Viking built-in refrigeration splits into two groups: 7 Series integrated columns, and Professional or custom-panel built-ins with a bottom freezer or side-by-side doors.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The 7 Series integrated line includes the VRI7240 and FRI7240 refrigerators and the VFI7180 and VFI7240 freezers, plus MV and C variants. When the display blinks “CL”, the condenser needs cleaning. Viking recommends that every six months, and right after any construction dust. The main power switch sits behind the top access panel, so turn it off before you vacuum the coil."
+        },
+        {
+          "type": "p",
+          "text": "The Professional built-ins use what Viking calls a Super Clog-Resistant condenser. Viking says it needs no routine cleaning under normal conditions. Their controls watch the temperature sensors: if the display shows oPn or Shr, press ALARM OFF. If the temperature doesn’t come back, Viking says to call a technician.\n\nWarm sections, frost and noisy fans are covered under our [refrigerator repair](/refrigerator-repair/) service. On these built-ins, Viking covers the sealed system fully through year six, then parts only through year twelve."
+        },
+        {
+          "type": "h3",
+          "text": "Check your Viking refrigerator against three recalls",
+          "id": "viking-refrigerator-recalls"
+        },
+        {
+          "type": "list",
+          "items": [
+            "June 2009: built-in 48-inch side-by-side and 36-inch bottom-freezer refrigerators. The doors can detach.",
+            "July 2013: an expanded recall of 36-inch built-in bottom-freezer refrigerators, for the same door hazard.",
+            "November 2013: 42- and 48-inch built-in side-by-sides with in-door dispensers, made October 2012 to May 2013. Wiring harness connectors can overheat."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The recall notices list affected model and serial ranges. For the door recalls, CPSC says to stop using the unit if a door sags, won’t seal or won’t open and close normally. For the dispenser recall, it says to turn off and unplug the unit. In each case the remedy is an in-home repair arranged by Viking, at no cost to the owner, so check before you book anyone."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "Viking error codes and alarm displays",
+      "eyebrow": "04 / Codes",
+      "intro": "Viking refrigerators use word and letter displays rather than numbered codes. The 7 Series range uses knob colors and flash counts.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "viking",
+          "appliance": "7 Series integrated refrigerator and freezer",
+          "rows": [
+            { "code": "CL blinking", "meaning": "Time to clean the condenser coil.", "check": "Turn off the main power switch behind the top access panel, vacuum the front of the coil, then switch back on.", "part": "None; condenser cleaning" },
+            { "code": "Display flashing with an alarm", "meaning": "High temperature in a section.", "check": "Press the alarm button, close the doors and give it time. If it keeps flashing, book service.", "part": "Diagnosed on site: fan, sensor, defrost part or sealed system" },
+            { "code": "Water filter button lit blue", "meaning": "The water filter is due.", "check": "Replace the filter; the light goes off after the change.", "part": "Water filter" },
+            { "code": "Open door alarm", "meaning": "A door or drawer has been open longer than 3 minutes.", "check": "Close it. If it won’t latch, check for blockage.", "part": "Door gasket or hinge, if it recurs" },
+            { "code": "Power loss shown on display", "meaning": "A long power outage.", "check": "Press any key to clear, then check food temperatures.", "part": "None" },
+            { "code": "Showroom mode icon lit blue", "meaning": "Cooling is disabled for display.", "check": "Hold VAC and ALARM together for 3 seconds to exit.", "part": "None; a setting" }
+          ],
+          "source": [
+            { "label": "Viking 7 Series Integrated Refrigeration Use & Care Manual", "url": "https://static.pcrichard.com/docs/FRI7240WL_Owners-Manual_01.pdf", "year": "2018" }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "viking",
+          "appliance": "Professional built-in bottom-freezer and side-by-side",
+          "rows": [
+            { "code": "oPn or Shr", "meaning": "Temperature sensor fault: open or shorted.", "check": "Press ALARM OFF. If the temperature doesn’t return, book service.", "part": "Temperature sensor or its wiring" },
+            { "code": "HIGH TEMP lit, one light blinking", "meaning": "A section has been too warm for two hours; the blinking light shows which.", "check": "Press ALARM OFF, close the doors and check the setting.", "part": "Diagnosed on site: fan, defrost part or sealed system" },
+            { "code": "POWER flashing", "meaning": "There was a power loss.", "check": "Press ALARM OFF to clear.", "part": "None" },
+            { "code": "SHOW lit", "meaning": "Showroom mode; cooling is off.", "check": "Hold ACTIVATE CONTROLS, HIGHER and ALARM OFF together until it beeps three times.", "part": "None; a setting" }
+          ],
+          "source": [
+            { "label": "Viking Professional/Custom Panel Built-In Bottom-Freezer and Side-by-Side Use & Care Manual (F21249)", "url": "https://assets.ajmadison.com/ajmadison/itemdocs/VCBB5363E_manual.pdf", "year": "2013" }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "viking",
+          "appliance": "7 Series range and rangetop",
+          "rows": [
+            { "code": "Knob backlight red, rings flashing", "meaning": "The control has an error code; the flash count identifies it.", "check": "Count the flashes, turn the knobs off and book service.", "part": "Diagnosed on site from the code" },
+            { "code": "Bezel pulsing yellow", "meaning": "Self-clean is starting or, after a cancelled clean, the door unlock routine.", "check": "To unlock, set both knobs to SELF-CLEAN until it pulses, then both to OFF.", "part": "Door latch, if it won’t release" }
+          ],
+          "source": [
+            { "label": "Viking Professional Freestanding Ranges and Built-In Rangetops (7 Series) Use & Care Manual", "url": "https://static.pcrichard.com/docs/VRT7486GSS_Owners-Manual_01.pdf", "year": "2022" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where to find the Viking model and serial number",
+      "eyebrow": "05 / Model tag",
+      "intro": "Viking asks for the model, serial number and purchase date for any service. A photo of the label with your booking lets us match parts first.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Viking rating label locations",
+          "head": ["Product", "Where the label is"],
+          "rows": [
+            ["Freestanding range", "Open the oven door and look under the control panel"],
+            ["Built-in rangetop", "Under the control panel"],
+            ["7 Series integrated refrigerator or freezer", "Upper wall, behind the lighting"],
+            ["Professional built-in bottom-freezer or side-by-side", "Upper wall, behind the lighting"]
+          ],
+          "source": [
+            { "label": "Viking 7 Series range manual, Service Information", "url": "https://static.pcrichard.com/docs/VRT7486GSS_Owners-Manual_01.pdf", "year": "2022" },
+            { "label": "Viking 7 Series Integrated Refrigeration manual, Service Information", "url": "https://static.pcrichard.com/docs/FRI7240WL_Owners-Manual_01.pdf", "year": "2018" },
+            { "label": "Viking F21249 built-in refrigeration manual", "url": "https://assets.ajmadison.com/ajmadison/itemdocs/VCBB5363E_manual.pdf", "year": "2013" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The serial number also dates the unit. On the refrigerators in the 2013 recall, CPSC notes the first six digits are the build date, as month, day and year. Viking’s range warranty also uses that date as the start date when a later owner has no receipt."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Viking repairs",
+      "eyebrow": "06 / Job log",
+      "intro": "Viking jobs from our log appear here: the product line, the symptom, what failed and how many visits it took.",
+      "blocks": [
+        { "type": "jobs", "brand": "viking" },
+        {
+          "type": "p",
+          "text": "Parts are ordered after you approve the estimate. Typical lead time on Viking parts: {{fact:parts.leadTime}}.",
+          "requires": { "facts": ["parts.leadTime"] }
+        },
+        {
+          "type": "p",
+          "text": "One warranty point matters here. Viking’s range warranty says warranty service must come from a Viking service agency, and it excludes damage from repairs by anyone else. While your range is inside its warranty years, call Viking first."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "What a Viking repair costs",
+      "eyebrow": "07 / Cost",
+      "intro": "A Viking repair is priced in two parts. First the diagnostic visit, then a written estimate for parts and labor that you approve before work starts.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The diagnostic visit is {{fact:pricing.diagnosticFee}}.",
+          "requires": { "facts": ["pricing.diagnosticFee"] }
+        },
+        {
+          "type": "list",
+          "items": [
+            "Which part failed. An igniter, a spark module and an oven control are each priced differently.",
+            "Gas or dual fuel. A dual-fuel range has electric oven parts as well as gas burners.",
+            "Recall status. A recalled refrigerator goes to Viking’s recall repair, not to a paid visit.",
+            "Built-in access. Integrated columns sit inside cabinetry, and some repairs may need the unit moved."
+          ]
+        },
+        { "type": "shared", "block": "pricing" },
+        {
+          "type": "p",
+          "text": "For typical numbers by repair, read our [guide to appliance repair costs](/appliance-repair-cost/). Weighing a large repair on an older unit? The [repair-or-replace guide](/guides/repair-or-replace-appliance/) lays out the trade-off."
+        }
+      ]
+    },
+    {
+      "id": "coastal",
+      "h2": "Viking kitchens in older and newer San Diego homes",
+      "eyebrow": "08 / Local",
+      "intro": "The age of the house shapes a Viking repair as much as the age of the range.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Two in three homes in [La Jolla’s](/service-areas/la-jolla/) 92037 went up before 1980 (65.6%), and in [Del Mar’s](/service-areas/del-mar/) 92014 the figure is 68.0%. Viking lists ungrounded power and reversed polarity as causes of burners that spark after lighting. In houses that age, we check the outlet before blaming the spark module."
+        },
+        {
+          "type": "p",
+          "text": "[Carmel Valley](/service-areas/carmel-valley/) is newer: 52.2% of homes in 92130 were built in 2000 or later, and 28.2% in [Rancho Santa Fe’s](/service-areas/rancho-santa-fe/) 92067. If a Viking built-in refrigerator came with the house, check it against the three recalls above before you book."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does my Viking burner keep sparking after it lights?",
+      "a": "Viking lists three causes: the power supply isn’t grounded, the polarity is reversed, or the igniters are wet or dirty. Dry and clean the igniters first. If it still sparks, the outlet needs an electrician or the range needs a technician."
+    },
+    {
+      "q": "How do I unlock a Viking oven door after self-clean?",
+      "a": "If the door is still hot, wait; the latch releases at a safe temperature. If you cancelled self-clean in the first 30 seconds and the door stayed locked, turn both knobs to SELF-CLEAN until the bezel pulses yellow. Then turn both to OFF, and the door unlocks when the solid yellow goes out."
+    },
+    {
+      "q": "Is my Viking refrigerator part of a recall?",
+      "a": "Possibly, if it’s a built-in side-by-side or bottom-freezer model. CPSC posted Viking refrigerator recalls in 2009 and 2013, covering detaching doors and overheating dispenser wiring. Compare your model and serial number with the notices in the sources below, and contact Viking if it matches."
+    },
+    {
+      "q": "What does a blinking CL mean on a Viking refrigerator?",
+      "a": "On 7 Series integrated models, a blinking CL means the condenser coil needs cleaning. Turn off the main power switch behind the top access panel, remove the panel and vacuum the front of the coil. Viking suggests doing it every six months."
+    },
+    {
+      "q": "How long does Viking cover a built-in refrigerator’s sealed system?",
+      "a": "On Professional built-in bottom-freezer and side-by-side models, Viking’s warranty is full for three years. The sealed system stays fully covered through year six, then parts only through year twelve. The compressor, evaporator, condenser, tubing and dryer are the covered parts."
+    }
+  ],
+  "related": {
+    "services": ["stove-cooktop-repair", "oven-repair", "refrigerator-repair"],
+    "brands": ["wolf", "thermador", "sub-zero"],
+    "areas": ["la-jolla", "del-mar", "rancho-santa-fe", "carmel-valley"],
+    "guides": ["repair-or-replace-appliance", "appliance-lifespan"]
+  },
+  "sources": [
+    { "label": "Viking Professional Freestanding Ranges and Built-In Rangetops (7 Series) Use & Care Manual", "url": "https://static.pcrichard.com/docs/VRT7486GSS_Owners-Manual_01.pdf", "year": "2022" },
+    { "label": "Viking Professional Freestanding Ranges Use & Care Manual (F21233A)", "url": "https://assets.ajmadison.com/ajmadison/itemdocs/VGR73614G_viking_gas_range_manual.pdf", "year": "2016" },
+    { "label": "Viking 7 Series Integrated Refrigeration Use & Care Manual", "url": "https://static.pcrichard.com/docs/FRI7240WL_Owners-Manual_01.pdf", "year": "2018" },
+    { "label": "Viking Professional/Custom Panel Built-In Bottom-Freezer and Side-by-Side Use & Care Manual (F21249)", "url": "https://assets.ajmadison.com/ajmadison/itemdocs/VCBB5363E_manual.pdf", "year": "2013" },
+    { "label": "CPSC, Viking Range Corporation Recalls Built-In Refrigerators Due to Injury Hazard; Doors Can Detach", "url": "https://www.cpsc.gov/Recalls/2009/Viking-Range-Corporation-Recalls-Built-In-Refrigerators-Due-to-Injury-Hazard-Doors-Can-Detach", "year": "2009" },
+    { "label": "CPSC, Viking Range Expands Recall of Built-In Refrigerators with Bottom Freezers", "url": "https://www.cpsc.gov/Recalls/2013/Viking-Range-Expands-Recall-of-Built-In-Refrigerators-with-Bottom-Freezers", "year": "2013" },
+    { "label": "CPSC, Viking Recalls Built-In Side-by-Side Refrigerator Freezers with In-Door Dispensers Due to Fire Hazard", "url": "https://www.cpsc.gov/Recalls/2014/Viking-Recalls-Built-In-Side-by-Side-Refrigerator-Freezers-with-In-Door-Dispensers", "year": "2013" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034 Year Structure Built", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2024" }
+  ],
+  "author": null,
+  "_notes": "Luxury brand page. Range specs, ignition troubleshooting, knob light behavior, door-unlock routine, tag locations and warranty terms from the Viking 7 Series range manual (PC Richard-hosted copy of the Viking manual; vikingrange.com manual links redirect). Refrigeration alarms from the 7 Series integrated manual and F21249 built-in manual. Viking does not publish the meaning of each knob flash count in the owner manual, so no numbered codes are listed. Recall details pulled 2026-12-03 from the CPSC recall API (saferproducts.gov RestWebServices) because cpsc.gov pages return 403 to scripts; recall 14-023 is dated 2013-11-19. ACS year-built shares from doc 14 (92037 65.6% pre-1980; 92014 68.0%; 92130 52.2% 2000+; 92067 28.2% 2000+). 'Many of those kitchens still have their first built-in refrigerator' is a hedge-free inference; editor may soften. Owner to confirm: Viking refrigeration is serviced, including sealed-system work."
+}

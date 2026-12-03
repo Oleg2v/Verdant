@@ -1,0 +1,324 @@
+{
+  "id": "dacor",
+  "family": "brand",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Dacor Oven & Range Repair in San Diego",
+    "description": "Dacor wall oven, range, cooktop and warming drawer repair in San Diego: no heat, ignition and control faults. Independent service, written estimate first."
+  },
+  "h1": "Dacor oven and range repair in San Diego",
+  "primaryKeyword": "dacor oven repair",
+  "eyebrow": "Brand · Dacor · Independent service",
+  "lead": "We repair Dacor wall ovens, ranges, rangetops, cooktops, warming drawers and built-in refrigerators across San Diego, from Heritage and Modernist models to the current lines. We’re independent of Dacor and Samsung, and you get a written estimate before any repair.",
+  "hero": {
+    "machine": "oven",
+    "highlight": ["temp-sensor", "control-board"],
+    "book": { "machine": "oven", "brand": "dacor", "symptom": null }
+  },
+  "temp": "heat",
+  "toc": true,
+  "sections": [
+    {
+      "id": "wall-ovens",
+      "h2": "Dacor wall oven repair: Heritage, Modernist and current models",
+      "eyebrow": "01 / Wall ovens",
+      "intro": "Dacor began in 1965 as a Southern California maker. Samsung Electronics America agreed to buy it in 2016, and newer Dacor manuals now come from Samsung, with oven codes that start with C-.",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            { "name": "Heritage (HWO127, HWO130, HWO227, HWO230)", "text": "Single and double wall ovens. Their error codes are a letter and two digits, such as C33." },
+            { "name": "Modernist (DOB30M977)", "text": "Touch-control wall ovens with a water reservoir for Steam Bake and Steam Roast, and C- codes." },
+            { "name": "Contemporary and Transitional", "text": "Dacor’s two current design collections, each with ranges, wall ovens and cooktops." },
+            { "name": "Classic and Discovery", "text": "Earlier wall oven lines, including Discovery iQ. Parts depend on the exact model, so the label matters." }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "When a Dacor oven won’t heat, the test list is short: the bake and broil elements, the oven temperature sensor, the door lock, the cooling motor and the control boards. Dacor’s C- codes name several of these directly. On Modernist steam ovens, the steam sensor and the drain path join the list."
+        },
+        {
+          "type": "h3",
+          "text": "Dacor oven not heating or locked: owner checks",
+          "id": "dacor-oven-not-heating"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Blank display: reset the breaker or replace the fuse.",
+            "Screen not responding: wipe off moisture or residue, cancel the control lock, and take off any oven mitt.",
+            "Door locked after a power cut during self-clean: on Modernist ovens, turn Control Lockout on, then unlock it.",
+            "Runs hot or cold: Dacor’s Settings menu has a temperature adjustment for exactly this.",
+            "Odor on a new oven: run it empty on Bake at 400°F for an hour, as Dacor directs.",
+            "After steam cooking: empty the water reservoir, so old water doesn’t sit in the system."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On Heritage ovens, a C33 can come from opening the door during cooking or broiling. Dacor says to let the oven cool so the code resets, and not to leave the door open while broiling. Other Heritage codes that stay on the display point to a fault only service can fix. Our [oven repair](/oven-repair/) visits cover Dacor wall ovens and range ovens alike."
+        }
+      ]
+    },
+    {
+      "id": "ranges-cooktops",
+      "h2": "Dacor range, rangetop and cooktop repair",
+      "eyebrow": "02 / Ranges",
+      "intro": "Dacor ranges come in gas, dual-fuel and induction versions. Examples include the Heritage gas range (HGPR), Heritage dual-fuel pro range (HDPR), Heritage induction range (HIPR), Modernist dual-fuel steam range and Transitional dual-fuel pro range.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On a Heritage gas range, push and turn the knob to HIGH. The igniter clicks and the burner should light within about 4 seconds. If it doesn’t, Dacor says to turn the knob off, open a window and wait at least 2 minutes for the gas to clear before trying again."
+        },
+        {
+          "type": "h3",
+          "text": "Dacor burner clicking or won’t light",
+          "id": "dacor-burner-clicking"
+        },
+        {
+          "type": "table",
+          "caption": "Dacor surface burner problems from the owner manuals, with the safe owner step",
+          "head": ["What you see", "Causes Dacor lists", "What you can do"],
+          "rows": [
+            ["No spark at all", "No power, or a wet or dirty igniter", "Check the breaker, then clean and dry the igniter and burner parts."],
+            ["Sparks, but no flame", "Gas turned off, or the supply interrupted", "Make sure the range’s gas valve is open. If the supply is out, call SDG&E."],
+            ["Clicks after it lights", "A cold burner on low, drafts, a wet or dirty igniter, misplaced parts, reversed polarity or poor grounding", "Close nearby windows, then dry and reseat the parts. Wiring faults need an electrician."],
+            ["Keeps clicking while cooking", "The knob was left at Lite", "Turn the knob to a cooking setting once the burner lights."],
+            ["Flame goes out on low", "Low gas pressure or blocked air slots", "Clear the air slots. Ask SDG&E to test the pressure."],
+            ["Burners light, oven burner doesn’t", "The gas pressure regulator shutoff is off", "Call a technician; this is inside the range."]
+          ],
+          "source": [
+            { "label": "Dacor Heritage Gas Range HGPR30S User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/ranges/hgpr30s-ng/download/Dacor-Heritage-Ranges-30-Gas-Pro-Range-UseCare-Manual.pdf", "year": "2018" },
+            { "label": "Dacor Transitional Dual Fuel Pro Range DOP36P86DL User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/ranges/dop36p86dls/download/Dacor-Transitional-Oven-Range-36-Dual-Fuel-Range-User-Manual.pdf", "year": "2020" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Dacor is specific about cleaning igniters. Use a firm toothbrush around the metal top and porcelain base, and never water. A little rubbing alcohol helps with grime. Go gently: the porcelain is fragile and can crack."
+        },
+        {
+          "type": "callout",
+          "tone": "safety",
+          "title": "Gas smell at the range",
+          "text": "Turn the burner knob off only if it’s safe to reach. Leave the house, then call SDG&E or 911 from outside. Don’t use switches or phones near the range."
+        },
+        {
+          "type": "p",
+          "text": "Burners, igniters, induction elements and range controls are all part of our [cooktop and range repair](/stove-cooktop-repair/) service."
+        }
+      ]
+    },
+    {
+      "id": "warming-drawers",
+      "h2": "Dacor warming drawer repair",
+      "eyebrow": "03 / Warming drawers",
+      "intro": "Dacor warming drawers hold food at four settings: PROOF at 100°F, LOW at 140°F, MED at 175°F and HIGH at 200°F.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most models also have a MOIST and CRISP lever that opens or closes vents at the back of the drawer. The IWD and OWD models don’t have it. Too much condensation usually means the drawer wasn’t preheated or the lever sits on MOIST. If the drawer drags, it may be off its slides or carrying more than Dacor’s 50-pound limit.\n\nWhen indicator lights blink one second on, one second off, the control has found an error. Dacor numbers them 1 to 4 in the codes table below."
+        }
+      ]
+    },
+    {
+      "id": "refrigerators",
+      "h2": "Dacor refrigerator repair",
+      "eyebrow": "04 / Refrigeration",
+      "intro": "Dacor refrigeration includes 42-inch built-in side-by-sides (DYF42SBI), French-door refrigerators and Heritage wine columns.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The built-in side-by-side manual lists a few checks worth doing first. A new ice maker needs about 12 hours to start. The freezer should be set below 0°F. Ice can jam if the dispenser goes unused for about three weeks. The water filter lasts about six months, roughly 320 gallons, and its indicator blinks red when it’s due."
+        },
+        {
+          "type": "p",
+          "text": "Warm compartments, frost on the walls and a door alarm that won’t stop come next. The door alarm sounds after two minutes open, and frost on the interior walls points to a door that isn’t closing or a dirty gasket. Our [refrigerator repair](/refrigerator-repair/) visits test the fans, sensors, defrost parts and sealed system.\n\nOn that built-in, Dacor’s warranty is full for two years. The sealed system is covered for parts and labor through year six and for parts through year twelve, and the compressor for parts through year fifteen."
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "h2": "Dacor error codes: C-20, C-d1, C-A2 and more",
+      "eyebrow": "05 / Codes",
+      "intro": "Modernist wall ovens and newer Dacor ranges share one code list. For most codes, Dacor’s first step is the same: turn the oven off, restart it, then cut power for 30 seconds if the code returns.",
+      "blocks": [
+        {
+          "type": "codes",
+          "brand": "dacor",
+          "appliance": "Modernist wall oven and Transitional range oven",
+          "rows": [
+            { "code": "C-d0", "meaning": "A control key read as pressed for 1 minute.", "check": "Clean the keys, wipe off any water, turn the oven off and try again.", "part": "Touch control panel" },
+            { "code": "C-d1", "meaning": "The door lock is out of position.", "check": "Turn off and restart. If it repeats, cut power for 30 seconds, then restore it.", "part": "Door lock motor or switch" },
+            { "code": "C-F0", "meaning": "Main and sub control boards lost communication.", "check": "Turn off and restart, then a 30-second power cut.", "part": "Control board or harness" },
+            { "code": "C-F2", "meaning": "Main board and touch panel lost communication.", "check": "Turn off and restart, then a 30-second power cut.", "part": "Touch panel, board or harness" },
+            { "code": "C-20", "meaning": "Oven temperature sensor reads open or shorted.", "check": "Turn off and restart, then a 30-second power cut.", "part": "Oven temperature sensor" },
+            { "code": "C-21", "meaning": "Internal temperature abnormally high.", "check": "Turn off and let it cool, then restart.", "part": "Diagnosed on site: sensor, cooling or control" },
+            { "code": "C-22", "meaning": "Sub-board sensor open or shorted (range manual).", "check": "Turn off and restart, then a 30-second power cut.", "part": "Sub control board sensor" },
+            { "code": "C-23", "meaning": "Meat probe sensor shorted.", "check": "Unplug the probe, then restart the oven.", "part": "Temperature probe or its socket" },
+            { "code": "C-24", "meaning": "Oven vent blocked (range manual).", "check": "Open the door for at least 60 seconds, then press Off. Remove any foil from the vents.", "part": "None, if clearing the vent fixes it" },
+            { "code": "C-30", "meaning": "Control board sensor open or shorted.", "check": "Turn off and restart, then a 30-second power cut.", "part": "Main control board" },
+            { "code": "C-31", "meaning": "Control board temperature abnormally high.", "check": "Book service; Dacor lists no owner fix.", "part": "Cooling motor or control board" },
+            { "code": "C-70", "meaning": "Steam sensor open or shorted.", "check": "Turn off and restart, then a 30-second power cut.", "part": "Steam sensor" },
+            { "code": "C-72", "meaning": "Steam drain system problem.", "check": "Turn off and restart, then a 30-second power cut.", "part": "Drain path or drain parts" },
+            { "code": "C-A2", "meaning": "Cooling motor running abnormally.", "check": "Book service; Dacor lists no owner fix.", "part": "Cooling fan motor" },
+            { "code": "Wire installation fail", "meaning": "The power cord is connected wrong at the terminal block.", "check": "Have the installer or an electrician check the 3- or 4-wire hookup.", "part": "None; an installation fix" }
+          ],
+          "source": [
+            { "label": "Dacor Modernist Built-In Electric Wall Oven DOB30M977 User Manual, Information codes", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/built-in-oven/dob30m977sm/download/DACOR-Modernist-WallOven-30-Single-Wall-Oven-User-Manual.pdf", "year": "2017" },
+            { "label": "Dacor Transitional Dual Fuel Pro Range DOP36P86DL User Manual, Information codes", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/ranges/dop36p86dls/download/Dacor-Transitional-Oven-Range-36-Dual-Fuel-Range-User-Manual.pdf", "year": "2020" }
+          ]
+        },
+        {
+          "type": "codes",
+          "brand": "dacor",
+          "appliance": "Heritage wall oven and warming drawer",
+          "rows": [
+            { "code": "C33 (Heritage oven)", "meaning": "Often the door was opened during cooking or broiling.", "check": "Let the oven cool so the code resets. Keep the door shut while broiling.", "part": "None; service if it returns with the door shut" },
+            { "code": "OPn (Heritage oven)", "meaning": "The probe was unplugged after PROBE was selected.", "check": "Plug the probe back in, or cancel the probe setting.", "part": "Temperature probe, if it’s plugged in" },
+            { "code": "Warming drawer light blinking, #1", "meaning": "Temperature error.", "check": "Unplug the drawer for 20 seconds, then plug it back in.", "part": "Heating element or control" },
+            { "code": "Warming drawer light blinking, #2", "meaning": "Sensor error.", "check": "Unplug for 20 seconds and reconnect.", "part": "Temperature sensor" },
+            { "code": "Warming drawer light blinking, #3", "meaning": "Keypad error.", "check": "Unplug for 20 seconds and reconnect.", "part": "Keypad" },
+            { "code": "Warming drawer light blinking, #4", "meaning": "Control error.", "check": "Unplug for 20 seconds. If the light still flashes, book service.", "part": "Control board" }
+          ],
+          "source": [
+            { "label": "Dacor Heritage Wall Oven HWO127/HWO130/HWO227/HWO230 Use & Care Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/built-in-oven/hwo230ps/download/Dacor-Heritage-WallOvens-30-Pro-Double-WallOvens-UserCare-Manual.pdf", "year": "2018" },
+            { "label": "Dacor Warming Drawer User Manual (Part No. 113924)", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/warming-drawers/hwd30ps/download/Dacor-Heritage-Warming-Drawers-30-Pro-Warming-Drawers-UseCare-Manual.pdf", "year": "2018" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-tag",
+      "h2": "Where to find the Dacor model and serial number",
+      "eyebrow": "06 / Model tag",
+      "intro": "Dacor calls it the data label. A clear photo of it with your booking tells us the exact model before we arrive.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Dacor data label locations in the owner manuals",
+          "head": ["Product", "Where the label is"],
+          "rows": [
+            ["Heritage wall oven", "Inside the grill below the control panel; open the door to see it. On doubles, behind the top grill."],
+            ["Heritage gas range", "Behind the grill below the control panel, visible through it"],
+            ["Built-in side-by-side refrigerator", "On a label inside the refrigerator wall"],
+            ["Warming drawer", "On the inside of the drawer front"]
+          ],
+          "source": [
+            { "label": "Dacor Heritage Wall Oven Use & Care Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/built-in-oven/hwo230ps/download/Dacor-Heritage-WallOvens-30-Pro-Double-WallOvens-UserCare-Manual.pdf", "year": "2018" },
+            { "label": "Dacor Heritage Gas Range HGPR30S User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/ranges/hgpr30s-ng/download/Dacor-Heritage-Ranges-30-Gas-Pro-Range-UseCare-Manual.pdf", "year": "2018" },
+            { "label": "Dacor Built-In Refrigerator DYF42SBI User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/refrigeration/side-by-side-refrigeration/dyf42sbiwr/download/Dacor-42-inch-Side-by-Side-User-Care-Manual.pdf", "year": "2020" },
+            { "label": "Dacor Warming Drawer User Manual (Part No. 113924)", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/warming-drawers/hwd30ps/download/Dacor-Heritage-Warming-Drawers-30-Pro-Warming-Drawers-UseCare-Manual.pdf", "year": "2018" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Newer Modernist and Transitional manuals don’t say where the label sits, but their warranty pages have a box marked “Place Serial Number Label Here.” If the installer used it, the numbers are in your manual."
+        }
+      ]
+    },
+    {
+      "id": "what-we-see",
+      "h2": "What we see on Dacor repairs",
+      "eyebrow": "07 / Job log",
+      "intro": "Dacor repairs from our job log show here: the line, the code or symptom, the part that failed and the visit count.",
+      "blocks": [
+        { "type": "jobs", "brand": "dacor" },
+        {
+          "type": "p",
+          "text": "Parts go on order once you approve the estimate. Typical lead time on Dacor parts: {{fact:parts.leadTime}}.",
+          "requires": { "facts": ["parts.leadTime"] }
+        },
+        {
+          "type": "p",
+          "text": "Under warranty, Dacor sends a Dacor-designated service company; its Modernist warranty notes those servicers are independent, not Dacor agents. If your oven is inside its first two years, start with Dacor."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "h2": "What a Dacor repair costs",
+      "eyebrow": "08 / Cost",
+      "intro": "You pay the diagnostic visit, then the parts and labor on a written estimate. Nothing beyond the visit happens until you approve that estimate.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The diagnostic visit is {{fact:pricing.diagnosticFee}}.",
+          "requires": { "facts": ["pricing.diagnosticFee"] }
+        },
+        {
+          "type": "list",
+          "items": [
+            "The code. A C-24 blocked vent may need only foil removed; a C-A2 cooling motor is a part.",
+            "Steam or not. Modernist steam ovens add a sensor and a drain system to test.",
+            "Which board. Newer Dacor ovens use a main board, a sub board and a touch panel, and the codes tell us which one to test first.",
+            "Line and age. Parts for older lines can take longer to source than parts for current models."
+          ]
+        },
+        { "type": "shared", "block": "pricing" },
+        {
+          "type": "p",
+          "text": "Our [appliance repair price guide](/appliance-repair-cost/) explains typical costs by repair. When an older Dacor needs a big part, the [guide on when to repair or replace](/guides/repair-or-replace-appliance/) helps you decide."
+        }
+      ]
+    },
+    {
+      "id": "coastal",
+      "h2": "Dacor ovens and refrigerators across coastal San Diego",
+      "eyebrow": "09 / Local",
+      "intro": "The houses around a Dacor vary as much as the models do.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The typical home dates from 1975 in [La Jolla](/service-areas/la-jolla/) and [Del Mar](/service-areas/del-mar/), 1988 in [Rancho Santa Fe](/service-areas/rancho-santa-fe/) and 2001 in [Carmel Valley](/service-areas/carmel-valley/). Dacor’s dual-fuel ranges take a 3-wire or 4-wire cord, and a wrong hookup shows “Wire installation fail.” That message turns up after a range swap, when the new cord meets an older circuit."
+        },
+        {
+          "type": "p",
+          "text": "Summer heat varies too. NOAA’s SeaWorld station near La Jolla averages a July high of 72.2°F, while the Rancho Bernardo station nearest Rancho Santa Fe averages 81.5°F. Dacor’s built-in refrigerator is rated for rooms from 33°F to 100°F. Inside that range it still runs longer on hot days, so keep vents and grilles clear."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Dacor owned by Samsung?",
+      "a": "Yes. Samsung Electronics America announced its agreement to buy Dacor in August 2016, and Dacor became a wholly owned subsidiary. Dacor kept its brand name. Newer Dacor manuals are published on Samsung’s site."
+    },
+    {
+      "q": "What does C-d1 mean on a Dacor oven?",
+      "a": "It means the door lock is out of position. Turn the oven off and restart it. If the code comes back, cut power at the breaker for at least 30 seconds, then restore it. If it still shows, the lock motor or switch needs service."
+    },
+    {
+      "q": "Why won’t my Dacor oven door unlock?",
+      "a": "Usually because the oven is still too hot after self-clean; it unlocks as it cools. On Transitional ranges the door stays locked until the oven drops below 400°F. On Modernist ovens, a power cut during a locked cycle can leave it shut: turn Control Lockout on, then off."
+    },
+    {
+      "q": "How do I reset a Dacor warming drawer?",
+      "a": "Unplug it or switch off its circuit, wait 20 seconds, and reconnect. That’s Dacor’s reset when indicator lights blink one second on, one second off. If the light still flashes, the drawer needs service."
+    },
+    {
+      "q": "Where is the serial number on a Dacor wall oven?",
+      "a": "On Heritage wall ovens, open the door and look inside the grill below the control panel; on doubles, it’s behind the top grill. On newer models, check the warranty page of your manual first, where installers can stick a copy of the label."
+    }
+  ],
+  "related": {
+    "services": ["oven-repair", "stove-cooktop-repair", "refrigerator-repair"],
+    "brands": ["samsung", "wolf", "thermador"],
+    "areas": ["la-jolla", "del-mar", "rancho-santa-fe", "carmel-valley"],
+    "guides": ["repair-or-replace-appliance", "appliance-lifespan"]
+  },
+  "sources": [
+    { "label": "Dacor Modernist Built-In Electric Wall Oven DOB30M977 User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/built-in-oven/dob30m977sm/download/DACOR-Modernist-WallOven-30-Single-Wall-Oven-User-Manual.pdf", "year": "2017" },
+    { "label": "Dacor Heritage Wall Oven HWO127/HWO130/HWO227/HWO230 Use & Care Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/built-in-oven/hwo230ps/download/Dacor-Heritage-WallOvens-30-Pro-Double-WallOvens-UserCare-Manual.pdf", "year": "2018" },
+    { "label": "Dacor Transitional Dual Fuel Pro Range DOP36P86DL User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/ranges/dop36p86dls/download/Dacor-Transitional-Oven-Range-36-Dual-Fuel-Range-User-Manual.pdf", "year": "2020" },
+    { "label": "Dacor Heritage Gas Range HGPR30S User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/ranges/hgpr30s-ng/download/Dacor-Heritage-Ranges-30-Gas-Pro-Range-UseCare-Manual.pdf", "year": "2018" },
+    { "label": "Dacor Built-In Refrigerator DYF42SBI User Manual", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/refrigeration/side-by-side-refrigeration/dyf42sbiwr/download/Dacor-42-inch-Side-by-Side-User-Care-Manual.pdf", "year": "2020" },
+    { "label": "Dacor Warming Drawer User Manual (Part No. 113924)", "url": "https://image-us.samsung.com/SamsungUS/dacor/products/cooking/warming-drawers/hwd30ps/download/Dacor-Heritage-Warming-Drawers-30-Pro-Warming-Drawers-UseCare-Manual.pdf", "year": "2018" },
+    { "label": "Samsung Newsroom, Samsung Electronics America to Acquire Dacor", "url": "https://news.samsung.com/global/samsung-electronics-america-to-acquire-dacor-as-part-of-home-appliance-portfolio-expansion-into-luxury-market", "year": "2016" },
+    { "label": "Dacor, Contemporary collection", "url": "https://www.dacor.com/us/contemporary/", "year": "2026" },
+    { "label": "Dacor, Transitional collection", "url": "https://www.dacor.com/ca/transitional", "year": "2026" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035 Median Year Structure Built", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2024" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020 (monthly and annual)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/", "year": "2021" }
+  ],
+  "author": null,
+  "_notes": "Luxury brand page. Codes verified 2026-12-03 in Samsung-hosted Dacor manuals: Modernist DOB30M977 (Part 112177 Rev B) and Transitional DOP36P86DL (DG68-01105E-00) information-code tables; C-22 and C-24 appear only in the range manual. In the Modernist PDF the C-20/C-30/C-70 rows are merged cells covering both 'open' and 'short'; the range manual confirms that reading. Heritage C33 and OPn from the HWO manual; warming drawer #1-#4 from Part 113924. dacor.com returns 403 to scripts; collection names (Contemporary, Transitional) from dacor.com search snippets only, recheck in a browser. Ownership from the Samsung Newsroom release (Aug 10, 2016; founded 1965 by Stanley M. Joseph). Local note: median year built (ACS B25035, doc 14) and NOAA July normal max (SeaWorld 72.2°F; Rancho Bernardo 81.5°F, flagged estimated in NOAA normals). Owner to confirm: Dacor refrigeration and wine columns are serviced."
+}

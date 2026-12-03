@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -27,6 +27,32 @@ for (const s of readJson('services')) if (s.updatedAt) LASTMOD.set(`/${s.id}/`, 
 for (const b of readJson('brands')) if (b.updatedAt) LASTMOD.set(`/brands/${b.id}/`, b.updatedAt);
 for (const a of readJson('areas')) if (a.updatedAt) LASTMOD.set(a.id === 'san-diego' ? '/' : `/service-areas/${a.id}/`, a.updatedAt);
 LASTMOD.set('/', home.updatedAt);
+// Page JSON (docs/PAGE-CONTENT-CONTRACT.md): its updatedAt counts for its route (the later date wins over the
+// entity's). Read leniently: writers' files may be half-written; the build itself validates them.
+const HUB_ROUTES = { services: '/services/', brands: '/brands/', 'service-areas': '/service-areas/', guides: '/guides/' };
+const pageRoute = (family, id) =>
+  family === 'brand' ? `/brands/${id}/`
+  : family === 'area' ? `/service-areas/${id}/`
+  : family === 'guide' ? `/guides/${id}/`
+  : family === 'hub' ? HUB_ROUTES[id]
+  : `/${id}/`;
+const PAGES_DIR = new URL('./src/content/pages/', import.meta.url);
+for (const dir of existsSync(PAGES_DIR) ? readdirSync(PAGES_DIR, { withFileTypes: true }) : []) {
+  if (!dir.isDirectory()) continue;
+  for (const f of readdirSync(new URL(`${dir.name}/`, PAGES_DIR))) {
+    if (!f.endsWith('.json')) continue;
+    try {
+      const p = JSON.parse(readFileSync(new URL(`${dir.name}/${f}`, PAGES_DIR), 'utf8'));
+      const r = typeof p.id === 'string' ? pageRoute(p.family, p.id) : undefined;
+      if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(String(p.updatedAt))) continue;
+      if (!LASTMOD.has(r) || p.updatedAt > LASTMOD.get(r)) LASTMOD.set(r, p.updatedAt);
+    } catch {
+      // half-written JSON: no lastmod for that route
+    }
+  }
+}
+/** Production routes whose HTML carries robots noindex (area index gate, /thanks/, empty /guides/): kept out of the sitemap. */
+const NOINDEX = new Set();
 
 /** One id per build: appended as ?v= to fetched JSON fragments, which are served immutable (src/lib/headers.mjs). */
 const BUILD_ID = process.env.BUILD_ID || Date.now().toString(36);
@@ -53,14 +79,17 @@ function siteIntegration() {
           const f = `${out}${r}index.html`;
           if (!existsSync(f)) continue;
           const html = readFileSync(f, 'utf8');
+          // Preview is noindex everywhere (and served with X-Robots-Tag); production noindex is deliberate.
+          if (!PREVIEW && /<meta name="robots" content="[^"]*noindex/i.test(html)) NOINDEX.add(r);
           const m = html.match(/<meta http-equiv="content-security-policy" content="([^"]*)">/i);
           if (!m) continue;
           writeFileSync(f, html.replace(m[0], ''));
           csp.push([r, m[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')]);
         }
         writeFileSync(`${out}/_headers`, headersFile({ preview: PREVIEW, csp }));
-        writeFileSync(`${out}/_redirects`, redirectsFile({ hvac: HVAC_BUILT, routes }));
+        writeFileSync(`${out}/_redirects`, redirectsFile({ hvac: HVAC_BUILT, routes, noindex: [...NOINDEX] }));
         logger.info(`wrote _headers (${PREVIEW ? 'preview, X-Robots-Tag noindex' : 'production'}) and _redirects`);
+        if (NOINDEX.size) logger.info(`noindex, kept out of the sitemap: ${[...NOINDEX].join(' ')}`);
       },
     },
   };
@@ -91,7 +120,11 @@ export default defineConfig({
   integrations: [
     siteIntegration(),
     sitemap({
-      filter: (page) => !/^\/(404|admin|api|og|thanks)\//.test(new URL(page).pathname),
+      // Runs after site:build-mode's build:done (integration order), so NOINDEX is filled by then.
+      filter: (page) => {
+        const p = new URL(page).pathname;
+        return !/^\/(404|admin|api|og|thanks)\//.test(p) && !NOINDEX.has(p);
+      },
       namespaces: { news: false, video: false, image: false, xhtml: false },
       serialize: (item) => {
         const d = LASTMOD.get(new URL(item.url).pathname);

@@ -1,0 +1,256 @@
+{
+  "id": "rancho-penasquitos",
+  "family": "area",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Appliance Repair in Rancho Peñasquitos, San Diego",
+    "description": "Appliance repair in Rancho Peñasquitos and Torrey Highlands (92129): fridges, laundry, dishwashers and ovens in homes with a median build year of 1986."
+  },
+  "h1": "Appliance repair in Rancho Peñasquitos",
+  "primaryKeyword": "appliance repair rancho penasquitos",
+  "eyebrow": "Service area · Rancho Peñasquitos · 92129",
+  "lead": "We repair refrigerators, washers, dryers, dishwashers, ovens and ranges throughout ZIP 92129, across Rancho Peñasquitos and Torrey Highlands. Every job begins with a written diagnosis ({{fact:pricing.diagnosticFee}}) from an independent repair company.",
+  "temp": "neutral",
+  "toc": true,
+  "spec": [
+    { "value": "92129", "label": "One ZIP, all City of San Diego", "text": "99.1% of the Peñasquitos plan area lies in it.", "source": [ { "label": "City of San Diego DSD Planning GIS, community plan boundaries", "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2" } ] },
+    { "value": "Zone 7 · 59.5% zone 10", "label": "Official zone vs the CEC map", "text": "The ZIP list says zone 7; most of the plan area maps as zone 10.", "source": [ { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" } ] },
+    { "value": "242 ppm", "label": "Miramar plant water, 2025 average", "text": "14.1 grains per gallon: H:04 on Bosch and Thermador.", "source": [ { "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" } ] },
+    { "value": "1986", "label": "Median year built", "text": "61.7% of homes date from 1970 to 1989.", "source": [ { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034 and B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" } ] }
+  ],
+  "sections": [
+    {
+      "id": "coverage",
+      "h2": "Rancho Peñasquitos and Torrey Highlands, ZIP 92129",
+      "eyebrow": "01 / Coverage",
+      "intro": "Rancho Peñasquitos is a one-ZIP community: City of San Diego planning maps place 99.1% of its plan area in 92129. Torrey Highlands, on its west side, is split between 92129 and Carmel Valley’s 92130.",
+      "blocks": [
+        { "type": "zips" },
+        { "type": "map", "area": "rancho-penasquitos" },
+        {
+          "type": "p",
+          "text": "We cover both halves of Torrey Highlands, so a 92130 address on that side is no problem. {{claim:policies.driveTimeRouting|Visits are routed by drive time, so Peñasquitos stops are grouped with neighboring communities.}}"
+        },
+        {
+          "type": "p",
+          "text": "{{fact:serviceRegion.dispatchNote}}",
+          "requires": { "facts": ["serviceRegion.dispatchNote"] }
+        }
+      ]
+    },
+    {
+      "id": "recent-work",
+      "h2": "Recent Peñasquitos repairs and customer reviews",
+      "eyebrow": "02 / Local work",
+      "blocks": [
+        { "type": "jobs", "area": "rancho-penasquitos" },
+        { "type": "reviews", "area": "rancho-penasquitos" }
+      ]
+    },
+    {
+      "id": "climate",
+      "h2": "One ZIP, two climate zones",
+      "eyebrow": "03 / Climate",
+      "intro": "On paper, 92129 is in building climate zone 7. On the CEC’s own map, 47.6% of the ZIP, and 59.5% of the Peñasquitos plan area, lies in zone 10 instead.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The CEC explains the gap: where a ZIP spans more than one climate region, local jurisdictions may assign one zone to the whole ZIP. The center of 92129 is 8.1 miles from the coast, and its nearest edge 5.3 miles."
+        },
+        {
+          "type": "table",
+          "caption": "The two nearest NOAA stations with temperature normals (1991–2020)",
+          "head": ["Station", "Distance from the 92129 center", "Days a year at 90°F or more", "July mean high", "August mean high"],
+          "rows": [
+            ["Rancho Bernardo (estimated normals)", "4.8 miles", "21.0", "81.5°F", "82.8°F"],
+            ["San Diego Miramar NAS", "6.7 miles", "20.4", "80.0°F", "82.4°F"]
+          ],
+          "numeric": [2],
+          "source": [
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo (USC00047248)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv", "year": "1991–2020" },
+            { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, San Diego Miramar NAS (USW00093107)", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv", "year": "1991–2020" },
+            { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
+            { "label": "CEC, Climate Zone Tool, Maps and Information", "url": "https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/climate-zone-tool-maps-and" },
+            { "label": "CEC GIS, California Building Climate Zones", "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Both stations agree: about three weeks a year at 90°F or more, with August the warmest month. KitchenAid warns that garage heat in hot weather can overwork a refrigerator’s cooling system. It sets 110°F as the top of the room range."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "h2": "Peñasquitos tap water and your dishwasher setting",
+      "eyebrow": "04 / Water",
+      "intro": "All of Rancho Peñasquitos is in the City of San Diego’s Miramar treatment area (PWS CA3710020). Miramar water averaged 242 ppm of hardness in 2025, or 14.1 grains per gallon.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Miramar plant water, 2025, and the matching dishwasher settings",
+          "head": ["Measure", "Hardness, ppm", "Grains per gallon", "Bosch / Thermador", "Miele (°d)"],
+          "rows": [
+            ["2025 average", "242", "14.1", "H:04", "14"],
+            ["Lowest reading", "200", "11.7", "H:03", "12"],
+            ["Highest reading", "285", "16.6", "H:04", "16"]
+          ],
+          "numeric": [1, 2],
+          "source": [
+            { "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+            { "label": "Bosch SHV78B73UC use and care manual, section 9.1 water hardness table", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf" },
+            { "label": "Thermador DWHD661EFM use and care manual, water hardness table", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf" },
+            { "label": "Miele G 6830/6835 operating instructions, water hardness", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Set a Bosch or Thermador to H:04. It covers the 2025 average and the highest reading alike. On a Miele, choose 16 °d: its manual says to program the higher value when hardness swings. The factory settings, H:00 on Bosch and 1 °d on Miele, are far too low for this water.\n\nIf you use a Bosch, our [Bosch dishwasher repair page](/brands/bosch/) explains where the setting lives. The [hard water guide](/guides/san-diego-hard-water-appliances/) explains what scale does to other appliances."
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "h2": "Homes built in the 1970s and 1980s",
+      "eyebrow": "05 / Housing stock",
+      "intro": "Most of 92129 was built in two decades. The median home dates from 1986, and 61.7% of homes went up between 1970 and 1989.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Year built, ZIP 92129 (ACS 2020–2024, 19,346 housing units)",
+          "head": ["Built", "Share of homes"],
+          "rows": [
+            ["Before 1970", "2.6%"],
+            ["1970–1979", "27.3%"],
+            ["1980–1989", "34.4%"],
+            ["1990–1999", "17.5%"],
+            ["2000 or later", "18.1%"]
+          ],
+          "numeric": [1],
+          "source": [
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25034 (year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" },
+            { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, table B25035 (median year structure built)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Before a new refrigerator goes into a kitchen opening from 1975 or 1985, measure it. KitchenAid asks for a quarter inch of space on each side and on top. It also says not to block the base grille or install the refrigerator near an oven."
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "h2": "Laundry rooms from the 1970s and 1980s",
+      "eyebrow": "06 / Local specialism",
+      "intro": "In homes this age, the hoses, valves and ducts behind the washer and dryer may be older than the machines. Three checks cost nothing but a few minutes.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            { "title": "Date the fill hoses", "text": "Whirlpool says to replace washer inlet hoses after five years, and sooner if you see bulges, kinks, cuts, wear or leaks." },
+            { "title": "Feel the dryer duct", "text": "Whirlpool recommends 4-inch metal duct and advises against foil or plastic, which can collapse. Keep the run as straight and short as possible." },
+            { "title": "Check the outside hood", "text": "The exhaust hood should sit at least 12 inches off the ground and be clear of lint and nests, per Whirlpool." }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "stop",
+          "title": "Stop and call if",
+          "items": [
+            "A hose is bulging, weeping or cracked: turn off the water supply to the washer and book a visit.",
+            "A dryer heats but clothes take far longer than they used to. Whirlpool says that usually points to the vent.",
+            "You smell gas near a gas dryer: leave the house and call SDG&E or 911 from outside."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "h2": "Visit hours and the City noise code",
+      "eyebrow": "07 / Access",
+      "intro": "Rancho Peñasquitos is inside the City of San Diego, so the city noise code applies to work here.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "SDMC 59.5.0404 bars erecting, demolishing, altering or repairing a building with disturbing noise from 7 p.m. to 7 a.m., on Sundays and on most legal holidays, unless permitted. Our visits keep to booking hours: {{fact:hours}}. If your HOA has its own contractor rules, add them to the booking notes."
+        }
+      ]
+    },
+    {
+      "id": "torrey-highlands",
+      "h2": "Torrey Highlands",
+      "eyebrow": "08 / Areas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Torrey Highlands is a separate City of San Diego plan area. City maps put 55.6% of it in 92129 and 43.2% in 92130. Unlike Peñasquitos, it maps as 100% zone 7 on the CEC’s climate map.\n\nIt shares Peñasquitos’ water. The 2025 water report map puts the city north of SR 52 in the Miramar treatment area. That includes Torrey Highlands, so H:04 applies here too."
+        }
+      ]
+    },
+    {
+      "id": "hvac",
+      "h2": "Air conditioning in Rancho Peñasquitos",
+      "requires": { "feature": "hvac" },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nearby stations average about three weeks a year at 90°F or more. Our [air conditioner repair service](/ac-repair/) covers the ZIP under CSLB C-20 license {{fact:licenses.cslb}}.",
+          "requires": { "feature": "hvac", "facts": ["licenses.cslb"] }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "h2": "Book an appliance repair in Rancho Peñasquitos",
+      "eyebrow": "09 / Book",
+      "blocks": [
+        { "type": "links", "kind": "services", "ids": ["refrigerator-repair", "washer-repair", "dryer-repair", "dishwasher-repair", "oven-repair", "stove-cooktop-repair"], "intro": "Appliances we repair in 92129:" },
+        { "type": "links", "kind": "brands", "ids": ["bosch", "whirlpool"], "intro": "Brand pages that go deeper on this page’s topics:" },
+        { "type": "cta", "text": "Book with your 92129 or Torrey Highlands address and the symptom. We confirm your window, diagnose on site and price the repair in writing before work starts.", "area": "rancho-penasquitos", "source": "area-rancho-penasquitos-bottom" }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Rancho Peñasquitos in climate zone 7 or zone 10?",
+      "a": "Both, depending on the source. The CEC’s ZIP list puts 92129 in zone 7. The CEC’s own zone map shows 59.5% of the Peñasquitos plan area in zone 10. For appliances, the heat count matters more than the label: the nearest NOAA stations average about 21 days a year at 90°F or more."
+    },
+    {
+      "q": "What dishwasher setting suits Peñasquitos tap water?",
+      "a": "Use H:04 on a Bosch or Thermador and 16 °d on a Miele. City of San Diego water from the Miramar plant averaged 242 ppm in 2025 and peaked at 285 ppm. Miele’s manual says to program for the higher value when hardness varies."
+    },
+    {
+      "q": "When should I replace the washer hoses in my Peñasquitos laundry room?",
+      "a": "Whirlpool says to replace inlet hoses after five years of use, or sooner if they bulge, kink, crack, wear or leak. If you don’t know their age, treat them as due. Shut the water supply to the washer before you swap them."
+    },
+    {
+      "q": "Do you cover Torrey Highlands addresses in 92130?",
+      "a": "Yes. Torrey Highlands straddles 92129 and 92130, and we cover both sides. Book with your street address and we confirm the visit."
+    }
+  ],
+  "related": { "services": ["washer-repair", "dishwasher-repair"], "brands": ["bosch", "whirlpool"], "areas": ["rancho-bernardo", "carmel-valley"], "guides": ["san-diego-hard-water-appliances"] },
+  "sources": [
+    { "label": "City of San Diego Public Utilities, 2025 Annual Drinking Water Quality Report", "url": "https://www.sandiego.gov/sites/default/files/2026-06/pud-annual-drinking-water-quality-report-2025.pdf", "year": "2025" },
+    { "label": "Bosch SHV78B73UC use and care manual", "url": "https://media3.bosch-home.com/Documents/9001964596_A.pdf" },
+    { "label": "Thermador DWHD661EFM use and care manual", "url": "https://media3.bsh-group.com/Documents/9001864085_C.pdf" },
+    { "label": "Miele G 6830/6835 operating instructions", "url": "https://us.mieleusa.com/MieleMedia/docs/products/OpIn/manuals_pdf/Dishwashers/English_manuals/Operating_Instructions/G6830_6835_us.pdf" },
+    { "label": "California Energy Commission, Building Climate Zones by ZIP Code", "url": "https://www.energy.ca.gov/sites/default/files/2020-04/BuildingClimateZonesByZIPCode_ada.xlsx", "year": "2020" },
+    { "label": "CEC, Climate Zone Tool, Maps and Information", "url": "https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/climate-zone-tool-maps-and" },
+    { "label": "CEC GIS, California Building Climate Zones", "url": "https://cecgis-caenergy.opendata.arcgis.com/datasets/549017ee96e341d2bbb3dd0c291a9112" },
+    { "label": "City of San Diego DSD Planning GIS, community plan boundaries", "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2" },
+    { "label": "U.S. Census Bureau, TIGER/Line 2024 coastline", "url": "https://www2.census.gov/geo/tiger/TIGER2024/COASTLINE/tl_2024_us_coastline.zip", "year": "2024" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, Rancho Bernardo", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USC00047248.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, U.S. Climate Normals 1991–2020, San Diego Miramar NAS", "url": "https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00093107.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, monthly normals, Rancho Bernardo", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00047248.csv", "year": "1991–2020" },
+    { "label": "NOAA NCEI, monthly normals, San Diego Miramar NAS", "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093107.csv", "year": "1991–2020" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25034", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat", "year": "2020–2024" },
+    { "label": "U.S. Census Bureau, ACS 2020–2024 5-year, B25035", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25035.dat", "year": "2020–2024" },
+    { "label": "San Diego Municipal Code, ch. 5, art. 9.5, div. 4 (59.5.0404)", "url": "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art09.5Division04.pdf", "year": "2026" },
+    { "label": "KitchenAid, What is the proper location and environment for a refrigerator", "url": "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/Product_Info/Installation_Support/What_is_the_Proper_Location_and_Environment_for_a_Refrigerator" },
+    { "label": "Whirlpool, Non-usage or vacation care for a washing machine (inlet hose replacement)", "url": "https://producthelp.whirlpool.com/Laundry/Commercial_Laundry/Washer/Commercial_Grade_Residential_Washer/Cleaning_and_Maintenance/Non_Usage_or_Vacation_Care_for_a_Washing_Machine_-_Commerical_Grade_Washer" },
+    { "label": "Whirlpool, How to check venting (dryers)", "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer_Product_Assistance/How_to_check_venting" }
+  ],
+  "author": null,
+  "_notes": "areas-2 copy, 2026-12-03. Numbers from doc 14 (rancho-penasquitos entry); 'before 1970' 2.6% = sum of the 1960s, 1950s, 1940s and pre-1940 decade shares in the doc 14 JSON (1.8 + 0.7 + 0.1 + 0.0). Torrey Highlands water is inferred from doc 14's note that the 2025 CCR map puts the city north of SR 52 in the Miramar treatment area; the Torrey Highlands line says that, nothing more. primaryKeyword kept verbatim from §4 (no tilde), so the validator warns that 'penasquitos' is not in the title/H1 (which use 'Peñasquitos')."
+}

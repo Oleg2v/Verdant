@@ -1,0 +1,343 @@
+{
+  "id": "washer-repair",
+  "family": "service",
+  "status": "published",
+  "updatedAt": "2026-12-03",
+  "seo": {
+    "title": "Washer Repair in San Diego | Washing Machine Service",
+    "description": "Washing machine repair in San Diego for front-load and top-load washers: won’t drain, won’t spin, leaks, error codes. Written estimate before any work."
+  },
+  "h1": "Washing machine repair in San Diego",
+  "primaryKeyword": "washer repair san diego",
+  "eyebrow": "Laundry · Washers · San Diego",
+  "lead": "We repair front-load, top-load and stacked washers in San Diego and North County homes. Most faults trace to the pump filter, the door lock, the suspension or the drum bearing. We test the one your symptom points to and price the fix in writing first.",
+  "hero": {
+    "machine": "washer",
+    "highlight": [
+      "drain-pump",
+      "lid-lock",
+      "bearing"
+    ],
+    "book": {
+      "machine": "washer",
+      "brand": null,
+      "symptom": null
+    }
+  },
+  "temp": "neutral",
+  "toc": true,
+  "sections": [
+    {
+      "id": "common-problems",
+      "eyebrow": "01 / Problems",
+      "h2": "Common washing machine problems we fix",
+      "intro": "A washer fills, washes, drains and spins, and each stage has its own parts. Here is what usually fails at each stage, and what you can check before you book.",
+      "blocks": [
+        {
+          "type": "symptoms",
+          "machine": "washer",
+          "items": [
+            {
+              "symptom": "washer-not-draining",
+              "more": "Hose setup matters as much as the pump. Whirlpool’s F9 E1 drain-code page limits the hose to 4.5 inches inside the standpipe. It also keeps the hose no higher than 96 inches. Never seal the hose into the pipe: it needs an air gap.",
+              "check": [
+                "Watch the standpipe while the washer drains. If it backs up or overflows, the house drain is slow, not the washer."
+              ]
+            },
+            {
+              "symptom": "washer-not-spinning",
+              "more": "On an LG, a UE code at the end of a cycle means the load was too unbalanced to spin. The clothes come out too wet. One heavy item, like a bath mat, is hard for any washer to balance.",
+              "check": [
+                "Run a rinse and spin with the drum empty. If it spins fine, the trouble is likely balance, not the motor."
+              ]
+            },
+            {
+              "symptom": "washer-leaking",
+              "more": "Suds can push water out of the door and the dispenser. LG shows SUD when it senses too many suds and adds a suds-removing routine that can take about two hours. Use HE detergent, and no more than the label says for your load.",
+              "check": [
+                "Run a short cycle and stay with it. Note whether water appears during fill, wash or drain."
+              ]
+            },
+            {
+              "symptom": "washer-noisy",
+              "more": "Tell us when the noise happens: during agitation, during spin, or only with big loads. That timing narrows it to the bearing, the suspension or a trapped object before we open the cabinet."
+            },
+            {
+              "symptom": "washer-wont-start",
+              "more": "On an LG, CL means Child Lock is on. LG says to hold the Child Lock button for 3 seconds to clear it. The code dE means the door can’t lock, so look for clothing caught in the door first."
+            },
+            {
+              "symptom": "washer-error-code",
+              "more": "Not every code is a fault. LG’s tCL is a reminder to run Tub Clean. FE means the washer sensed too much water, which points to the inlet valve, and PE flags the water-level sensor."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "id": "fills-slowly",
+          "text": "Washer fills slowly or not at all"
+        },
+        {
+          "type": "p",
+          "text": "Slow fill is usually the supply, not the valve. LG’s IE code points to closed taps, kinked hoses or clogged inlet filters, the small screens where the hoses meet the washer. If the taps are open and the screens are clean, the inlet valve is next."
+        },
+        {
+          "type": "h3",
+          "id": "stops-mid-cycle",
+          "text": "Washer stops mid-cycle"
+        },
+        {
+          "type": "p",
+          "text": "A washer that quits partway through is protecting itself. LG shows LE when the motor is overloaded and says to let it rest for 30 minutes before trying again. If it stops at the same point every time, we test the lock, the pressure sensor and the motor circuit."
+        },
+        {
+          "type": "h3",
+          "id": "front-load-odor",
+          "text": "Musty smell from a front-loader"
+        },
+        {
+          "type": "p",
+          "text": "Odor is usually residue, not a failed part. Whirlpool’s care steps are to use HE detergent without overdosing, run warm or hot washes sometimes, and leave the door open between loads. If the smell survives all that, check for water sitting in the tub, which points back to the drain."
+        }
+      ]
+    },
+    {
+      "id": "inside-the-washer",
+      "eyebrow": "02 / Parts",
+      "h2": "Inside a washer: drum, tub and the parts around them",
+      "blocks": [
+        {
+          "type": "diagram",
+          "machine": "washer",
+          "exploded": true,
+          "highlight": [
+            "drain-pump",
+            "lid-lock",
+            "bearing",
+            "shock-absorber"
+          ],
+          "caption": "Exploded front-load washer. The drum turns inside the outer tub on a bearing at the back, with the door boot sealing the opening. The inlet valve and pressure sensor sit up top. Shock absorbers, the drive motor and the drain pump sit below."
+        },
+        {
+          "type": "p",
+          "text": "The tub holds the water and the drum holds the clothes. Shocks and springs let the tub float so the cabinet doesn’t take the hit at high spin. The lock, the pressure sensor and the balance check all have to agree before the control allows a fast spin. That is why a washer that won’t spin is often a sensor or lock fault, not a motor."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "eyebrow": "03 / Types",
+      "h2": "Washer types we service",
+      "blocks": [
+        {
+          "type": "types",
+          "items": [
+            {
+              "name": "Front-load",
+              "text": "Sealed by a rubber door boot and locked for the whole cycle. The pump filter behind the lower front panel catches socks, coins and hair ties."
+            },
+            {
+              "name": "Top-load agitator and impeller",
+              "text": "The lid lock, the drive and the suspension rods do the heavy work. When one won’t spin, we check the lid lock and balance sensing first."
+            },
+            {
+              "name": "Stacked units and laundry closets",
+              "text": "Access drives the labor. A washer in a closet under a dryer may have to come out before we can open it."
+            },
+            {
+              "name": "24-inch compact front-loaders",
+              "text": "Miele and Bosch compacts fit condos and closets. They use the same pump, lock and bearing layout in a smaller cabinet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "eyebrow": "04 / Brands",
+      "h2": "Washer and dryer repair by brand",
+      "intro": "From Miele and Bosch compacts to full-size LG, Samsung and Whirlpool machines, each brand page lists its codes and known faults.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "brands",
+          "ids": [
+            "miele",
+            "bosch",
+            "samsung",
+            "lg",
+            "whirlpool",
+            "ge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visit-price-warranty",
+      "eyebrow": "05 / Visit",
+      "h2": "Washer repair cost and how the visit works",
+      "blocks": [
+        {
+          "type": "shared",
+          "block": "process"
+        },
+        {
+          "type": "shared",
+          "block": "pricing"
+        },
+        {
+          "type": "p",
+          "text": "Washer repair cost depends mostly on the part and how far the machine comes apart. A clogged pump filter, a door lock or an inlet valve is a short job. A drain pump or a set of shocks takes longer. A drum bearing is the big one, because the tub has to come out. See [what washer repairs typically cost](/appliance-repair-cost/)."
+        },
+        {
+          "type": "shared",
+          "block": "warranty"
+        }
+      ]
+    },
+    {
+      "id": "repair-or-replace",
+      "eyebrow": "06 / Decide",
+      "h2": "Repair or replace your washer?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Repair it for pumps, locks, valves, shocks, belts and boards. These are contained jobs on almost any washer. The hard call is a worn drum bearing on an older front-loader, because the tub has to come out. That is where the 50/50 rule usually decides. Replace it if the repair tops half the price of a comparable new washer late in its life."
+        },
+        {
+          "type": "p",
+          "text": "A 2007 National Association of Home Builders study put washers at about 10 years. The study notes that life depends a great deal on use, so a busy family washer ages faster. Read [how to apply the 50/50 rule](/guides/repair-or-replace-appliance/) and [how long washers and other appliances last](/guides/appliance-lifespan/)."
+        }
+      ]
+    },
+    {
+      "id": "san-diego-graywater",
+      "eyebrow": "07 / San Diego",
+      "h2": "The San Diego factor: laundry-to-landscape graywater",
+      "intro": "Some San Diego homes send washer water to the garden instead of the sewer. In the City of San Diego, a system for one household washer needs no plumbing permit if it meets Information Bulletin 208.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "A clearly labeled, easy-to-reach diverter sends the water either to the yard or to the sewer.",
+            "No added pump and no connection to drinking water. The bulletin doesn’t count the washer’s own pump as part of the system.",
+            "The water stays on the property, with no ponding or runoff. At least 2 inches of mulch, rock or soil covers each outlet.",
+            "Water from washing diapers or similarly soiled clothing goes to the sewer."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So the washer’s drain pump does all the work of pushing water out to the yard. If a washer on one of these systems shows a drain code, we check the diverter and the garden line first. Then we test the pump. Rules outside the City of San Diego can differ, so check with your own city."
+        }
+      ]
+    },
+    {
+      "id": "recent-jobs",
+      "eyebrow": "08 / Jobs",
+      "h2": "Recent washer repairs",
+      "blocks": [
+        {
+          "type": "jobs",
+          "machine": "washer"
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "eyebrow": "09 / Area",
+      "h2": "Washing machine repair across our service area",
+      "intro": "These are the North County cities and San Diego neighborhoods we cover. Each page has local water and housing notes.",
+      "blocks": [
+        {
+          "type": "links",
+          "kind": "areas",
+          "ids": [
+            "la-jolla",
+            "del-mar",
+            "rancho-santa-fe",
+            "encinitas",
+            "carlsbad",
+            "carmel-valley",
+            "rancho-bernardo",
+            "rancho-penasquitos",
+            "poway",
+            "san-marcos"
+          ]
+        },
+        {
+          "type": "cta",
+          "text": "Washer full of water, stuck on a code or walking across the floor? Book a washer diagnosis and tell us the model.",
+          "machine": "washer",
+          "source": "svc-washer-bottom"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How often should washer fill hoses be replaced?",
+      "a": "Whirlpool says to replace inlet hoses after five years of use, and sooner if they bulge, kink, crack or leak. Mark the date on the new hoses. Use new rubber washers in them, and make sure the old ones aren’t stuck in the valve."
+    },
+    {
+      "q": "Should I turn off the water to my washer when I travel?",
+      "a": "Yes. Whirlpool’s instructions say to unplug the washer and turn off its water when it won’t be used for a while. That avoids flooding from a pressure surge. Tape a note to the lid so you remember to turn the water back on."
+    },
+    {
+      "q": "What should I do before moving a front-load washer?",
+      "a": "Shut off both taps, drain and disconnect the hoses, and unplug it. Front-loaders also need transport bolts to hold the tub during a move. Whirlpool says not to reuse old bolts, to have new ones fitted by a technician, and to keep the washer upright."
+    },
+    {
+      "q": "Is it safe to open the washer’s pump filter myself?",
+      "a": "On most front-loaders, yes, once the water has cooled. Switch the washer off and lay down towels and a shallow tray. Open the cap slowly, because it releases the water left in the drum. Never force the door of a washer that is full of water."
+    }
+  ],
+  "related": {
+    "services": [
+      "dryer-repair",
+      "dishwasher-repair"
+    ],
+    "brands": [
+      "lg",
+      "samsung",
+      "whirlpool"
+    ],
+    "areas": [
+      "carlsbad",
+      "encinitas",
+      "poway"
+    ],
+    "guides": [
+      "repair-or-replace-appliance",
+      "appliance-lifespan"
+    ]
+  },
+  "sources": [
+    {
+      "label": "LG US Help Library, LG washer error code list",
+      "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Product Help, F9 E1 (Front Load Washer)",
+      "url": "https://producthelp.whirlpool.com/Laundry/Washers/Front_Load_Washers/Error_Codes/%22F%22_Error_Codes/F9_E1_-_Front_Load_Washer",
+      "year": "2026"
+    },
+    {
+      "label": "Whirlpool Corporation, washer safety and installation instructions W11646252 (rev. C, retailer copy)",
+      "url": "https://static.pcrichard.com/docs/NTW4519JW_Installation-Instructions_01.pdf",
+      "year": "2023"
+    },
+    {
+      "label": "City of San Diego Development Services, Information Bulletin 208: Gray Water Systems",
+      "url": "https://www.sandiego.gov/development-services/forms-publications/information-bulletins/208",
+      "year": "2025"
+    },
+    {
+      "label": "NAHB / Bank of America Home Equity, Study of Life Expectancy of Home Components",
+      "url": "https://standards.nsf.org/higherlogic/ws/public/download/348/NAHB%202007%20StudyUseful%20Life%20of%20Home%20Components.pdf",
+      "year": "2007"
+    }
+  ],
+  "author": null,
+  "_notes": "services-1 copywriter. Error codes from LG’s US washer code list and Whirlpool’s F9 E1 page. Hose, vacation, care and transport guidance from Whirlpool document W11646252 (rev. C copy hosted by PC Richard; whirlpool.com rev. D returned 503 when checked). San Diego factor from City of San Diego IB 208 (Jan 2025), City of San Diego only. Monogram and Fisher & Paykel not linked (status review). No business facts; pricing and warranty come from shared blocks."
+}

@@ -1,0 +1,61 @@
+---
+/**
+ * `map` block: the AreaMap line drawing with one area accented. On an area page the drawing is already
+ * pinned in the aside, so the block becomes the neighbours list instead: the nearest area pages by
+ * straight-line distance between area centroids (approximate, labelled as such).
+ */
+import AreaMap from '../../diagrams/AreaMap.astro';
+import { getData, type Ctx } from '../model';
+import { routes } from '../../../lib/site';
+import type { BlockOf } from '../../../lib/pages';
+
+interface Props {
+  block: BlockOf<'map'>;
+  ctx: Ctx;
+}
+const { block: b, ctx } = Astro.props;
+const d = await getData();
+const focus = b.area ?? ctx.area?.id;
+const pinned = ctx.family === 'area';
+const here = d.areas.find((a) => a.id === focus);
+/** Haversine, miles. */
+const miles = (a: { lat: number; lon: number }, z: { lat: number; lon: number }) => {
+  const r = Math.PI / 180;
+  const h = Math.sin(((z.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(z.lat * r) * Math.sin(((z.lon - a.lon) * r) / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+};
+const near =
+  pinned && here
+    ? d.areas
+        .filter((a) => a.id !== here.id && (a.data.page || a.data.tier === 'core'))
+        .map((a) => ({ a, mi: miles(here.data, a.data) }))
+        .sort((x, y) => x.mi - y.mi)
+        .slice(0, 4)
+    : [];
+const hrefOf = (id: string) => (id === 'san-diego' ? routes.home : d.link(routes.area(id)));
+---
+
+{
+  pinned ? (
+    near.length > 0 && (
+      <div class="b-near">
+        <p class="label b-near__k">Nearest neighbors (approx. miles between area centers)</p>
+        <ul role="list" class="b-near__list">
+          {near.map(({ a, mi }) => (
+            <li>
+              {hrefOf(a.id) ? <a href={hrefOf(a.id)}>{a.data.name}</a> : a.data.name}
+              <span class="tnum label">{mi.toFixed(1)} mi</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  ) : (
+    <figure class="b-map">
+      <AreaMap id={`map-${focus ?? 'all'}`} highlight={focus ? [focus] : []} />
+      <figcaption class="label b-map__cap">
+        {here ? `${here.data.name} · ${here.data.lat.toFixed(4)}° N, ${Math.abs(here.data.lon).toFixed(4)}° W` : 'Service area · coast section'}
+      </figcaption>
+    </figure>
+  )
+}

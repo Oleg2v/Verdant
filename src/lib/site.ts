@@ -1,3 +1,6 @@
+import { allowed, type Requires } from './copy';
+import { IS_PREVIEW } from './mode';
+
 /**
  * Route helpers and navigation. Internal links ALWAYS use the final URL form
  * (trailing slash, no .html) so no click costs a redirect hop (doc 10 §4.1).
@@ -31,12 +34,24 @@ export interface NavItem {
   href: string;
 }
 
-/** Desktop header nav (doc 06 §8.1): exactly these five. */
+/**
+ * Guides join the header only once at least 3 guide pages are live (status + `requires`, same rule as
+ * src/lib/pages.ts; read eagerly here because the header is synchronous). Server-side module only.
+ */
+const GUIDE_FILES = import.meta.glob<{ default: { status?: string; requires?: Requires } }>('../content/pages/guides/*.json', {
+  eager: true,
+});
+const LIVE_GUIDES = Object.values(GUIDE_FILES).filter(
+  ({ default: g }) => (g?.status === 'published' || (IS_PREVIEW && g?.status === 'review')) && allowed(g),
+).length;
+export const GUIDES_IN_NAV = LIVE_GUIDES >= 3;
+
+/** Desktop header nav (doc 06 §8.1): these five (Guides once 3 guides are live). */
 export const PRIMARY_NAV: NavItem[] = [
   { label: 'Services', href: routes.services },
   { label: 'Brands', href: routes.brands },
   { label: 'Areas', href: routes.areas },
-  { label: 'Guides', href: routes.guides },
+  ...(GUIDES_IN_NAV ? [{ label: 'Guides', href: routes.guides }] : []),
   { label: 'Pricing', href: routes.pricing },
 ];
 

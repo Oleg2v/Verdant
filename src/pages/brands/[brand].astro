@@ -1,0 +1,16 @@
+---
+/** /brands/<id>/ from src/content/pages/brands/<id>.json (family "brand"). Gates: src/lib/pages.ts. */
+import type { GetStaticPaths } from 'astro';
+import PageView from '../../components/page/PageView.astro';
+import { getPages, type PageEntry } from '../../lib/pages';
+
+export const getStaticPaths = (async () =>
+  (await getPages('brand')).map((entry) => ({ params: { brand: entry.data.id }, props: { entry } }))) satisfies GetStaticPaths;
+
+interface Props {
+  entry: PageEntry;
+}
+const { entry } = Astro.props;
+---
+
+<PageView entry={entry} />

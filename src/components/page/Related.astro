@@ -1,0 +1,43 @@
+---
+/** "Related" section from the page's `related` ids: link cards per kind (services, brands, areas, guides). */
+import LinkCards from './LinkCards.astro';
+import { cards, getData } from './model';
+import type { Page } from '../../lib/pages';
+
+interface Props {
+  n: string;
+  related: NonNullable<Page['related']>;
+}
+const { n, related } = Astro.props;
+const d = await getData();
+const LABEL = { services: 'Repairs', brands: 'Brands', areas: 'Areas', guides: 'Guides' } as const;
+const groups = (['services', 'brands', 'areas', 'guides'] as const)
+  .map((k) => ({ k, items: cards(d, k, related[k] ?? []) }))
+  .filter((g) => g.items.length);
+---
+
+{
+  groups.length > 0 && (
+    <section class="ps ps--rel" id="related" aria-labelledby="related-h">
+      <header class="ps__head">
+        <p class="label ps__index">
+          <span class="ps__dot" aria-hidden="true" />
+          <span class="ps__n tnum">{n}</span>
+          <span class="ps__slash" aria-hidden="true">
+            /
+          </span>
+          <span>Related</span>
+        </p>
+        <h2 id="related-h" class="ps__h2">
+          Related pages
+        </h2>
+      </header>
+      {groups.map((g) => (
+        <div class="rel">
+          <p class="label rel__k">{LABEL[g.k]}</p>
+          <LinkCards items={g.items} kind={g.k} />
+        </div>
+      ))}
+    </section>
+  )
+}

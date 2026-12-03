@@ -1,0 +1,82 @@
+---
+/**
+ * Service pages: the machine's exploded drawing, pinned in the page aside (sticky on desktop). Hovering or
+ * focusing a symptom card, a cause or a legend entry ([data-hl="part part"]) lights those parts; leaving
+ * restores the page default (hero.highlight). A #symptom-slug in the URL selects that card's parts.
+ * The script is tiny, inline (hashed by Astro for the CSP), and waits for prerender activation.
+ */
+import MachineDiagram from './MachineDiagram.astro';
+import { MACHINE_LABEL, MACHINE_TEMP, type MachineId } from '../../lib/taxonomy';
+
+interface Props {
+  machine: MachineId;
+  highlight?: string[] | undefined;
+}
+const { machine, highlight = [] } = Astro.props;
+---
+
+<figure class="pg-fig" data-pin data-temp={MACHINE_TEMP[machine]}>
+  <div class="pg-fig__plate">
+    <MachineDiagram machine={machine} id="pg-fig" exploded highlight={highlight} />
+  </div>
+  <figcaption class="pg-fig__cap label">
+    <span class="pg-fig__k">{MACHINE_LABEL[machine]} · exploded view</span>
+    <span class="pg-fig__on"><span class="pg-fig__dot" aria-hidden="true"></span>Likely parts</span>
+    <span class="pg-fig__hint">Point at a symptom to light up its parts</span>
+  </figcaption>
+</figure>
+
+<script>
+  import { afterActivation } from '../../scripts/motion';
+
+  const svg = document.querySelector<SVGSVGElement>('[data-pin] svg.diagram');
+  if (svg) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const groups = [...svg.querySelectorAll<SVGGElement>('[data-part]')];
+    const base = (svg.dataset.highlight ?? '').split(' ').filter(Boolean);
+    let rest = base;
+    let shown = '';
+    /** Light `parts` (none = assembled view of the defaults); letter them A, B, C… like the cause list. */
+    const paint = (parts: string[]) => {
+      const key = parts.join(' ');
+      if (key === shown) return;
+      shown = key;
+      if (parts.length) svg.dataset.highlight = key;
+      else delete svg.dataset.highlight;
+      for (const k of svg.querySelectorAll('.d-k')) k.remove();
+      for (const g of groups) {
+        const i = parts.indexOf(g.dataset.part ?? '');
+        g.toggleAttribute('data-on', i >= 0);
+        const dot = g.querySelector<SVGCircleElement>('.d-d');
+        if (i < 0 || !dot || parts.length < 2) continue;
+        const k = document.createElementNS(NS, 'g');
+        k.setAttribute('class', 'd-k');
+        k.setAttribute('aria-hidden', 'true');
+        k.setAttribute('transform', `translate(${dot.getAttribute('cx')} ${dot.getAttribute('cy')})`);
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('r', '8.5');
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('dy', '0.35em');
+        t.textContent = String.fromCharCode(65 + i);
+        k.append(c, t);
+        dot.parentNode?.appendChild(k);
+      }
+    };
+    const partsOf = (el: EventTarget | null): string[] | null => {
+      const hl = el instanceof Element ? el.closest<HTMLElement>('[data-hl]') : null;
+      return hl ? (hl.dataset.hl ?? '').split(' ').filter(Boolean) : null;
+    };
+    const main = document.querySelector('.pg__main') ?? document.body;
+    for (const t of ['pointerover', 'focusin'] as const) main.addEventListener(t, (e) => paint(partsOf(e.target) ?? rest));
+    main.addEventListener('pointerleave', () => paint(rest));
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      rest = (el && partsOf(el)) || base;
+      paint(rest);
+    };
+    afterActivation(fromHash);
+    addEventListener('hashchange', fromHash);
+  }
+</script>

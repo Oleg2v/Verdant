@@ -1,0 +1,98 @@
+---
+/**
+ * /service-areas/ hub:
+ *   01 the AreaMap drawing beside the city and community pages (areas.json page:true), each with ZIPs and
+ *      the sub-areas it covers; a city whose page is not built, or is held back by the area index gate in
+ *      production, prints as plain text;
+ *   02 the City of San Diego: the home page covers it, its neighborhoods are listed (no pages);
+ *   03 the edge of the area: the dispatch note (client fact) or the drive-time line, and boundary cities
+ *      (status review: preview only, until the owner decides).
+ * Intro copy: src/content/pages/hubs/service-areas.json (optional).
+ */
+import home from '../../content/site/home.json';
+import AreaMap from '../../components/diagrams/AreaMap.astro';
+import HubView from '../../components/page/HubView.astro';
+import IndexSection from '../../components/page/IndexSection.astro';
+import Text from '../../components/page/Text.astro';
+import { getData } from '../../components/page/model';
+import { allowed } from '../../lib/copy';
+import { routes } from '../../lib/site';
+
+const d = await getData();
+const sa = home.serviceArea;
+const cities = d.areas
+  .filter((a) => a.data.page)
+  .map((a) => ({
+    a,
+    href: d.link(routes.area(a.id)),
+    subs: d.areas.filter((x) => x.data.parent?.id === a.id && !x.data.page).map((x) => x.data.name),
+  }));
+const sd = d.areas.find((a) => a.data.tier === 'core');
+const hoods = d.areas.filter((a) => a.data.parent?.id === sd?.id && !a.data.page);
+const boundary = d.areas.filter((a) => a.data.tier === 'boundary');
+const dispatch = sa.dispatchNote as { text: string; requires?: { facts?: string[] } };
+const items = cities.filter((c) => c.href).map((c) => ({ name: c.a.data.name, path: routes.area(c.a.id) }));
+---
+
+<HubView id="service-areas" name="Service areas" items={items} indexSections={3} temp="cold">
+  <IndexSection id="area-pages" n="01" label="Cities and communities" title="City and community pages">
+    <div class="hub-areas">
+      <figure class="hub-areas__map">
+        <AreaMap id="hub-map" />
+        <figcaption class="label hub-areas__cap">{sa.mapCaption}</figcaption>
+      </figure>
+      <ol role="list" class="hub-areas__list">
+        {
+          cities.map(({ a, href, subs }, i) => (
+            <li class="hub-areas__item">
+              <span class="label tnum hub-areas__n" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="hub-areas__name">{href ? <a href={href}>{a.data.name}</a> : a.data.name}</h3>
+              <p class="label tnum hub-areas__meta">
+                {a.data.exposure === 'coastal' ? 'Coastal' : 'Inland'} · ZIP {a.data.zips.join(' · ')}
+              </p>
+              {subs.length > 0 && <p class="hub-areas__subs">Also: {subs.join(', ')}</p>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </IndexSection>
+
+  {
+    sd && (
+      <IndexSection id="city-of-san-diego" n="02" label="City of San Diego" title="Neighborhoods in the City of San Diego">
+        <p class="b-p hub-sd__intro">
+          The <a href={routes.home}>San Diego appliance repair page</a> covers the city itself. These neighborhoods are part of it and don’t have
+          pages of their own.
+        </p>
+        <ul role="list" class="hub-sd">
+          {hoods.map((h) => (
+            <li>
+              {h.data.name}
+              <span class="label tnum">{h.data.zips.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </IndexSection>
+    )
+  }
+
+  <IndexSection id="area-edge" n={sd ? '03' : '02'} label="Boundary" title="Near the edge of the area">
+    {allowed(dispatch) && <Text text={dispatch.text} as="p" class="b-p" />}
+    <Text text={sa.driveTime} as="p" class="b-p" />
+    {
+      boundary.length > 0 && (
+        <ul role="list" class="hub-sd hub-sd--edge">
+          {boundary.map((b) => (
+            <li>
+              {b.data.name}
+              <span class="label tnum">{b.data.zips.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </IndexSection>
+</HubView>
