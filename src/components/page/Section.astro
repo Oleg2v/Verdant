@@ -3,18 +3,19 @@
  * One contract §3 section: "02 / Problems" mono index (accent dot), H2, optional intro, then its blocks.
  * surface: paper (default) | paper-2 (tinted plate) | ink (dark plate; tokens flip). temp overrides --accent.
  * The running number follows the sections that render; a writer's own "NN /" prefix is replaced by it.
+ * In zone B (PageLayout slot "wide") the head sets out like the home section heads: index on its own row,
+ * H2 left, intro right (page.css). An ink section there is a full-bleed band.
  */
 import Text from './Text.astro';
 import Block from './Block.astro';
-import type { Ctx, ViewSection } from './model';
+import { sectionLabel, type Ctx, type ViewSection } from './model';
 
 interface Props {
   section: ViewSection;
   ctx: Ctx;
 }
 const { section: s, ctx } = Astro.props;
-const human = (id: string) => id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
-const label = (s.eyebrow ?? '').replace(/^\s*\d{1,2}\s*\/\s*/, '').trim() || human(s.id);
+const label = sectionLabel(s);
 ---
 
 <section
@@ -32,7 +33,7 @@ const label = (s.eyebrow ?? '').replace(/^\s*\d{1,2}\s*\/\s*/, '').trim() || hum
       <span class="ps__slash" aria-hidden="true">/</span>
       <span>{label}</span>
     </p>
-    <h2 id={`${s.id}-h`} class="ps__h2"><Text text={s.h2} /></h2>
+    <h2 id={`${s.id}-h`} class="ps__h2"><Text text={s.h2} keep /></h2>
     {s.intro && <Text text={s.intro} as="p" paras class="lead ps__intro" />}
   </header>
   {

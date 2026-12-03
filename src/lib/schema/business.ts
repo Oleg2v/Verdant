@@ -123,7 +123,8 @@ const logoNode = (): Node => ({
 /**
  * Compact business node for every page except home (Base.astro adds it when the page graph has no
  * business node). Validators do not follow @id across URLs, so the page's own refs (WebSite.publisher,
- * Article.author/publisher, Service.provider) need the type and name on the page. Known facts only.
+ * Article.author/publisher, Service.provider) need the type and name on the page. Minimal by design:
+ * @type, @id, name, url, logo (reviewer spec); the full node (address, phone, credentials…) is on home.
  */
 export function businessStubNode(): Node {
   return {
@@ -132,9 +133,6 @@ export function businessStubNode(): Node {
     name: brand.name,
     url: siteUrl(),
     logo: logoNode(),
-    image: absoluteUrl('/og/default.png', CANONICAL_ORIGIN),
-    ...(hasFact('phone.e164') ? { telephone: factValue('phone.e164') } : {}),
-    ...(addressNode() ? { address: addressNode() } : {}),
   };
 }
 

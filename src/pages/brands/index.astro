@@ -2,6 +2,7 @@
 /**
  * /brands/ hub: live brands split by tier (built-in & luxury, premium, everyday), set typographically
  * (no logos). Each card: the name (links once the brand page is built), the blurb and its product lines.
+ * Hero-side plate: brand count per tier (links to the tier sections).
  * Closes with the independent-service disclaimer and the manufacturer-warranty tip (home.json brands).
  * Intro copy: src/content/pages/hubs/brands.json (optional).
  */
@@ -27,9 +28,27 @@ const tiers = TIERS.map((t) => ({
 })).filter((g) => g.rows.length);
 const items = tiers.flatMap((g) => g.rows.filter((r) => r.href).map((r) => ({ name: r.b.data.name, path: routes.brand(r.b.id) })));
 const n = tiers.length + 1;
+const total = tiers.reduce((t, g) => t + g.rows.length, 0);
 ---
 
 <HubView id="brands" name="Brands" items={items} indexSections={n}>
+  <div slot="figure" class="hub-plate" data-surface="ink">
+    <p class="label hub-plate__k">Brands we service</p>
+    <p class="hub-plate__big tnum">{String(total).padStart(2, '0')}</p>
+    <dl class="hub-plate__rows">
+      {
+        tiers.map((g) => (
+          <div>
+            <dt>
+              <a href={`#tier-${g.t}`}>{g.label}</a>
+            </dt>
+            <dd class="tnum">{String(g.rows.length).padStart(2, '0')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="label hub-plate__note">Independent service · not the manufacturer</p>
+  </div>
   {
     tiers.map((g, i) => (
       <IndexSection id={`tier-${g.t}`} n={String(i + 1).padStart(2, '0')} label={`Tier ${String(i + 1).padStart(2, '0')}`} title={g.label}>

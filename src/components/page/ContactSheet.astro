@@ -1,0 +1,62 @@
+---
+/**
+ * /contact/ hero-side plate: how to reach the business, as a spec sheet. Every value is a <Fact> (or the
+ * owner's hours through OpenNow); a row whose fact is optional and unknown in production does not print.
+ *   Phone (tel link) · Text (only when SMS is enabled: smsHref) · Phone hours (only when hours are known)
+ *   Email (optional fact) · Address · BHGS registration
+ * No claims, no invented values: it restates the facts the contact page copy already uses.
+ */
+import Fact from '../ui/Fact.astro';
+import OpenNow from '../forms/OpenNow.astro';
+import { fact, hasFact, IS_PREVIEW, smsHref, telHref } from '../../lib/facts';
+
+const sms = smsHref();
+const email = hasFact('email') ? fact('email') : null;
+---
+
+<dl class="pg-cs">
+  <div class="pg-cs__row pg-cs__row--main">
+    <dt class="label">Phone</dt>
+    <dd>
+      <a href={telHref()} class="pg-cs__big"><Fact k="phone.display" class="tnum" /></a>
+    </dd>
+  </div>
+  {
+    sms && (
+      <div class="pg-cs__row">
+        <dt class="label">Text</dt>
+        <dd>
+          <a href={sms}>
+            <Fact k="phone.display" class="tnum" />
+          </a>
+        </dd>
+      </div>
+    )
+  }
+  {
+    hasFact('hours') && (
+      <div class="pg-cs__row">
+        <dt class="label">Phone hours</dt>
+        <dd>
+          <OpenNow as="span" hoursOnly tail="" />
+        </dd>
+      </div>
+    )
+  }
+  {
+    (email || IS_PREVIEW) && (
+      <div class="pg-cs__row">
+        <dt class="label">Email</dt>
+        <dd>{email ? <a href={`mailto:${email}`}>{email}</a> : <Fact k="email" />}</dd>
+      </div>
+    )
+  }
+  <div class="pg-cs__row">
+    <dt class="label">Address</dt>
+    <dd><Fact k="address.full" /></dd>
+  </div>
+  <div class="pg-cs__row">
+    <dt class="label">BHGS registration</dt>
+    <dd class="tnum"><Fact k="licenses.bhgs" /></dd>
+  </div>
+</dl>

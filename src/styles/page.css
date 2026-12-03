@@ -11,16 +11,16 @@
 @import './sections.css';
 
 /* ------------------------------------------------------------------ aside + TOC */
+/* Phones and tablets: the aside prints above zone A (figure pages: a compact sticky plate, below); the rail
+   TOC is desktop-only, the strip replaces it. Desktop: PageLayout's grid places the aside in columns 9-12. */
 .pg__aside {
   display: grid;
   gap: var(--space-6);
   padding-bottom: var(--space-7);
 }
-.pg__pin {
-  display: grid;
-  gap: var(--space-6);
+.pg:not(.pg--figure) .pg__aside {
+  display: none;
 }
-/* Grid items default to min-width:auto: without this the TOC strip (nowrap) widens the page on mobile. */
 .pg__pin,
 .pg__pin > * {
   min-width: 0;
@@ -47,6 +47,31 @@
 .pg-fig__plate .diagram {
   max-height: min(62vh, 36rem);
   margin-inline: auto;
+}
+/* The likely parts are drawn out of the assembled section (their explode offset), like the home hero. */
+.pg-fig .diagram [data-on] .d-s {
+  transform: translate(var(--dx), var(--dy));
+}
+.pg-fig .diagram [data-on] .d-l {
+  transform: matrix(
+    calc(var(--vx) + var(--ux)),
+    calc(var(--vy) + var(--uy)),
+    calc((var(--vy) + var(--uy)) * -1),
+    calc(var(--vx) + var(--ux)),
+    var(--ex),
+    var(--ey)
+  );
+}
+/* Letter badges on lit parts: the lit-callout fill (accent) must not reach the badge letter. */
+.pg-fig .diagram [data-on] .d-k text {
+  fill: var(--d-fill);
+  font-weight: 600;
+}
+/* Narrow plates (1024-1150 px windows, tablets): only the lit parts keep their callouts. */
+@container (max-width: 24rem) {
+  .pg-fig .diagram[data-highlight] [data-part]:not([data-on]) :is([data-callout], .d-h, .d-l) {
+    display: none;
+  }
 }
 .pg-fig__cap,
 .pg-map__cap {
@@ -76,10 +101,19 @@
 .pg-fig__hint {
   flex-basis: 100%;
 }
-@media (hover: none) {
-  .pg-fig__hint {
+.pg-fig__hint--hover {
+  display: none;
+}
+@media (hover: hover) and (min-width: 64rem) {
+  .pg-fig__hint--hover {
+    display: inline;
+  }
+  .pg-fig__hint--read {
     display: none;
   }
+}
+.pg-fig__parts {
+  display: none;
 }
 .pg-map > .diagram {
   max-height: min(64vh, 40rem);
@@ -88,71 +122,225 @@
   background: var(--paper);
 }
 
+/* Figure pages on phones and tablets: a compact plate sticky under the TOC strip through zone A. The
+   drawing is cropped to the machine (x 80-320 of the 400-wide viewBox) without callouts (unreadable at
+   this size); the lit parts' names print beside it in text. */
+@media (max-width: 63.99rem) {
+  .pg--fig .pg__aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--strip-h, 0px));
+    z-index: calc(var(--z-sticky) - 1);
+    margin: 0 calc(var(--page-pad) * -1) var(--space-6);
+    padding: var(--space-2) var(--page-pad);
+    background: var(--paper);
+    border-bottom: var(--hairline);
+  }
+  .pg--fig .pg-fig {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+  }
+  .pg--fig .pg-fig__plate {
+    grid-row: 1 / span 2;
+    height: min(17svh, 9rem);
+    aspect-ratio: 1 / 2;
+    padding: 0;
+    overflow: hidden;
+    container-type: normal;
+  }
+  .pg--fig .pg-fig__plate .diagram {
+    width: 166.67%;
+    max-width: none;
+    max-height: none;
+    margin-left: -33.33%;
+  }
+  .pg--fig .pg-fig .diagram :is([data-callout], .d-l, .d-h, .d-f, .d-k) {
+    display: none;
+  }
+  .pg--fig .pg-fig__cap {
+    align-self: end;
+    flex-wrap: nowrap;
+  }
+  .pg--fig .pg-fig__hint {
+    display: none;
+  }
+  .pg--fig .pg-fig__k {
+    display: none;
+  }
+  .pg--fig .pg-fig__parts {
+    display: block;
+    /* Fixed height (four lines): the text changes while reading and must not shift the caption. */
+    height: 5.6em;
+    overflow: hidden;
+    align-self: start;
+    font-family: var(--font-mono);
+    font-size: var(--mono-s);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1.4;
+  }
+}
+
+/* "On this page". Rail: desktop aside, one compact line per entry. Strip: phones, tablets and short desktop
+   windows; a chip row sticky under the site header (phones/tablets), fading at the scroll edge. */
 .toc__h {
   color: var(--graphite);
   font-size: var(--mono-s);
 }
 .toc__list {
-  display: flex;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
+  padding: 0;
+  list-style: none;
 }
 .toc__list a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-chip);
-  font-size: var(--step-small);
-  font-weight: 560;
-  white-space: nowrap;
   text-decoration: none;
-}
-.toc__list a:hover {
-  border-color: var(--ink);
 }
 .toc__n {
   font-family: var(--font-mono);
   font-size: var(--mono-s);
   color: var(--graphite);
 }
+.toc__t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toc--rail {
+  display: none;
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-3);
+}
+.toc--rail .toc__list {
+  display: grid;
+  grid-template-rows: repeat(var(--rows, 6), auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+.toc--rail a {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 2rem;
+  padding-block: 0.125rem;
+  border-bottom: var(--hairline);
+  font-size: var(--step-small);
+  font-weight: 560;
+  line-height: 1.25;
+}
+.toc--rail a:hover .toc__t {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.toc--rail a[aria-current] {
+  border-bottom-color: var(--ink);
+}
+.toc--rail a[aria-current] .toc__n {
+  color: var(--accent);
+  font-weight: 700;
+}
+.toc--strip {
+  position: sticky;
+  top: var(--header-h);
+  z-index: var(--z-sticky);
+  margin: 0 calc(var(--page-pad) * -1) var(--space-6);
+  padding: var(--space-2) 0;
+  background: var(--paper);
+  border-block: var(--hairline);
+}
+.toc--strip .toc__list {
+  display: flex;
+  gap: var(--space-2);
+  padding-inline: var(--page-pad);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--page-pad);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.toc--strip .toc__list::-webkit-scrollbar {
+  display: none;
+}
+.toc--strip li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.toc--strip a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 80vw;
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-chip);
+  font-size: var(--step-small);
+  font-weight: 560;
+  white-space: nowrap;
+}
+.toc--strip a:hover {
+  border-color: var(--ink);
+}
+.toc--strip a[aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.toc--strip a[aria-current] .toc__n {
+  color: inherit;
+}
+.pg--toc {
+  --strip-h: calc(2.5rem + 2 * var(--space-2) + 2px);
+}
 @media (min-width: 64rem) {
-  .toc {
-    border-top: 1px solid var(--ink);
-    padding-top: var(--space-3);
+  .pg__aside,
+  .pg:not(.pg--figure) .pg__aside {
+    display: block;
+    padding-bottom: 0;
   }
-  .toc__list {
+  .pg__pin {
     display: grid;
-    gap: 0;
-    overflow: visible;
+    gap: var(--space-6);
   }
-  .toc__list a {
-    display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    align-items: baseline;
-    min-height: 2.5rem;
-    padding: var(--space-2) 0;
+  .pg-fig__plate .diagram {
+    max-height: min(44vh, 26rem);
+  }
+  .toc--strip {
+    position: static;
+    margin: 0 0 var(--space-6);
+    padding: 0;
     border: 0;
-    border-bottom: var(--hairline);
-    border-radius: 0;
-    white-space: normal;
-    line-height: 1.3;
+    background: none;
   }
-  .toc__list a:hover span:last-child {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .toc--strip .toc__list {
+    flex-wrap: wrap;
+    padding-inline: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+/* Desktop windows tall enough for the pinned rail: the strip goes. Short windows keep the strip. */
+@media (min-width: 64rem) and (min-height: 47.5rem) {
+  .toc--rail {
+    display: block;
+  }
+  .pg__za ~ .toc--strip,
+  .pg > .toc--strip {
+    display: none;
   }
 }
 
 /* ------------------------------------------------------------------ sections */
-.pg__main {
+.pg__main,
+.pg__wide,
+.pg__end {
   display: grid;
   gap: var(--section-s);
+}
+.pg__wide,
+.pg__end {
+  margin-top: var(--section-s);
 }
 .pg-flag {
   padding: var(--space-3) var(--space-4);
@@ -220,11 +408,9 @@
 .ps__intro {
   max-width: var(--measure);
 }
-.pg:not(.pg--aside) .ps__body > :is(.b-p, .b-list, .b-legal) {
-  max-width: var(--measure);
-}
 
-/* Surfaces: ink = a dark plate in the column (bleeds to the screen edge on mobile); paper-2 = tinted plate. */
+/* Surfaces: ink = a dark plate (zone A: in the column, to the screen edge on phones; zone B: a full-bleed
+   band); paper-2 = tinted plate. */
 .ps[data-surface='ink'],
 .ps[data-plate] {
   padding: var(--space-7) var(--page-pad);
@@ -242,11 +428,241 @@
   color: var(--graphite-on-ink);
 }
 @media (min-width: 64rem) {
-  .ps[data-surface='ink'],
-  .ps[data-plate] {
+  .pg__main > .ps:is([data-surface='ink'], [data-plate]) {
     padding: var(--space-8) var(--space-7);
     margin-inline: 0;
   }
+}
+/* Zone B bands bleed to the viewport edge (the container keeps the text measure). */
+.pg__wide > .ps:is([data-surface='ink'], [data-plate]) {
+  margin-inline: 0;
+  padding: var(--section-s) 0;
+  box-shadow: 0 0 0 100vmax var(--surface-bg, var(--ink));
+  clip-path: inset(0 -100vmax);
+}
+.pg__wide > .ps[data-plate] {
+  --surface-bg: var(--paper-2);
+}
+.pg__wide > .ps[data-surface='ink'] {
+  background: var(--ink);
+}
+/* Process band: the four steps side by side, like the home process section. */
+@media (min-width: 48rem) {
+  .pg__wide .b-steps--proc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+@media (min-width: 64rem) {
+  .pg__wide .b-steps--proc {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pg__wide .b-steps--proc .b-steps__item {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .pg__wide .b-steps--proc .b-steps__item > * {
+    grid-column: 1;
+  }
+  .pg__wide .b-steps--proc .b-steps__n {
+    grid-row: auto;
+    font-size: clamp(2.5rem, 1.6rem + 2vw, 3.5rem);
+  }
+}
+/* Zone B section heads: the home .sh layout (index row, H2 left, intro right) at full width. */
+@media (min-width: 64rem) {
+  .pg__wide > .ps > .ps__head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+  .pg__wide > .ps > .ps__head > .ps__index {
+    grid-column: 1 / -1;
+  }
+  .pg__wide > .ps > .ps__head > .ps__h2 {
+    grid-column: 1;
+  }
+  .pg__wide > .ps > .ps__head > .ps__intro {
+    grid-column: 2;
+    margin-top: 0;
+  }
+  .pg__wide > .ps > .ps__body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .pg__wide > .ps > .ps__body > * {
+    grid-column: 1 / -1;
+  }
+  .pg__wide > .ps > .ps__body > :is(.b-p, .b-h3, .b-list, .b-legal, .b-call, .b-warr) {
+    grid-column: 1 / span 8;
+  }
+  /* FAQ: head left (4), questions right (8). */
+  .pg__wide > .ps--faq {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .pg__wide > .ps--faq > .ps__head {
+    grid-column: 1 / span 4;
+    grid-template-columns: minmax(0, 1fr);
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+  .pg__wide > .ps--faq > .ps__head > .ps__h2 {
+    grid-column: 1;
+  }
+  .pg__wide > .ps--faq > :not(.ps__head) {
+    grid-column: 5 / -1;
+  }
+}
+
+/* ------------------------------------------------------------------ closing band */
+.pg-close {
+  display: grid;
+  gap: var(--space-7) var(--gutter);
+  margin-top: var(--section-s);
+  padding-block: var(--section-y);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+.pg-close__t {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+.pg-close__k {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--graphite-on-ink);
+}
+.pg-close__h {
+  max-width: 20ch;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  font-weight: 720;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.pg-close__say {
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+}
+.pg-close__p {
+  max-width: 54ch;
+  color: var(--graphite-on-ink);
+}
+.pg-close__cta {
+  color: var(--paper);
+  font-weight: 560;
+}
+.pg-close__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--paper);
+  color: var(--ink);
+}
+.pg-close__card :focus-visible {
+  outline-color: var(--ink);
+}
+.pg-close__card .btn {
+  justify-content: center;
+}
+.pg-close__status {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--step-small);
+  line-height: 1.5;
+  color: var(--graphite);
+}
+.pg-close__fee {
+  color: var(--ink);
+  font-weight: 560;
+}
+@media (min-width: 64rem) {
+  .pg-close {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}
+
+/* ------------------------------------------------------------------ contact sheet (hero aside) */
+.pg-cs {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+.pg-cs__row {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: var(--hairline);
+}
+.pg-cs__row dt {
+  color: var(--graphite);
+  font-size: var(--mono-s);
+}
+.pg-cs__row dd {
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.pg-cs__row a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+.pg-cs__big {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ guide plate (aside) */
+.pg-gp {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--ink);
+  color: var(--paper);
+}
+.pg-gp__fig {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+.pg-gp__v {
+  font-size: clamp(2.5rem, 1.8rem + 2vw, 3.5rem);
+  font-weight: 720;
+  font-stretch: 92%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--accent);
+}
+.pg-gp__l {
+  color: var(--graphite-on-ink);
+}
+.pg-gp__spec {
+  display: grid;
+}
+.pg-gp__spec > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+.pg-gp__spec dt {
+  color: var(--graphite-on-ink);
+}
+.pg-gp__spec dd {
+  font-family: var(--font-mono);
+  font-size: var(--mono-s);
+  text-align: right;
 }
 
 /* ------------------------------------------------------------------ text blocks */
@@ -335,6 +751,10 @@
   font-weight: 620;
   min-width: 9rem;
 }
+/* Guides and the cost guide are read, not scanned: tables at body size. */
+:is(.pg-guide, .pg-cost) .b-table table {
+  font-size: var(--step-body);
+}
 .b-table .is-num {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -364,6 +784,21 @@
 .b-codes .b-table__scroll {
   border-top: 0;
 }
+/* Fixed layout: the colgroup sets the widths, so long indicator names never squeeze "What it means". */
+.b-codes table {
+  table-layout: fixed;
+  min-width: 36rem;
+}
+.b-codes__w1 {
+  width: 24%;
+}
+.b-codes__w2,
+.b-codes__w3 {
+  width: 28%;
+}
+.b-codes__w4 {
+  width: 20%;
+}
 .b-codes__code code {
   display: inline-block;
   min-width: 3.5rem;
@@ -373,11 +808,38 @@
   font-size: var(--mono-m);
   font-weight: 600;
   letter-spacing: 0.04em;
-  /* Short codes (E1, OE) stay on one line; indicator descriptions wrap between words inside the column.
-     break-word (not anywhere) keeps the longest word as the column's min-content, so the auto table
-     layout never crushes it to one character per line. */
-  max-width: 18ch;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+/* Indicator codes ("Clean light flashes"): sans row header, the qualifier in mono under it. */
+.b-codes__code--long {
+  font-weight: 650;
+  line-height: 1.3;
+}
+.b-codes__name,
+.b-codes__q {
+  display: block;
+}
+.b-codes__q {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--mono-s);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.b-codes__all {
+  justify-self: start;
+}
+@media (min-width: 40rem) {
+  .b-codes__all {
+    display: none !important;
+  }
+}
+@media (max-width: 39.99rem) {
+  .b-codes[data-folded] tbody tr:nth-child(n + 5) {
+    display: none;
+  }
 }
 .b-codes tbody th {
   padding-left: var(--space-3);
@@ -426,8 +888,11 @@
     text-align: left;
     white-space: normal;
   }
-  .b-codes__code code {
-    max-width: none;
+  .b-codes table {
+    min-width: 0;
+  }
+  .b-codes col {
+    width: auto;
   }
   :is(.b-codes, .b-table--wide) td[data-label]::before {
     content: attr(data-label);
@@ -571,14 +1036,50 @@
 .sym__more {
   max-width: 62ch;
 }
+.sym[data-reading] {
+  border-top-color: var(--accent);
+}
+.ps__body > .b-sym + * {
+  margin-top: var(--space-4);
+}
+.sym__fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--ink);
+  font-size: var(--mono-s);
+  cursor: pointer;
+  list-style: none;
+}
+.sym__fold > summary::-webkit-details-marker {
+  display: none;
+}
+.sym__fold > summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.sym__fold[open] > summary::after {
+  content: '\2212';
+}
 .sym__cols {
   display: grid;
   gap: var(--space-4) var(--gutter);
   margin-top: var(--space-2);
 }
 @media (min-width: 40rem) {
+  .sym__fold > summary {
+    display: none;
+  }
   .sym__cols {
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* "When to stop" takes a full row when it would otherwise sit alone in half of one. */
+  .sym__col--stop:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 .sym__col {
@@ -1022,6 +1523,20 @@
   font-size: var(--step-small);
   color: var(--graphite);
 }
+/* In an ink band (the process band): muted text on ink; the pricing card stays a paper card, so its
+   source line and links go back to the paper colours. */
+[data-surface='ink'] :is(.b-warr__tip, .b-steps__k, .b-proc__law .label) {
+  color: var(--graphite-on-ink);
+}
+[data-surface='ink'] .b-price :is(.src, .src a) {
+  color: var(--graphite);
+}
+[data-surface='ink'] .b-price .src a:hover {
+  color: var(--ink);
+}
+[data-surface='ink'] .b-price :focus-visible {
+  outline-color: var(--ink);
+}
 
 /* ------------------------------------------------------------------ CTA band */
 .b-cta {
@@ -1225,8 +1740,13 @@
   overflow-wrap: anywhere;
   color: var(--ink);
 }
+.srcs li {
+  padding-left: 0.25rem;
+}
+/* The year sits on the link's last line (inline-block baseline), never alone on a new one. */
 .srcs__y {
-  margin-left: var(--space-2);
+  margin-left: 0.75ch;
+  white-space: nowrap;
 }
 .disc {
   max-width: var(--measure);
@@ -1303,6 +1823,12 @@
 .bp__ind {
   font-size: var(--mono-xs);
   color: var(--graphite);
+}
+/* Product-line links: the whole line is the target (44 px), not the text run. */
+.bp__l > a {
+  display: block;
+  margin-block: calc(var(--space-3) * -1) calc(var(--space-1) * -1);
+  padding-block: var(--space-3) var(--space-1);
 }
 
 /* ------------------------------------------------------------------ hubs */
@@ -1456,19 +1982,90 @@
   font-size: var(--step-small);
   color: var(--graphite);
 }
-@media (min-width: 64rem) {
-  .hub-areas {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
-  .hub-areas__map {
-    position: sticky;
-    top: calc(var(--header-h) + var(--space-5));
-  }
+@media (min-width: 48rem) {
   .hub-areas__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--gutter);
   }
+}
+
+/* Hub hero-side plates (PageLayout aside, hero mode). */
+.hub-plate {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+.hub-plate__k,
+.hub-plate__note {
+  color: var(--graphite-on-ink);
+}
+.hub-plate__big {
+  font-size: clamp(4rem, 3rem + 4vw, 6.5rem);
+  font-weight: 720;
+  font-stretch: 92%;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.hub-plate__rows {
+  display: grid;
+  border-top: 1px solid var(--paper);
+}
+.hub-plate__rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+.hub-plate__rows a {
+  display: block;
+  padding-block: var(--space-3);
+  font-weight: 600;
+  text-decoration: none;
+}
+.hub-plate__rows a:hover {
+  text-decoration: underline;
+}
+.hub-plate__rows dd {
+  font-family: var(--font-mono);
+}
+.hub-icons {
+  display: grid;
+  gap: var(--space-3);
+}
+.hub-icons__k {
+  color: var(--graphite);
+}
+.hub-icons__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: var(--hairline);
+}
+.hub-icons__grid a {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-height: 100%;
+  padding: var(--space-3);
+  border-right: var(--hairline);
+  border-bottom: var(--hairline);
+  text-decoration: none;
+}
+.hub-icons__grid svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--accent);
+}
+.hub-icons__grid .label {
+  font-size: var(--mono-xs);
+  line-height: 1.3;
+}
+.hub-icons__grid a:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.pg--hero-aside .hub-areas__map .diagram {
+  max-height: 30rem;
 }
 .hub-sd {
   display: grid;
@@ -1542,5 +2139,25 @@
   .pg-map__dot,
   .ps__dot {
     forced-color-adjust: none;
+  }
+  /* SVG text has no system colour by default in forced colours: callouts follow the text, lit ones Highlight. */
+  .diagram text {
+    fill: CanvasText;
+  }
+  .diagram[data-highlight] [data-on] text {
+    fill: Highlight;
+  }
+  .sym__list li::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .toc a[aria-current],
+  .sym[data-reading] {
+    outline: 2px solid Highlight;
+  }
+  .pg-close,
+  .pg__wide > .ps[data-surface='ink'] {
+    box-shadow: none;
+    border-block: 1px solid CanvasText;
   }
 }

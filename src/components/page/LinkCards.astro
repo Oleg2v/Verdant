@@ -1,5 +1,9 @@
 ---
-/** Grid of link cards (related pages, links blocks, hubs). A card without href renders as plain text. */
+/**
+ * Grid of link cards (related pages, links blocks, hubs). A card without href renders as plain text.
+ * Card names are not headings (a list of 13 brand cards is navigation, not document structure); `level`
+ * is kept for callers and ignored.
+ */
 import type { LinkCard } from './model';
 
 interface Props {
@@ -8,8 +12,7 @@ interface Props {
   /** Heading level of the card names. */
   level?: 3 | 4;
 }
-const { items, kind, level = 3 } = Astro.props;
-const H = `h${level}` as 'h3' | 'h4';
+const { items, kind } = Astro.props;
 ---
 
 <ul role="list" class="lc" data-kind={kind}>
@@ -17,7 +20,7 @@ const H = `h${level}` as 'h3' | 'h4';
     items.map((c) => (
       <li class:list={['lc__item', { 'is-text': !c.href }]}>
         {c.meta && <p class="lc__meta label">{c.meta}</p>}
-        <H class="lc__name">{c.href ? <a href={c.href}>{c.name}</a> : c.name}</H>
+        <p class="lc__name">{c.href ? <a href={c.href}>{c.name}</a> : c.name}</p>
         {c.text && <p class="lc__text">{c.text}</p>}
         {c.href && (
           <span class="lc__go" aria-hidden="true">

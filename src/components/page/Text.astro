@@ -8,6 +8,9 @@
  *   <Text text={page.lead} as="p" class="lead" />        one element
  *   <Text text={block.text} as="p" paras />              one <p> per paragraph
  *   <Text text={s.h2} />                                  inline
+ *   <Text text={s.h2} keep />                             headings: hyphenated compounds ("Sub-Zero",
+ *                                                         "built-in") and "Fisher & Paykel" never break
+ *                                                         across lines (wrapped in .nw; text unchanged)
  */
 import Fact from '../ui/Fact.astro';
 import { paragraphs, parse, type Seg } from '../../lib/copy';
@@ -18,8 +21,12 @@ interface Props {
   as?: 'p' | 'span' | 'div' | 'li' | 'dd' | 'figcaption';
   paras?: boolean;
   class?: string | undefined;
+  /** Headings: keep hyphenated compounds and brand names on one line (text-wrap: balance splits them). */
+  keep?: boolean;
 }
-const { text, as: Tag, paras = false, class: cls } = Astro.props;
+const { text, as: Tag, paras = false, class: cls, keep = false } = Astro.props;
+const KEEP = /(Fisher & Paykel|[\p{L}\d]{1,10}(?:-[\p{L}\d]{1,10})+)/u;
+const words = (v: string) => (keep ? v.split(KEEP).map((x, i) => ({ nw: i % 2 === 1, v: x })) : [{ nw: false, v }]);
 const { link } = await getData();
 const blocks = (paras && Tag ? paragraphs(text) : [text]).map(parse);
 type Flat = Extract<Seg, { t: 'text' | 'link' }>;
@@ -31,7 +38,7 @@ const href = (s: Extract<Seg, { t: 'link' }>) => (s.external ? s.href : link(s.h
   blocks.map((segs) => {
     const one = (s: Seg) =>
       s.t === 'text' ? (
-        s.v
+        words(s.v).map((w) => (w.nw ? <span class="nw">{w.v}</span> : w.v))
       ) : s.t === 'fact' ? (
         <Fact k={s.k} />
       ) : s.t === 'link' ? (

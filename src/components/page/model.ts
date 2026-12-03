@@ -8,7 +8,7 @@ import { allowed, factsKnown, plainText, attrText, type Requires } from '../../l
 import { getAreas, getBrands, getFaqs, getServices, getSymptoms, type Area, type Brand, type Service, type Symptom } from '../../lib/content';
 import { hvacEnabled, IS_PREVIEW } from '../../lib/facts';
 import { jobsFor } from '../../lib/jobs';
-import { getPages, linker, routeOf, type Block, type FaqItem, type Page, type Section, type Source } from '../../lib/pages';
+import { getPages, linker, routeOf, type Block, type BlockOf, type FaqItem, type Page, type Section, type Source } from '../../lib/pages';
 import { routes } from '../../lib/site';
 import type { MachineId } from '../../lib/taxonomy';
 
@@ -121,16 +121,70 @@ export interface ViewSection extends Section {
   blocks: Block[];
 }
 
-/** Sections that render, with their visible blocks and their running number ("01", "02"…). */
+/**
+ * Sections that render, with their visible blocks and their running number ("01", "02"…). A section whose
+ * blocks are all gated out drops, intro and all (its intro introduces content that is not there).
+ */
 export function viewSections(d: Data, page: Page, ctx: Ctx): ViewSection[] {
   const out: ViewSection[] = [];
   for (const s of page.sections) {
     if (!allowed(s)) continue;
     const blocks = s.blocks.filter((b) => blockVisible(d, b, ctx));
-    if (!blocks.length && !s.intro) continue;
+    if (!blocks.length && (s.blocks.length || !s.intro)) continue;
     out.push({ ...s, blocks, n: String(out.length + 1).padStart(2, '0') });
   }
   return out;
+}
+
+/** Short label of a section: its eyebrow without a writer's "NN /" prefix, else the id in words. */
+export function sectionLabel(s: Section): string {
+  const e = (s.eyebrow ?? '').replace(/^\s*\d{1,2}\s*\/\s*/, '').trim();
+  return e ? attrText(e) : s.id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+}
+
+/**
+ * Where zone A ends (index of the first zone B section). Zone A sits beside the pinned aside; zone B runs
+ * the full container width. The split follows what the aside illustrates:
+ *   service  through the last section with symptoms or the diagram legend (the drawing explains them)
+ *   brand    through the error codes, plus a model/serial label section right after them (the plate)
+ *   area     through the last coverage / water / climate section among the first five (the map)
+ *   others   no split: every section stays beside the aside (guides, cost, legal, pages)
+ * No match: the first three sections.
+ */
+export function zoneEnd(family: Page['family'], sections: ViewSection[]): number {
+  const has = (s: ViewSection, t: Block['type']) => s.blocks.some((b) => b.type === t);
+  const last = (list: ViewSection[], f: (s: ViewSection) => boolean) => list.reduce((k, s, i) => (f(s) ? i : k), -1);
+  let end: number;
+  if (family === 'service') end = last(sections, (s) => has(s, 'symptoms') || has(s, 'diagram'));
+  else if (family === 'brand') {
+    end = last(sections, (s) => has(s, 'codes'));
+    if (end >= 0 && /model|plate|label|tag|serial/.test(sections[end + 1]?.id ?? '')) end++;
+  } else if (family === 'area') end = last(sections.slice(0, 5), (s) => /^(coverage|water|climate|coast|inland-heat|heat)/.test(s.id));
+  else return sections.length;
+  return (end < 0 ? Math.min(3, sections.length) - 1 : end) + 1;
+}
+
+/** The page's closing band: the booking CTA of the last section, with that section's text when it has no other content. */
+export interface Close {
+  /** The absorbed section (its H2, intro and paragraphs print in the band), or null: the band shows the CTA alone. */
+  section: ViewSection | null;
+  paras: BlockOf<'p'>[];
+  cta: BlockOf<'cta'>;
+}
+
+/**
+ * Takes the last section's single `cta` block out into the closing band. A section that only had that CTA
+ * and paragraphs moves into the band whole; otherwise it stays (without the CTA) and the band shows the CTA
+ * text alone.
+ */
+export function splitClose(sections: ViewSection[]): { sections: ViewSection[]; close: Close | null } {
+  const last = sections.at(-1);
+  const ctas = last ? last.blocks.filter((b): b is BlockOf<'cta'> => b.type === 'cta') : [];
+  if (!last || ctas.length !== 1) return { sections, close: null };
+  const cta = ctas[0]!;
+  const rest = last.blocks.filter((b) => b !== cta);
+  if (rest.every((b) => b.type === 'p')) return { sections: sections.slice(0, -1), close: { section: last, paras: rest as BlockOf<'p'>[], cta } };
+  return { sections: [...sections.slice(0, -1), { ...last, blocks: rest }], close: { section: null, paras: [], cta } };
 }
 
 /**
@@ -155,7 +209,7 @@ export async function globalFaqs(): Promise<{ items: FaqItem[]; sources: Source[
     a: hvac && d.answerHvac ? d.answerHvac : d.answer,
     facts: d.facts ?? [],
     group: d.group ?? 'Good to know',
-    ...(d.requires ? { requires: d.requires } : {}),
+    ...(d.requires ? { requires: d.requires as FaqItem['requires'] } : {}),
   }));
   const live = items.filter((q) => allowed(q) && (IS_PREVIEW || factsKnown(q.facts)));
   const sources = all.filter((_, i) => live.includes(items[i]!)).flatMap((d) => d.sources ?? []);
@@ -189,16 +243,22 @@ export function faqLd(items: FaqItem[]): { question: string; answer: string }[] 
 
 export interface TocEntry {
   id: string;
+  /** Short label (section eyebrow). */
   label: string;
+  /** The full H2 (link title when it differs). */
+  title: string;
+  /** Running number, as printed on the section. */
+  n: string;
 }
 
 /** Id for the FAQ section that never collides with a JSON section id. */
 export const faqId = (page: Page): string => (page.sections.some((s) => s.id === 'faq') ? 'questions' : 'faq');
 
-export function toc(sections: ViewSection[], page: Page, faq: FaqItem[]): TocEntry[] {
+/** "On this page": the sections in render order, then the FAQ (faqN = its number). */
+export function toc(sections: ViewSection[], page: Page, faq: FaqItem[], faqN = ''): TocEntry[] {
   return [
-    ...sections.map((s) => ({ id: s.id, label: attrText(s.h2) })),
-    ...(faq.length ? [{ id: faqId(page), label: 'Questions' }] : []),
+    ...sections.map((s) => ({ id: s.id, label: sectionLabel(s), title: attrText(s.h2), n: s.n })),
+    ...(faq.length ? [{ id: faqId(page), label: 'Questions', title: 'Questions and answers', n: faqN }] : []),
   ];
 }
 

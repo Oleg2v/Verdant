@@ -1,0 +1,58 @@
+---
+/**
+ * Guides and the cost guide (no machine drawing): an editorial plate in the aside, above "On this page".
+ * The guide's first published figure (its first `stats` item, value + label, as the writer sourced it),
+ * then a spec list about the page itself: published, updated, reading time, sections, sources.
+ * Nothing here is a business claim; every value comes from the page JSON or is counted.
+ */
+import Text from './Text.astro';
+import { allowed } from '../../lib/copy';
+import { longDate, type Page } from '../../lib/pages';
+
+interface Props {
+  page: Page;
+  minutes: number;
+  sections: number;
+  sources: number;
+}
+const { page: p, minutes, sections, sources } = Astro.props;
+type Stat = { value: string; label: string; requires?: unknown };
+const stat = p.sections
+  .filter((s) => allowed(s))
+  .flatMap((s) => s.blocks)
+  .filter((b) => b.type === 'stats' && allowed(b))
+  .flatMap((b) => (b as { items: Stat[] }).items)
+  .find((i) => allowed(i as Parameters<typeof allowed>[0]));
+const rows: [string, string][] = [
+  ...(p.publishedAt && p.publishedAt !== p.updatedAt ? ([['Published', longDate(p.publishedAt)]] as [string, string][]) : []),
+  ['Updated', longDate(p.updatedAt)],
+  ['Reading time', `${minutes} min`],
+  ['Sections', String(sections)],
+  ...(sources ? ([['Sources', String(sources)]] as [string, string][]) : []),
+];
+---
+
+<div class="pg-gp" data-surface="ink">
+  {
+    stat && (
+      <p class="pg-gp__fig">
+        <span class="pg-gp__v tnum">
+          <Text text={stat.value} />
+        </span>
+        <span class="pg-gp__l label">
+          <Text text={stat.label} />
+        </span>
+      </p>
+    )
+  }
+  <dl class="pg-gp__spec">
+    {
+      rows.map(([k, v]) => (
+        <div>
+          <dt class="label">{k}</dt>
+          <dd class="tnum">{v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

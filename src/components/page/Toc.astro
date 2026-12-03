@@ -1,31 +1,38 @@
 ---
 /**
- * "On this page": a list of the H2s that actually render (model.toc()). Desktop: a sticky list in the
- * page aside. Mobile: a horizontal strip under the hero. No script: plain anchors (scroll-padding in
- * base.css keeps the heading clear of the sticky header).
+ * "On this page": the sections that actually render (model.toc()), in render order, with short labels (the
+ * section eyebrow, "Problems", "Parts"…); the full H2 is the link's title.
+ *   rail   desktop: a compact list pinned in the page aside, two columns filled top to bottom (short labels,
+ *          one line each) so it fits under the pinned figure without a scroll box of its own
+ *   strip  phones, tablets and short desktop windows: a horizontal chip strip under the hero, sticky under the
+ *          site header on phones (PageLayout), with a fade at the scroll edge
+ * Plain anchors (scroll-padding in base.css keeps the heading clear of the sticky header). The page script
+ * (PageLayout) marks the section in view with aria-current="location" in both variants.
  */
 import type { TocEntry } from './model';
 
 interface Props {
   items: TocEntry[];
+  variant: 'rail' | 'strip';
 }
-const { items } = Astro.props;
+const { items, variant } = Astro.props;
+const hid = `toc-${variant}-h`;
 ---
 
 {
   items.length > 1 && (
-    <nav class="toc" aria-labelledby="toc-h">
-      <p class="label toc__h" id="toc-h">
+    <nav class:list={['toc', `toc--${variant}`]} aria-labelledby={hid} data-toc>
+      <p class:list={['label toc__h', { 'visually-hidden': variant === 'strip' }]} id={hid}>
         On this page
       </p>
-      <ol role="list" class="toc__list">
-        {items.map((t, i) => (
+      <ol role="list" class="toc__list" style={variant === 'rail' ? `--rows: ${Math.ceil(items.length / 2)}` : undefined}>
+        {items.map((t) => (
           <li>
-            <a href={`#${t.id}`}>
+            <a href={`#${t.id}`} title={t.title !== t.label ? t.title : undefined}>
               <span class="toc__n tnum" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
+                {t.n}
               </span>
-              <span>{t.label}</span>
+              <span class="toc__t">{t.label}</span>
             </a>
           </li>
         ))}

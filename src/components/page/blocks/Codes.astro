@@ -2,9 +2,15 @@
 /**
  * Brand pages: an error-code table set like a service manual page: mono code column, meaning, the safe
  * check an owner can do, the likely part. Every code is cited (manufacturer documentation) in `source`.
+ * Fixed column widths (colgroup) so long indicator names never squeeze the meaning column; an indicator
+ * code ("Clean light flashes 3 times") prints as a sans row header with its qualifier in mono under it.
+ * Explicit table roles: in narrow containers the rows stack into cards (display: block), which would
+ * otherwise drop the table semantics. Long tables (7+ rows) show 4 rows on phones and a "Show all" button
+ * (page script in PageLayout; without JS every row shows).
  */
 import Text from '../Text.astro';
 import SourceLine from '../SourceLine.astro';
+import { allowed, type Requires } from '../../../lib/copy';
 import type { BlockOf } from '../../../lib/pages';
 
 interface Props {
@@ -13,45 +19,76 @@ interface Props {
 const { block: b } = Astro.props;
 const uid = `c-${Math.abs([...`${b.brand}${b.appliance}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36)}`;
 const caption = b.caption ?? `${b.brand} ${b.appliance}: error codes and indicators`;
+const rows = b.rows.filter((r) => allowed(r as { requires?: Requires }));
+/** "E15" stays a mono chip; "Clean light flashes (3 blinks)" -> name + mono qualifier. */
+const split = (code: string): { chip: boolean; name: string; q: string | null } => {
+  if (code.length <= 12 && !/\s/.test(code.trim())) return { chip: true, name: code, q: null };
+  const m = /^(.+?)\s*(?:\(([^)]+)\)|[,:;–—]\s*(.+))$/.exec(code);
+  return m ? { chip: false, name: m[1]!, q: (m[2] ?? m[3] ?? '').trim() || null } : { chip: false, name: code, q: null };
+};
+const fold = rows.length >= 7;
 ---
 
-<figure class="b-codes">
+<figure class="b-codes" data-codes-more={fold ? '' : undefined}>
   <div class="b-codes__bar label" aria-hidden="true">
     <span>Service manual</span>
-    <span class="tnum">{b.rows.length} codes</span>
+    <span class="tnum">{rows.length} codes</span>
   </div>
-  <div class="b-table__scroll" role="region" aria-labelledby={`${uid}-c`} tabindex="0">
-    <table>
+  <div class="b-table__scroll" data-scroll={`${uid}-c`}>
+    <table role="table">
       <caption id={`${uid}-c`}><Text text={caption} /></caption>
-      <thead>
-        <tr>
-          <th scope="col">Code</th>
-          <th scope="col">What it means</th>
-          <th scope="col">Safe check</th>
-          <th scope="col">Likely part</th>
+      <colgroup>
+        <col class="b-codes__w1" />
+        <col class="b-codes__w2" />
+        <col class="b-codes__w3" />
+        <col class="b-codes__w4" />
+      </colgroup>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Code</th>
+          <th scope="col" role="columnheader">What it means</th>
+          <th scope="col" role="columnheader">Safe check</th>
+          <th scope="col" role="columnheader">Likely part</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {
-          b.rows.map((r) => (
-            <tr>
-              <th scope="row" class="b-codes__code">
-                <code>{r.code}</code>
-              </th>
-              <td data-label="What it means">
-                <Text text={r.meaning} />
-              </td>
-              <td data-label="Safe check">
-                <Text text={r.check} />
-              </td>
-              <td class="b-codes__part" data-label="Likely part">
-                <Text text={r.part} />
-              </td>
-            </tr>
-          ))
+          rows.map((r) => {
+            const c = split(r.code);
+            return (
+              <tr role="row">
+                <th scope="row" role="rowheader" class:list={['b-codes__code', { 'b-codes__code--long': !c.chip }]}>
+                  {c.chip ? (
+                    <code>{c.name}</code>
+                  ) : (
+                    <>
+                      <span class="b-codes__name">{c.name}</span>
+                      {c.q && <span class="b-codes__q">{c.q}</span>}
+                    </>
+                  )}
+                </th>
+                <td role="cell" data-label="What it means">
+                  <Text text={r.meaning} />
+                </td>
+                <td role="cell" data-label="Safe check">
+                  <Text text={r.check} />
+                </td>
+                <td role="cell" class="b-codes__part" data-label="Likely part">
+                  <Text text={r.part} />
+                </td>
+              </tr>
+            );
+          })
         }
       </tbody>
     </table>
   </div>
+  {
+    fold && (
+      <button type="button" class="b-codes__all btn btn--line" hidden>
+        Show all {rows.length} codes
+      </button>
+    )
+  }
   <SourceLine items={b.source} />
 </figure>

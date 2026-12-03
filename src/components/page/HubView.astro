@@ -5,12 +5,15 @@
  * (its sections render after the index, its FAQ after that). Without the JSON the hub still renders, with
  * the master-strategy §4 title, description and H1 (HUB_DEFAULTS).
  * JSON-LD: CollectionPage + ItemList of the pages the hub links, BreadcrumbList, FAQPage (visible only).
+ * Slot "figure": a hero-side plate (PageLayout aside, hero mode: beside the hero only). The last JSON
+ * section's booking CTA becomes the closing band (model.splitClose), sources go to the end matter.
  */
 import PageLayout from './PageLayout.astro';
 import Section from './Section.astro';
 import FaqList from './FaqList.astro';
 import SourcesList from './SourcesList.astro';
-import { faqId, faqLd, getData, num, viewFaq, viewSections, viewSources, type Ctx } from './model';
+import CloseBand from './CloseBand.astro';
+import { faqId, faqLd, getData, num, splitClose, viewFaq, viewSections, viewSources, type Ctx } from './model';
 import { attrText } from '../../lib/copy';
 import { IS_PREVIEW } from '../../lib/facts';
 import { getPage, HUB_DEFAULTS, HUB_ROUTE, noindexReason, type HubId } from '../../lib/pages';
@@ -34,7 +37,8 @@ const entry = await getPage('hub', id);
 const p = entry?.data;
 const def = HUB_DEFAULTS[id];
 const ctx: Ctx = { family: 'hub', path };
-const sections = p ? viewSections(d, p, ctx).map((s, i) => ({ ...s, n: num(indexSections + i + 1) })) : [];
+const { sections, close } = splitClose(p ? viewSections(d, p, ctx).map((s, i) => ({ ...s, n: num(indexSections + i + 1) })) : []);
+const figure = Astro.slots.has('figure');
 const faq = p ? viewFaq(p) : [];
 const sources = p ? viewSources(p.sources) : [];
 let n = indexSections + sections.length;
@@ -64,10 +68,13 @@ const nodes = [
   lead={p?.lead ?? def.lead}
   book={{ source: `hub-${id}-hero` }}
   status={id !== 'guides'}
-  wide
+  asideMode="hero"
+  asideLabel={`${name} at a glance`}
 >
+  {figure && <slot name="figure" slot="aside" />}
   <slot />
   {sections.map((s) => <Section section={s} ctx={ctx} />)}
   {faq.length > 0 && p && <FaqList id={faqId(p)} n={num(++n)} items={faq} />}
-  {sources.length > 0 && <SourcesList n={num(++n)} items={sources} />}
+  {close && <CloseBand slot="close" close={close} ctx={ctx} />}
+  {sources.length > 0 && <SourcesList slot="end" n={num(++n)} items={sources} />}
 </PageLayout>

@@ -1,8 +1,10 @@
 ---
 /**
  * Spec-sheet table: <caption>, column headers with scope, the first column as row headers, numeric columns
- * right-aligned in tabular figures, a source line under it. Scrolls inside its own focusable region on
- * narrow screens (keyboard reachable, labelled by the caption); tables of 3+ columns stack into cards there.
+ * right-aligned in tabular figures, a source line under it. When it is wider than its column, the page
+ * script turns the scroll wrapper into a focusable region labelled by the caption ([data-scroll]); tables
+ * of 3+ columns stack into cards in narrow containers instead. Explicit table roles keep the semantics when
+ * the stacked layout sets display: block on the table elements.
  */
 import Text from '../Text.astro';
 import { plainText } from '../../../lib/copy';
@@ -21,31 +23,31 @@ const labels = b.head.map((h) => plainText(h) ?? undefined);
 ---
 
 <figure class:list={['b-table', { 'b-table--wide': wide }]}>
-  <div class="b-table__scroll" role="region" aria-labelledby={`${uid}-c`} tabindex="0">
-    <table>
+  <div class="b-table__scroll" data-scroll={`${uid}-c`}>
+    <table role="table">
       <caption id={`${uid}-c`}><Text text={b.caption} /></caption>
-      <thead>
-        <tr>
+      <thead role="rowgroup">
+        <tr role="row">
           {
             b.head.map((h, i) => (
-              <th scope="col" class:list={{ 'is-num': num.has(i) }}>
+              <th scope="col" role="columnheader" class:list={{ 'is-num': num.has(i) }}>
                 <Text text={h} />
               </th>
             ))
           }
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {
           b.rows.map((r) => (
-            <tr>
+            <tr role="row">
               {r.map((c, i) =>
                 i === 0 ? (
-                  <th scope="row">
+                  <th scope="row" role="rowheader">
                     <Text text={c} />
                   </th>
                 ) : (
-                  <td class:list={{ 'is-num tnum': num.has(i) }} data-label={wide ? labels[i] : undefined}>
+                  <td role="cell" class:list={{ 'is-num tnum': num.has(i) }} data-label={wide ? labels[i] : undefined}>
                     <Text text={c} />
                   </td>
                 ),

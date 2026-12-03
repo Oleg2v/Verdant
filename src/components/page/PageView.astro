@@ -10,9 +10,14 @@
  *   area     aside = AreaMap with the area accented; hero spec sheet; Place + Service JSON-LD; index gate
  *   guide    editorial: Updated line, optional byline, Article JSON-LD; drawing pinned if hero.machine
  *   cost     as guide; status line with the diagnostic fee
- *   page     faq / reviews / about / contact / thanks (thanks: noindex, no CTAs)
+ *   page     faq / reviews / about / contact / thanks (thanks: noindex, no CTAs); contact: a hero-side
+ *            spec sheet of the contact facts (ContactSheet)
  *   legal    plain prose, preview-only counsel-review marker, no CTAs
- * After the JSON sections: FAQ (if any), related links, sources, then the brand disclaimer.
+ * Render order (PageLayout zones): zone A = the family's core sections, beside the pinned aside
+ * (model.zoneEnd); zone B ("wide") = the remaining sections, the FAQ and related links at full width
+ * (a section with the shared process block becomes a full-bleed ink band); the closing band ("close") =
+ * the last section's booking CTA (model.splitClose); end matter ("end") = sources, brand disclaimer.
+ * Section numbers and the TOC follow that order.
  */
 import PageLayout, { type BookPrefill } from './PageLayout.astro';
 import Section from './Section.astro';
@@ -24,7 +29,10 @@ import MachineFigure from './MachineFigure.astro';
 import BrandPlate from './BrandPlate.astro';
 import AreaFigure from './AreaFigure.astro';
 import SpecSheet from './SpecSheet.astro';
-import { faqId, faqLd, getData, globalFaqs, num, toc, viewFaq, viewSections, viewSources, type Ctx } from './model';
+import CloseBand from './CloseBand.astro';
+import GuidePlate from './GuidePlate.astro';
+import ContactSheet from './ContactSheet.astro';
+import { faqId, faqLd, getData, globalFaqs, num, splitClose, toc, viewFaq, viewSections, viewSources, zoneEnd, type Ctx, type ViewSection } from './model';
 import { attrText, plainText } from '../../lib/copy';
 import { IS_PREVIEW } from '../../lib/facts';
 import { noindexReason, routeOf, type PageEntry } from '../../lib/pages';
@@ -62,15 +70,19 @@ const machine = (p.hero?.machine ?? service?.data.machine) as MachineId | undefi
 const pinned = machine && (fam === 'service' || fam === 'guide' || fam === 'cost') ? machine : undefined;
 const ctx: Ctx = { family: fam, path, pinned, area, brand, service };
 
-const sections = viewSections(d, p, ctx);
+const { sections, close } = fam === 'legal' || p.id === 'thanks' ? { sections: viewSections(d, p, ctx), close: null } : splitClose(viewSections(d, p, ctx));
+const split = zoneEnd(fam, sections);
+const isProcess = (s: ViewSection) => s.blocks.some((b) => b.type === 'shared' && b.block === 'process');
+const zoneA = sections.slice(0, split);
+const zoneB = sections.slice(split).map((s) => (isProcess(s) ? { ...s, surface: 'ink' as const } : s));
 // /faq/ also carries the faqs.json "global" questions (they are on no other URL).
 const global = p.id === 'faq' && fam === 'page' ? await globalFaqs() : { items: [], sources: [] };
 const faq = [...viewFaq(p), ...global.items];
 const sources = viewSources(p.sources, global.sources);
-const tocItems = (p.toc ?? sections.length >= 4) ? toc(sections, p, faq) : [];
 let n = sections.length;
 const next = () => num(++n);
 const faqN = faq.length ? next() : '';
+const tocItems = (p.toc ?? sections.length >= 4) ? toc(sections, p, faq, faqN) : [];
 const hasRelated = Boolean(p.related && Object.values(p.related).some((v) => Array.isArray(v) && v.length));
 const relN = hasRelated ? next() : '';
 const srcN = sources.length ? next() : '';
@@ -112,6 +124,9 @@ const book: BookPrefill | false =
         source: `${fam === 'service' ? 'svc' : fam}-${p.id}-hero`,
       };
 const status = ['service', 'brand', 'area', 'cost'].includes(fam) || p.id === 'contact';
+// Guides and the cost guide without a machine drawing: an editorial plate (key figure + facts about the page).
+const guidePlate = (fam === 'guide' || fam === 'cost') && !pinned;
+const contact = fam === 'page' && p.id === 'contact';
 
 const words = [p.h1, p.lead ?? '', ...sections.flatMap((s) => [s.h2, s.intro ?? '', ...s.blocks.map((b) => JSON.stringify(b))])]
   .join(' ')
@@ -200,7 +215,9 @@ const nodes: Array<Node | undefined> = [
   book={book}
   status={status}
   toc={tocItems}
-  asideLabel={pinned ? 'Parts diagram' : brand ? `${brand.data.name} product lines` : area ? `${area.data.name} on the service-area map` : undefined}
+  asideLabel={pinned ? 'Parts diagram' : brand ? `${brand.data.name} product lines` : area ? `${area.data.name} on the service-area map` : guidePlate ? 'About this guide' : contact ? 'Contact details' : undefined}
+  pinFigure={Boolean(pinned)}
+  asideMode={contact ? 'hero' : 'pin'}
   updated={fam === 'guide' || fam === 'cost' || fam === 'legal' ? p.updatedAt : undefined}
   author={fam === 'guide' ? p.author : undefined}
 >
@@ -208,6 +225,8 @@ const nodes: Array<Node | undefined> = [
   {pinned && <MachineFigure slot="aside" machine={pinned} highlight={p.hero?.highlight} />}
   {brand && <BrandPlate slot="aside" brand={brand} />}
   {area && <AreaFigure slot="aside" area={area} />}
+  {contact && <ContactSheet slot="aside" />}
+  {guidePlate && <GuidePlate slot="aside" page={p} minutes={minutes} sections={sections.length} sources={sources.length} />}
 
   {
     fam === 'legal' && IS_PREVIEW && (
@@ -216,9 +235,11 @@ const nodes: Array<Node | undefined> = [
       </p>
     )
   }
-  {sections.map((s) => <Section section={s} ctx={ctx} />)}
-  {faq.length > 0 && <FaqList id={faqId(p)} n={faqN} items={faq} />}
-  {hasRelated && p.related && <Related n={relN} related={p.related} />}
-  {sources.length > 0 && <SourcesList n={srcN} items={sources} />}
-  {brand && <BrandDisclaimer n={discN} brand={brand} />}
+  {zoneA.map((s) => <Section section={s} ctx={ctx} />)}
+  {zoneB.map((s) => <Section slot="wide" section={s} ctx={ctx} />)}
+  {faq.length > 0 && <FaqList slot="wide" id={faqId(p)} n={faqN} items={faq} />}
+  {hasRelated && p.related && <Related slot="wide" n={relN} related={p.related} />}
+  {close && <CloseBand slot="close" close={close} ctx={ctx} />}
+  {sources.length > 0 && <SourcesList slot="end" n={srcN} items={sources} />}
+  {brand && <BrandDisclaimer slot="end" n={discN} brand={brand} />}
 </PageLayout>

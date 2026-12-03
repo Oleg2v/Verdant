@@ -113,7 +113,8 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
 </Base>
 ```
 
-- Exactly **one `<h1>`**. It is visible at first paint and is the LCP element: never `opacity:0`, never animated in.
+- Exactly **one `<h1>`**. It is visible at first paint and should be the LCP element: never `opacity:0`, never animated in.
+  - Template pages split the JSON `lead` into a standfirst (its first sentence) and the rest, so the H1 stays the largest first paint. A page whose H1 is short and whose lead is long can still report the lead as LCP. That is fixed in the copy (shorten the lead), not in the template; §7.6 lists the pages.
 - Links always use the final URL form, `routes.*` with a trailing slash. No `.html`.
 - `temp` (`cold | heat | neutral`) sets `data-temp` on `<html>`, which sets `--accent`. It can also be set on any element.
 - Use the gated getters in `lib/content.ts`, not `getCollection()`.
@@ -146,7 +147,7 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
 
 ### 3.4 JavaScript and CSP
 
-- CSP: Astro emits a hash-only policy as a `<meta>`; at build end the `site:build-mode` integration moves it into a **per-route `_headers` rule** (plus `frame-ancestors 'none'`) and strips the meta. `404.html` keeps its meta. Cloudflare allows 100 `_headers` rules: revisit past about 90 pages. Scripts are **hash-only** and styles allow `'unsafe-inline'`. As a result:
+- CSP: Astro emits a hash-only policy as a `<meta>`; at build end the `site:build-mode` integration strips the meta and writes **one site-wide `/*` rule** in `_headers` (`mergeCsp` in `src/lib/headers.mjs`: the union of every page's script hashes, plus `frame-ancestors 'none'`). Only if two page policies differ in another directive does it fall back to one rule per route (Cloudflare allows 100 rules). `404.html` keeps its meta. Scripts are **hash-only** and styles allow `'unsafe-inline'`. As a result:
   - Use normal `<script>` tags in components. Astro bundles them, hashes them and allow-lists them.
   - **No `is:inline` executable scripts, no `define:vars` on scripts, no `onclick=` attributes.** CSP blocks them, the browser logs a console error, and Best Practices drops below 100.
   - Inline `style="--dx:4px"` attributes are fine; diagrams use them.
@@ -268,9 +269,11 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
   - BHGS registration;
   - hours;
   - a CSLB licence, or `features.hvac=false`.
-  - the diagnostic fee (rendered on the home page; enforced when the page renders, not at build start).
-  - `brand.confirmed: true` and every `policies.*` value (true or false);
+  - the diagnostic fee (`pricing.diagnosticFee`) and `pricing.feeCreditedToRepair`;
+  - `brand.confirmed: true` and every `policies.*` value (true or false), including `policies.noSecondVisitFee`;
   - with `smsEnabled: true`, `sms.maxPerRequest`.
+
+  The list is `REQUIRED_PRODUCTION_FACTS` in `src/lib/facts-guard.mjs`, checked at build start. `KNOWN_IN_PRODUCTION` (that list plus `address.full`) is the set of keys that page copy may use in `{{fact:}}`, `{{if:}}` and `{{claim:}}` without a `requires` gate. The content validator errors on any other ungated key (§7.4).
 
 ---
 
@@ -285,8 +288,13 @@ Every page in `docs/PAGE-CONTENT-CONTRACT.md` §1 renders from its JSON. The tem
 | Collection | `src/content.config.ts` `pages` | Glob over `src/content/pages/**/*.json`, id `<folder>/<file>`. `looseObject` schemas; contract §5 extensions included. |
 | Gated getters | `src/lib/pages.ts` | `getPages(family?)` / `getPage(family, id)` apply `status` (published everywhere, `review` in preview only, `draft` never), `requires`, and "the entity exists" (services / brands / areas collections). Also: `routeOf`, `builtRoutes()`, `areaIndexable(id)`, `noindexReason(route)`, `linker()`, `HUB_DEFAULTS`. |
 | Routes | `src/pages/[slug].astro` (service, cost, misc, legal), `brands/[brand].astro`, `service-areas/[area].astro`, `guides/[guide].astro`, the four hub `index.astro` | `getStaticPaths` comes from the getters, so a route exists only when its JSON is live. Hubs always build (`HubView`, with `HUB_DEFAULTS` when there is no `hubs/<id>.json`). |
-| Frame | `src/components/page/PageLayout.astro` | Breadcrumbs, the family hero (the H1 is the LCP; CTA pair with `data-hero-ctas`; Book prefill via `data-book`), the aside (figure / brand plate / spec sheet / TOC), and the late CSS link after the hero. |
-| Page / hub view | `PageView.astro`, `HubView.astro`, `model.ts` | Build sections, numbering, FAQ, related, sources, brand disclaimer and JSON-LD from one view model. |
+| Frame | `src/components/page/PageLayout.astro` | Breadcrumbs, the family hero (H1 + standfirst; CTA pair with `data-hero-ctas`; Book prefill via `data-book`), the late CSS link after the hero, the TOC strip, then zone A (`.pg__za`: aside + main), and the slots `wide` (zone B), `close` (closing band) and `end` (sources, disclaimer). Props `asideMode` (`pin`: the aside sticks beside zone A; `hero`: it sits beside the hero only, for `/contact/` and hubs), `pinFigure`, `toc`. |
+| Zones | `model.zoneEnd(family, sections)` | Zone A sits beside the aside; zone B runs full width. Service: through the last section with `symptoms` or `diagram`. Brand: through the last `codes` section, plus a following section whose id matches `model|plate|label|tag|serial`. Area: the last coverage / water / climate / coast / heat section among the first five. Other families: no split. No match: the first three sections. In zone B a section holding the shared `process` block becomes a full-bleed ink band. |
+| Closing band | `CloseBand.astro`, `model.splitClose()` | The last section's single `cta` becomes the ink band before the end matter (not on legal pages or `/thanks/`). A section whose other blocks are only `p` moves into the band whole (H2, intro, paragraphs); otherwise the band shows the CTA text alone under a "Book a repair" heading. The card: Book (prefilled like a `cta` block), Call (`<Fact>`), and the home hero status line under the same gates. |
+| Asides | `MachineFigure`, `BrandPlate`, `AreaFigure`, `GuidePlate`, `ContactSheet`; hub `figure` slot | Service: the pinned section drawing (parts light up from the symptom card under the reading line, from hover/focus on `[data-hl]`, or from `#symptom` in the URL). Guide and cost without a machine: `GuidePlate` (the first allowed `stats` item, then published/updated, reading time, sections, sources). `/contact/`: `ContactSheet` (phone, text when SMS is on, hours when known, email, address, BHGS, all `<Fact>`). Hubs pass a `figure` slot: services icon index, brands tier plate, the area map. |
+| TOC | `Toc.astro` (`variant="rail"\|"strip"`), `model.toc()` | Labels from the section `eyebrow` (number prefix stripped), else the id. The rail is two columns (filled top to bottom) under the aside figure; the strip is a sticky scroller under the header. The rail shows at `(min-width: 64rem) and (min-height: 47.5rem)`, the strip otherwise. |
+| Page script | `PageLayout.astro` `<script>` (`afterActivation`) | TOC `aria-current="location"` and strip auto-scroll; a `[data-scroll]` wrapper becomes a focusable `role=region` only while it actually scrolls; on phones, `details.sym__fold` close except the first card and the `#target` card, and `codes` tables of 7+ rows fold to 4 with a "Show all N codes" button. |
+| Page / hub view | `PageView.astro`, `HubView.astro`, `model.ts` | Build sections, numbering, FAQ (plus the `faqs.json` global questions on `/faq/`), related, sources, brand disclaimer and JSON-LD from one view model. |
 | Blocks | `Block.astro` → `blocks/*.astro` | One component per contract §3 block. `Text.astro` renders copy tokens and links through the linker. |
 
 ### 7.2 Gates (production)
@@ -308,22 +316,28 @@ Every page in `docs/PAGE-CONTENT-CONTRACT.md` §1 renders from its JSON. The tem
 ### 7.3 CSS
 
 - **Two layers.** Critical CSS is the inline layout CSS plus component-scoped styles. `src/styles/page.css` is the late sheet: it imports `sections.css` and is linked in the body after the hero.
-- **Budgets.** Measured on the preview build: critical CSS 5.8–6.2 KB and late CSS 7.9 KB (zstd), against 15 KB each.
+- **Budgets.** Measured on the preview build: late CSS 10.3 KB (zstd) against 15 KB; every page within its inline budget (home 30.4 KB HTML against the 31 KB preview allowance).
 - **Gotchas found while building:**
   - Put `container-type: inline-size` on a wrapper (`.pg-fig__plate`, `.b-map`…), never on the `<svg>`. Containment on a replaced element drops its aspect ratio, which shows up as a 300×150 diagram.
   - Grid items that hold a nowrap row, like the mobile TOC, need `min-width: 0`. Without it the page scrolls sideways.
   - `table` blocks with 3 or more columns, and all `codes` tables, stack into labelled cards when their container is under 36rem wide. The visually hidden `thead` keeps the headers for assistive tech, and the labels use `content: attr(data-label) / ''`.
-  - Code cells use `overflow-wrap: break-word`, not `anywhere`. `anywhere` lets auto table layout crush the column to one character.
+  - `codes` tables use `table-layout: fixed` with a `colgroup` (`.b-codes__w1`–`4`). A short code renders as a chip; a long indicator name splits into the name plus a mono qualifier. Auto layout let one long cell crush the other columns.
+  - The desktop frame (≥64rem) is a 12-column grid with **explicit rows** (hero 1, strip 2, main 3, aside 1 / span 3, wide 4, close 5, end 6). Without them auto-placement pulled the closing band into row 2 on hubs. `.pg__za` is `display: contents` there. Below 64rem `.pg` is a block box so `position: sticky` works: the strip sticks at `--header-h`, the `pg--fig` plate at `--header-h + --strip-h`.
+  - Phone figure plate (`pg--fig`): `height: min(17svh, 9rem)`, a cropped thumbnail of the drawing with callouts, leaders and frame hidden, and the lit parts' names in text (`[data-parts]`, fixed height so nothing shifts).
+  - Full-bleed bands (zone B process, closing band, hub plates) use `box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax)`, no wrapper and no horizontal scroll. Text on them uses the ink-surface tokens; Lighthouse caught `graphite` on ink once.
+  - Headings render through `<Text keep>`: hyphenated compounds and "Fisher & Paykel" are wrapped in `.nw` so `text-wrap: balance` cannot split them.
 - **Motion** lives only inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`. The forced-colors rules sit at the end of `page.css`.
 
 ### 7.4 Checks
 
 - `scripts/check-page-content.mjs` validates the contract §5 extensions (`publishedAt`, `spec`, `faq[].group`, `cta.label`, `codes.caption`). Sources inside `spec` are part of the URL check. Fixed bug: a string `cta.source` was being treated as an array of sources.
+- **Gate check** (same script): a `{{fact:}}`, `{{if:}}` or `{{claim:}}` key outside `KNOWN_IN_PRODUCTION` is an **error** unless an enclosing object gates it (`requires.facts`, `requires.claims`, a FAQ item's `facts`, or `requires.feature: "hvac"` for `licenses.cslb`). Such a token would otherwise crash the production build with `MissingFactError`.
 - `scripts/check-seo.mjs` now also checks these:
   - every page below home has a visible `nav[aria-label=Breadcrumb]` and a BreadcrumbList;
   - every FAQPage question is visible on the page;
   - in production, the sitemap lists no noindex page;
   - each page's `primaryKeyword` appears in its title and H1. This one is advisory in both modes, because titles and H1s are master strategy §4 verbatim.
+  - `_redirects` must not shadow a built file (Cloudflare runs redirects before assets). The only allowed form is `/x/index.html → /x/`.
 - `scripts/check-budgets.mjs` covers every built page automatically.
 - `scripts/lh-batch.mjs --serve` caches compressed bodies, so restart it after every rebuild. A stale server once served CSS as `text/html`.
 
@@ -332,15 +346,19 @@ Every page in `docs/PAGE-CONTENT-CONTRACT.md` §1 renders from its JSON. The tem
 - **Snapshot** as in §3.6, then delete every page JSON that fails `node scripts/check-page-content.mjs <file>` (run from the repo root). Writers may be mid-edit.
 - **Fixtures.** A family with no valid file gets a fixture inside the scratch copy only.
 - **Production gate test.** In a second scratch copy, add dummy facts to the scratch `business.json`, then build without `PUBLIC_PREVIEW`. To prove the gate opens, also set `ownerConfirmed: true` on one city and add a one-line scratch `jobs.json`.
-- **Result at hand-off:**
-  - 9 of 10 cities are noindex, out of the sitemap and `llms.txt`, and never linked; the one opened city is indexable and linked.
-  - Guides stays out of the nav with 2 live guides.
-  - `/la-jolla` redirects 302 to `/service-areas/`.
-  - Home is 29.7 KB zstd.
+- **Result at hand-off (fix pass, production test with dummy facts and no opened city):**
+  - Build and audit pass: 0 placeholders, budgets within (home 27.4 KB zstd), `_headers` holds 10 rules with one CSP.
+  - No `/404` redirect. `/cardiff` → `/service-areas/` 302 (Encinitas is noindex); `/utc` → `/service-areas/` 301.
+  - Area pages and `/thanks/` carry `noindex, follow`; they are out of the sitemap and `llms.txt` and never linked.
+  - `/service-areas/` has no ItemList while every city is noindex (correct: the list would be empty).
+  - The reviewer audit's remaining errors are all `redirect-noindex`: canonical-form redirects (`/x` → `/x/`) to noindex area pages. They are by design.
 
 ### 7.6 Status at hand-off
 
-- **Lighthouse** (`--runs 1`): 100/100/100/100 on mobile and desktop for one page of every family plus home, 44 page/form combinations. Zero console errors.
-- **LCP:** about 1.05 s on mobile and about 0.28 s on desktop.
-- **Audit and type check:** `astro check` has 0 errors. The preview audit passes.
-- **Known production blocker:** home links to brand pages that are not written yet (Samsung, LG, Whirlpool, GE).
+- **Lighthouse** (`--runs 1`, fix pass): 100/100/100/100 on mobile and desktop for one page per family and every hub. 32 page/form combinations: `/refrigerator-repair/`, `/washer-repair/`, `/brands/miele/`, `/brands/dacor/`, `/service-areas/la-jolla/`, `/guides/appliance-lifespan/`, `/appliance-repair-cost/`, `/faq/`, `/contact/`, `/about/`, `/privacy/`, `/services/`, `/brands/`, `/service-areas/`, `/guides/`, `/book/`. Zero console errors. LCP is about 1.05 s on mobile and about 0.29 s on desktop; CLS is 0.
+- **LCP element** (puppeteer sweep of every route, both forms): the H1 is the LCP on 88 of 102 page/form combinations, up from 30 of 94 before the fix pass. The others have a short H1 over a long lead, a copy fix (contract §5, LCP note):
+  - mobile, the standfirst: `/contact/`, `/oven-repair/`, `/privacy/`, `/reviews/`, `/service-areas/carlsbad/`, `/service-areas/poway/`, `/services/`;
+  - mobile, the rest of the lead: `/brands/`, `/guides/repair-or-replace-appliance/`, `/terms/`;
+  - desktop: `/services/` (standfirst), `/reviews/` (its first section intro), `/contact/` (its first section H2, which sits in the first viewport because the contact aside stays beside the hero);
+  - home `/` (mobile; the home page is not a template page).
+- **Audit and type check:** `astro check` has 0 errors, 0 warnings and 0 hints. The preview audit passes. Content check: 49 files, 0 errors, 4 warnings.

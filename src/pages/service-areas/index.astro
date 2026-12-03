@@ -1,7 +1,8 @@
 ---
 /**
  * /service-areas/ hub:
- *   01 the AreaMap drawing beside the city and community pages (areas.json page:true), each with ZIPs and
+ *   hero: the AreaMap drawing (hero-side plate);
+ *   01 the city and community pages (areas.json page:true), each with ZIPs and
  *      the sub-areas it covers; a city whose page is not built, or is held back by the area index gate in
  *      production, prints as plain text;
  *   02 the City of San Diego: the home page covers it, its neighborhoods are listed (no pages);
@@ -35,12 +36,12 @@ const items = cities.filter((c) => c.href).map((c) => ({ name: c.a.data.name, pa
 ---
 
 <HubView id="service-areas" name="Service areas" items={items} indexSections={3} temp="cold">
+  <figure slot="figure" class="hub-areas__map">
+    <AreaMap id="hub-map" />
+    <figcaption class="label hub-areas__cap">{sa.mapCaption}</figcaption>
+  </figure>
   <IndexSection id="area-pages" n="01" label="Cities and communities" title="City and community pages">
     <div class="hub-areas">
-      <figure class="hub-areas__map">
-        <AreaMap id="hub-map" />
-        <figcaption class="label hub-areas__cap">{sa.mapCaption}</figcaption>
-      </figure>
       <ol role="list" class="hub-areas__list">
         {
           cities.map(({ a, href, subs }, i) => (

@@ -1,17 +1,26 @@
 ---
 /**
- * The page frame for every JSON-driven page (contract §1) and the hubs.
+ * The page frame for every JSON-driven page (contract §1) and the hubs. Two zones, like the home page's
+ * rhythm of plates and full-bleed bands:
  *
- *   ┌ hero (crumbs, mono meta row, H1 = LCP, lead, CTAs [data-hero-ctas], status) ┐ ┌ aside ┐
- *   └ main: sections …                                                             ┘ └ sticky ┘
+ *   ┌ hero (crumbs, mono meta row, H1 = LCP, standfirst, CTAs [data-hero-ctas], status) ┐ ┌ aside ┐
+ *   ├ [TOC strip: phones, tablets, short desktop windows]                                 │ │ pinned│
+ *   └ zone A (default slot): the family's core sections                                   ┘ └───────┘
+ *   ═ zone B (slot "wide"): full container width: visit/price, links, FAQ, related…            ═
+ *   ▓ closing band (slot "close"): full-bleed ink, the page's booking CTA                      ▓
+ *   ─ end matter (slot "end"): sources, brand disclaimer                                       ─
  *
- * Desktop (>= 64rem): a 12-column grid, hero + main in columns 1-7, the aside in 9-12 spanning both rows
- * with a sticky inner (family figure + "On this page"). Mobile: one column in DOM order: hero, aside
- * (figure, then the TOC as a horizontal strip), main.
+ * Desktop (>= 64rem): 12 columns; hero and zone A in 1-7, the aside in 9-12 spanning hero + zone A, so the
+ * figure unpins exactly where its content stops being relevant. asideMode "hero": the aside sits beside the
+ * hero only (hubs, contact) and zone A takes the full width.
+ * Phones and tablets: one column in DOM order. `.pg` is a block box there (not a grid), so the TOC strip can
+ * stick under the site header for the whole page, and a pinned machine figure (pg--fig) sticks, compact,
+ * through zone A only (`.pg__za`).
  *
  * Critical CSS = this component (frame + hero) and Breadcrumbs. Everything after the hero waits for
  * src/styles/page.css, linked in the body right after the hero (same pattern as the home page), so the
- * H1 paints from inline CSS. The H1 is never animated.
+ * H1 paints from inline CSS. The H1 is never animated. The lead is split into a one-sentence standfirst and
+ * the rest in body size, so the H1 stays the largest text block in the first viewport.
  */
 import Base from '../../layouts/Base.astro';
 import home from '../../content/site/home.json';
@@ -56,8 +65,10 @@ interface Props {
   toc?: TocEntry[];
   /** Accessible name of the aside (when it holds a figure). */
   asideLabel?: string | undefined;
-  /** Wider main column (hubs with card grids). */
-  wide?: boolean;
+  /** pin: the aside spans hero + zone A, sticky (default). hero: beside the hero only. */
+  asideMode?: 'pin' | 'hero';
+  /** The aside holds a machine figure that sticks, compact, through zone A on phones. */
+  pinFigure?: boolean;
   /** "Updated <date>" line under the lead (guides, cost, legal). ISO date. */
   updated?: string | undefined;
   /** Byline (guides): a consenting technician. null/undefined = omitted. */
@@ -78,7 +89,8 @@ const {
   status = false,
   toc = [],
   asideLabel = 'Page details',
-  wide = false,
+  asideMode = 'pin',
+  pinFigure = false,
   updated,
   author,
 } = Astro.props;
@@ -90,10 +102,54 @@ const st = home.hero.status;
 const feeLine = status && allowed(st.fee) ? st.fee.text : null;
 const bookLine = hasFact('responseTime') || IS_PREVIEW ? st.book.withResponse : st.book.default;
 const tel = telHref();
+
+/**
+ * Standfirst: the lead's first sentence (>= 40 chars), the rest prints in body size. Splits only outside
+ * {{tokens}} and [links](…), never after a common abbreviation.
+ */
+function splitLead(s: string): [string, string | null] {
+  let depth = 0;
+  let link = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s.startsWith('{{', i)) {
+      depth++;
+      i++;
+      continue;
+    }
+    if (s.startsWith('}}', i)) {
+      depth = Math.max(0, depth - 1);
+      i++;
+      continue;
+    }
+    const c = s[i];
+    if (c === '[') link++;
+    else if (c === ']') link = Math.max(0, link - 1);
+    if (depth || link || !'.?!'.includes(c ?? '')) continue;
+    const m = /^["”’)]?\s+(?=[A-Z0-9“‘"])/.exec(s.slice(i + 1));
+    if (!m || /\b(?:U\.S|St|No|Mr|Ms|Dr|vs|approx|e\.g|i\.e)$/i.test(s.slice(Math.max(0, i - 6), i))) continue;
+    const a = s.slice(0, i + 1 + m[0].length).trim();
+    const b = s.slice(i + 1 + m[0].length).trim();
+    if (a.length >= 40) return b.length >= 30 ? [a, b] : [s, null];
+  }
+  return [s, null];
+}
+const [standfirst, leadRest] = lead ? splitLead(lead) : [undefined, null];
 ---
 
 <Base seo={seo} temp={temp} jsonLd={jsonLd} bodyClass={`pg-${family}`}>
-  <div class:list={['pg container', { 'pg--aside': hasAside, 'pg--wide': wide }]} data-family={family}>
+  <div
+    class:list={[
+      'pg container',
+      {
+        'pg--aside': hasAside,
+        'pg--hero-aside': hasAside && asideMode === 'hero',
+        'pg--figure': hasFigure,
+        'pg--fig': pinFigure && hasFigure,
+        'pg--toc': hasToc,
+      },
+    ]}
+    data-family={family}
+  >
     <header class="pg__hero" aria-labelledby="pg-title">
       <Breadcrumbs trail={trail} />
       {
@@ -111,8 +167,9 @@ const tel = telHref();
           </p>
         )
       }
-      <h1 id="pg-title" class="pg__h1"><Text text={h1} /></h1>
-      {lead && <Text text={lead} as="p" class="lead pg__lead" />}
+      <h1 id="pg-title" class="pg__h1"><Text text={h1} keep /></h1>
+      {standfirst && <Text text={standfirst} as="p" class="lead pg__lead" />}
+      {leadRest && <Text text={leadRest} as="p" class="pg__lead2" />}
       {
         (updated || author) && (
           <p class="pg__by label">
@@ -170,26 +227,132 @@ const tel = telHref();
       <slot name="hero-after" />
     </header>
     <link rel="stylesheet" href={pageCss} />
+    {hasToc && <Toc items={toc} variant="strip" />}
+    <div class="pg__za">
+      {
+        hasAside && (
+          <aside class="pg__aside" aria-label={hasFigure ? asideLabel : 'On this page'}>
+            <div class="pg__pin">
+              <slot name="aside" />
+              {hasToc && <Toc items={toc} variant="rail" />}
+            </div>
+          </aside>
+        )
+      }
+      <div class="pg__main">
+        <slot />
+      </div>
+    </div>
     {
-      hasAside && (
-        <aside class="pg__aside" aria-label={hasFigure ? asideLabel : 'On this page'}>
-          <div class="pg__pin">
-            <slot name="aside" />
-            {hasToc && <Toc items={toc} />}
-          </div>
-        </aside>
+      Astro.slots.has('wide') && (
+        <div class="pg__wide">
+          <slot name="wide" />
+        </div>
       )
     }
-    <div class="pg__main">
-      <slot />
-    </div>
+    <slot name="close" />
+    {
+      Astro.slots.has('end') && (
+        <div class="pg__end">
+          <slot name="end" />
+        </div>
+      )
+    }
   </div>
 </Base>
 
+<script>
+  /*
+   * Page behaviour shared by every template (one small module, cached across pages):
+   *  - "On this page": aria-current="location" on the entry of the section crossing the reading line, in the
+   *    rail and the strip (the strip scrolls its chip into view);
+   *  - wide tables: the scroll wrapper becomes a focusable, labelled region only while it actually scrolls;
+   *  - phones: symptom cards fold their checks into <details> (first card and a #target stay open), codes
+   *    tables show 4 rows and a "Show all" button. All of it is below the hero, so nothing visible moves.
+   */
+  import { afterActivation } from '../../scripts/motion';
+
+  afterActivation(() => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a[href^="#"]')];
+    const ids = [...new Set(links.map((a) => decodeURIComponent(a.hash.slice(1))))];
+    const targets = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+    if (targets.length) {
+      const seen = new Map<Element, boolean>();
+      let current = '';
+      const mark = () => {
+        const on = targets.filter((t) => seen.get(t)).at(-1)?.id ?? '';
+        if (on === current) return;
+        current = on;
+        for (const a of links) {
+          const is = a.hash.slice(1) === on;
+          if (is) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+          const strip = a.closest('.toc--strip .toc__list');
+          if (is && strip instanceof HTMLElement && strip.offsetParent) {
+            strip.scrollTo({ left: a.offsetLeft - strip.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+          }
+        }
+      };
+      // A section is "current" once its top passes 30% of the viewport, until the next one does.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) seen.set(e.target, e.boundingClientRect.top < innerHeight * 0.3);
+          mark();
+        },
+        { rootMargin: '0px 0px -70% 0px', threshold: [0, 1] },
+      );
+      for (const t of targets) io.observe(t);
+    }
+
+    for (const w of document.querySelectorAll<HTMLElement>('[data-scroll]')) {
+      const label = w.dataset.scroll ?? '';
+      const ro = new ResizeObserver(() => {
+        const scrolls = w.scrollWidth > w.clientWidth + 1;
+        w.toggleAttribute('tabindex', scrolls);
+        if (scrolls) {
+          w.tabIndex = 0;
+          w.setAttribute('role', 'region');
+          w.setAttribute('aria-labelledby', label);
+        } else {
+          w.removeAttribute('role');
+          w.removeAttribute('aria-labelledby');
+        }
+      });
+      ro.observe(w);
+    }
+
+    const phone = matchMedia('(max-width: 39.99rem)');
+    const fold = () => {
+      const hash = decodeURIComponent(location.hash.slice(1));
+      document.querySelectorAll<HTMLDetailsElement>('details.sym__fold').forEach((d, i) => {
+        d.open = !phone.matches || i === 0 || d.closest('.sym')?.id === hash;
+      });
+    };
+    fold();
+    phone.addEventListener('change', fold);
+    addEventListener('hashchange', () => {
+      const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const more = card?.querySelector<HTMLDetailsElement>('details.sym__fold');
+      if (more) more.open = true;
+    });
+
+    for (const c of document.querySelectorAll<HTMLElement>('[data-codes-more]')) {
+      const btn = c.querySelector<HTMLButtonElement>('.b-codes__all');
+      if (!btn) continue;
+      c.dataset.folded = '';
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        delete c.dataset.folded;
+        btn.hidden = true;
+        c.querySelector<HTMLElement>('tbody tr:nth-child(5) th')?.focus();
+      });
+    }
+  });
+</script>
+
 <style>
   .pg {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: block;
     padding-bottom: var(--section-s);
   }
   .pg__hero,
@@ -199,6 +362,9 @@ const tel = telHref();
   }
   .pg__hero {
     padding-block: var(--space-2) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+  :global(.nw) {
+    white-space: nowrap;
   }
 
   /* Eyebrow row: accent dot, mono label, coordinates on the right, a hairline below (home hero language). */
@@ -236,15 +402,24 @@ const tel = telHref();
   .pg__h1 {
     margin-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
     max-width: 18ch;
-    font-size: clamp(2.375rem, 1.45rem + 3.4vw, 4.25rem);
+    font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.5rem);
     font-weight: 780;
     font-stretch: 100%;
     line-height: 0.98;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
+  /* Standfirst: one sentence at lead size; the rest of the lead steps down to body size. */
   .pg__lead {
     margin-top: var(--space-5);
-    max-width: 46ch;
+    max-width: 44ch;
+  }
+  .pg__lead2 {
+    margin-top: var(--space-3);
+    max-width: 58ch;
+    font-size: var(--step-small);
+    line-height: 1.55;
+    color: var(--graphite);
   }
   .pg__by {
     display: flex;
@@ -277,16 +452,55 @@ const tel = telHref();
       flex: 1 1 100%;
     }
   }
+  /* Phones: the standfirst at body size, so the H1 stays the largest text block (the LCP element). */
+  @media (max-width: 39.99rem) {
+    .pg__lead {
+      font-size: var(--step-body);
+      line-height: 1.5;
+    }
+    .pg__lead2 {
+      font-size: 0.875rem;
+    }
+  }
 
   @media (min-width: 64rem) {
     .pg {
+      display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: auto 1fr;
       column-gap: var(--gutter);
+      align-items: start;
+    }
+    .pg__za {
+      display: contents;
     }
     .pg__hero,
-    .pg__main {
+    .pg__main,
+    .pg > :global(.toc--strip) {
       grid-column: 1 / span 7;
+    }
+    .pg__hero {
+      grid-row: 1;
+    }
+    .pg > :global(.toc--strip) {
+      grid-row: 2;
+    }
+    .pg__main {
+      grid-row: 3;
+    }
+    /* Explicit rows: auto-placement would pull a full-width block into a free row 2 (hero-mode aside). */
+    .pg__wide,
+    .pg__end,
+    .pg > :global(.pg-close) {
+      grid-column: 1 / -1;
+    }
+    .pg__wide {
+      grid-row: 4;
+    }
+    .pg > :global(.pg-close) {
+      grid-row: 5;
+    }
+    .pg__end {
+      grid-row: 6;
     }
     .pg:not(.pg--aside) .pg__main {
       grid-column: 1 / -1;
@@ -296,22 +510,25 @@ const tel = telHref();
     }
     .pg__aside {
       grid-column: 9 / -1;
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
+      align-self: stretch;
       padding-top: calc(var(--space-6) + 2.75rem);
+    }
+    .pg--hero-aside .pg__aside {
+      grid-row: 1;
+      align-self: start;
+    }
+    .pg--hero-aside .pg__main {
+      grid-column: 1 / -1;
     }
     .pg__pin {
       position: sticky;
       top: calc(var(--header-h) + var(--space-5));
       display: grid;
       gap: var(--space-6);
-      max-height: calc(100vh - var(--header-h) - var(--space-6));
-      max-height: calc(100dvh - var(--header-h) - var(--space-6));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      /* Room for focus rings inside the scroll box. */
-      padding: 4px;
-      margin: -4px;
+    }
+    .pg--hero-aside .pg__pin {
+      position: static;
     }
   }
 </style>

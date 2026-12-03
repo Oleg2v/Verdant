@@ -6,6 +6,9 @@
  * text, then three columns: what the technician checks, safe things to try first (symptom + page `check`),
  * when to stop and call. "Book this diagnosis" opens the booking sheet prefilled with machine + symptom.
  * Column headings and stop-list copy come from home.json diagnose (one wording site-wide).
+ * The three columns sit in <details open>: on phones the page script folds every card but the first (and a
+ * #target card) so the page stays scannable; from 40rem the summary is hidden and the columns always show.
+ * The card title keeps brand names and compounds unbroken (Text keep).
  */
 import home from '../../../content/site/home.json';
 import Text from '../Text.astro';
@@ -33,6 +36,7 @@ const items = symptomItems(d, b).map(({ s, more, check }, i) => {
   return { id: s.id, n: String(i + 1).padStart(2, '0'), slug, x, causes, more, check: check ?? [], guide };
 });
 const letter = (i: number) => String.fromCharCode(65 + i);
+const FOLD = 'Checks, safe steps and when to stop';
 ---
 
 <ol role="list" class="b-sym">
@@ -45,7 +49,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
           <span>{x.label}</span>
         </p>
         <h3 class="sym__title" id={`${slug}-h`}>
-          {x.title ?? x.label}
+          <Text text={x.title ?? x.label} keep />
         </h3>
         {x.summary && <p class="sym__sum">{x.summary}</p>}
         <p class="sym__k label">{dx.partsHeading}</p>
@@ -63,6 +67,8 @@ const letter = (i: number) => String.fromCharCode(65 + i);
           ))}
         </ol>
         {more && <Text text={more} as="p" paras class="sym__more" />}
+        <details class="sym__fold" open>
+          <summary class="sym__open label">{FOLD}</summary>
         <div class="sym__cols">
           {x.checks.length > 0 && (
             <div class="sym__col">
@@ -103,6 +109,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
             </div>
           )}
         </div>
+        </details>
         <p class="sym__cta">
           <a class="btn btn--signal" href={routes.book} data-book data-machine={b.machine} data-symptom={id} data-source={`svc-${b.machine}-${slug}`}>
             Book this diagnosis<span class="visually-hidden">: {(x.title ?? x.label).toLowerCase()}</span>

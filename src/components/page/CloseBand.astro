@@ -1,0 +1,91 @@
+---
+/**
+ * The page's closing band (PageLayout slot "close"): a full-bleed ink band like the home page's final CTA.
+ * Left: "Book a repair" label, then either the absorbed last section (H2, intro, paragraphs, the CTA text)
+ * or the CTA text alone as the statement. Right: a paper card with Book (prefilled like a `cta` block),
+ * Call (<Fact>), and the fee / booking status line from home.json (same gates as the hero status line).
+ * Built by model.splitClose(); no new copy beyond the existing CTA labels.
+ */
+import Text from './Text.astro';
+import Fact from '../ui/Fact.astro';
+import Icon from '../ui/Icon.astro';
+import home from '../../content/site/home.json';
+import { allowed } from '../../lib/copy';
+import { hasFact, IS_PREVIEW, telHref } from '../../lib/facts';
+import { routes } from '../../lib/site';
+import type { Close, Ctx } from './model';
+
+interface Props {
+  close: Close;
+  ctx: Ctx;
+}
+const { close, ctx } = Astro.props;
+const { section: s, paras, cta } = close;
+const machine = cta.machine ?? ctx.pinned ?? ctx.service?.data.machine;
+const brand = cta.brand ?? ctx.brand?.id;
+const st = home.hero.status;
+const fee = allowed(st.fee) ? st.fee.text : null;
+const bookLine = hasFact('responseTime') || IS_PREVIEW ? st.book.withResponse : st.book.default;
+const id = s?.id ?? 'book-a-repair';
+---
+
+<section class="pg-close" data-surface="ink" id={id} aria-labelledby={`${id}-h`}>
+  <div class="pg-close__t">
+    {
+      s ? (
+        <>
+          <p class="label pg-close__k">
+            <span class="ps__dot" aria-hidden="true" />
+            Book a repair
+          </p>
+          <h2 id={`${id}-h`} class="pg-close__h">
+            <Text text={s.h2} keep />
+          </h2>
+          {s.intro && <Text text={s.intro} as="p" paras class="pg-close__p" />}
+          {paras.map((p) => (
+            <Text text={p.text} as="p" paras class="pg-close__p" />
+          ))}
+          <Text text={cta.text} as="p" class="pg-close__p pg-close__cta" />
+        </>
+      ) : (
+        <>
+          <h2 id={`${id}-h`} class="label pg-close__k">
+            <span class="ps__dot" aria-hidden="true" />
+            Book a repair
+          </h2>
+          <Text text={cta.text} as="p" class="pg-close__h pg-close__say" />
+        </>
+      )
+    }
+  </div>
+  <div class="pg-close__card">
+    <a
+      class="btn btn--signal btn--xl"
+      href={routes.book}
+      data-book
+      data-machine={machine ?? undefined}
+      data-brand={brand ?? undefined}
+      data-symptom={cta.symptom ?? undefined}
+      data-source={cta.source}
+    >
+      {cta.label ?? home.hero.ctas.book.label}
+      <Icon name="arrow-right" size={20} />
+    </a>
+    <a class="btn btn--line btn--xl" href={telHref()}>
+      <Icon name="phone" size={18} />
+      Call <Fact k="phone.display" class="tnum" />
+    </a>
+    <p class="pg-close__status">
+      {
+        fee && (
+          <span class="pg-close__fee">
+            <Text text={fee} />
+          </span>
+        )
+      }
+      <span>
+        <Text text={bookLine} />
+      </span>
+    </p>
+  </div>
+</section>

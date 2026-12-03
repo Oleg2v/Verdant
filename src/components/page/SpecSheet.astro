@@ -87,6 +87,18 @@ const uniq = sources.filter((s) => !seen.has(s.url) && seen.add(s.url));
   .spec__cell:nth-child(even) {
     padding-left: var(--space-3);
   }
+  /* An odd last cell takes the full row of the two-column grid (no empty half-cell). */
+  @media (max-width: 47.99rem) {
+    .spec__cell:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      border-right: 0;
+    }
+  }
+  @media (min-width: 48rem) {
+    .spec__grid:not([data-n='3'], [data-n='4']) .spec__cell:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
   .spec__l {
     color: var(--graphite);
     font-size: var(--mono-s);

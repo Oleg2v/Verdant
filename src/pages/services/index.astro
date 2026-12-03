@@ -3,6 +3,7 @@
  * /services/ hub: every live service, grouped the way a technician sees machines (cold, heat, water and
  * built-ins; HVAC joins its group only when hvacEnabled()). Each card: line icon, name (links once the
  * service page is built), blurb and the symptoms that page covers (anchors into its symptom cards).
+ * Hero-side plate: one line icon per service, coloured by temperature, linking to its group.
  * Intro copy: src/content/pages/hubs/services.json (optional).
  */
 import HubView from '../../components/page/HubView.astro';
@@ -32,6 +33,25 @@ const items = groups.flatMap((g) => g.rows.filter((r) => r.href).map((r) => ({ n
 ---
 
 <HubView id="services" name="Services" items={items} indexSections={groups.length}>
+  <div slot="figure" class="hub-icons">
+    <p class="label hub-icons__k">Machines we repair</p>
+    <ul role="list" class="hub-icons__grid">
+      {
+        groups.flatMap((g) =>
+          g.rows.map(({ s }) => (
+            <li data-temp={s.data.temp}>
+              <a href={`#group-${g.id}`}>
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={MACHINE_ICONS[s.data.machine as MachineId]} />
+                </svg>
+                <span class="label">{s.data.name.replace(/ repair$/i, '')}</span>
+              </a>
+            </li>
+          )),
+        )
+      }
+    </ul>
+  </div>
   {
     groups.map((g, i) => (
       <IndexSection id={`group-${g.id}`} n={String(i + 1).padStart(2, '0')} label={g.label} title={`${g.label}: ${g.caption.toLowerCase()}`} temp={g.temp}>
