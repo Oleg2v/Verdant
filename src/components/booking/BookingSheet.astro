@@ -1,13 +1,212 @@
 ---
 /**
- * STUB owned by the BOOKING builder (replace this file wholesale). Mounted once in Base.astro.
+ * Booking sheet (doc 06 §8.3), mounted once in Base.astro. Owned by the BOOKING builder.
  *
- * Contract (do not change):
+ * Contract (shared, do not change):
  *   window.dispatchEvent(new CustomEvent('book:open', { detail: { machine, brand, symptom, source } }))
  *   <a href="/book/" data-book data-machine data-brand data-symptom data-source> is progressively enhanced:
- *   with JS it opens the sheet prefilled; without JS it navigates to /book/.
- *   Dispatch `book:close` when the sheet closes (the sticky action bar listens).
- *   The form posts to /api/lead (not implemented). In preview builds, show an honest
- *   "Preview: request not sent" state instead of submitting.
+ *   with JS it opens the sheet prefilled; without JS (or with a modifier key) it navigates to /book/.
+ *   `book:close` is dispatched when the sheet closes (the sticky action bar listens).
+ *
+ * Cost on every page: this empty <dialog> shell + a ~0.7 KB gz loader. Nothing else loads until
+ * first intent (pointer over / focus / touch on a [data-book] trigger, or a book:open event). Then, in
+ * parallel: src/scripts/booking.ts (the enhancer), src/styles/booking.css (as a file) and the form
+ * markup, fetched from /book/ (the single source: src/components/forms/BookingForm.astro).
+ * On a page that already has the form inline (/book/), book:open prefills and focuses that form.
+ * If anything fails to load, the visitor is sent to /book/?machine=…&symptom=… instead.
+ *
+ * Layout: full screen below 720 px, a 560 px side sheet above; slides in (transform only).
  */
+import Icon from '../ui/Icon.astro';
+import { routes } from '../../lib/site';
+import cssUrl from '../../styles/booking.css?url';
 ---
+
+<dialog class="bk-sheet" id="bk-sheet" aria-labelledby="bk-sheet-title" data-bk-sheet data-css={cssUrl} data-src={routes.book}>
+  <div class="bk-sheet__panel">
+    <header class="bk-sheet__head">
+      <p class="label bk-sheet__title" id="bk-sheet-title">Book a repair</p>
+      <p class="label bk-sheet__count tnum" data-bk-count aria-hidden="true"></p>
+      <button class="bk-sheet__close" type="button" data-bk-close aria-label="Close">
+        <Icon name="close" size={22} />
+      </button>
+    </header>
+    <div class="bk-sheet__body" data-bk-body>
+      <p class="label bk-sheet__wait" role="status">Loading the form…</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import type { Detail } from '../../scripts/booking';
+  // A standalone bundle URL: a plain import() would pull Vite's preload helper (~0.9 KB gz) into every page.
+  import bookingUrl from '../../scripts/booking?worker&url';
+
+  const sheet = document.querySelector<HTMLDialogElement>('[data-bk-sheet]');
+  /** A form already on the page (e.g. /book/): use it instead of the sheet. */
+  const inline = () => document.querySelector<HTMLFormElement>('main form[data-bk-form]');
+  type Api = NonNullable<Window['bkBooking']>;
+  type Job = Promise<[Api, string]>;
+  let job: Job | undefined;
+  let source = '';
+
+  const css = () =>
+    new Promise<void>((ok) => {
+      const href = sheet?.dataset.css;
+      if (!href || document.querySelector('link[data-bk-css]')) return ok();
+      const l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      l.dataset.bkCss = '';
+      l.onload = l.onerror = () => ok();
+      document.head.append(l);
+    });
+
+  const warm = (): Job =>
+    (job ??= Promise.all([
+      window.bkBooking ?? import(/* @vite-ignore */ bookingUrl).then(() => window.bkBooking as Api),
+      inline()
+        ? ''
+        : fetch(sheet?.dataset.src ?? '/book/').then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))),
+      inline() ? 0 : css(),
+    ]).then(([m, html]) => [m, html] as [typeof m, string])).catch((e: unknown) => {
+      job = undefined;
+      throw e;
+    });
+
+  const trigger = (e: Event) => (e.target as Element | null)?.closest?.('[data-book]');
+  for (const t of ['pointerover', 'focusin', 'touchstart'])
+    document.addEventListener(t, (e) => void (trigger(e) && warm().catch(() => {})), { passive: true });
+
+  document.addEventListener('click', (e) => {
+    const a = trigger(e) as HTMLElement | null;
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const { machine, brand, symptom, source } = a.dataset;
+    dispatchEvent(new CustomEvent('book:open', { detail: { machine, brand, symptom, source } }));
+  });
+
+  addEventListener('book:open', (e) => {
+    const d: Detail = e.detail ?? {};
+    const form = inline();
+    source = d.source ?? '';
+    if (!form && sheet) {
+      for (const x of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) if (x !== sheet) x.close();
+      if (!sheet.open) sheet.showModal();
+    }
+    warm()
+      .then(([m, html]) => {
+        if (!form && !sheet?.open) return; // closed while loading
+        const c = form ? m.enhance(form) : m.mount(sheet!, html);
+        c.prefill(d);
+        c.show(true);
+        if (form) form.scrollIntoView({ block: 'start' });
+      })
+      .catch(() => {
+        const p = new URLSearchParams();
+        for (const [k, v] of Object.entries(d)) if (v) p.set(k, String(v));
+        location.assign(`${sheet?.dataset.src ?? '/book/'}${p.size ? `?${p}` : ''}`);
+      });
+  });
+
+  if (sheet) {
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet || (e.target as Element).closest('[data-bk-close]')) sheet.close();
+    });
+    sheet.addEventListener('close', () => dispatchEvent(new CustomEvent('book:close', { detail: { source } })));
+  }
+</script>
+
+<style>
+  .bk-sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: hidden;
+    transform: translateY(100%);
+    transition:
+      transform var(--dur-ui) var(--ease-out),
+      overlay var(--dur-ui) allow-discrete,
+      display var(--dur-ui) allow-discrete;
+  }
+  .bk-sheet[open] {
+    transform: none;
+  }
+  @starting-style {
+    .bk-sheet[open] {
+      transform: translateY(100%);
+    }
+  }
+  .bk-sheet::backdrop {
+    background: rgb(18 21 24 / 0.5);
+    opacity: 0;
+    transition:
+      opacity var(--dur-ui) var(--ease-out),
+      overlay var(--dur-ui) allow-discrete,
+      display var(--dur-ui) allow-discrete;
+  }
+  .bk-sheet[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .bk-sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (min-width: 45rem) {
+    .bk-sheet {
+      inset: 0 0 0 auto;
+      width: min(560px, 100%);
+      border-left: 1px solid var(--ink);
+      transform: translateX(100%);
+    }
+    @starting-style {
+      .bk-sheet[open] {
+        transform: translateX(100%);
+      }
+    }
+  }
+  .bk-sheet__panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .bk-sheet__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+    padding-inline: var(--space-5) var(--space-2);
+    border-bottom: var(--hairline);
+  }
+  .bk-sheet__count {
+    margin-inline-start: auto;
+    color: var(--graphite);
+  }
+  .bk-sheet__close {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-ui);
+  }
+  .bk-sheet__close:hover {
+    background: var(--paper-2);
+  }
+  .bk-sheet__body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: var(--space-5);
+  }
+  .bk-sheet__wait {
+    padding: var(--space-6) var(--space-5);
+    color: var(--graphite);
+  }
+</style>

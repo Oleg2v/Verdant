@@ -1,0 +1,52 @@
+---
+/**
+ * "Open now" honesty line (doc 06 §8.5). Place it near CTAs or in the footer hours block:
+ *
+ *   <OpenNow />                       -> <p class="open-now">…</p>
+ *   <OpenNow as="span" class="x" />
+ *
+ * - business.hours known: server renders "Phones: Mon–Fri 8 AM–6 PM, Pacific time. Online booking …" and
+ *   src/scripts/open-now.ts (≈0.5 KB br, on load) rewrites the first sentence live, computed in
+ *   America/Los_Angeles: "Now 7:42 PM in San Diego. Phones reopen tomorrow at 8:00 AM. Online booking …"
+ * - business.hours null: a static sentence and NO script is shipped.
+ * No fact is ever invented: the line only restates the owner's confirmed hours.
+ * ("24/7" is a banned claim for check-placeholders, so the fallback says "any time".)
+ */
+import { business, fact, hasFact } from '../../lib/facts';
+
+interface Props {
+  as?: 'p' | 'span';
+  class?: string;
+}
+const { as: Tag = 'p', class: cls } = Astro.props;
+const hours = hasFact('hours') ? business.hours : null;
+// The week, Sun..Sat, as [day, opens, closes] in minutes ([day] when closed): what src/scripts/open-now.ts reads.
+const mins = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+const week = hours?.length
+  ? (['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const).map((c, i) => {
+      const day = 'SunMonTueWedThuFriSat'.slice(i * 3, i * 3 + 3);
+      const h = hours.find((x) => x.days.includes(c));
+      return h ? [day, mins(h.opens), mins(h.closes)] : [day];
+    })
+  : null;
+const tail = 'Online booking is open any time.';
+---
+
+<Tag class:list={['open-now', cls]}>
+  {
+    week ? (
+      <>
+        <span data-open-now={JSON.stringify(week)}>{`Phones: ${fact('hours')}, Pacific time.`}</span> {tail}
+      </>
+    ) : (
+      tail
+    )
+  }
+</Tag>
+{
+  week && (
+    <script>
+      import '../../scripts/open-now';
+    </script>
+  )
+}

@@ -1,0 +1,425 @@
+---
+/**
+ * The ONE booking form (doc 06 §8.3). Rendered inline on /book/ and fetched from there into the
+ * booking sheet (src/components/booking/BookingSheet.astro), so there is a single source of markup.
+ *
+ *   No JS:   one long accessible form, native validation, the rail is an index of anchors,
+ *            POST multipart to /api/lead (field names below match doc 09 §8 / the lead table).
+ *   With JS: src/scripts/booking.ts adds [data-enhanced] -> 3 steps with Back/Next, inline errors
+ *            (aria-invalid + aria-describedby), brand combobox, ZIP hint, photo resize,
+ *            sessionStorage persistence, book:open prefill, and the preview "nothing was sent" state.
+ *
+ * Fields: machine, brand, symptom[] (chip labels), details, zip, preferred_window (morning|afternoon|any),
+ *   photos (file), name, phone, email, sms_consent (=yes), sms_consent_text_v, source, page,
+ *   company_website (honeypot: must stay empty).
+ * Styles: src/styles/booking.css (global .bk-* classes; the sheet loads it as a file on first intent).
+ */
+import Fact from '../ui/Fact.astro';
+import OpenNow from './OpenNow.astro';
+import { getBookingData } from './booking-data';
+import { brand, hasFact, IS_PREVIEW, smsEnabled, telHref } from '../../lib/facts';
+import { routes } from '../../lib/site';
+
+interface Props {
+  /** Heading level of the step titles (2 on /book/, whose H1 is the page title). */
+  headingLevel?: 2 | 3;
+}
+const { headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+
+const { machines, brands, zips } = await getBookingData();
+const tel = telHref();
+const showSms = smsEnabled() || IS_PREVIEW;
+const showFee = hasFact('pricing.diagnosticFee') || IS_PREVIEW;
+const showResp = hasFact('responseTime') || IS_PREVIEW;
+/** Version of the SMS consent wording, stored with the lead as evidence (doc 09 lead.sms_consent_text_v). */
+const SMS_TEXT_V = '2026-12-03-draft';
+const STEPS = ['What’s wrong', 'Where & when', 'Contact'];
+const arrow = 'M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5';
+---
+
+<form
+  class="bk-form"
+  id="bk-form"
+  method="post"
+  action="/api/lead"
+  enctype="multipart/form-data"
+  data-bk-form
+  data-zips={JSON.stringify(zips)}
+  data-preview={IS_PREVIEW ? '' : undefined}
+>
+  <ol class="bk-rail" role="list" aria-label="Booking steps">
+    {
+      STEPS.map((t, i) => (
+        <li class="bk-rail__item" data-rail={i + 1}>
+          <a class="bk-rail__link" href={`#bk-s${i + 1}`}>
+            <span class="bk-rail__n" aria-hidden="true">{`0${i + 1}`}</span>
+            <span class="bk-rail__t">{t}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="bk-alert" role="alert" data-bk-alert hidden>
+    We could not send your request. Check your connection and try again, or call
+    <a href={tel}><Fact k="phone.display" class="tnum" /></a>.
+  </div>
+
+  <!-- 01 What's wrong ---------------------------------------------------------------------- -->
+  <section class="bk-step" id="bk-s1" data-step="1" aria-labelledby="bk-s1-t">
+    <header class="bk-step__head">
+      <p class="label bk-step__n">Step 01 / 03</p>
+      <H class="bk-step__title" id="bk-s1-t" tabindex="-1">What’s wrong?</H>
+    </header>
+
+    <fieldset class="bk-field">
+      <legend class="bk-label">Which machine? <span class="bk-req">Required</span></legend>
+      <div class="bk-tiles">
+        {
+          machines.map((m, i) => (
+            <Fragment>
+              {m.hvac && !machines[i - 1]?.hvac && (
+                <p class="label bk-tiles__group" aria-hidden="true">
+                  Heating &amp; cooling
+                </p>
+              )}
+              <label class="bk-tile" data-temp={m.temp}>
+                <input
+                  class="bk-tile__input"
+                  type="radio"
+                  name="machine"
+                  value={m.id}
+                  id={`bk-m-${m.id}`}
+                  required
+                  data-v="machine"
+                  aria-describedby="bk-machine-err"
+                />
+                <svg class="bk-tile__glyph" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+                  <path d={m.glyph} />
+                </svg>
+                <span class="bk-tile__label">{m.label}</span>
+              </label>
+            </Fragment>
+          ))
+        }
+      </div>
+      <p class="bk-err" id="bk-machine-err"></p>
+    </fieldset>
+
+    <div class="bk-field bk-combo">
+      <label class="bk-label" for="bk-brand">Brand <span class="bk-opt">Optional</span></label>
+      <div class="bk-combo__wrap">
+        <input
+          class="bk-input"
+          id="bk-brand"
+          name="brand"
+          type="text"
+          list="bk-brand-list"
+          autocomplete="off"
+          autocapitalize="words"
+          spellcheck="false"
+          maxlength="60"
+          placeholder="Start typing, e.g. Sub-Zero"
+          aria-describedby="bk-brand-hint"
+        />
+        <ul class="bk-combo__list" id="bk-brand-lb" role="listbox" aria-label="Brands" hidden></ul>
+      </div>
+      <datalist id="bk-brand-list">
+        {brands.map((b) => <option value={b} />)}
+        <option value="Other / not sure"></option>
+      </datalist>
+      <p class="bk-hint" id="bk-brand-hint">Not sure? Leave it blank. A photo of the model tag in the next step helps too.</p>
+    </div>
+
+    <div class="bk-syms">
+      <p class="bk-hint bk-syms__empty">Pick a machine to see the common symptoms.</p>
+      {
+        machines.map((m) => (
+          <fieldset class="bk-field bk-sym" data-machine={m.id}>
+            <legend class="bk-label">
+              What is {m.noun} doing? <span class="bk-opt">Pick any</span>
+            </legend>
+            <div class="bk-chips">
+              {m.chips.map((c) => (
+                <label class="bk-chip">
+                  <input class="bk-chip__input" type="checkbox" name="symptom" value={c.label} data-id={c.id} />
+                  <span>{c.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))
+      }
+    </div>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-details">Anything else? <span class="bk-opt">Optional</span></label>
+      <textarea
+        class="bk-input bk-textarea"
+        id="bk-details"
+        name="details"
+        rows="3"
+        maxlength="2000"
+        placeholder="Error code, noises, when it started…"></textarea>
+    </div>
+  </section>
+
+  <!-- 02 Where & when ---------------------------------------------------------------------- -->
+  <section class="bk-step" id="bk-s2" data-step="2" aria-labelledby="bk-s2-t">
+    <header class="bk-step__head">
+      <p class="label bk-step__n">Step 02 / 03</p>
+      <H class="bk-step__title" id="bk-s2-t" tabindex="-1">Where &amp; when?</H>
+    </header>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-zip">ZIP code of the repair <span class="bk-req">Required</span></label>
+      <input
+        class="bk-input bk-input--zip tnum"
+        id="bk-zip"
+        name="zip"
+        type="text"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        pattern="[0-9]{5}"
+        maxlength="5"
+        required
+        data-v="zip"
+        aria-describedby="bk-zip-err bk-zip-hint"
+      />
+      <p class="bk-err" id="bk-zip-err"></p>
+      <div class="bk-zip" id="bk-zip-hint" aria-live="polite">
+        <p class="bk-zip__msg" data-zip="in" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          <span><strong data-zip-area></strong> is in our service area.</span>
+        </p>
+        <p class="bk-zip__msg bk-zip__msg--out" data-zip="out" hidden>
+          <span>
+            <strong class="tnum" data-zip-code></strong> is outside the areas we list, so we may not reach you. You can still send
+            this request, or call <a href={tel}><Fact k="phone.display" class="tnum" /></a> to check.
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <fieldset class="bk-field">
+      <legend class="bk-label">Preferred time</legend>
+      <div class="bk-seg">
+        <label class="bk-seg__opt"><input type="radio" name="preferred_window" value="morning" /><span>Morning</span></label>
+        <label class="bk-seg__opt"><input type="radio" name="preferred_window" value="afternoon" /><span>Afternoon</span></label>
+        <label class="bk-seg__opt"><input type="radio" name="preferred_window" value="any" checked /><span>Flexible</span></label>
+      </div>
+      <p class="bk-hint">We confirm the exact time with you.</p>
+    </fieldset>
+
+    <div class="bk-field bk-photo">
+      <p class="bk-label" id="bk-photo-l">Photo of the model tag <span class="bk-opt">Optional</span></p>
+      <label class="bk-drop" for="bk-photo" data-bk-drop>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path d="M3.5 7.5h4l1.5-2.5h6l1.5 2.5h4v12h-17zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7"></path>
+        </svg>
+        <span class="bk-drop__t">Add a photo</span>
+        <span class="bk-drop__h">Take one or choose from your library</span>
+      </label>
+      <input class="bk-file" type="file" id="bk-photo" name="photos" accept="image/*" aria-describedby="bk-photo-l bk-photo-hint" />
+      <div class="bk-photo__pick" data-bk-pick hidden>
+        <img class="bk-photo__thumb" alt="" width="56" height="56" data-bk-thumb hidden />
+        <span class="bk-photo__name" data-bk-fname></span>
+        <button class="bk-link" type="button" data-bk-unpick>Remove<span class="visually-hidden"> photo</span></button>
+      </div>
+      <p class="bk-hint" id="bk-photo-hint">It helps us identify the exact model before the visit.</p>
+      <details class="bk-where">
+        <summary>Where do I find the model number?</summary>
+        <p class="bk-where__p bk-where__p--any">Usually on a sticker or metal plate inside the door or on the frame around it.</p>
+        {
+          machines.map((m) => (
+            <p class="bk-where__p" data-machine={m.id}>
+              <span class="label">{m.label}</span> {m.tag}
+            </p>
+          ))
+        }
+      </details>
+    </div>
+  </section>
+
+  <!-- 03 Contact --------------------------------------------------------------------------- -->
+  <section class="bk-step" id="bk-s3" data-step="3" aria-labelledby="bk-s3-t">
+    <header class="bk-step__head">
+      <p class="label bk-step__n">Step 03 / 03</p>
+      <H class="bk-step__title" id="bk-s3-t" tabindex="-1">How do we reach you?</H>
+    </header>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-name">Your name <span class="bk-req">Required</span></label>
+      <input
+        class="bk-input"
+        id="bk-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        autocapitalize="words"
+        maxlength="80"
+        required
+        data-v="name"
+        aria-describedby="bk-name-err"
+      />
+      <p class="bk-err" id="bk-name-err"></p>
+    </div>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-phone">Mobile number <span class="bk-req">Required</span></label>
+      <input
+        class="bk-input tnum"
+        id="bk-phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        maxlength="20"
+        required
+        data-v="phone"
+        aria-describedby="bk-phone-err bk-phone-hint"
+      />
+      <p class="bk-err" id="bk-phone-err"></p>
+      <p class="bk-hint" id="bk-phone-hint">We use it to confirm your visit.</p>
+    </div>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-email">Email <span class="bk-opt">Optional</span></label>
+      <input
+        class="bk-input"
+        id="bk-email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        maxlength="120"
+        data-v="email"
+        aria-describedby="bk-email-err"
+      />
+      <p class="bk-err" id="bk-email-err"></p>
+    </div>
+
+    {
+      showSms && (
+        <div class="bk-consent">
+          <input class="bk-consent__box" type="checkbox" id="bk-sms" name="sms_consent" value="yes" aria-describedby="bk-sms-d" />
+          <div>
+            <label class="bk-consent__l" for="bk-sms">
+              Text me about this request
+            </label>
+            <p class="bk-consent__d" id="bk-sms-d">
+              By checking this box I agree to receive text messages from {brand.name} about my request, scheduling, technician
+              arrival, estimates and follow-up (including a review request) at the number above. Message frequency varies. Msg
+              &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of service.{' '}
+              <a href={routes.privacy}>Privacy Policy</a> · <a href={`${routes.terms}#sms`}>SMS Terms</a>
+              {IS_PREVIEW && (
+                <Fragment>
+                  {' '}
+                  <span class="fact-slot" title="Draft wording: counsel to approve before launch (doc 05 §5.5)">
+                    [COUNSEL REVIEW]
+                  </span>
+                </Fragment>
+              )}
+            </p>
+            <input type="hidden" name="sms_consent_text_v" value={SMS_TEXT_V} />
+          </div>
+        </div>
+      )
+    }
+
+    <aside class="bk-next" aria-labelledby="bk-next-t">
+      <p class="label bk-next__t" id="bk-next-t">What happens next</p>
+      <ol class="bk-next__list" role="list">
+        <li>
+          <span class="bk-next__n" aria-hidden="true">01</span>
+          <span>We contact you to confirm a time{showResp && <Fragment>{' '}<Fact k="responseTime" /></Fragment>}.</span>
+        </li>
+        <li>
+          <span class="bk-next__n" aria-hidden="true">02</span>
+          <span>
+            A technician diagnoses the machine at your home.
+            {
+              showFee && (
+                <Fragment>
+                  {' '}
+                  Diagnostic visit: <Fact k="pricing.diagnosticFee" />.
+                </Fragment>
+              )
+            }
+          </span>
+        </li>
+        <li>
+          <span class="bk-next__n" aria-hidden="true">03</span>
+          <span>You approve a written estimate before any repair begins.</span>
+        </li>
+      </ol>
+      <OpenNow class="bk-next__now" />
+    </aside>
+
+    <p class="bk-fine">
+      We use these details to handle your request. See our <a href={routes.privacy}>Privacy Policy</a>.
+    </p>
+  </section>
+
+  <div class="bk-hp" aria-hidden="true">
+    <label for="bk-company">Company website</label>
+    <input id="bk-company" type="text" name="company_website" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="source" value="book-page" data-bk-source />
+  <input type="hidden" name="page" value="/book/" data-bk-page />
+
+  <div class="bk-nav">
+    <button class="btn btn--line bk-nav__back" type="button" data-bk-back>Back</button>
+    <button class="btn btn--signal bk-nav__next" type="button" data-bk-next>
+      Next<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d={arrow}></path></svg>
+    </button>
+    <button class="btn btn--signal bk-nav__send" type="submit" data-bk-send>
+      Send request<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d={arrow}></path></svg>
+    </button>
+  </div>
+  {
+    IS_PREVIEW && (
+      <p class="bk-fine bk-fine--preview">
+        <span class="label">Preview build</span> Requests from this site are not sent anywhere.
+      </p>
+    )
+  }
+
+  <div class="bk-done" data-bk-done hidden>
+    <svg class="bk-done__mark" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="22"></circle><path d="M14 24.5l7 7 13-14"></path>
+    </svg>
+    {
+      IS_PREVIEW ? (
+        <Fragment>
+          <p class="label bk-done__tag">Preview build · request not sent</p>
+          <H class="bk-done__title" tabindex="-1" data-bk-done-title>
+            Preview — nothing was sent
+          </H>
+          <p class="bk-done__lead">
+            This is a preview build, so your details went nowhere. On the live site, this is the moment the request reaches the
+            team.
+          </p>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p class="label bk-done__tag">Request received</p>
+          <H class="bk-done__title" tabindex="-1" data-bk-done-title>
+            Thanks, we have your request
+          </H>
+          <p class="bk-done__lead">
+            We will contact you to confirm a time{showResp && <Fragment>{' '}<Fact k="responseTime" /></Fragment>}.
+          </p>
+        </Fragment>
+      )
+    }
+    <dl class="bk-sum" data-bk-sum></dl>
+    <div class="bk-done__actions">
+      <button class="btn btn--line" type="button" data-bk-again>Start a new request</button>
+      <button class="btn btn--ink" type="button" data-bk-close hidden>Close</button>
+    </div>
+  </div>
+</form>
