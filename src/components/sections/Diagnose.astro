@@ -25,7 +25,7 @@
  *   <Diagnose />                                                      home: every live machine, lite
  *   <Diagnose machines={['dryer']} heading="What is your dryer doing?" />   service page, in full
  */
-import '../../styles/diagnose.css';
+import dxCssUrl from '../../styles/diagnose.css?url';
 import Fact from '../ui/Fact.astro';
 import DiagnosePanel from './DiagnosePanel.astro';
 import { fragmentUrl, getPanels } from './diagnose-data';
@@ -50,6 +50,11 @@ interface Props {
   lead?: string;
   headingLevel?: 2 | 3;
   class?: string;
+  /**
+   * Emit <link rel="stylesheet"> to diagnose.css right before the section (default). Pass false when the
+   * page already links src/styles/below-fold.css, which includes it (home).
+   */
+  css?: boolean;
 }
 const {
   machines,
@@ -58,6 +63,7 @@ const {
   lead = 'Pick the machine, then the symptom. You get the parts that usually cause it, what is safe to check yourself, and when to stop.',
   headingLevel = 2,
   class: cls,
+  css = true,
 } = Astro.props;
 /** One Diagnose per page: ids and #hash links are "dx-<machine>-<symptom>", shared with the fragments. */
 const id = 'dx';
@@ -100,6 +106,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
 const cardLevel = (headingLevel + 1) as 3 | 4;
 ---
 
+{css && start && <link rel="stylesheet" href={dxCssUrl} />}
 {
   start && (
     <section

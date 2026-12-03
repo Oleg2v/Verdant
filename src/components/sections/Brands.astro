@@ -1,0 +1,61 @@
+---
+/**
+ * Brand index (doc 06 §7.1 band 5): a typographic wall, luxury first, no logos (trademarks, doc 05 §5.7).
+ * Each name links to its brand hub. Independence disclaimer always visible.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import { getBrands } from '../../lib/content';
+import { routes } from '../../lib/site';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const b = home.brands;
+const brands = await getBrands();
+const TIERS = ['luxury', 'premium', 'standard'] as const;
+let k = 0;
+const tiers = TIERS.map((t) => ({
+  id: t,
+  label: b.tierLabels[t],
+  items: brands.filter((x) => x.data.tier === t).map((x) => ({ x, no: String(++k).padStart(2, '0') })),
+})).filter((t) => t.items.length);
+---
+
+<section class="band brands" id={b.id} aria-labelledby="brands-h">
+  <div class="container">
+    <SectionHead n={n} eyebrow={b.eyebrow} id="brands-h" title={b.title} lead={b.intro} kinetic>
+      <a slot="aside" class="more" href={b.allLink.href}>{b.allLink.label}</a>
+    </SectionHead>
+
+    <div class="brands__wall">
+      {
+        tiers.map((t) => (
+          <div class="brands__tier" data-tier={t.id}>
+            <p class="label brands__tlabel">
+              {t.label} <span class="tnum">({String(t.items.length).padStart(2, '0')})</span>
+            </p>
+            <ul role="list" class="brands__list">
+              {t.items.map(({ x, no }) => (
+                <li class="rv-up">
+                  <a href={routes.brand(x.id)} class="brands__name">
+                    <span class="brands__no label tnum" aria-hidden="true">
+                      {no}
+                    </span>
+                    {x.data.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="brands__notes">
+      <p>{b.warrantyTip}</p>
+      <p class="muted">{b.disclaimer}</p>
+    </div>
+  </div>
+</section>

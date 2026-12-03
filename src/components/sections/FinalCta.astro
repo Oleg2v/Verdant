@@ -1,0 +1,82 @@
+---
+/**
+ * Final CTA band: "Tell us what it's doing." + the booking funnel's first step inline (doc 06 §8.3):
+ * "What needs fixing?" -> opens the booking sheet prefilled (book:open). No JS: GET /book/?machine=…
+ */
+import home from '../../content/site/home.json';
+import Copy from '../ui/Copy.astro';
+import Fact from '../ui/Fact.astro';
+import Icon from '../ui/Icon.astro';
+import { allowed, type Requires } from '../../lib/copy';
+import { getServices } from '../../lib/content';
+import { smsHref, telHref } from '../../lib/facts';
+import { routes } from '../../lib/site';
+import { MACHINE_LABEL, type MachineId } from '../../lib/taxonomy';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const c = home.finalCta;
+const tel = telHref();
+const sms = allowed(c.text as { requires?: Requires }) ? smsHref() : null;
+const hours = c.hours as { text: string; requires?: Requires };
+const machines = [...new Set((await getServices()).map((s) => s.data.machine as MachineId))];
+---
+
+<section class="band final" id={c.id} aria-labelledby="final-h" data-surface="ink" data-temp="cold">
+  <div class="container final__grid">
+    <div class="final__copy">
+      <p class="label final__index">
+        <span class="final__dot" aria-hidden="true"></span>
+        <span class="tnum">{n}</span><span class="final__slash" aria-hidden="true">/</span>{c.eyebrow}
+      </p>
+      <h2 id="final-h" class="final__title">{c.title}</h2>
+      <p class="lead final__body">{c.body}</p>
+      <div class="final__alt">
+        <a class="btn btn--line" href={tel}>
+          <Icon name="phone" size={18} />Call <Fact k="phone.display" class="tnum" />
+        </a>
+        {
+          sms && (
+            <a class="btn btn--line" href={sms}>
+              <Icon name="message" size={18} />
+              {c.text.label}
+            </a>
+          )
+        }
+      </div>
+      {allowed(hours) && <Copy text={hours.text} as="p" class="final__hours" />}
+    </div>
+
+    <form class="final__form" action={routes.book} method="get" data-quickbook>
+      <p class="label final__step"><span class="tnum">01</span> / 03 · What&rsquo;s wrong?</p>
+      <label for="qb-machine" class="final__label">What needs fixing?</label>
+      <div class="final__select">
+        <select id="qb-machine" name="machine" required>
+          <option value="">Choose an appliance</option>
+          {machines.map((m) => <option value={m}>{MACHINE_LABEL[m]}</option>)}
+        </select>
+        <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
+      </div>
+      <input type="hidden" name="source" value={c.book.source} />
+      <button type="submit" class="btn btn--signal btn--xl btn--block">
+        Continue<Icon name="arrow-right" size={20} />
+      </button>
+      <p class="final__note">Next: the symptom, your ZIP and a time window.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // First step inline: open the booking sheet prefilled instead of navigating (the sheet loads on demand).
+  const form = document.querySelector<HTMLFormElement>('[data-quickbook]');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      const machine = new FormData(form).get('machine');
+      if (typeof machine !== 'string' || !machine) return;
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('book:open', { detail: { machine, source: 'home-final' } }));
+    });
+  }
+</script>

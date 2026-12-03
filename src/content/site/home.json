@@ -106,8 +106,8 @@
       "heat": { "label": "Heat", "caption": { "default": "Heat side: ovens, ranges, cooktops and dryers.", "hvac": "Heat side: ovens, ranges, cooktops, dryers and furnaces." } }
     },
     "diagram": {
-      "coldCaption": "Built-in column refrigerator, exploded: evaporator fan, defrost heater, door gasket, compressor and control board.",
-      "heatCaption": "Pro-style range, exploded: burner caps, igniters, spark module, gas valve and oven cavity."
+      "coldCaption": "Built-in column refrigerator, exploded: compressor and condenser coil lifted off the top, panel door and gasket pulled forward, evaporator fan and coil on the back wall.",
+      "heatCaption": "Pro-style range, exploded: grates and burner caps lifted off the cooktop, control knobs off their shafts, oven door forward, convection fan and bake element inside."
     },
     "trustRail": {
       "_note": "Doc 06 §8.4: mono rail under the CTAs. Structural items are true scope statements (owner sign-off in _review); fact items show chips in preview and render only when known in production (except BHGS, a required production fact).",

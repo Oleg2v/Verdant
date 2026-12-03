@@ -1,0 +1,109 @@
+/* Process.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.proc__steps {
+  position: relative;
+  display: grid;
+  gap: var(--space-7);
+  padding-left: var(--space-6);
+}
+/* Vertical rail on mobile, horizontal from 60rem */
+.proc__rail {
+  position: absolute;
+  inset: 0.5rem auto 0 0.25rem;
+  width: 1px;
+  background: var(--rule-on-ink);
+}
+.proc__track {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform-origin: top;
+}
+.proc__step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+.proc__node {
+  position: absolute;
+  top: 0.6rem;
+  left: calc(var(--space-6) * -1);
+  width: 0.5625rem;
+  height: 0.5625rem;
+  background: var(--ink);
+  border: 1px solid var(--paper);
+}
+.proc__n {
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+}
+.proc__label {
+  color: var(--cold-on-ink);
+}
+.proc__title {
+  font-size: var(--step-h3);
+  max-width: 18ch;
+}
+.proc__body {
+  color: var(--graphite-on-ink);
+  max-width: 38ch;
+}
+.proc__detail {
+  font-size: var(--step-small);
+}
+.proc__law {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule-on-ink);
+  max-width: 60ch;
+}
+.proc__law p:first-child {
+  font-size: var(--step-lead);
+  line-height: 1.4;
+}
+
+@media (min-width: 60rem) {
+  .proc__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-left: 0;
+    padding-top: 0;
+  }
+  .proc__rail {
+    inset: calc(clamp(3rem, 2rem + 4vw, 5.5rem) + var(--space-5)) 0 auto 0;
+    width: auto;
+    height: 1px;
+  }
+  .proc__track {
+    transform-origin: left;
+  }
+  .proc__node {
+    position: static;
+    margin-block: var(--space-2) var(--space-3);
+    order: 0;
+  }
+  .proc__step {
+    gap: var(--space-3);
+  }
+  .proc__law {
+    margin-left: calc((100% + var(--gutter)) / 4);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 59.99rem) {
+    .proc__track {
+      animation-name: proc-y;
+    }
+  }
+}
+@keyframes proc-y {
+  from {
+    transform: scaleY(0);
+  }
+}

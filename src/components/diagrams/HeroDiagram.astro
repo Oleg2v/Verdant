@@ -14,8 +14,13 @@ interface Props {
   id?: string | undefined;
   mode?: 'cold' | 'heat' | undefined;
   class?: string | undefined;
+  /**
+   * Render only one drawing. The home hero ships the cold one inline and fetches the heat one
+   * (/fragments/hero-heat.json, same component) on idle or on toggle intent, to keep the HTML budget.
+   */
+  only?: 'cold' | 'heat' | undefined;
 }
-const { id = 'hero-diagram', mode = 'cold', class: cls } = Astro.props;
+const { id = 'hero-diagram', mode = 'cold', class: cls, only } = Astro.props;
 
 const C = 0.866;
 const S = 0.5;
@@ -76,7 +81,7 @@ const marks = 'M100 26h8m-4-4v8M372 26h8m-4-4v8M100 486h8m-4-4v8M372 486h8m-4-4v
 ---
 
 <div id={id} class:list={['hero-diagram', cls]} data-mode={mode}>
-  <svg {...svg} class="diagram is-exploded" data-mode="cold" data-temp="cold" aria-labelledby={`${id}-ct ${id}-cd`}>
+  {only !== 'heat' && (<svg {...svg} class="diagram is-exploded" data-mode="cold" data-temp="cold" aria-labelledby={`${id}-ct ${id}-cd`}>
     <title id={`${id}-ct`}>Built-in column refrigerator, exploded view</title>
     <desc id={`${id}-cd`}>The cabinet is cut away: the panel door and its gasket are pulled forward, a side panel is pulled aside and the compressor and condenser coil are lifted off the top. Inside, the evaporator fan and evaporator coil sit on the back wall above the shelves and the crisper drawer.</desc>
     <g aria-hidden="true">
@@ -171,9 +176,9 @@ const marks = 'M100 26h8m-4-4v8M372 26h8m-4-4v8M100 486h8m-4-4v8M372 486h8m-4-4v
     <P id="condenser-coil" l="Condenser|coil" a={A.pr(80, 6, 268)} y={64} s="r" d={aDeck} {...pp} />
     <P id="evaporator-fan" l="Evaporator|fan" a={A.pr(54, 0, 223)} y={126} s="r" d={aFan} {...pp} />
     <P id="evaporator-coil" l="Evaporator|coil" a={A.pr(75, 0, 174)} y={262} s="r" d={aCoil} {...pp} />
-  </svg>
+  </svg>)}
 
-  <svg {...svg} class="diagram is-exploded" data-mode="heat" data-temp="heat" aria-labelledby={`${id}-ht ${id}-hd`}>
+  {only !== 'cold' && (<svg {...svg} class="diagram is-exploded" data-mode="heat" data-temp="heat" aria-labelledby={`${id}-ht ${id}-hd`}>
     <title id={`${id}-ht`}>Professional range, exploded view</title>
     <desc id={`${id}-hd`}>The range is cut away: the oven door is pulled forward, the right side is cut away and the grates and burner caps are lifted off the cooktop. Inside the oven cavity, the convection fan sits on the back wall above the bake element and a rack. Control knobs are drawn off their shafts.</desc>
     <g aria-hidden="true">
@@ -243,5 +248,5 @@ const marks = 'M100 26h8m-4-4v8M372 26h8m-4-4v8M100 486h8m-4-4v8M372 486h8m-4-4v
     <P id="grates" l="Grates" a={B.pr(135, 4, 126)} y={84} s="r" d={bGrate} {...pp} />
     <P id="convection-fan" l="Convection|fan" a={B.pr(118, 0, 40)} y={330} s="r" d={bFan} {...pp} />
     <P id="bake-element" l="Bake|element" a={B.pr(118, 40, 4)} y={430} s="r" d={bBake} {...pp} />
-  </svg>
+  </svg>)}
 </div>

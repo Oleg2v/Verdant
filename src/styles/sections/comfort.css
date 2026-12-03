@@ -1,0 +1,83 @@
+/* Comfort.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.comfort__cards {
+  display: grid;
+  gap: var(--gutter);
+}
+.comfort__card {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--rule-on-ink);
+  border-radius: var(--radius-ui);
+  overflow: hidden;
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+.comfort__card:hover {
+  border-color: var(--accent);
+}
+.comfort__card:has(.comfort__link:focus-visible) {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+.comfort__plate {
+  padding: var(--space-5) var(--space-5) 0;
+  background: var(--ink-2);
+  --d-bg: var(--ink-2);
+}
+.comfort__dia {
+  max-width: 21rem;
+  margin-inline: auto;
+}
+.comfort__body {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-top: 1px solid var(--rule-on-ink);
+}
+.comfort__temp {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--graphite-on-ink);
+}
+.comfort__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent);
+}
+.comfort__title {
+  font-size: var(--step-h3);
+}
+.comfort__link {
+  text-decoration: none;
+}
+.comfort__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.comfort__link:focus-visible {
+  outline: none;
+}
+.comfort__go {
+  color: var(--accent);
+}
+.comfort__foot {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  max-width: 62ch;
+}
+.comfort__lic {
+  font-size: var(--step-small);
+  color: var(--graphite-on-ink);
+}
+.comfort__lic a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  color: var(--paper);
+}
+@media (min-width: 48rem) {
+  .comfort__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

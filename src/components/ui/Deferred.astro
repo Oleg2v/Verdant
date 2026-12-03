@@ -1,0 +1,69 @@
+---
+/**
+ * A box that fills itself with a fragment from /fragments/<name>.json ({ html }) when it nears the
+ * viewport (800 px ahead). The box reserves its space (aspect-ratio), so nothing shifts when the
+ * drawing arrives. For decorative / secondary drawings only: put the information they illustrate in
+ * real HTML next to them (no-JS and crawlers see that, not the drawing).
+ *
+ *   <Deferred name="area-map" ratio="400 / 560" label="Service area drawing" />
+ *
+ * Dispatches a bubbling 'deferred:ready' event on the box once the HTML is in.
+ */
+interface Props {
+  name: string;
+  /** CSS aspect-ratio of the drawing, e.g. "400 / 480". */
+  ratio: string;
+  class?: string;
+}
+const { name, ratio, class: cls } = Astro.props;
+---
+
+<div class:list={['deferred', cls]} data-deferred={`/fragments/${name}.json`} style={`aspect-ratio:${ratio}`}></div>
+
+<script>
+  const boxes = document.querySelectorAll<HTMLElement>('[data-deferred]');
+  const load = (el: HTMLElement) => {
+    const src = el.dataset.deferred;
+    if (!src) return;
+    delete el.dataset.deferred;
+    fetch(src)
+      .then((r) => (r.ok ? (r.json() as Promise<{ html?: string }>) : Promise.reject(new Error(String(r.status)))))
+      .then(({ html }) => {
+        if (!html) return;
+        el.innerHTML = html;
+        el.dataset.ready = '';
+        el.dispatchEvent(new CustomEvent('deferred:ready', { bubbles: true }));
+      })
+      .catch(() => {
+        el.dataset.failed = '';
+      });
+  };
+  if (boxes.length) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            io.unobserve(e.target);
+            load(e.target as HTMLElement);
+          }
+        },
+        { rootMargin: '800px 0px' },
+      );
+      for (const b of boxes) io.observe(b);
+    } else {
+      for (const b of boxes) load(b);
+    }
+  }
+</script>
+
+<style>
+  .deferred {
+    display: grid;
+    width: 100%;
+  }
+  .deferred > :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+</style>

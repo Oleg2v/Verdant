@@ -1,0 +1,79 @@
+---
+/**
+ * Diagnostic-fee card (doc 06 §8.4): the fee, whether it is credited, what the visit includes,
+ * the written-estimate rule (Cal. B&P §9844) and the all-in price rule (Civ. Code §1770).
+ * The fee is a client fact: a chip in preview, a build error in production until it exists.
+ * The credit line is optional: it renders only once the owner has said whether the fee is credited.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Sources from './Sources.astro';
+import Copy from '../ui/Copy.astro';
+import Icon from '../ui/Icon.astro';
+import { allowed, type Requires } from '../../lib/copy';
+import { routes } from '../../lib/site';
+import { hasFact, IS_PREVIEW } from '../../lib/facts';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const p = home.pricing;
+const payment = p.payment as { text: string; requires?: Requires };
+const stamp = 'Written estimate before any repair · Cal. B&P §9844 · ';
+---
+
+<section class="band price" id={p.id} aria-labelledby="pricing-h">
+  <div class="container price__grid">
+    <div class="price__intro">
+      <SectionHead n={n} eyebrow={p.eyebrow} id="pricing-h" title={p.title} kinetic />
+      <div class="price__law">
+        <svg class="price__stamp" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="price-ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+          <circle cx="100" cy="100" r="96" />
+          <circle cx="100" cy="100" r="60" />
+          <text><textPath href="#price-ring" textLength="486" lengthAdjust="spacing">{stamp}</textPath></text>
+          <path class="price__check" d="M78 101l15 15 30-33" />
+        </svg>
+        <p class="price__lawtext">{p.lawNote.text}</p>
+        <Sources items={p.lawNote.sources} />
+      </div>
+    </div>
+
+    <article class="price__card" aria-labelledby="price-fee-label">
+      <header class="price__head">
+        <p class="label" id="price-fee-label">{p.feeLabel}</p>
+        <p class="price__fee tnum"><Copy text={p.fee} /></p>
+        <p class="price__allin">{p.allIn}</p>
+        {(IS_PREVIEW || hasFact('pricing.feeCreditedToRepair')) && (
+          <p class="price__credit">
+            <Copy text={p.credit} />
+          </p>
+        )}
+      </header>
+      <div class="price__inc">
+        <p class="label">{p.includesTitle}</p>
+        <ul role="list">
+          {
+            p.includes.map((i, k) => (
+              <li>
+                <span class="price__k label tnum" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+                {i}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <footer class="price__foot">
+        <p class="price__decline">{p.declineNote}</p>
+        {allowed(payment) && <Copy text={payment.text} as="p" class="price__pay" />}
+        <div class="price__ctas">
+          <a class="btn btn--signal" href={routes.book} data-book data-source={p.cta.source}>
+            {p.cta.label}<Icon name="arrow-right" size={18} />
+          </a>
+          <a class="more" href={p.costLink.href}>{p.costLink.label}</a>
+        </div>
+      </footer>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+---
+/**
+ * Section head for home / landing bands: "01 / SERVICES" mono index (accent dot), H2, lead, aside.
+ *
+ *   <SectionHead n="01" eyebrow="Services" id="services-h" title="What we repair" kinetic lead={…}>
+ *     <a slot="aside" class="more" href="/services/">All repair services</a>
+ *   </SectionHead>
+ *
+ * `kinetic` = the doc 06 §9.4 width-axis tightening; only for H2s of 6 words or fewer.
+ * Styles: src/styles/sections.css (part of src/styles/below-fold.css; link it on any page using sections).
+ */
+import Copy from '../ui/Copy.astro';
+import type { Variant } from '../../lib/copy';
+
+interface Props {
+  n: string;
+  eyebrow: string;
+  id: string;
+  title: Variant<string>;
+  lead?: Variant<string> | undefined;
+  /** Right-aligned mono meta on the index row (e.g. coordinates). */
+  meta?: string | undefined;
+  kinetic?: boolean;
+  class?: string;
+}
+const { n, eyebrow, id, title, lead, meta, kinetic = false, class: cls } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<header class:list={['sh', cls]}>
+  <p class="label sh__index">
+    <span class="sh__dot" aria-hidden="true"></span>
+    <span class="sh__n tnum">{n}</span>
+    <span class="sh__slash" aria-hidden="true">/</span>
+    <span>{eyebrow}</span>
+    {meta && <span class="sh__meta tnum" aria-hidden="true">{meta}</span>}
+  </p>
+  <h2 id={id} class:list={['sh__title', { kinetic }]}><Copy text={title} /></h2>
+  {
+    (lead || hasAside) && (
+      <div class="sh__side">
+        {lead && <Copy text={lead} as="p" class="lead muted sh__lead" />}
+        {hasAside && (
+          <div class="sh__aside">
+            <slot name="aside" />
+          </div>
+        )}
+      </div>
+    )
+  }
+</header>

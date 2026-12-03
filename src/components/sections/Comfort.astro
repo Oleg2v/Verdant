@@ -1,0 +1,64 @@
+---
+/**
+ * Comfort band: AC and heating (feature-gated: render only when hvacEnabled(), i.e. the flag in preview,
+ * flag + CSLB C-20 licence in production). The page reads complete without it.
+ * The two drawings are deferred fragments (/fragments/ac.json, /fragments/furnace.json): HTML budget.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Copy from '../ui/Copy.astro';
+import Deferred from '../ui/Deferred.astro';
+import { allowed } from '../../lib/copy';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const c = home.comfort;
+const show = allowed(c as { requires?: { feature?: 'hvac' } });
+const lic = c.license;
+---
+
+{
+  show && (
+    <section class="band comfort" id={c.id} aria-labelledby="comfort-h" data-surface="ink" data-temp="cold">
+      <div class="container">
+        <SectionHead n={n} eyebrow={c.eyebrow} id="comfort-h" title={c.title} lead={c.intro} />
+        <div class="comfort__cards">
+          {c.cards.map((card) => (
+            <article class="comfort__card" data-temp={card.temp}>
+              <div class="comfort__plate">
+                <Deferred name={card.machine} ratio={card.machine === 'ac' ? '400 / 480' : '400 / 484'} class="comfort__dia" />
+              </div>
+              <div class="comfort__body">
+                <p class="label comfort__temp">
+                  <span class="comfort__dot" aria-hidden="true" />
+                  {card.temp === 'cold' ? 'Cold · moves heat out' : 'Heat · makes heat'}
+                </p>
+                <h3 class="comfort__title">
+                  <a href={card.href} class="comfort__link">
+                    {card.title}
+                  </a>
+                </h3>
+                <span class="comfort__go label" aria-hidden="true">
+                  {card.linkLabel} →
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="comfort__foot">
+          <p>{c.localLine}</p>
+          {allowed(lic) && (
+            <p class="mono comfort__lic">
+              <Copy text={lic.text} />{' '}
+              <a href={lic.href} rel="noopener">
+                {lic.linkLabel}
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,75 @@
+---
+/**
+ * Reviews: honest slots only (FTC 16 CFR Part 465; doc 05 §2.4: no self-serving AggregateRating markup).
+ * Real reviews come later from the admin store as static HTML (first name, neighbourhood, appliance).
+ * Preview: placeholder cards + the empty-state promise. Production: the band shows only once a real
+ * rating exists (rating + count facts); links to the review profiles come from business.sameAs.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Sources from './Sources.astro';
+import Copy from '../ui/Copy.astro';
+import { allowed, type Requires } from '../../lib/copy';
+import { business, hasFact, IS_PREVIEW } from '../../lib/facts';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const r = home.reviews;
+const rating = r.rating as { text: string; requires?: Requires };
+const show = IS_PREVIEW || (hasFact('reviews.rating') && hasFact('reviews.count'));
+const placeholder = r.placeholderCard as { text: string; count: number; requires?: Requires };
+const NAMES: Record<string, string> = { google: 'Google', yelp: 'Yelp', facebook: 'Facebook', nextdoor: 'Nextdoor', bbb: 'BBB', angi: 'Angi' };
+const profiles = [business.reviews.sourceUrl, ...business.sameAs]
+  .filter((u): u is string => typeof u === 'string' && /^https:\/\//.test(u))
+  .filter((u, i, all) => all.indexOf(u) === i)
+  .map((u) => {
+    const host = new URL(u).hostname.replace(/^www\./, '');
+    const key = Object.keys(NAMES).find((k) => host.includes(k));
+    return { url: u, label: key ? NAMES[key]! : host };
+  });
+---
+
+{
+  show && (
+    <section class="band reviews" id={r.id} aria-labelledby="reviews-h">
+      <div class="container">
+        <SectionHead n={n} eyebrow={r.eyebrow} id="reviews-h" title={r.title} lead={r.intro} kinetic>
+          {profiles.length > 0 && (
+            <div slot="aside" class="reviews__links">
+              {profiles.map((p) => (
+                <a class="more" href={p.url} rel="noopener">
+                  {p.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </SectionHead>
+
+        {allowed(rating) && <Copy text={rating.text} as="p" class="reviews__rating" />}
+
+        {allowed(placeholder) && (
+          <ul role="list" class="reviews__slots">
+            {Array.from({ length: placeholder.count }, (_, i) => (
+              <li class="reviews__slot">
+                <span class="reviews__q" aria-hidden="true">
+                  “
+                </span>
+                <p class="label">{placeholder.text}</p>
+                <p class="reviews__meta label tnum" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')} · First name · Neighborhood · Appliance
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div class="reviews__empty">
+          <p>{r.empty}</p>
+          <Sources items={r.emptySources} />
+        </div>
+      </div>
+    </section>
+  )
+}

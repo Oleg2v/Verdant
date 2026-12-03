@@ -12,6 +12,8 @@ export const SPECULATION_RULES = JSON.stringify({
           { not: { href_matches: '/api/*' } },
           { not: { href_matches: '/thanks/*' } },
           { not: { selector_matches: '[data-no-prerender]' } },
+          // Booking links open the in-page sheet when JS runs; prerendering /book/ on hover is wasted work.
+          { not: { selector_matches: '[data-book]' } },
         ],
       },
       eagerness: 'moderate',

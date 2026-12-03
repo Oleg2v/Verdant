@@ -1,0 +1,161 @@
+---
+/**
+ * Service area as a technical drawing (doc 06 §7.1 band 9): the AreaMap coast drawing + real links.
+ * Only live areas render (getAreas(): boundary areas in 'review' vanish in production). Areas with
+ * their own page link to /service-areas/<id>/; the rest are listed as plain names.
+ * ZIP check: a hint, never a hard gate. Computed client-side from the live areas' ZIPs (fetched on first
+ * use from /fragments/service-zips.json); without JS the form simply opens /book/.
+ * The drawing is a deferred fragment (HTML budget). Hovering or focusing an area lights its dot on it.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Copy from '../ui/Copy.astro';
+import Deferred from '../ui/Deferred.astro';
+import { allowed, type Requires } from '../../lib/copy';
+import { getAreas } from '../../lib/content';
+import { routes } from '../../lib/site';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const a = home.serviceArea;
+const areas = await getAreas();
+const byId = new Map(areas.map((x) => [x.id, x]));
+const groups = a.groups
+  .map((g) => ({ ...g, items: g.areas.map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x)) }))
+  .filter((g) => g.items.length);
+const dispatch = a.dispatchNote as { text: string; requires?: Requires };
+const msg = (s: string) => s.replace('{{run:zip}}', '{zip}');
+---
+
+<section class="band area" id={a.id} aria-labelledby="area-h" data-temp="cold">
+  <div class="container">
+    <SectionHead n={n} eyebrow={a.eyebrow} id="area-h" title={a.title} lead={a.intro} meta="33.2° N — 32.7° N">
+      <a slot="aside" class="more" href={a.allLink.href}>{a.allLink.label}</a>
+    </SectionHead>
+
+    <div class="area__grid" data-area-root>
+      <figure class="area__map">
+        <Deferred name="area-map" ratio="400 / 560" class="area__mapbox" />
+        <figcaption class="label area__cap">{a.mapCaption}</figcaption>
+      </figure>
+
+      <div class="area__side">
+        <div class="area__groups">
+          {
+            groups.map((g) => (
+              <div class="area__group">
+                <h3 class="label area__glabel">{g.label}</h3>
+                <ul role="list">
+                  {g.items.map((x) => (
+                    <li data-area-id={x.id}>
+                      {x.data.page ? (
+                        <a href={routes.area(x.id)} class="area__link">
+                          {x.data.name}
+                        </a>
+                      ) : (
+                        <span class="area__name">{x.data.name}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+
+        <form
+          class="area__zip"
+          action={routes.book}
+          method="get"
+          data-zip-check
+          data-zips="/fragments/service-zips.json"
+          data-in={msg(a.zip.inArea)}
+          data-edge={msg(a.zip.edge)}
+          data-out={msg(a.zip.outside)}
+          data-bad={a.zip.fallback}
+        >
+          <label for="zip-in" class="label">{a.zip.label}</label>
+          <div class="area__zrow">
+            <input
+              id="zip-in"
+              name="zip"
+              type="text"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              pattern="[0-9]{5}"
+              maxlength="5"
+              placeholder={a.zip.placeholder}
+              aria-describedby="zip-out"
+              class="tnum"
+            />
+            <button type="submit" class="btn btn--ink">{a.zip.button}</button>
+          </div>
+          <p id="zip-out" class="area__out" role="status" aria-live="polite" />
+        </form>
+
+        <p class="area__drive">{a.driveTime}</p>
+        {allowed(dispatch) && <Copy text={dispatch.text} as="p" class="area__drive muted" />}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-area-root]');
+  const form = root?.querySelector<HTMLFormElement>('[data-zip-check]');
+  if (root && form) {
+    // Light the dot on the (deferred) drawing for the hovered / focused area.
+    const light = (id: string | undefined, on: boolean) => {
+      const map = root.querySelector('svg.area-map');
+      const dot = id && map?.querySelector(`[data-area="${id}"]`);
+      if (!map || !dot) return;
+      dot.toggleAttribute('data-on', on);
+      map.toggleAttribute('data-highlight', on);
+    };
+    for (const ev of ['pointerover', 'focusin', 'pointerout', 'focusout'] as const) {
+      root.addEventListener(ev, (e) => {
+        const li = (e.target as Element).closest<HTMLElement>('[data-area-id]');
+        light(li?.dataset.areaId, ev === 'pointerover' || ev === 'focusin');
+      });
+    }
+
+    // ZIP hint: the ZIP list is fetched on first focus (or submit).
+    type Zips = Record<string, [string, number]>;
+    let zips: Promise<Zips> | undefined;
+    const getZips = () =>
+      (zips ??= fetch(form.dataset.zips ?? '')
+        .then((r) => r.json() as Promise<{ zips: Zips }>)
+        .then((d) => d.zips)
+        .catch((): Zips => ({})));
+    const out = form.querySelector<HTMLElement>('#zip-out');
+    const input = form.querySelector<HTMLInputElement>('input');
+    input?.addEventListener('focus', () => void getZips(), { once: true });
+    // With JS the live region explains a bad ZIP (the native bubble stays the no-JS fallback).
+    form.noValidate = true;
+    input?.addEventListener('input', () => {
+      if (out?.dataset.state) {
+        out.textContent = '';
+        delete out.dataset.state;
+      }
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!out || !input) return;
+      const z = input.value.trim();
+      const d = form.dataset;
+      if (!/^\d{5}$/.test(z)) {
+        out.textContent = d.bad ?? '';
+        out.dataset.state = 'bad';
+        return;
+      }
+      void getZips().then((all) => {
+        const hit = all[z];
+        const tpl = hit ? (hit[1] ? d.edge : d.in) : d.out;
+        out.textContent = (tpl ?? '').replace('{zip}', hit ? `${z} (${hit[0]})` : z);
+        out.dataset.state = hit ? (hit[1] ? 'edge' : 'in') : 'out';
+      });
+    });
+  }
+</script>

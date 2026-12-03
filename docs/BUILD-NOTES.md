@@ -202,6 +202,13 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
   - Verified with `wrangler dev`: "Parsed 590 valid redirect rules", and the headers are applied.
 - **Fonts:** subset and committed in `src/assets/fonts/`, with the OFL texts and README. Field Sans is the only preloaded file, at 68 KB. Geist Mono uses `font-display: optional`.
 - **Lighthouse in preview:** `is-crawlable` is skipped, because noindex is intentional there. Production mode runs every audit.
+- **Home page weight (30 KB brotli HTML budget):**
+  - Sections live in `src/components/sections/*.astro`; copy comes from `home.json` through `src/lib/copy.ts` (`pick`, `allowed`, `parse`) and `ui/Copy.astro` (renders `{{fact:..}}` through `<Fact>`, links, `{{run:..}}` slots).
+  - Below-the-fold CSS is one external file, `src/styles/below-fold.css` (imports `sections.css`, `diagnose.css`, `sections/*.css`), linked in the body right after the hero. The hero keeps its scoped `<style>` inline. Section CSS is unlayered, like component styles.
+  - Heavy, non-critical SVG ships as JSON fragments from `src/pages/fragments/[name].json.ts` (hero heat drawing, area map, HVAC exploded drawings, ZIP list). `ui/Deferred.astro` loads them 800 px before they scroll in, into an aspect-ratio box (no CLS).
+  - `astro.config.mjs` `vite.build.assetsInlineLimit` keeps the ThermalPlate loader and ServiceArea scripts external (cacheable, out of the HTML).
+  - In a scoped `<style>`, avoid `.parent > *`: the `*` gains the scope class and outranks later placement rules.
+- **Production behaviour of the home page:** the diagnostic fee is required (the pricing card is built on it). Every other fact-dependent line hides itself when the fact is missing; the reviews band appears once a rating and count exist.
 
 ## 5. Open decisions and deviations
 
@@ -216,3 +223,4 @@ const seo = { title: '…≤60 chars', description: '…≤155 chars' };      //
   - BHGS registration;
   - hours;
   - a CSLB licence, or `features.hvac=false`.
+  - the diagnostic fee (rendered on the home page; enforced when the page renders, not at build start).

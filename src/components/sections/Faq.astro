@@ -1,0 +1,47 @@
+---
+/**
+ * FAQ (doc 05 §3.6): native <details>, the visible questions only. HVAC items only when hvacEnabled();
+ * `questionHvac` / `answerHvac` variants when present. In production an item whose facts are missing
+ * is dropped (never thrown). The page builds FAQPage JSON-LD from faqItems() with the same rules,
+ * minus any item that still has a missing fact (no placeholders in JSON-LD).
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Copy from '../ui/Copy.astro';
+import { faqItems } from './faq-data';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const f = home.faq;
+const items = await faqItems();
+---
+
+<section class="band faq" id={f.id} aria-labelledby="faq-h">
+  <div class="container faq__grid">
+    <div class="faq__head">
+      <SectionHead n={n} eyebrow={f.eyebrow} id="faq-h" title={f.title}>
+        <a slot="aside" class="more" href={f.allLink.href}>{f.allLink.label}</a>
+      </SectionHead>
+    </div>
+    <div class="faq__list">
+      {
+        items.map((q, i) => (
+          <details class="faq__item" id={q.id}>
+            <summary class="faq__q">
+              <span class="faq__n label tnum" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="faq__qt">{q.question}</h3>
+              <span class="faq__x" aria-hidden="true" />
+            </summary>
+            <div class="faq__a">
+              <Copy text={q.answer} as="p" paras />
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

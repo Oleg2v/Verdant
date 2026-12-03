@@ -1,0 +1,109 @@
+/* ServiceArea.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.area__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7) var(--gutter);
+}
+.area__map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-content: start;
+}
+.area__mapbox {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+.area__cap {
+  color: var(--graphite);
+  font-size: 0.6875rem;
+}
+.area__side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+}
+.area__groups {
+  display: grid;
+  gap: var(--space-5) var(--gutter);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+.area__glabel {
+  font-weight: 600;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--ink);
+}
+.area__group li {
+  border-bottom: var(--hairline);
+}
+.area__link,
+.area__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  font-weight: 560;
+}
+.area__link {
+  text-decoration: none;
+}
+.area__link::after {
+  content: '\2192';
+  font-family: var(--font-mono);
+  color: var(--accent);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.area__link:hover::after {
+  transform: translateX(4px);
+}
+.area__name {
+  color: var(--graphite);
+  font-weight: 450;
+}
+.area__zip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--paper-2);
+  border-radius: var(--radius-ui);
+}
+.area__zrow {
+  display: flex;
+  gap: var(--space-2);
+}
+.area__zrow input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: var(--tap);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--graphite);
+  border-radius: var(--radius-ui);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  letter-spacing: 0.08em;
+}
+.area__zrow input::placeholder {
+  color: var(--graphite);
+  opacity: 1;
+  letter-spacing: 0.02em;
+}
+.area__out {
+  min-height: 1.5em;
+  font-weight: 560;
+}
+.area__out[data-state='in'] {
+  color: var(--cold);
+}
+.area__drive {
+  max-width: 52ch;
+}
+@media (min-width: 60rem) {
+  .area__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}

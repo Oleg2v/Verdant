@@ -1,0 +1,148 @@
+/* Pricing.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.price__grid {
+  display: grid;
+  gap: var(--space-7) var(--gutter);
+}
+.price__intro .sh {
+  grid-template-columns: 1fr;
+  margin-bottom: var(--space-6);
+}
+.price__law {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 30rem;
+}
+.price__stamp {
+  width: 9rem;
+  height: 9rem;
+  margin-bottom: var(--space-3);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  color: var(--ink);
+}
+.price__stamp circle:last-of-type {
+  stroke: var(--rule);
+}
+.price__stamp text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+}
+.price__check {
+  stroke: var(--cold);
+  stroke-width: 2;
+}
+.price__lawtext {
+  font-size: var(--step-lead);
+  line-height: 1.4;
+}
+
+.price__card {
+  display: grid;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-ui);
+}
+.price__card > * {
+  padding: var(--space-5);
+}
+.price__card > * + * {
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.price__head {
+  display: grid;
+  gap: var(--space-2);
+}
+.price__head .label {
+  color: var(--graphite);
+}
+.price__fee {
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  font-weight: 760;
+  font-stretch: 104%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-block: var(--space-2);
+}
+.price__fee .fact-slot {
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
+  padding: 0.35em 0.6em;
+  vertical-align: middle;
+}
+.price__allin {
+  font-weight: 560;
+}
+.price__credit {
+  color: var(--graphite);
+}
+.price__inc {
+  display: grid;
+  gap: var(--space-3);
+}
+.price__inc > .label {
+  color: var(--graphite);
+}
+.price__inc li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+.price__inc li + li {
+  border-top: var(--hairline);
+}
+.price__k {
+  padding-top: 0.2em;
+  color: var(--cold);
+}
+.price__foot {
+  display: grid;
+  gap: var(--space-3);
+}
+.price__decline {
+  font-weight: 620;
+}
+.price__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 60rem) {
+  .price__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  .price__card > * {
+    padding: var(--space-6) var(--space-7);
+  }
+  .price__intro {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .price__stamp text {
+      transform-origin: 100px 100px;
+      animation: price-turn linear both;
+    }
+    svg.price__stamp text {
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes price-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}

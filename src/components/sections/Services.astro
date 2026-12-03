@@ -1,0 +1,90 @@
+---
+/**
+ * Services index (doc 06 §7.1 band 4): grouped the way a technician sees machines.
+ * Cold (moves heat out) · Heat (makes heat) · Water & motion. HVAC rows join their temperature group
+ * only when hvacEnabled(). Each row links to its service page; the machine icon carries a
+ * view-transition-name so it morphs into the service page's drawing (doc 06 §9.5).
+ * The hero toggle sets data-mode on this section ([data-temp-sync]) to light up its group.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import { getServices } from '../../lib/content';
+import { hvacEnabled } from '../../lib/facts';
+import { MACHINE_ICONS } from '../../lib/machine-icons';
+import { routes } from '../../lib/site';
+import type { MachineId } from '../../lib/taxonomy';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const s = home.services;
+const services = await getServices();
+const hvac = hvacEnabled();
+let i = 0;
+const groups = s.groups
+  .map((g) => {
+    const machines = [...g.machines, ...(hvac ? g.hvacMachines : [])] as MachineId[];
+    const rows = machines
+      .map((m) => services.find((x) => x.data.machine === m))
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+      .map((svc) => ({ svc, no: String(++i).padStart(2, '0') }));
+    return { ...g, rows };
+  })
+  .filter((g) => g.rows.length);
+---
+
+<section class="band svc" id={s.id} aria-labelledby="services-h" data-temp="cold" data-temp-sync>
+  <div class="container">
+    <SectionHead n={n} eyebrow={s.eyebrow} id="services-h" title={s.title} lead={s.intro} kinetic>
+      <a slot="aside" class="more" href={s.allLink.href}>{s.allLink.label}</a>
+    </SectionHead>
+
+    <div class="svc__groups">
+      {
+        groups.map((g) => (
+          <div class="svc__group" data-temp={g.temp} data-group={g.id}>
+            <p class="svc__glabel label">
+              <span class="svc__gname">
+                <span class="svc__gdot" aria-hidden="true" />
+                {g.label}
+              </span>
+              <span class="svc__gcap">{g.caption}</span>
+            </p>
+            <ul role="list" class="svc__list">
+              {g.rows.map(({ svc, no }) => (
+                <li class="svc__row" data-temp={svc.data.temp}>
+                  <span class="svc__no label tnum" aria-hidden="true">
+                    {no}
+                  </span>
+                  <svg
+                    class="svc__icon"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    style={`view-transition-name: machine-${svc.data.machine}`}
+                  >
+                    <path d={MACHINE_ICONS[svc.data.machine as MachineId]} />
+                  </svg>
+                  <h3 class="svc__name">
+                    <a class="svc__link" href={routes.service(svc.id)}>
+                      {svc.data.name}
+                    </a>
+                  </h3>
+                  <p class="svc__blurb">{svc.data.blurb}</p>
+                  <span class="svc__go" aria-hidden="true">
+                    →
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

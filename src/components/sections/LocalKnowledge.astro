@@ -1,0 +1,49 @@
+---
+/**
+ * "What San Diego does to appliances": four local conditions, each a cited number (no invented stats).
+ * Every item carries its sources (home.json); the stat is set like a drawing dimension.
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Sources from './Sources.astro';
+import Copy from '../ui/Copy.astro';
+import { pick, type Variant } from '../../lib/copy';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const l = home.localKnowledge;
+interface Item {
+  id: string;
+  temp: string;
+  stat: string;
+  statLabel: string;
+  title: string;
+  body: Variant<string>;
+  sources: { label: string; url: string }[];
+}
+const items = l.items as Item[];
+---
+
+<section class="band local" id={l.id} aria-labelledby="local-h" data-temp="cold">
+  <div class="container">
+    <SectionHead n={n} eyebrow={l.eyebrow} id="local-h" title={l.title} lead={l.intro} meta="Water · Air · Wind · Fog" />
+    <ol role="list" class="local__grid">
+      {
+        items.map((it, i) => (
+          <li class="local__item rv-up" data-temp={it.temp} style={`--rv:${2 + i}rem`}>
+            <p class="local__stat tnum">{it.stat}</p>
+            <p class="local__dim" aria-hidden="true">
+              <span />
+            </p>
+            <p class="label local__slabel">{it.statLabel}</p>
+            <h3 class="local__title">{it.title}</h3>
+            <Copy text={pick(it.body)} as="p" class="local__body" />
+            <Sources items={it.sources} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

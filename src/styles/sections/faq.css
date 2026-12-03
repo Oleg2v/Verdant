@@ -1,0 +1,84 @@
+/* Faq.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.faq__grid {
+  display: grid;
+  gap: var(--space-5) var(--gutter);
+}
+.faq__head .sh {
+  grid-template-columns: 1fr;
+  margin-bottom: 0;
+}
+.faq__head .sh__aside {
+  grid-column: auto;
+}
+.faq__list {
+  border-top: 1px solid var(--ink);
+}
+.faq__item {
+  border-bottom: var(--hairline);
+}
+.faq__q {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 1.5rem;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 4rem;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+.faq__n {
+  color: var(--graphite);
+}
+.faq__qt {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+/* Plus that turns into a minus */
+.faq__x {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  justify-self: end;
+}
+.faq__x::before,
+.faq__x::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-ui) var(--ease-mech);
+}
+.faq__x::after {
+  transform: rotate(90deg);
+}
+.faq__item[open] .faq__x::after {
+  transform: rotate(0deg);
+}
+.faq__q:hover .faq__qt {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.faq__a {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 var(--space-6) var(--space-5) calc(2.25rem + var(--space-3));
+  max-width: 68ch;
+  color: var(--ink);
+}
+@media (min-width: 60rem) {
+  .faq__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+  .faq__head {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}

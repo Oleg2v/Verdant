@@ -39,10 +39,13 @@
     .dx-head {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       column-gap: var(--gutter);
-      align-items: end;
+      align-items: start;
     }
     .dx-eyebrow {
       grid-column: 1 / -1;
+    }
+    .dx-lead {
+      padding-top: 0.5rem;
     }
   }
 

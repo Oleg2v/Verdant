@@ -1,0 +1,60 @@
+---
+/**
+ * "How a repair works" (doc 06 §7.1 band 6): a 01-04 chapter rail on an ink band.
+ * The hairline connector draws in with the scroll (scroll-driven scaleX / scaleY, finished state by default).
+ * Process statements backed by California law cite the statute (home.json sources).
+ */
+import home from '../../content/site/home.json';
+import SectionHead from './SectionHead.astro';
+import Sources from './Sources.astro';
+import Copy from '../ui/Copy.astro';
+import { allowed, type Requires } from '../../lib/copy';
+
+interface Props {
+  n: string;
+}
+const { n } = Astro.props;
+const p = home.process;
+interface Step {
+  n: string;
+  label: string;
+  title: string;
+  body: string;
+  detail?: { text: string; requires?: Requires };
+  sources?: { label: string; url: string }[];
+}
+const steps = p.steps as Step[];
+---
+
+<section class="band proc" id={p.id} aria-labelledby="process-h" data-surface="ink" data-temp="cold">
+  <div class="container">
+    <SectionHead n={n} eyebrow={p.eyebrow} id="process-h" title={p.title} kinetic meta="Book → Diagnose → Approve → Repair" />
+
+    <ol role="list" class="proc__steps">
+      <li class="proc__rail" aria-hidden="true"><span class="proc__track rv-line"></span></li>
+      {
+        steps.map((s) => (
+          <li class="proc__step">
+            <p class="proc__n tnum" aria-hidden="true">
+              {s.n}
+            </p>
+            <span class="proc__node" aria-hidden="true" />
+            <p class="label proc__label">
+              <span class="visually-hidden">Step {s.n}: </span>
+              {s.label}
+            </p>
+            <h3 class="proc__title">{s.title}</h3>
+            <p class="proc__body">{s.body}</p>
+            {s.detail && allowed(s.detail) && <Copy text={s.detail.text} as="p" class="proc__detail" />}
+            <Sources items={s.sources} />
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="proc__law">
+      <p>{p.lawNote.text}</p>
+      <Sources items={p.lawNote.sources} />
+    </div>
+  </div>
+</section>

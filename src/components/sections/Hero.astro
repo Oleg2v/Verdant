@@ -1,0 +1,458 @@
+---
+/**
+ * Home hero (doc 06 §7.1 "Exploded View", §8.4, §9.6).
+ * - The H1 is the LCP: plain text, painted at first paint, never animated.
+ * - COLD | HEAT toggle: real <button aria-pressed>. It flips data-mode on the hero drawing (the thermal
+ *   plate follows it), the accent of the hero and of the services index ([data-temp-sync]).
+ *   Without JS the toggle is hidden and the cold drawing stays. The HEAT drawing is not in the HTML
+ *   (budget): it is fetched from /fragments/hero-heat.json once the page is idle, or on toggle intent.
+ * - Trust rail = structural scope lines (owner sign-off, home.json _review); the facts live in the
+ *   title block at the foot of the hero (a technical drawing's title block): chips in preview, and in
+ *   production only the facts that exist.
+ */
+import home from '../../content/site/home.json';
+import Copy from '../ui/Copy.astro';
+import Fact from '../ui/Fact.astro';
+import Icon from '../ui/Icon.astro';
+import OpenNow from '../forms/OpenNow.astro';
+import ThermalPlate from '../ui/ThermalPlate.astro';
+import HeroDiagram from '../diagrams/HeroDiagram.astro';
+import { allowed, attrText, pick, type Requires } from '../../lib/copy';
+import { hvacEnabled, smsHref, telHref } from '../../lib/facts';
+import { routes } from '../../lib/site';
+
+const h = home.hero;
+const lines = pick(h.h1Lines);
+const tel = telHref();
+const sms = allowed(h.ctas.text as { requires?: Requires }) ? smsHref() : null;
+const hvac = hvacEnabled();
+
+interface RailItem {
+  id: string;
+  kind: string;
+  text: string;
+  href?: string;
+  hrefLabel?: string;
+  requires?: Requires;
+}
+const items = (h.trustRail.items as RailItem[]).filter((i) => allowed(i));
+const rail = items.filter((i) => i.kind === 'structural');
+
+/** Title block cells: label + value copy (+ optional verify link). */
+const BLOCK: Record<string, { label: string; value: string }> = {
+  bhgs: { label: 'BHGS Reg.', value: '{{fact:licenses.bhgs}}' },
+  cslb: { label: 'CSLB Lic. C-20', value: '{{fact:licenses.cslb}}' },
+  rating: { label: 'Reviews', value: '{{fact:reviews.rating}} avg · {{fact:reviews.count}}' },
+  warranty: { label: 'Warranty', value: '{{fact:warranty.summary}}' },
+  hours: { label: 'Phones', value: '{{fact:hours}}' },
+};
+const cells = items.filter((i) => i.kind === 'fact' && BLOCK[i.id]);
+---
+
+<section class="hero" id={h.id} aria-labelledby="hero-title" data-temp="cold" data-temp-sync data-hero>
+  <div class="hero__grid container">
+    <div class="hero__meta label">
+      <p class="hero__eyebrow"><span class="hero__dot" aria-hidden="true"></span>{h.eyebrow}</p>
+      <p class="hero__coords tnum" title="San Diego, California">32.7157° N, 117.1611° W</p>
+    </div>
+
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__h1">
+        {lines.map((l, i) => <Fragment>{i > 0 && ' '}<span class="hero__line">{l}</span></Fragment>)}
+      </h1>
+      <Copy text={h.subhead} as="p" class="lead hero__lead" />
+      <div class="hero__ctas" data-hero-ctas>
+        <a class="btn btn--signal btn--xl" href={routes.book} data-book data-source={h.ctas.book.source}>
+          {h.ctas.book.label}<Icon name="arrow-right" size={20} />
+        </a>
+        <a class="btn btn--line btn--xl hero__call" href={tel}>
+          <Icon name="phone" size={18} />Call <Fact k="phone.display" class="tnum" />
+        </a>
+        {
+          sms && (
+            <a class="btn btn--line btn--xl" href={sms} aria-label={attrText(h.ctas.text.ariaLabel)}>
+              <Icon name="message" size={18} />
+              {h.ctas.text.label}
+            </a>
+          )
+        }
+      </div>
+      <OpenNow class="hero__open" />
+      <ul role="list" class="hero__rail label" aria-label={h.trustRail.ariaLabel}>
+        {
+          rail.map((i) => (
+            <li>
+              {i.href ? (
+                <a href={i.href}>
+                  <Copy text={i.text} />
+                </a>
+              ) : (
+                <Copy text={i.text} />
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure class="hero__figure" aria-labelledby="hero-cap">
+      <div class="hero__figbar">
+        <p class="label hero__fig" aria-hidden="true">Pick a side &rarr;</p>
+        <div class="hero__toggle" role="group" aria-label={h.toggle.groupLabel}>
+          <button type="button" class="hero__tg" data-hero-mode="cold" aria-pressed="true">
+            <span class="hero__tg-dot" aria-hidden="true"></span>{h.toggle.cold.label}
+          </button>
+          <button type="button" class="hero__tg" data-hero-mode="heat" aria-pressed="false">
+            <span class="hero__tg-dot" aria-hidden="true"></span>{h.toggle.heat.label}
+          </button>
+        </div>
+      </div>
+      <ThermalPlate class="hero__plate">
+        <HeroDiagram only="cold" />
+      </ThermalPlate>
+      <figcaption id="hero-cap" class="hero__cap">
+        <span data-cap="cold"><strong>{pick(h.toggle.cold.caption)}</strong> {h.diagram.coldCaption}</span>
+        <span data-cap="heat"><strong>{pick(h.toggle.heat.caption)}</strong> {h.diagram.heatCaption}</span>
+      </figcaption>
+    </figure>
+
+    {
+      cells.length > 0 && (
+        <dl class="hero__block" aria-label="Registration, reviews, warranty and hours">
+          {cells.map((c) => (
+            <div class="hero__cell">
+              <dt class="label">{BLOCK[c.id]!.label}</dt>
+              <dd class="tnum">
+                <Copy text={BLOCK[c.id]!.value} />
+                {c.href && c.hrefLabel && (
+                  <a class="hero__verify label" href={c.href} rel="noopener" aria-label={c.hrefLabel}>
+                    Verify
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))}
+          <div class="hero__cell hero__cell--sheet" aria-hidden="true">
+            <dt class="label">Sheet</dt>
+            <dd class="tnum">01 / {hvac ? 'Appliance + HVAC' : 'Appliance'}</dd>
+          </div>
+        </dl>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  // COLD | HEAT: flips the drawing (the thermal plate follows [data-mode]) and the synced accents.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const fig = hero?.querySelector<HTMLElement>('.hero-diagram');
+  if (hero && fig) {
+    const btns = [...hero.querySelectorAll<HTMLButtonElement>('[data-hero-mode]')];
+    let heat: Promise<boolean> | undefined;
+    /** The heat drawing arrives as a fragment (not in the page HTML). Resolves true once it is in. */
+    const loadHeat = () =>
+      (heat ??= fetch('/fragments/hero-heat.json')
+        .then((r) => (r.ok ? (r.json() as Promise<{ html?: string }>) : { html: '' }))
+        .then(({ html }) => {
+          if (html && !fig.querySelector('[data-mode="heat"]')) fig.insertAdjacentHTML('beforeend', html);
+          return Boolean(fig.querySelector('[data-mode="heat"]'));
+        })
+        .catch(() => false));
+    const set = (mode: string) => {
+      fig.dataset.mode = mode;
+      hero.dataset.mode = mode;
+      for (const b of btns) b.setAttribute('aria-pressed', String(b.dataset.heroMode === mode));
+      for (const el of document.querySelectorAll<HTMLElement>('[data-temp-sync]')) {
+        el.dataset.temp = mode;
+        el.dataset.mode = mode;
+      }
+    };
+    for (const b of btns) {
+      const mode = b.dataset.heroMode ?? 'cold';
+      if (mode === 'heat') {
+        for (const ev of ['pointerenter', 'focus', 'touchstart'] as const) b.addEventListener(ev, () => void loadHeat(), { once: true, passive: true });
+      }
+      b.addEventListener('click', () => {
+        if (mode === 'cold') return set(mode);
+        void loadHeat().then((ok) => ok && set(mode));
+      });
+    }
+    // Fetch the heat drawing once the page has settled, so the first toggle is instant.
+    addEventListener('load', () => {
+      const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
+      idle(() => void loadHeat(), { timeout: 4000 });
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(1rem, 0.5rem + 1.5vw, 2rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    overflow: clip;
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-6);
+    position: relative;
+  }
+  /* Named, not `> *`: a scoped `*` gains the scope class and would outrank the desktop placement. */
+  .hero__meta,
+  .hero__copy,
+  .hero__figure,
+  .hero__block {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  /* Meta row: eyebrow + coordinates, a hairline below */
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: var(--hairline);
+  }
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .hero__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent);
+    transition: background-color var(--dur-ui) linear;
+  }
+  .hero__coords {
+    color: var(--graphite);
+  }
+
+  /* H1: the LCP. Three typographic lines, no animation. */
+  .hero__h1 {
+    font-size: clamp(2.625rem, 1.2rem + 5.2vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.028em;
+  }
+  .hero__line {
+    display: block;
+  }
+  .hero__line:last-child {
+    color: var(--accent);
+    transition: color var(--dur-ui) linear;
+  }
+  .hero__lead {
+    margin-top: var(--space-5);
+    max-width: 40ch;
+    color: var(--ink);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .hero__open {
+    margin-top: var(--space-4);
+    font-size: var(--step-small);
+    color: var(--graphite);
+  }
+  /* Scope rail: a 2 x 2 spec list on wider screens (no separators to orphan at a wrap). */
+  .hero__rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--space-6);
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: var(--hairline);
+    color: var(--graphite);
+  }
+  .hero__rail li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2rem;
+  }
+  .hero__rail li::before {
+    content: '';
+    flex: none;
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+  }
+  @media (min-width: 30rem) {
+    .hero__rail {
+      grid-template-columns: repeat(2, max-content);
+    }
+  }
+  .hero__rail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--ink);
+    text-decoration-color: var(--rule);
+  }
+
+  /* Figure: toggle bar, plate, caption */
+  .hero__figure {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .hero__figbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .hero__fig {
+    color: var(--graphite);
+  }
+  .hero__toggle {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-chip);
+    background: var(--paper);
+  }
+  .hero__tg {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    min-width: 5.5rem;
+    justify-content: center;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-chip);
+    font-family: var(--font-mono);
+    font-size: var(--step-label);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    transition:
+      background-color var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out);
+  }
+  .hero__tg-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  .hero__tg[data-hero-mode='cold'] .hero__tg-dot {
+    background: var(--cold);
+    border-color: var(--cold);
+  }
+  .hero__tg[data-hero-mode='heat'] .hero__tg-dot {
+    background: var(--heat);
+    border-color: var(--heat);
+  }
+  .hero__tg[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .hero__tg[aria-pressed='true'] .hero__tg-dot {
+    border-color: var(--paper);
+  }
+  .hero__tg:not([aria-pressed='true']):hover {
+    background: var(--paper-2);
+  }
+  @media (scripting: none) {
+    .hero__toggle {
+      display: none;
+    }
+  }
+  .hero__plate {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 36rem;
+  }
+  .hero__cap {
+    font-size: var(--step-small);
+    color: var(--graphite);
+    max-width: 52ch;
+  }
+  .hero__cap strong {
+    color: var(--ink);
+    font-weight: 620;
+  }
+  .hero [data-cap='heat'],
+  .hero[data-mode='heat'] [data-cap='cold'] {
+    display: none;
+  }
+  .hero[data-mode='heat'] [data-cap='heat'] {
+    display: inline;
+  }
+
+  /* Title block: a technical drawing's facts strip */
+  .hero__block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    border-top: 1px solid var(--ink);
+    border-left: var(--hairline);
+  }
+  .hero__cell {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    border-right: var(--hairline);
+    border-bottom: var(--hairline);
+    min-width: 0;
+  }
+  .hero__cell dt {
+    color: var(--graphite);
+    font-size: 0.6875rem;
+  }
+  .hero__cell dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    font-weight: 560;
+    font-size: var(--step-small);
+  }
+  .hero__verify {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    font-size: 0.6875rem;
+    color: var(--graphite);
+  }
+
+  @media (max-width: 29.99rem) {
+    .hero__ctas .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .hero__grid {
+      row-gap: var(--space-7);
+    }
+    .hero__copy {
+      grid-column: 1 / span 7;
+      grid-row: 2;
+      align-self: center;
+      container-type: inline-size;
+    }
+    /* The longest line ("Appliance & AC repair") sets 10.5x its font size: fit it to the 7 columns. */
+    .hero__h1 {
+      font-size: min(6rem, 9.3cqi);
+    }
+    .hero__figure {
+      grid-column: 8 / -1;
+      grid-row: 2;
+      align-self: start;
+    }
+    .hero__figbar {
+      position: relative;
+      z-index: 1;
+    }
+    .hero__plate {
+      margin-top: calc(var(--space-4) * -1);
+    }
+  }
+</style>

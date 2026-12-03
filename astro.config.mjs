@@ -52,6 +52,14 @@ export default defineConfig({
   devToolbar: { enabled: false },
   markdown: { syntaxHighlight: false },
   image: { responsiveStyles: false },
+  vite: {
+    build: {
+      // Astro inlines every component <script> under 4 KB. These two do nothing until later (the WebGL
+      // loader waits for interaction/idle, the area hint for focus), so they ship as cacheable files and
+      // stay out of the 30 KB HTML budget. Anything else keeps the default (undefined = 4 KB rule).
+      assetsInlineLimit: (file) => (/(ThermalPlate|ServiceArea)\.astro_astro_type_script/.test(file) ? false : undefined),
+    },
+  },
   integrations: [
     siteIntegration(),
     sitemap({

@@ -1,0 +1,57 @@
+/* LocalKnowledge.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.local {
+  background: var(--paper-2);
+}
+.local__grid {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+.local__item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-bottom: var(--hairline);
+}
+.local__stat {
+  font-size: clamp(2.75rem, 1.8rem + 3.6vw, 5rem);
+  font-weight: 720;
+  font-stretch: 92%;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--accent);
+}
+/* A dimension line under the number: |<------->| */
+.local__dim {
+  position: relative;
+  height: 9px;
+  max-width: 12rem;
+  border-inline: 1px solid var(--graphite);
+}
+.local__dim span {
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 1px;
+  background: var(--graphite);
+}
+.local__slabel {
+  color: var(--graphite);
+  max-width: 34ch;
+}
+.local__title {
+  font-size: var(--step-h3);
+  margin-top: var(--space-2);
+}
+.local__body {
+  max-width: 58ch;
+}
+@media (min-width: 48rem) {
+  .local__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .local__item:nth-child(odd) {
+    padding-right: var(--space-5);
+    border-right: var(--hairline);
+  }
+}

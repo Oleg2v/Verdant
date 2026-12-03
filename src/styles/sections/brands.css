@@ -1,0 +1,78 @@
+/* Brands.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.brands__wall {
+  border-top: 1px solid var(--ink);
+}
+.brands__tier {
+  display: grid;
+  gap: var(--space-3) var(--gutter);
+  padding-block: var(--space-5);
+  border-bottom: var(--hairline);
+}
+.brands__tlabel {
+  color: var(--graphite);
+  padding-top: var(--space-2);
+}
+.brands__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
+}
+.brands__name {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.3em;
+  padding-block: 0.15em;
+  font-size: clamp(2rem, 1.1rem + 3.6vw, 4.5rem);
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-decoration: none;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    font-stretch var(--dur-ui) var(--ease-mech);
+}
+[data-tier='premium'] .brands__name,
+[data-tier='standard'] .brands__name {
+  font-size: clamp(1.75rem, 1rem + 2.8vw, 3.5rem);
+  font-weight: 620;
+}
+.brands__no {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+  padding-top: 0.6em;
+  order: 1;
+}
+.brands__name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-ui) var(--ease-mech);
+}
+.brands__name:hover::after,
+.brands__name:focus-visible::after {
+  transform: none;
+}
+.brands__notes {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  max-width: 62ch;
+  font-size: var(--step-small);
+}
+@media (min-width: 60rem) {
+  .brands__tier {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+  .brands__notes {
+    margin-left: calc((100% + var(--gutter)) * 3 / 12);
+  }
+}

@@ -1,94 +1,90 @@
 ---
 /**
- * TEMPORARY home page from the FOUNDATION step: proves the layout, tokens, fonts and SEO plumbing.
- * The HOME builder replaces the body (hero, diagnose strip, services, brands, ...). Keep:
- * the H1 as the first, visible-at-first-paint text block (LCP), [data-hero-ctas] on the hero CTA
- * pair (the sticky mobile bar keys off it), and the JSON-LD nodes below.
+ * Home = the San Diego page (doc 04 §6.0.3). Direction A "Exploded View" (doc 06 §7.1).
+ * Copy: src/content/site/home.json (tokens via src/lib/copy.ts). Facts: <Fact> only.
+ *
+ * Order: hero -> services index (the hero COLD | HEAT toggle lights its group) -> Diagnose (signature)
+ * -> how a repair works -> the visit fee -> brands -> comfort (HVAC, gated) -> service area ->
+ * San Diego knowledge -> reviews (honest slots) -> FAQ -> final CTA with the funnel's first step.
+ * Section numbers ("01 / SERVICES") follow the sections actually rendered.
+ *
+ * Performance law: the H1 is the LCP (text, first paint, never animated). JS on load: the hero toggle,
+ * the Diagnose loader, the area hint, the quick-book step and the shared chrome scripts; WebGL only after
+ * interaction or ~5 s idle (ThermalPlate). Everything else is CSS (scroll-driven, finished by default).
  */
 import Base from '../layouts/Base.astro';
-import Fact from '../components/ui/Fact.astro';
-import Icon from '../components/ui/Icon.astro';
+import home from '../content/site/home.json';
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/sections/Services.astro';
+import Diagnose from '../components/sections/Diagnose.astro';
+import Process from '../components/sections/Process.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Brands from '../components/sections/Brands.astro';
+import Comfort from '../components/sections/Comfort.astro';
+import ServiceArea from '../components/sections/ServiceArea.astro';
+import LocalKnowledge from '../components/sections/LocalKnowledge.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { faqJsonLd } from '../components/sections/faq-data';
+import belowFoldCss from '../styles/below-fold.css?url';
+import { attrText, pick } from '../lib/copy';
 import { getAreas, getServices } from '../lib/content';
-import { factValue, hasFact, IS_PREVIEW, telHref } from '../lib/facts';
-import { routes } from '../lib/site';
-import {
-  businessNode,
-  governmentNodes,
-  ids,
-  offerCatalogNode,
-  webPageNode,
-} from '../lib/schema';
+import { hasFact, hvacEnabled, IS_PREVIEW } from '../lib/facts';
+import { businessNode, faqNode, governmentNodes, ids, offerCatalogNode, webPageNode } from '../lib/schema';
 
 const seo = {
-  title: 'Appliance Repair in San Diego | Luxury & Everyday Brands',
-  description:
-    'Appliance repair in San Diego and coastal North County, from Sub-Zero and Wolf to Samsung and LG. Tell us the symptom and book a diagnosis online.',
+  title: pick(home.seo.title),
+  description: pick(home.seo.description),
+  ogImageAlt: attrText(home.seo.og.imageAlt),
 };
-const [services, areas] = await Promise.all([getServices(), getAreas()]);
-const phone = factValue('phone.display') as string | null;
+const [services, areas, faqs] = await Promise.all([getServices(), getAreas(), faqJsonLd()]);
+const hvac = hvacEnabled();
+const showReviews = IS_PREVIEW || (hasFact('reviews.rating') && hasFact('reviews.count'));
+
+const order = [
+  'services',
+  'diagnose',
+  'process',
+  'pricing',
+  'brands',
+  hvac && 'comfort',
+  'area',
+  'local',
+  showReviews && 'reviews',
+  'faq',
+  'final',
+].filter((x): x is string => Boolean(x));
+const no = (k: string) => String(order.indexOf(k) + 1).padStart(2, '0');
+
 const jsonLd = [
   businessNode(services, areas),
   offerCatalogNode(services),
   ...governmentNodes(),
-  webPageNode({ path: '/', name: seo.title, description: seo.description, about: ids.business() }),
+  webPageNode({
+    path: '/',
+    name: seo.title,
+    description: seo.description,
+    about: ids.business(),
+    dateModified: home.updatedAt,
+  }),
+  faqNode('/', faqs),
 ];
+const d = home.diagnose;
 ---
 
-<Base seo={seo} temp="cold" jsonLd={jsonLd}>
-  <section class="hero container" aria-labelledby="hero-title">
-    <p class="label muted hero__eyebrow">San Diego · Coastal North County · Repair only</p>
-    <h1 id="hero-title">Appliance repair in San Diego, diagnosed properly.</h1>
-    <p class="lead hero__lead measure">
-      Sub-Zero to Samsung, refrigerators to ranges. Tell us what the machine is doing and book a diagnosis
-      online.
-    </p>
-    <div class="hero__ctas" data-hero-ctas>
-      <a class="btn btn--signal" href={routes.book} data-book data-source="hero">
-        Book a diagnosis<Icon name="arrow-right" size={18} />
-      </a>
-      <a class="btn btn--line" href={telHref()} aria-label={phone ? `Call ${phone}` : undefined}>
-        <Icon name="phone" size={18} />Call <Fact k="phone.display" class="tnum" />
-      </a>
-    </div>
-    <ul role="list" class="label hero__rail">
-      <li>BHGS reg. #<Fact k="licenses.bhgs" /></li>
-      {(hasFact('warranty.summary') || IS_PREVIEW) && <li><Fact k="warranty.summary" /></li>}
-      <li><Fact k="hours" /></li>
-    </ul>
-  </section>
+<Base seo={seo} temp="cold" jsonLd={jsonLd} bodyClass="home">
+  <Hero />
+  <link rel="stylesheet" href={belowFoldCss} />
+  <Services n={no('services')} />
+  <Diagnose css={false} inline="none" eyebrow={`${no('diagnose')} / ${d.eyebrow}`} heading={d.title} lead={d.intro} />
+  <Process n={no('process')} />
+  <Pricing n={no('pricing')} />
+  <Brands n={no('brands')} />
+  {hvac && <Comfort n={no('comfort')} />}
+  <ServiceArea n={no('area')} />
+  <LocalKnowledge n={no('local')} />
+  {showReviews && <Reviews n={no('reviews')} />}
+  <Faq n={no('faq')} />
+  <FinalCta n={no('final')} />
 </Base>
-
-<style>
-  .hero {
-    padding-block: clamp(2.5rem, 1rem + 6vw, 7rem) var(--section-y);
-  }
-  .hero__eyebrow {
-    margin-bottom: var(--space-5);
-  }
-  .hero h1 {
-    max-width: 14ch;
-  }
-  .hero__lead {
-    margin-top: var(--space-5);
-  }
-  .hero__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-6);
-  }
-  .hero__rail {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: var(--hairline);
-    color: var(--graphite);
-  }
-  @media (max-width: 29.99rem) {
-    .hero__ctas .btn {
-      width: 100%;
-    }
-  }
-</style>

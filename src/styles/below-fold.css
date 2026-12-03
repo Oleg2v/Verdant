@@ -1,0 +1,19 @@
+/*
+ * Below-the-fold CSS for the home page (and any landing page built from src/components/sections).
+ * Linked ONCE in the body, right after the hero:  <link rel="stylesheet" href={belowFoldCss} />
+ * (import belowFoldCss from '../styles/below-fold.css?url'). An in-body stylesheet only holds back the
+ * content after it, so the hero (H1 = LCP) paints from the inline critical CSS, and the page HTML stays
+ * inside the 30 KB brotli budget (doc 06 §9.1). Cached across pages.
+ */
+@import './sections.css';
+@import './diagnose.css';
+@import './sections/services.css';
+@import './sections/process.css';
+@import './sections/pricing.css';
+@import './sections/brands.css';
+@import './sections/comfort.css';
+@import './sections/area.css';
+@import './sections/local.css';
+@import './sections/reviews.css';
+@import './sections/faq.css';
+@import './sections/final.css';

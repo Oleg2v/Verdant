@@ -1,0 +1,154 @@
+/* Services.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.svc__groups {
+  display: grid;
+  gap: var(--space-7);
+}
+.svc__group {
+  display: grid;
+  gap: var(--space-3) var(--gutter);
+}
+.svc__glabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: start;
+}
+.svc__gname {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.svc__gdot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent);
+}
+.svc__gcap {
+  color: var(--graphite);
+}
+.svc__gcap::before {
+  content: '· ';
+}
+.svc__list {
+  border-top: 1px solid var(--ink);
+}
+.svc__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 2.75rem minmax(0, 1fr) auto;
+  grid-template-areas: 'no icon name go' '. . blurb .';
+  column-gap: var(--space-3);
+  align-items: center;
+  padding-block: var(--space-4);
+  border-bottom: var(--hairline);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.svc__row::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto -1px 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--dur-ui) var(--ease-mech);
+}
+.svc__no {
+  grid-area: no;
+  color: var(--graphite);
+  padding-left: var(--space-3);
+}
+.svc__icon {
+  grid-area: icon;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--accent);
+}
+.svc__icon path {
+  vector-effect: non-scaling-stroke;
+}
+.svc__name {
+  grid-area: name;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.875rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.svc__link {
+  text-decoration: none;
+}
+/* The whole row is the link's hit area. */
+.svc__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.svc__link:focus-visible {
+  outline: none;
+}
+.svc__row:has(.svc__link:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.svc__blurb {
+  grid-area: blurb;
+  color: var(--graphite);
+  font-size: var(--step-small);
+  margin-top: var(--space-1);
+  max-width: 52ch;
+}
+.svc__go {
+  grid-area: go;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  padding-right: var(--space-3);
+  transition: transform var(--dur-ui) var(--ease-mech);
+}
+.svc__row:hover {
+  background: var(--paper-2);
+}
+.svc__row:hover::before,
+.svc[data-mode='cold'] [data-group='cold'] .svc__row::before,
+.svc[data-mode='heat'] [data-group='heat'] .svc__row::before {
+  transform: none;
+}
+.svc__row:hover .svc__go {
+  transform: translateX(6px);
+}
+.svc[data-mode='cold'] [data-group='cold'] .svc__glabel,
+.svc[data-mode='heat'] [data-group='heat'] .svc__glabel {
+  color: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  .svc__row {
+    grid-template-columns: 3rem 3.25rem minmax(0, 5fr) minmax(0, 6fr) 2.5rem;
+    grid-template-areas: 'no icon name blurb go';
+    column-gap: var(--gutter);
+    padding-block: var(--space-5);
+  }
+  .svc__icon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .svc__blurb {
+    margin-top: 0;
+  }
+}
+@media (min-width: 60rem) {
+  .svc__group {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+  .svc__glabel {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+    padding-top: var(--space-4);
+    display: grid;
+    gap: var(--space-1);
+  }
+  .svc__gcap::before {
+    content: none;
+  }
+}

@@ -1,0 +1,169 @@
+/*
+ * Shared home/landing section language. Part of src/styles/below-fold.css (one external stylesheet,
+ * linked in the body right after the hero), so it never weighs on the page HTML.
+ *   .band            a section with a full-bleed top hairline that draws in from the left
+ *   .sh              section head: "01 / SERVICES" index, H2, lead, optional aside
+ *   .kinetic         short H2s (<= 6 words): width axis tightens 112.5% -> 100% as they enter (doc 06 §9.4)
+ *   .rv-up / .rv-line   scroll-driven reveals (transform only)
+ *   .more            text link with a mono arrow
+ *   .src             mono source footnotes
+ * Motion is scroll-driven, gated by @supports and prefers-reduced-motion; the default is the finished state.
+ * Unlayered on purpose (like component <style> blocks), so these win over the base/utilities layers.
+ */
+.band {
+  position: relative;
+  padding-block: var(--section-y);
+  view-timeline: --band block;
+}
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+}
+[data-surface='ink'].band::before {
+  background: var(--rule-on-ink);
+}
+
+.sh {
+  display: grid;
+  gap: var(--space-4) var(--gutter);
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+.sh__index {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sh__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent);
+  flex: none;
+}
+.sh__n {
+  font-weight: 600;
+}
+.sh__slash {
+  color: var(--graphite);
+}
+[data-surface='ink'] .sh__slash {
+  color: var(--graphite-on-ink);
+}
+.sh__meta {
+  margin-inline-start: auto;
+  color: var(--graphite);
+  text-align: right;
+}
+[data-surface='ink'] .sh__meta {
+  color: var(--graphite-on-ink);
+}
+.sh__title {
+  max-width: 16ch;
+}
+.sh__side {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.sh__lead {
+  max-width: 46ch;
+}
+.sh__aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+@media (min-width: 60rem) {
+  .sh {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .sh__side {
+    padding-top: 0.5rem;
+  }
+  .sh__index {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-2);
+  }
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-weight: 620;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.more::after {
+  content: '\2192';
+  font-family: var(--font-mono);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.more:hover::after {
+  transform: translateX(4px);
+}
+
+.src {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--graphite);
+}
+[data-surface='ink'] .src {
+  color: var(--graphite-on-ink);
+}
+.src a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band::before {
+      animation: rv-line linear both;
+    }
+    .kinetic {
+      animation: rv-kinetic linear both;
+    }
+    .rv-up {
+      animation: rv-up linear both;
+    }
+    .rv-line {
+      animation: rv-line linear both;
+    }
+    /* Separate rules on purpose: the minifier folds animation-timeline into the shorthand otherwise. */
+    h2.kinetic,
+    :is(div, li, p, ul, ol, dl, figure, article, header, span).rv-up,
+    :is(div, span, li, i).rv-line {
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    section.band::before {
+      animation-timeline: --band;
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+@keyframes rv-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rv-up {
+  from {
+    transform: translateY(var(--rv, 2.5rem));
+  }
+}
+@keyframes rv-kinetic {
+  from {
+    font-stretch: 112.5%;
+    font-weight: 600;
+  }
+}

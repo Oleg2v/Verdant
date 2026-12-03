@@ -1,0 +1,105 @@
+/* FinalCta.astro (home section). Unlayered like component styles; loaded via src/styles/below-fold.css. */
+.final {
+  padding-block: var(--section-y) calc(var(--section-y) * 0.75);
+}
+.final__grid {
+  display: grid;
+  gap: var(--space-7) var(--gutter);
+}
+.final__index {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.final__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--signal);
+}
+.final__slash {
+  color: var(--graphite-on-ink);
+}
+.final__title {
+  font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6.5rem);
+  font-weight: 760;
+  font-stretch: 104%;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+  max-width: 11ch;
+}
+.final__body {
+  margin-top: var(--space-5);
+  max-width: 44ch;
+  color: var(--graphite-on-ink);
+}
+.final__alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.final__hours {
+  margin-top: var(--space-3);
+  font-size: var(--step-small);
+  color: var(--graphite-on-ink);
+}
+.final__form {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-6);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-ui);
+}
+.final__step {
+  color: var(--graphite);
+}
+.final__label {
+  font-size: var(--step-h3);
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+}
+.final__select {
+  position: relative;
+}
+.final__select select {
+  appearance: none;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0 3rem 0 var(--space-4);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-ui);
+  background: var(--paper);
+  font-size: 1.0625rem;
+  font-weight: 560;
+}
+.final__select svg {
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  translate: 0 -50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.final__note {
+  font-size: var(--step-small);
+  color: var(--graphite);
+}
+[data-surface='ink'] .final__form :focus-visible {
+  outline-color: var(--ink);
+}
+@media (min-width: 60rem) {
+  .final__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .final__form {
+    padding: var(--space-7);
+  }
+}
