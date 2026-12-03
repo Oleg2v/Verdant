@@ -1,0 +1,66 @@
+/**
+ * Route helpers and navigation. Internal links ALWAYS use the final URL form
+ * (trailing slash, no .html) so no click costs a redirect hop (doc 10 §4.1).
+ */
+export const routes = {
+  home: '/',
+  services: '/services/',
+  service: (id: string) => `/${id}/`,
+  brands: '/brands/',
+  brand: (id: string) => `/brands/${id}/`,
+  areas: '/service-areas/',
+  area: (id: string) => `/service-areas/${id}/`,
+  guides: '/guides/',
+  guide: (slug: string) => `/guides/${slug}/`,
+  pricing: '/appliance-repair-cost/',
+  faq: '/faq/',
+  reviews: '/reviews/',
+  about: '/about/',
+  contact: '/contact/',
+  book: '/book/',
+  privacy: '/privacy/',
+  terms: '/terms/',
+  accessibility: '/accessibility/',
+} as const;
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+/** Desktop header nav (doc 06 §8.1): exactly these five. */
+export const PRIMARY_NAV: NavItem[] = [
+  { label: 'Services', href: routes.services },
+  { label: 'Brands', href: routes.brands },
+  { label: 'Areas', href: routes.areas },
+  { label: 'Guides', href: routes.guides },
+  { label: 'Pricing', href: routes.pricing },
+];
+
+export const COMPANY_NAV: NavItem[] = [
+  { label: 'About', href: routes.about },
+  { label: 'Reviews', href: routes.reviews },
+  { label: 'FAQ', href: routes.faq },
+  { label: 'Contact', href: routes.contact },
+];
+
+export const LEGAL_NAV: NavItem[] = [
+  { label: 'Privacy', href: routes.privacy },
+  { label: 'Terms', href: routes.terms },
+  { label: 'Accessibility', href: routes.accessibility },
+];
+
+/** Normalise a pathname to the canonical form: leading + trailing slash, no index.html. */
+export function normalizePath(pathname: string): string {
+  let p = pathname.split(/[?#]/)[0] || '/';
+  p = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '/');
+  if (!p.startsWith('/')) p = `/${p}`;
+  if (!p.endsWith('/')) p = `${p}/`;
+  return p.replace(/\/{2,}/g, '/');
+}
+
+export function isCurrent(href: string, pathname: string): boolean {
+  const a = normalizePath(href);
+  const b = normalizePath(pathname);
+  return a === '/' ? b === '/' : b === a || b.startsWith(a);
+}

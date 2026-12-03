@@ -1,0 +1,35 @@
+{
+  "name": "appliance-hvac-repair-experts",
+  "description": "Public marketing site: residential appliance (+ gated HVAC) repair, San Diego & coastal North County. Static Astro 7 on Cloudflare Workers static assets.",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-placeholders.mjs",
+    "build:preview": "PUBLIC_PREVIEW=1 astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit": "node scripts/check-placeholders.mjs && node scripts/check-seo.mjs && node scripts/check-budgets.mjs",
+    "lh": "node scripts/lh-batch.mjs",
+    "lh:quick": "node scripts/lh-batch.mjs --runs 1",
+    "fonts": "python3 scripts/fonts/subset-fonts.py",
+    "icons": "node scripts/gen-icons.mjs",
+    "deploy:preview": "PUBLIC_PREVIEW=1 astro build && npm run audit && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.7.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "wrangler": "4.170.0"
+  }
+}

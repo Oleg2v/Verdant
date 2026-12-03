@@ -1,0 +1,262 @@
+---
+/**
+ * Footer (doc 06 §7.1 band 12, doc 05 §5.9 compliance copy). NAP + licences on every page
+ * (BHGS 16 CCR §2751: firm name, address and phone in advertising). All facts via <Fact>.
+ */
+import Logo from '../brand/Logo.astro';
+import Fact from '../ui/Fact.astro';
+import { COMPANY_NAV, LEGAL_NAV, routes } from '../../lib/site';
+import { brand, business, factValue, hvacEnabled, telHref, IS_PREVIEW } from '../../lib/facts';
+import { getAreas, getBrands, getServices } from '../../lib/content';
+import { businessDescription } from '../../lib/schema/business';
+
+const [services, brands, areas] = await Promise.all([getServices(), getBrands(), getAreas({ pages: true })]);
+const hvac = hvacEnabled();
+const tel = telHref();
+const phone = factValue('phone.display') as string | null;
+const year = new Date().getFullYear();
+const moreLinks = [
+  { label: 'Repair guides', href: routes.guides },
+  { label: 'Repair costs', href: routes.pricing },
+  ...COMPANY_NAV,
+];
+---
+
+<footer class="site-footer" data-surface="ink">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo />
+        <p class="site-footer__desc">{businessDescription()}</p>
+        <p class="site-footer__hours">
+          <span class="label">Hours</span>
+          <Fact k="hours" />
+        </p>
+      </div>
+      <div class="site-footer__cta">
+        <a class="btn btn--line" href={tel} aria-label={phone ? `Call ${phone}` : undefined}>
+          <span class="visually-hidden">Call </span><Fact k="phone.display" class="tnum" />
+        </a>
+        <a class="btn btn--signal" href={routes.book} data-book data-source="footer">Book a repair</a>
+      </div>
+    </div>
+
+    <div class="site-footer__cols">
+      <nav aria-labelledby="ft-repairs">
+        <h2 id="ft-repairs" class="label">Repairs</h2>
+        <ul role="list">
+          {
+            services.map((s) => (
+              <li>
+                <a href={routes.service(s.id)}>{s.data.name}</a>
+              </li>
+            ))
+          }
+          <li><a href={routes.services}>All services</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-brands">
+        <h2 id="ft-brands" class="label">Brands</h2>
+        <ul role="list" class="site-footer__brands">
+          {
+            brands.map((b) => (
+              <li>
+                <a href={routes.brand(b.id)}>{b.data.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-areas">
+        <h2 id="ft-areas" class="label">Service areas</h2>
+        <ul role="list">
+          <li><a href={routes.home}>San Diego</a></li>
+          {
+            areas.map((a) => (
+              <li>
+                <a href={routes.area(a.id)}>{a.data.name}</a>
+              </li>
+            ))
+          }
+          <li><a href={routes.areas}>All service areas</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-more">
+        <h2 id="ft-more" class="label">Company</h2>
+        <ul role="list">
+          {
+            moreLinks.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__legal">
+      <p class="site-footer__nap">
+        <strong>{brand.name}</strong>
+        <span aria-hidden="true"> · </span>
+        <span>Operated by <Fact k="brand.legalName" /></span>
+        <span aria-hidden="true"> · </span>
+        <Fact k="address.full" />
+        <span aria-hidden="true"> · </span>
+        <a href={tel}><Fact k="phone.display" class="tnum" /></a>
+      </p>
+      <p class="site-footer__licences mono">
+        California BHGS Electronic &amp; Appliance Repair Dealer Reg. #<Fact k="licenses.bhgs" />
+        {
+          hvac && (
+            <Fragment>
+              <span aria-hidden="true"> · </span>
+              CSLB Lic. #<Fact k="licenses.cslb" /> ({business.licenses.cslbClass})
+            </Fragment>
+          )
+        }
+        <span aria-hidden="true"> · </span>
+        <a href="https://search.dca.ca.gov/" rel="noopener">Verify a BHGS registration</a>
+        {
+          hvac && (
+            <Fragment>
+              <span aria-hidden="true"> · </span>
+              <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" rel="noopener">
+                Verify a CSLB license
+              </a>
+            </Fragment>
+          )
+        }
+      </p>
+      <p class="site-footer__disclaimer muted">
+        Registered business address; service is provided at your home. Independent service company; brand names
+        identify the equipment we service and do not imply manufacturer authorization.
+      </p>
+      <div class="site-footer__base">
+        <p class="muted">© {year} {brand.name}</p>
+        <ul role="list" class="site-footer__legal-links">
+          {
+            LEGAL_NAV.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          IS_PREVIEW && (
+            <p class="label site-footer__preview">
+              Preview build · items in [brackets] await owner confirmation · not indexed
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset-bottom));
+    font-size: var(--step-small);
+  }
+  .site-footer a {
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-7);
+    border-bottom: 1px solid var(--rule-on-ink);
+  }
+  .site-footer__desc {
+    margin-top: var(--space-4);
+    max-width: 44ch;
+    font-size: var(--step-body);
+  }
+  .site-footer__hours {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: baseline;
+  }
+  .site-footer__hours .label {
+    color: var(--graphite-on-ink);
+  }
+  .site-footer__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-6) var(--gutter);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--rule-on-ink);
+  }
+  .site-footer__cols h2 {
+    color: var(--graphite-on-ink);
+    margin-bottom: var(--space-3);
+    font-weight: 500;
+  }
+  .site-footer__cols a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .site-footer__cols a:hover {
+    text-decoration: underline;
+  }
+  .site-footer__brands {
+    columns: 2;
+    column-gap: var(--gutter);
+  }
+  .site-footer__legal {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+  }
+  .site-footer__nap a,
+  .site-footer__licences a,
+  .site-footer__legal-links a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    margin-block: -0.6rem;
+  }
+  .site-footer__licences {
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .site-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    align-items: center;
+    margin-top: var(--space-4);
+  }
+  .site-footer__legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+  .site-footer__legal-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    margin-block: 0;
+    padding-block: 0;
+  }
+  .site-footer__preview {
+    color: var(--signal);
+  }
+  @media (min-width: 48rem) {
+    .site-footer__top {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+</style>

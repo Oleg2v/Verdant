@@ -1,0 +1,11 @@
+---
+/** One <script type="application/ld+json">. Data blocks are not executed, so CSP does not apply. */
+import { jsonLdString } from '../../lib/seo';
+
+interface Props {
+  data: unknown;
+}
+const { data } = Astro.props;
+---
+
+<script is:inline type="application/ld+json" set:html={jsonLdString(data)} />

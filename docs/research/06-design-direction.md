@@ -31,7 +31,7 @@
    - **Motion:** a JS stack. **GSAP is on 10 of 12** sites and **Lenis smooth-scroll on 10 of 12**. 5 of 12 add a Barba/Swup router, and 4 of 12 add a preloader or blank first view.
 2. **Those winners are heavy and slow.**
    - Median desktop session: **13.6 MB** transferred and **789 KB of JS**. The local competitor median in doc 02 is 795 KB of JS.
-   - Lighthouse mobile performance median across the award sites: **69** (range 2–80, n=6).
+   - Lighthouse mobile performance median across the award sites: **68** (range 2–83, n=11).
    - The lightest award site is Casa Momo at 4.45 MB; the heaviest is Acron at 129.6 MB.
    - Breakthrough's desktop LCP was 11.9 s; Simonetti's first viewport was blank white.
    - So **"award-grade at Lighthouse 100"** is a real differentiator, and the Awwwards Developer Award scores WPO and accessibility explicitly.
@@ -54,7 +54,7 @@
    - The phone **and** online booking, both visible: header, hero, sticky mobile bar.
    - A **single-input first step**, as Jetson, Quilt and Caeli do.
    - A verifiable trust rail.
-   - The local benchmark is SD High-End: rating bar → H1 → Book + Call → stats, with 6 `tel:` links, 737 KB, and Lighthouse **n/a**.
+   - The local benchmark is SD High-End: rating bar → H1 → Book + Call → stats, with 6 `tel:` links, 737 KB, and Lighthouse **100 mobile**.
    - The current preview has **0 `tel:` links** and 21 CTAs (doc 01).
 6. **Three directions:**
    - **A "Exploded View"** (engineered editorial, line-diagram system, cold/heat colour logic). **4.80 / 5.**
@@ -138,23 +138,29 @@ Desktop columns come from the scripted Playwright session (all bytes transferred
 | 4 | [OH Architecture](https://www.oharchitecture.com.au/) | Awwwards SOTD 2025-04-28 · 7.42 | Residential architecture | Webflow, GSAP, Lenis, Barba (globals) | 6.8 MB / 352 KB | 0.6 s / 0.01 | **80** / 1.3 s / 547 ms / 0.00 / 96 | `04_oharch/` |
 | 5 | [Andrea Diego](https://www.andreadiego.es/) | Awwwards SOTD 2025-04-26 · 7.36 · Cuchillo | Luxury interiors | WordPress, GSAP, Vimeo video | 14.1 MB / 88 KB | 4.5 s / 0.01 | **74** / 4.7 s / 213 ms / 0.00 / 91 | `05_andreadiego/` |
 | 6 | [LPAS](https://lpas.com/) | Awwwards SOTD 2026-10-10 · 7.24 · Studio Naam | Architecture + interiors (CA) | WordPress, GSAP, Lenis, Swup (global) | 6.0 MB / 219 KB | 8.7 s / 0.28 | **70** / 5.9 s / 14 ms / 0.00 / 96 | `06_lpas/` |
-| 7 | [Montfort](https://mont-fort.com/) | Awwwards SOTD 2025-06-23 · 7.62 · SOTM Jun 2025 · Immersive Garden | Energy / commodities | Custom WebGL2 | ≈10.0 MB / ≈417 KB (hero-only) | timed out (180 s) | not run | `07_montfort/` |
-| 8 | [ERA Residence](https://www.era-residence.com/) | Awwwards SOTD 2026-08-31 · 7.61 · SOTM Aug 2026 · The First The Last | Residential development | Webflow, GSAP, Lenis, Barba, Lottie, Theatre.js | 27.6 MB / 826 KB | 2.6 s / 0.90 | not run | `08_era/` |
-| 9 | [Fratelli Simonetti](https://www.fratellisimonetti.com/) | CSSDA WOTD 2026-11-21 · 8.25 · AWD Agency | Furniture / interiors | WordPress, GSAP, Lenis, Barba, Theatre.js | 15.1 MB / 834 KB | 11.0 s / 0.00 | not run | `09_simonetti/` |
-| 10 | [Casa Momo](https://www.casamomo.at/) | CSSDA WOTD 2026-11-17 · 8.33 | Boutique apartments | Framer | 4.4 MB / 405 KB | 0.8 s / 0.02 | not run | `10_casamomo/` |
-| 11 | [Acron Energy Upgrades](https://acron.no/energyupgrades) | Awwwards Honorable Mention 2025-11-13 · DAYTWO | Building energy retrofit | Tailwind, GSAP, Lenis, Swiper, image sequences | 129.6 MB / 1456 KB | 2.6 s / 1.52 | not run | `11_acron/` |
-| 12 | [Son Daven](https://sondaven.com/en) | Awwwards SOTD 2026-06-05 · 7.62 · SOTM Jun 2026 | Resort development | Webflow, GSAP, Lenis, WebGL (16 canvases) | ≈32.2 MB / ≈890 KB (hero-only) | timed out (180 s) | not run | `12_sondaven/` |
-| 13 | [Sub-Zero / Wolf / Cove](https://www.subzero-wolf.com/) | Luxury benchmark | Luxury appliances | Adobe AEM, Lottie, Swiper, 33 third-party hosts | 20.5 MB / 1435 KB | 4.6 s / 0.17 | not run | `13_subzero/` |
-| 14 | [Gaggenau (US)](https://www.gaggenau.com/us/) | Luxury benchmark | Luxury appliances | Next.js, chat SDK, accessibility overlay | 7.5 MB / 2707 KB | 2.3 s / 0.01 | not run | `14_gaggenau/` |
-| 15 | [bulthaup](https://www.bulthaup.com/en/) | Luxury benchmark | Luxury kitchens | WordPress, GSAP, Swup, CSS animation-timeline | 4.1 MB / 2188 KB | 6.4 s / 0.23 | not run | `15_bulthaup/` |
-| 16 | [Dyson (US)](https://www.dyson.com/en) | Luxury/tech benchmark | Home tech | Adobe EDS, OneTrust, 4.6 MB JS | 7.7 MB / 4613 KB | 6.4 s / 0.02 | not run | `16_dyson/` |
-| 17 | [Quilt](https://www.quilt.com/) | HVAC D2C benchmark | Heat pumps | Craft CMS, reCAPTCHA | 9.7 MB / 1804 KB | 2.1 s / 0.00 | not run | `17_quilt/` |
-| 18 | [Jetson Home](https://www.jetsonhome.com/) | HVAC D2C benchmark | Electrification | Next.js, CSS scroll-driven animations | 5.8 MB / 3565 KB | 2.3 s / 0.00 | not run | `18_jetson/` |
-| 19 | [San Diego High-End Appliance](https://sandiegohighendappliance.com/) | Local competitor (doc 02) | Luxury appliance repair, SD | Astro, Google Maps on scroll | 737 KB / 466 KB | 1.2 s / 0.00 | not run | `20_sdhighend/` |
+| 7 | [Montfort](https://mont-fort.com/) | Awwwards SOTD 2025-06-23 · 7.62 · SOTM Jun 2025 · Immersive Garden | Energy / commodities | Custom WebGL2 | ≈10.0 MB / ≈417 KB (hero-only) | timed out (180 s) | timed out (150 s) | `07_montfort/` |
+| 8 | [ERA Residence](https://www.era-residence.com/) | Awwwards SOTD 2026-08-31 · 7.61 · SOTM Aug 2026 · The First The Last | Residential development | Webflow, GSAP, Lenis, Barba, Lottie, Theatre.js | 27.6 MB / 826 KB | 2.6 s / 0.90 | **68** / 2.5 s / 1139 ms / 0.00 / 90 | `08_era/` |
+| 9 | [Fratelli Simonetti](https://www.fratellisimonetti.com/) | CSSDA WOTD 2026-11-21 · 8.25 · AWD Agency | Furniture / interiors | WordPress, GSAP, Lenis, Barba, Theatre.js | 15.1 MB / 834 KB | 11.0 s / 0.00 | **27** / 47.8 s / 17007 ms / 0.00 / 72 | `09_simonetti/` |
+| 10 | [Casa Momo](https://www.casamomo.at/) | CSSDA WOTD 2026-11-17 · 8.33 | Boutique apartments | Framer | 4.4 MB / 405 KB | 0.8 s / 0.02 | **83** / 1.7 s / 592 ms / 0.00 / 96 | `10_casamomo/` |
+| 11 | [Acron Energy Upgrades](https://acron.no/energyupgrades) | Awwwards Honorable Mention 2025-11-13 · DAYTWO | Building energy retrofit | Tailwind, GSAP, Lenis, Swiper, image sequences | 129.6 MB / 1456 KB | 2.6 s / 1.52 | **37** / 20.2 s / 1272 ms / 0.00 / 89 | `11_acron/` |
+| 12 | [Son Daven](https://sondaven.com/en) | Awwwards SOTD 2026-06-05 · 7.62 · SOTM Jun 2026 | Resort development | Webflow, GSAP, Lenis, WebGL (16 canvases) | ≈32.2 MB / ≈890 KB (hero-only) | timed out (180 s) | **65** / 2.0 s / 2885 ms / 0.00 / 90 | `12_sondaven/` |
+| 13 | [Sub-Zero / Wolf / Cove](https://www.subzero-wolf.com/) | Luxury benchmark | Luxury appliances | Adobe AEM, Lottie, Swiper, 33 third-party hosts | 20.5 MB / 1435 KB | 4.6 s / 0.17 | **59** / 2.5 s / 3296 ms / 0.08 / 96 | `13_subzero/` |
+| 14 | [Gaggenau (US)](https://www.gaggenau.com/us/) | Luxury benchmark | Luxury appliances | Next.js, chat SDK, accessibility overlay | 7.5 MB / 2707 KB | 2.3 s / 0.01 | **44** / 4.8 s / 4317 ms / 0.00 / 100 | `14_gaggenau/` |
+| 15 | [bulthaup](https://www.bulthaup.com/en/) | Luxury benchmark | Luxury kitchens | WordPress, GSAP, Swup, CSS animation-timeline | 4.1 MB / 2188 KB | 6.4 s / 0.23 | **39** / 8.1 s / 723 ms / 0.01 / 92 | `15_bulthaup/` |
+| 16 | [Dyson (US)](https://www.dyson.com/en) | Luxury/tech benchmark | Home tech | Adobe EDS, OneTrust, 4.6 MB JS | 7.7 MB / 4613 KB | 6.4 s / 0.02 | **24** / 10.5 s / 8104 ms / 0.08 / 100 | `16_dyson/` |
+| 17 | [Quilt](https://www.quilt.com/) | HVAC D2C benchmark | Heat pumps | Craft CMS, reCAPTCHA | 9.7 MB / 1804 KB | 2.1 s / 0.00 | **52** / 4.5 s / 1569 ms / 0.03 / 90 | `17_quilt/` |
+| 18 | [Jetson Home](https://www.jetsonhome.com/) | HVAC D2C benchmark | Electrification | Next.js, CSS scroll-driven animations | 5.8 MB / 3565 KB | 2.3 s / 0.00 | **30** / 23.6 s / 3504 ms / 0.00 / 100 | `18_jetson/` |
+| 19 | [San Diego High-End Appliance](https://sandiegohighendappliance.com/) | Local competitor (doc 02) | Luxury appliance repair, SD | Astro, Google Maps on scroll | 737 KB / 466 KB | 1.2 s / 0.00 | **100** / 1.2 s / 26 ms / 0.00 / 100 | `20_sdhighend/` |
 
 Excluded: Puls /appliance-repair (https://www.puls.com/appliance-repair): page returned "We're sorry!" / 404 to our session; Miele USA (https://www.mieleusa.com/): HTTP 403 "The requested URL was rejected" to headless Chromium.
 
-**Award-site Lighthouse mobile performance:** median **69**, range 2–80 (n=6 that produced a score). For comparison, doc 02 measured a local competitor median of 65, and SD High-End scores n/a here.
+**Award-site Lighthouse mobile performance:** median **68**, range 2–83 (n=11; Montfort timed out). Accessibility on the same sites: 72–98. For comparison, doc 02 measured a local competitor median of 65.
+
+**Benchmarks:** Sub-Zero 59, Gaggenau 44, bulthaup 39, Dyson 24, Quilt 52, Jetson 30. Jetson rendered an error screen in our headless session, so its number may not reflect the real page.
+
+**The only 100 in the whole set is the local competitor SD High-End.** It is built with Astro: LCP 1.2 s, TBT 26 ms, CLS 0, 273 KB total, accessibility 100. That is the floor we must match while looking award-grade.
+
+Lab CLS is about 0 on most award sites, while the session CLS (desktop column) is high. The difference is layout shift triggered by scroll animations, which Lighthouse never scrolls far enough to see.
 
 ### 2.1 Screenshot index (absolute paths)
 
@@ -195,7 +201,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 
 ### 3.1 Climate, energy and engineering
 
-**01 Caeli Energie: low-carbon AC, France.** Awwwards SOTD 2025-09-21, score 7.21, by Beaucoup. Screenshots in `01_caeli/`.
+**01 Caeli Energie: low-carbon AC, France.** Awwwards SOTD 2025-09-21, score 7.21, by Beaucoup. Screenshots in `01_caeli/`. Lighthouse mobile: **68** (LCP 3.5 s, TBT 366 ms, a11y 96).
 
 - **Type:**
   - H1 "LA RÉVOLUTION FRAÎCHE" in Altform 900, 140 px, uppercase, −2 px tracking, colour `rgb(0,93,59)`.
@@ -218,7 +224,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
   - A "simulate my project" entry point that starts with a single input.
 - **Avoid:** the preloader, PNG photography, and site-wide reCAPTCHA.
 
-**02 Terminal Industries: yard-automation SaaS.** Awwwards SOTD 2025-09-03 (7.68) and SOTM Sep 2025, by REJOUICE / PROPAGANDE. Screenshots in `02_terminal/`.
+**02 Terminal Industries: yard-automation SaaS.** Awwwards SOTD 2025-09-03 (7.68) and SOTM Sep 2025, by REJOUICE / PROPAGANDE. Screenshots in `02_terminal/`. Lighthouse mobile: **12** (LCP 9.4 s, TBT 2266 ms, a11y 86).
 
 - **Type:**
   - Suisse Int'l, plus **Geist Mono 400/600 for labels**.
@@ -237,7 +243,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** the **mono spec-label voice** (this is what Direction A borrows), hairline grids and a disciplined accent colour.
 - **Avoid:** an H1 buried far down the mobile page, and a video stack in place of content.
 
-**03 Breakthrough Energy: climate investment.** Awwwards SOTD 2026-01-15 (7.38), by Resn. Screenshots in `03_breakthrough/`.
+**03 Breakthrough Energy: climate investment.** Awwwards SOTD 2026-01-15 (7.38), by Resn. Screenshots in `03_breakthrough/`. Lighthouse mobile: **2** (LCP 23.9 s, TBT 3354 ms, a11y 98).
 
 - **Type:**
   - Saans 400/500.
@@ -251,7 +257,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** documentary-style full-bleed video, and staggered giant type over it.
 - **Avoid:** almost everything about the payload.
 
-**11 Acron "Energy Upgrades": building energy retrofits, Norway.** Awwwards Honorable Mention 2025-11-13, by DAYTWO. Screenshots in `11_acron/`.
+**11 Acron "Energy Upgrades": building energy retrofits, Norway.** Awwwards Honorable Mention 2025-11-13, by DAYTWO. Screenshots in `11_acron/`. Lighthouse mobile: **37** (LCP 20.2 s, TBT 1272 ms, a11y 89).
 
 - **Type:**
   - The H1 "Energy Upgrades" is set in polymath 500 at 150 px, in lime `rgb(240,255,142)` on a sky.
@@ -281,7 +287,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 
 ### 3.2 Architecture, interiors and residential
 
-**04 OH Architecture: high-end residential, Brisbane.** Awwwards SOTD 2025-04-28 (7.42); studio site by Monolog. Screenshots in `04_oharch/`.
+**04 OH Architecture: high-end residential, Brisbane.** Awwwards SOTD 2025-04-28 (7.42); studio site by Monolog. Screenshots in `04_oharch/`. Lighthouse mobile: **80** (LCP 1.3 s, TBT 547 ms, a11y 96).
 
 - **Type:**
   - A single **PP Neue Montreal variable** file (200–800, 147 KB) does everything.
@@ -298,7 +304,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
   - The project-enquiry form that opens as an overlay.
 - **Avoid:** the preloader.
 
-**05 Andrea Diego: luxury interiors, Bilbao.** Awwwards SOTD 2025-04-26 (7.36), by Cuchillo. Screenshots in `05_andreadiego/`.
+**05 Andrea Diego: luxury interiors, Bilbao.** Awwwards SOTD 2025-04-26 (7.36), by Cuchillo. Screenshots in `05_andreadiego/`. Lighthouse mobile: **74** (LCP 4.7 s, TBT 213 ms, a11y 91).
 
 - **Type:**
   - OT Neglige (a high-contrast display serif) for the wordmark and H2s.
@@ -310,7 +316,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** a single messaging CTA, and a display serif paired with a grotesk.
 - **Avoid:** a tiny H1, a custom cursor, and a multi-video hero.
 
-**06 LPAS: architecture and interiors, California.** Awwwards SOTD 2026-10-10 (7.24), by Studio Naam. Screenshots in `06_lpas/`.
+**06 LPAS: architecture and interiors, California.** Awwwards SOTD 2026-10-10 (7.24), by Studio Naam. Screenshots in `06_lpas/`. Lighthouse mobile: **70** (LCP 5.9 s, TBT 14 ms, a11y 96).
 
 - **Type:**
   - Aeonik 400/600.
@@ -325,7 +331,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** colour-block accordions for services.
 - **Avoid:** smooth scroll and page-transition libraries layered on video.
 
-**08 ERA Residence: Mediterranean residences, Estepona.** Awwwards SOTD 2026-08-31 (7.61) and SOTM Aug 2026, by The First The Last. Screenshots in `08_era/`.
+**08 ERA Residence: Mediterranean residences, Estepona.** Awwwards SOTD 2026-08-31 (7.61) and SOTM Aug 2026, by The First The Last. Screenshots in `08_era/`. Lighthouse mobile: **68** (LCP 2.5 s, TBT 1139 ms, a11y 90).
 
 - **Type:**
   - The H1 "ERA RESIDENCE" is ambroise-francois (a didone) at 172.8 px.
@@ -342,7 +348,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** the **state toggle** (it becomes our COLD/HEAT switch) and hotspots on imagery.
 - **Avoid:** the 5-library animation stack.
 
-**09 Fratelli Simonetti: furniture and interiors, Italy.** CSSDA WOTD 2026-11-21 (8.25), by AWD Agency. Screenshots in `09_simonetti/`.
+**09 Fratelli Simonetti: furniture and interiors, Italy.** CSSDA WOTD 2026-11-21 (8.25), by AWD Agency. Screenshots in `09_simonetti/`. Lighthouse mobile: **27** (LCP 47.8 s, TBT 17007 ms, a11y 72).
 
 - **First impression:** after load the desktop hero screenshot is **pure white**. The preloader and intro had not finished.
 - **Copy:** one section still shows **"Lorem ipsum dolor sit amet…"** body copy.
@@ -353,7 +359,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** big editorial interior photography and a strong brand index ("Vedi tutti i brand").
 - **Avoid:** shipping placeholders. Judges forgave it here; Google and customers will not.
 
-**10 Casa Momo: boutique apartments, Graz.** CSSDA WOTD 2026-11-17 (8.33). Built on Framer. Screenshots in `10_casamomo/`.
+**10 Casa Momo: boutique apartments, Graz.** CSSDA WOTD 2026-11-17 (8.33). Built on Framer. Screenshots in `10_casamomo/`. Lighthouse mobile: **83** (LCP 1.7 s, TBT 592 ms, a11y 96).
 
 - **Type:**
   - "EL PACRE" display serif split across the corners ("CASA" top-left, "MOMO" bottom-right) over video.
@@ -368,7 +374,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
   - Hotspot chips.
 - **Avoid:** a hidden H1.
 
-**12 Son Daven: resort hotel investment, Ukraine.** Awwwards SOTD 2026-06-05 (7.62) and SOTM Jun 2026. Screenshots in `12_sondaven/` (hero-only retry in `12_sondaven/ho/`).
+**12 Son Daven: resort hotel investment, Ukraine.** Awwwards SOTD 2026-06-05 (7.62) and SOTM Jun 2026. Screenshots in `12_sondaven/` (hero-only retry in `12_sondaven/ho/`). Lighthouse mobile: **65** (LCP 2.0 s, TBT 2885 ms, a11y 90).
 
 - **Type:**
   - KTF Metro in a glitched, scan-line wordmark.
@@ -387,7 +393,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 
 ### 3.3 Luxury home brands (not award entries; the taste benchmark our customers live with)
 
-**13 Sub-Zero / Wolf / Cove.** Screenshots in `13_subzero/`.
+**13 Sub-Zero / Wolf / Cove.** Screenshots in `13_subzero/`. Lighthouse mobile: **59** (LCP 2.5 s, TBT 3296 ms, a11y 96).
 
 - **Type:**
   - The H1 "Welcome" is Chronicle Display at 200 weight, 40 px. The H2 "A Higher Standard®" is 60 px, with an italic accent.
@@ -401,7 +407,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** warm paper, a light-weight serif with an italic accent, and black pills.
 - **Avoid:** the tag soup. Brand sites can afford slowness; a local repair shop cannot.
 
-**14 Gaggenau (US).** Screenshots in `14_gaggenau/`.
+**14 Gaggenau (US).** Screenshots in `14_gaggenau/`. Lighthouse mobile: **44** (LCP 4.8 s, TBT 4317 ms, a11y 100).
 
 - **Type:** GaggenauDisplay bold caps, "FOR THOSE WHO KNOW" at 48 px. Square black CTA "Experience it".
 - **Look:** a marble-and-concrete hero.
@@ -410,7 +416,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** confident caps and square CTAs.
 - **Avoid:** overlays and chat bubbles that cover the CTA area.
 
-**15 bulthaup.** Screenshots in `15_bulthaup/`.
+**15 bulthaup.** Screenshots in `15_bulthaup/`. Lighthouse mobile: **39** (LCP 8.1 s, TBT 723 ms, a11y 92).
 
 - **Type:** RotisSemiSans Light. H1 "bulthaup is not a kitchen." at 36 px.
 - **Look:** a framed 5:48 film, and a near-monochrome grid.
@@ -419,7 +425,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **Take:** restraint and a sentence-style H1.
 - **Avoid:** heavy third parties on the home page.
 
-**16 Dyson (US).** Screenshots in `16_dyson/`.
+**16 Dyson (US).** Screenshots in `16_dyson/`. Lighthouse mobile: **24** (LCP 10.5 s, TBT 8104 ms, a11y 100).
 
 - **First visit:** two stacked modals (OneTrust and a promo signup) cover the hero.
 - **Weight:** 4.6 MB of JS. 14 long tasks totalling 4,949 ms.
@@ -430,9 +436,19 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 
 ### 3.4 HVAC direct-to-consumer and home-service conversion references
 
-**17 Quilt (ductless heat pumps).** `17_quilt/`, `flows/quilt-find-installer-*`. A teal top bar carries a **Wirecutter quote** ("Finally, an energy-saving mini-split you won't want to hide."). The visible headline "The smartest way to heat and cool your home" is set in Quilt Serif over a lifestyle photo/video, **but there is no `<h1>` on the page**. Black pill "Find an installer" in the header, white pill "Find an installer" + outline "Become a partner" in the hero; the CTA appears three times in the mobile fold and leads to H1 "Find an installer in your area" with **one input**. 9.66 MB; reCAPTCHA loaded twice (353 KB each). **Take:** third-party press proof as the first trust element; serif headline + grotesk UI; one-input funnel. **Avoid:** headline not marked up as H1.
+**17 Quilt: ductless heat pumps.** Screenshots in `17_quilt/` and `flows/quilt-find-installer-*`. Lighthouse mobile: **52** (LCP 4.5 s, TBT 1569 ms, a11y 90).
 
-**18 Jetson: home electrification.** Screenshots in `18_jetson/` and `flows/jetson-intake-*`.
+- **Proof first:** a teal top bar carries a **Wirecutter quote** ("Finally, an energy-saving mini-split you won't want to hide.").
+- **Headline:** "The smartest way to heat and cool your home" is set in Quilt Serif over a lifestyle photo, **but the page has no `<h1>` at all**.
+- **CTA:**
+  - A black pill "Find an installer" in the header.
+  - A white pill "Find an installer" plus an outline "Become a partner" in the hero.
+  - "Find an installer" appears three times in the mobile fold. It leads to the H1 "Find an installer in your area" with **one input**.
+- **Weight:** 9.66 MB; reCAPTCHA loaded twice (353 KB each).
+- **Take:** press proof as the first trust element, a serif headline with a grotesk UI, and the one-input funnel.
+- **Avoid:** a headline that is not marked up as the H1.
+
+**18 Jetson: home electrification.** Screenshots in `18_jetson/` and `flows/jetson-intake-*`. Lighthouse mobile: **30** (LCP 23.6 s, TBT 3504 ms, a11y 100).
 
 - **Capture issue:** the home page rendered Jetson's own **error page** ("Something went wrong.") in our headless session. It still showed the brand type: a condensed 900-weight grotesk at 124 px. We used the separately captured `/intake` flow for the analysis.
 - **Funnel:** the header drops to "Have questions?" only. A 5-dot progress rail. The H1 "Let's build your custom price.". **One first field** ("Your address").
@@ -440,7 +456,7 @@ All numbers come from the desktop session capture, except the "LH" numbers, whic
 - **CSS:** one of the two sites using CSS scroll-driven animations (`animation-timeline`, `view-timeline`).
 - **Take:** the funnel pattern (section 8.3) and the shape of the proof line.
 
-**20 San Diego High-End Appliance: local premium competitor.** Screenshots in `20_sdhighend/` and `flows/sdhighend-*`.
+**20 San Diego High-End Appliance: local premium competitor.** Screenshots in `20_sdhighend/` and `flows/sdhighend-*`. Lighthouse mobile: **100** (LCP 1.2 s, TBT 26 ms, a11y 100).
 
 - **Title:** "Luxury Appliance Repair — San Diego & Orange County | Sub-Zero, Wolf, Thermador".
 - **Type:**
@@ -672,7 +688,7 @@ All three directions share the conversion system in section 8 and the performanc
 
 ---
 
-### Direction A: "Exploded View" (engineered editorial). Recommended.
+### 7.1 Direction A: "Exploded View" (engineered editorial). Recommended.
 
 **Concept.** The site reads like a beautifully typeset service manual, written by the people who will be standing in your kitchen.
 - Every appliance (and later every HVAC system) is drawn as a precise line diagram: exploded view, cut-away, airflow or water path.
@@ -848,7 +864,7 @@ How it stays honest and indexable:
 
 ---
 
-### Direction B: "Marine Layer" (atmospheric climate)
+### 7.2 Direction B: "Marine Layer" (atmospheric climate)
 
 **Concept.** San Diego weather becomes the brand: May Gray, June Gloom, Santa Ana heat.
 - The site is about **temperature**, which is the one thing fridges, ovens, ACs and furnaces all manage.
@@ -910,7 +926,7 @@ Thermal field gradient stops: `#9CC3D9 → #E8ECEC → #F2B48C → #FF6B3D`.
 
 ---
 
-### Direction C: "Coastal Modern" (architectural quiet luxury)
+### 7.3 Direction C: "Coastal Modern" (architectural quiet luxury)
 
 **Concept.** Speak to the people who commissioned the kitchen.
 - Editorial, material and architectural, with the restraint of Bulthaup and Gaggenau.

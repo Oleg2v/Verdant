@@ -1,0 +1,213 @@
+[
+  {
+    "id": "refrigerator-repair",
+    "name": "Refrigerator repair",
+    "navLabel": "Refrigerators",
+    "category": "appliance",
+    "machine": "refrigerator",
+    "temp": "cold",
+    "appliances": ["refrigerator", "freezer"],
+    "blurb": "Not cooling, frosting over, leaking or noisy. Fans, defrost, sealed system and controls.",
+    "keyword": "refrigerator repair san diego",
+    "seo": {
+      "title": "Refrigerator Repair in San Diego | Fridge & Freezer",
+      "description": "Refrigerator and freezer repair in San Diego and coastal North County. Not cooling, frost, leaks or noise: tell us the symptom and book a diagnosis.",
+      "h1": "Refrigerator and freezer repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 10,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "ice-maker-repair",
+    "name": "Ice maker repair",
+    "navLabel": "Ice makers",
+    "category": "appliance",
+    "machine": "wine-ice",
+    "temp": "cold",
+    "appliances": ["ice-maker", "freezer", "wine-cooler"],
+    "blurb": "No ice, slow ice or leaks from built-in, undercounter and in-door ice makers.",
+    "keyword": "ice maker repair",
+    "seo": {
+      "title": "Ice Maker Repair in San Diego | Built-In & Undercounter",
+      "description": "Ice maker repair in San Diego for built-in, undercounter and refrigerator ice makers: no ice, slow ice, leaks and jams. Book a diagnosis online.",
+      "h1": "Ice maker repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "ownerDecision": "Own page only if undercounter units are confirmed; otherwise a section of refrigerator repair (doc 04 §6.2).",
+    "order": 20,
+    "status": "review",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "washer-repair",
+    "name": "Washer repair",
+    "navLabel": "Washers",
+    "category": "appliance",
+    "machine": "washer",
+    "temp": "neutral",
+    "appliances": ["washer"],
+    "blurb": "Won't drain, spin or finish a cycle. Front-load, top-load and stacked units.",
+    "keyword": "washing machine repair",
+    "seo": {
+      "title": "Washer Repair in San Diego | Washing Machine Service",
+      "description": "Washing machine repair in San Diego and North County. Won't drain, won't spin, leaks or error codes on front-load, top-load and stacked washers.",
+      "h1": "Washing machine repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 30,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "dryer-repair",
+    "name": "Dryer repair",
+    "navLabel": "Dryers",
+    "category": "appliance",
+    "machine": "dryer",
+    "temp": "heat",
+    "appliances": ["dryer"],
+    "blurb": "No heat, long dry times or a drum that won't turn. Gas and electric.",
+    "keyword": "dryer repair",
+    "seo": {
+      "title": "Dryer Repair in San Diego | Gas & Electric Dryers",
+      "description": "Gas and electric dryer repair in San Diego. No heat, long drying times, a drum that won't turn or a dryer that won't start: book a diagnosis.",
+      "h1": "Dryer repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 40,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "dishwasher-repair",
+    "name": "Dishwasher repair",
+    "navLabel": "Dishwashers",
+    "category": "appliance",
+    "machine": "dishwasher",
+    "temp": "neutral",
+    "appliances": ["dishwasher"],
+    "blurb": "Standing water, poor cleaning, leaks or error codes, including panel-ready models.",
+    "keyword": "dishwasher repair san diego",
+    "seo": {
+      "title": "Dishwasher Repair in San Diego | Bosch, Miele & More",
+      "description": "Dishwasher repair in San Diego for Bosch, Miele, Thermador and everyday brands. Not draining, not cleaning, leaking or showing an error code.",
+      "h1": "Dishwasher repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 50,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "oven-repair",
+    "name": "Oven repair",
+    "navLabel": "Ovens",
+    "category": "appliance",
+    "machine": "oven",
+    "temp": "heat",
+    "appliances": ["oven", "warming-drawer"],
+    "blurb": "Won't heat, bakes unevenly or shows a code. Wall, range and steam ovens.",
+    "keyword": "oven repair",
+    "seo": {
+      "title": "Oven Repair in San Diego | Wall, Range & Steam Ovens",
+      "description": "Oven repair in San Diego for wall, range, convection and steam ovens. Not heating, uneven baking, igniter faults or error codes: book a diagnosis.",
+      "h1": "Oven repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 60,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "stove-cooktop-repair",
+    "name": "Stove, range and cooktop repair",
+    "navLabel": "Ranges & cooktops",
+    "category": "appliance",
+    "machine": "range",
+    "temp": "heat",
+    "appliances": ["range", "cooktop", "rangetop"],
+    "blurb": "Burners that won't light, keep clicking or lose the flame. Gas, electric and induction.",
+    "keyword": "gas stove repair",
+    "seo": {
+      "title": "Stove, Range & Cooktop Repair in San Diego",
+      "description": "Gas, electric and induction stove, range and cooktop repair in San Diego. Burners that won't light, constant clicking or a zone that won't heat.",
+      "h1": "Stove, range and cooktop repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 70,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "luxury-appliance-repair",
+    "name": "Built-in and luxury appliance repair",
+    "navLabel": "Built-in & luxury",
+    "category": "appliance",
+    "machine": "luxury",
+    "temp": "neutral",
+    "appliances": ["refrigerator", "freezer", "wine-cooler", "oven", "rangetop", "warming-drawer"],
+    "blurb": "Built-in refrigeration, column pairs, wine storage and pro-style cooking suites.",
+    "keyword": "luxury appliance repair",
+    "seo": {
+      "title": "Built-In & Luxury Appliance Repair in San Diego",
+      "description": "Built-in and luxury appliance repair in San Diego: Sub-Zero, Wolf, Thermador, Viking, Miele and more. Panel-ready, column and pro-style units.",
+      "h1": "Built-in and luxury appliance repair in San Diego"
+    },
+    "requiresLicense": "bhgs",
+    "order": 80,
+    "status": "published",
+    "wave": 0,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "ac-repair",
+    "name": "Air conditioner repair",
+    "navLabel": "Air conditioning",
+    "category": "hvac",
+    "machine": "ac",
+    "temp": "cold",
+    "appliances": ["ac", "heat-pump", "mini-split"],
+    "blurb": "Warm air, short cycling, a frozen coil or a condenser that won't start.",
+    "keyword": "ac repair san diego",
+    "seo": {
+      "title": "AC Repair in San Diego | Air Conditioner Repair",
+      "description": "Air conditioner repair in San Diego and North County. Warm air, short cycling, frozen coils, leaks or an outdoor unit that won't start. Repair only.",
+      "h1": "Air conditioner repair in San Diego"
+    },
+    "requiresLicense": "cslb",
+    "order": 110,
+    "status": "published",
+    "wave": 4,
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "furnace-repair",
+    "name": "Furnace and heater repair",
+    "navLabel": "Heating & furnaces",
+    "category": "hvac",
+    "machine": "furnace",
+    "temp": "heat",
+    "appliances": ["furnace", "heat-pump"],
+    "blurb": "No heat, cold air from the vents, ignition faults or a blinking control board.",
+    "keyword": "furnace repair san diego",
+    "seo": {
+      "title": "Furnace & Heater Repair in San Diego",
+      "description": "Furnace and heater repair in San Diego. No heat, cold air from the vents, ignition or flame-sensor faults and a blinking control board. Repair only.",
+      "h1": "Furnace and heater repair in San Diego"
+    },
+    "requiresLicense": "cslb",
+    "order": 120,
+    "status": "published",
+    "wave": 4,
+    "updatedAt": "2026-12-03"
+  }
+]

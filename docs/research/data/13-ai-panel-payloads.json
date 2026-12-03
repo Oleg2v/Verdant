@@ -1,0 +1,1147 @@
+{
+ "panel": "Verdant San Diego AI-answer panel v1 (2026-12-03)",
+ "tool": "mcp__Firecrawl__alexandria_library_read",
+ "cost_note": "~5 Firecrawl credits per answer (an 4-call batch reserved 20 credits); 80 answers ~400 credits",
+ "batches": [
+  {
+   "batch": 1,
+   "prompt": "best appliance repair company in San Diego",
+   "requestId": "verdant-aipanel-YYYYMM-p01",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "best appliance repair company in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "best appliance repair company in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "best appliance repair company in San Diego",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "best appliance repair company in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "prompt": "who can fix a Sub-Zero refrigerator in La Jolla",
+   "requestId": "verdant-aipanel-YYYYMM-p02",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "who can fix a Sub-Zero refrigerator in La Jolla",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "who can fix a Sub-Zero refrigerator in La Jolla",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "who can fix a Sub-Zero refrigerator in La Jolla",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "who can fix a Sub-Zero refrigerator in La Jolla",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 3,
+   "prompt": "Miele dishwasher repair in Encinitas",
+   "requestId": "verdant-aipanel-YYYYMM-p03",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "Miele dishwasher repair in Encinitas",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "Miele dishwasher repair in Encinitas",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "Miele dishwasher repair in Encinitas",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "Miele dishwasher repair in Encinitas",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 4,
+   "prompt": "Wolf range repair in Rancho Santa Fe",
+   "requestId": "verdant-aipanel-YYYYMM-p04",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "Wolf range repair in Rancho Santa Fe",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "Wolf range repair in Rancho Santa Fe",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "Wolf range repair in Rancho Santa Fe",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "Wolf range repair in Rancho Santa Fe",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 5,
+   "prompt": "Thermador oven repair Carlsbad",
+   "requestId": "verdant-aipanel-YYYYMM-p05",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "Thermador oven repair Carlsbad",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "Thermador oven repair Carlsbad",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "Thermador oven repair Carlsbad",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "Thermador oven repair Carlsbad",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 6,
+   "prompt": "appliance repair Del Mar same day",
+   "requestId": "verdant-aipanel-YYYYMM-p06",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "appliance repair Del Mar same day",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "appliance repair Del Mar same day",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "appliance repair Del Mar same day",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "appliance repair Del Mar same day",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 7,
+   "prompt": "appliance repair Carmel Valley San Diego",
+   "requestId": "verdant-aipanel-YYYYMM-p07",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "appliance repair Carmel Valley San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "appliance repair Carmel Valley San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "appliance repair Carmel Valley San Diego",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "appliance repair Carmel Valley San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 8,
+   "prompt": "how much does appliance repair cost in San Diego",
+   "requestId": "verdant-aipanel-YYYYMM-p08",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "how much does appliance repair cost in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "how much does appliance repair cost in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "how much does appliance repair cost in San Diego",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "how much does appliance repair cost in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 9,
+   "prompt": "Sub-Zero repair cost San Diego",
+   "requestId": "verdant-aipanel-YYYYMM-p09",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "Sub-Zero repair cost San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "Sub-Zero repair cost San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "Sub-Zero repair cost San Diego",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "Sub-Zero repair cost San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 10,
+   "prompt": "is it worth repairing a 12 year old Sub-Zero",
+   "requestId": "verdant-aipanel-YYYYMM-p10",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "is it worth repairing a 12 year old Sub-Zero",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "is it worth repairing a 12 year old Sub-Zero",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "is it worth repairing a 12 year old Sub-Zero",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "is it worth repairing a 12 year old Sub-Zero",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 11,
+   "prompt": "refrigerator not cooling but freezer works what should I do",
+   "requestId": "verdant-aipanel-YYYYMM-p11",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "refrigerator not cooling but freezer works what should I do",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "refrigerator not cooling but freezer works what should I do",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "refrigerator not cooling but freezer works what should I do",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "refrigerator not cooling but freezer works what should I do",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 12,
+   "prompt": "LG dryer D80 code",
+   "requestId": "verdant-aipanel-YYYYMM-p12",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "LG dryer D80 code",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "LG dryer D80 code",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "LG dryer D80 code",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "LG dryer D80 code",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 13,
+   "prompt": "Bosch dishwasher E24 error",
+   "requestId": "verdant-aipanel-YYYYMM-p13",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "Bosch dishwasher E24 error",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "Bosch dishwasher E24 error",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "Bosch dishwasher E24 error",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "Bosch dishwasher E24 error",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 14,
+   "prompt": "washer repair Rancho Bernardo",
+   "requestId": "verdant-aipanel-YYYYMM-p14",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "washer repair Rancho Bernardo",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "washer repair Rancho Bernardo",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "washer repair Rancho Bernardo",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "washer repair Rancho Bernardo",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 15,
+   "prompt": "honest AC repair company North County San Diego that doesn't upsell replacements",
+   "requestId": "verdant-aipanel-YYYYMM-p15",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "honest AC repair company North County San Diego that doesn't upsell replacements",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "honest AC repair company North County San Diego that doesn't upsell replacements",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "honest AC repair company North County San Diego that doesn't upsell replacements",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "honest AC repair company North County San Diego that doesn't upsell replacements",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 16,
+   "prompt": "furnace repair Poway",
+   "requestId": "verdant-aipanel-YYYYMM-p16",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "furnace repair Poway",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "furnace repair Poway",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "furnace repair Poway",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "furnace repair Poway",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 17,
+   "prompt": "one company that repairs both appliances and AC in San Diego",
+   "requestId": "verdant-aipanel-YYYYMM-p17",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "one company that repairs both appliances and AC in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "one company that repairs both appliances and AC in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "one company that repairs both appliances and AC in San Diego",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "one company that repairs both appliances and AC in San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 18,
+   "prompt": "licensed appliance repair San Diego BHGS",
+   "requestId": "verdant-aipanel-YYYYMM-p18",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "licensed appliance repair San Diego BHGS",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "licensed appliance repair San Diego BHGS",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "licensed appliance repair San Diego BHGS",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "licensed appliance repair San Diego BHGS",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 19,
+   "prompt": "dryer repair Encinitas",
+   "requestId": "verdant-aipanel-YYYYMM-p19",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "dryer repair Encinitas",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "dryer repair Encinitas",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "dryer repair Encinitas",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "dryer repair Encinitas",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "batch": 20,
+   "prompt": "built-in luxury appliance repair San Diego",
+   "requestId": "verdant-aipanel-YYYYMM-p20",
+   "calls": [
+    {
+     "provider": "cloro",
+     "capability": "answers/chatgpt",
+     "options": {
+      "prompt": "built-in luxury appliance repair San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/gemini",
+     "options": {
+      "prompt": "built-in luxury appliance repair San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/ai-mode",
+     "options": {
+      "prompt": "built-in luxury appliance repair San Diego",
+      "gl": "us",
+      "hl": "en",
+      "location": "San Diego,California,United States",
+      "device": "mobile",
+      "include": {
+       "markdown": true
+      }
+     }
+    },
+    {
+     "provider": "cloro",
+     "capability": "answers/bing-ai-mode",
+     "options": {
+      "prompt": "built-in luxury appliance repair San Diego",
+      "country": "US",
+      "state": "CA",
+      "include": {
+       "markdown": true
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

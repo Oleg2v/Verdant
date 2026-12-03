@@ -1,0 +1,17 @@
+{
+  // Static assets only: no Worker script, no adapter (docs/BUILD-NOTES.md).
+  // Preview deploy:  npm run deploy:preview   (PUBLIC_PREVIEW=1 build + audits + wrangler deploy)
+  // _headers / _redirects are generated into dist/ at build time by astro.config.mjs.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sd-repair-preview",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "./dist",
+    // /about/index.html is served at /about/; /about redirects to /about/ (matches trailingSlash: 'always').
+    "html_handling": "auto-trailing-slash",
+    // dist/404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "sd-repair.kikkey.com", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

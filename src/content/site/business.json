@@ -1,0 +1,63 @@
+{
+  "$comment": "Single source of truth for business facts. null = not yet confirmed by the owner. Preview builds render a visible placeholder slot for every null fact; a production build fails if a required fact is null (src/lib/facts.ts, src/lib/facts-guard.mjs). Never type a guessed value here.",
+  "brand": {
+    "name": "Appliance & HVAC Repair Experts",
+    "short": "Repair Experts",
+    "legalName": null
+  },
+  "domain": {
+    "production": "https://appliancehvacexperts.com",
+    "preview": "https://sd-repair.kikkey.com"
+  },
+  "serviceRegion": {
+    "short": "San Diego & coastal North County",
+    "long": "San Diego and coastal North County, California",
+    "dispatchNote": null
+  },
+  "phone": {
+    "display": null,
+    "e164": null
+  },
+  "smsEnabled": null,
+  "sms": {
+    "e164": null
+  },
+  "email": null,
+  "address": {
+    "street": null,
+    "locality": null,
+    "region": "CA",
+    "postalCode": null,
+    "country": "US"
+  },
+  "geo": null,
+  "hours": null,
+  "licenses": {
+    "bhgs": null,
+    "cslb": null,
+    "cslbClass": "C-20"
+  },
+  "pricing": {
+    "diagnosticFee": null,
+    "feeCreditedToRepair": null,
+    "paymentMethods": null
+  },
+  "warranty": {
+    "summary": null,
+    "partsDays": null,
+    "laborDays": null
+  },
+  "responseTime": null,
+  "reviews": {
+    "rating": null,
+    "count": null,
+    "sourceUrl": null
+  },
+  "foundedYear": null,
+  "insured": null,
+  "sameAs": [],
+  "features": {
+    "hvac": true
+  },
+  "updatedAt": "2026-12-03"
+}

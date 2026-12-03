@@ -1,0 +1,132 @@
+---
+/**
+ * Sticky mobile action bar (doc 06 §8.2): Call · Text · Book, < 720 px only.
+ * - Shows once the hero CTAs (any element with [data-hero-ctas]) leave the viewport; immediately
+ *   on pages without one. Without JS it is simply always shown (@media (scripting: enabled) gate).
+ * - Hides while the booking sheet is open (book:open / book:close) and while the on-screen
+ *   keyboard is up (visualViewport height drop).
+ * - Text only when business.smsEnabled === true; otherwise Call · Book.
+ * position: fixed + reserved body padding = no CLS.
+ */
+import Icon from '../ui/Icon.astro';
+import { factValue, smsHref, telHref } from '../../lib/facts';
+import { routes } from '../../lib/site';
+
+const tel = telHref();
+const sms = smsHref();
+const phone = factValue('phone.display') as string | null;
+---
+
+<nav class="sab" aria-label="Quick actions" data-sab data-cols={sms ? 3 : 2}>
+  <a class="sab__btn" href={tel} aria-label={phone ? `Call ${phone}` : undefined}>
+    <Icon name="phone" size={20} />
+    <span>Call</span>
+  </a>
+  {
+    sms && (
+      <a class="sab__btn" href={sms}>
+        <Icon name="message" size={20} />
+        <span>Text</span>
+      </a>
+    )
+  }
+  <a class="sab__btn sab__btn--book" href={routes.book} data-book data-source="sticky-bar">
+    <Icon name="calendar" size={20} />
+    <span>Book</span>
+  </a>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sab]');
+  if (bar) {
+    let pastHero = false;
+    let booking = false;
+    let keyboard = false;
+    const render = () => {
+      bar.dataset.visible = String(pastHero && !booking && !keyboard);
+    };
+    const hero = document.querySelector('[data-hero-ctas]');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          // Visible once the CTAs are fully above the viewport (scrolled past), not before.
+          pastHero = !!entry && !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          render();
+        },
+        { threshold: 0 },
+      ).observe(hero);
+    } else {
+      pastHero = true;
+    }
+    window.addEventListener('book:open', () => {
+      booking = true;
+      render();
+    });
+    window.addEventListener('book:close', () => {
+      booking = false;
+      render();
+    });
+    const vv = window.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', () => {
+        keyboard = vv.height < window.innerHeight * 0.75;
+        render();
+      });
+    }
+    render();
+  }
+</script>
+
+<style>
+  .sab {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--z-sab);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--ink);
+    border-top: 1px solid var(--ink);
+    transition:
+      transform var(--dur-ui) var(--ease-out),
+      visibility 0s linear 0s;
+  }
+  .sab[data-cols='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sab__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--sab-h);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .sab__btn--book {
+    background: var(--signal);
+  }
+  @media (scripting: enabled) {
+    .sab:not([data-visible='true']) {
+      visibility: hidden;
+      transform: translateY(100%);
+      transition:
+        transform var(--dur-ui) var(--ease-out),
+        visibility 0s linear var(--dur-ui);
+    }
+  }
+  @media (min-width: 45rem) {
+    .sab {
+      display: none;
+    }
+  }
+  @media (max-width: 44.99rem) {
+    :global(body) {
+      padding-bottom: calc(var(--sab-h) + env(safe-area-inset-bottom));
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.cache/
+reports/
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars*
+
+# environment
+.env
+.env.*
+!.env.example
+
+# scratch / local
+scratch/
+*.local
+.DS_Store
+npm-debug.log*

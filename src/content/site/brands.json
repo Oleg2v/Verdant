@@ -1,0 +1,248 @@
+[
+  {
+    "id": "sub-zero",
+    "name": "Sub-Zero",
+    "tier": "luxury",
+    "products": [
+      { "service": "refrigerator-repair", "label": "Built-in refrigerators and freezers" },
+      { "service": "ice-maker-repair", "label": "Ice makers" },
+      { "service": "luxury-appliance-repair", "label": "Columns, drawers and wine storage" }
+    ],
+    "seo": {
+      "title": "Sub-Zero Refrigerator Repair in San Diego",
+      "description": "Sub-Zero refrigerator, freezer, ice maker and wine storage repair in San Diego and coastal North County. Independent service; book a diagnosis.",
+      "h1": "Sub-Zero refrigerator, freezer and wine storage repair"
+    },
+    "order": 10,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "wolf",
+    "name": "Wolf",
+    "tier": "luxury",
+    "products": [
+      { "service": "oven-repair", "label": "Wall, steam and speed ovens" },
+      { "service": "stove-cooktop-repair", "label": "Ranges, rangetops and cooktops" },
+      { "service": "luxury-appliance-repair", "label": "Warming drawers and built-in suites" }
+    ],
+    "seo": {
+      "title": "Wolf Oven, Range & Cooktop Repair in San Diego",
+      "description": "Wolf oven, range, rangetop and cooktop repair in San Diego. Ovens that won't heat, burners that won't ignite and error codes. Independent service.",
+      "h1": "Wolf oven, range and cooktop repair in San Diego"
+    },
+    "order": 20,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "thermador",
+    "name": "Thermador",
+    "tier": "luxury",
+    "products": [
+      { "service": "oven-repair", "label": "Wall ovens and ranges" },
+      { "service": "stove-cooktop-repair", "label": "Cooktops and rangetops" },
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "refrigerator-repair", "label": "Refrigerator and freezer columns" }
+    ],
+    "seo": {
+      "title": "Thermador Oven, Dishwasher & Fridge Repair, San Diego",
+      "description": "Thermador oven, range, cooktop, dishwasher and refrigerator column repair in San Diego and North County. Independent service; book a diagnosis.",
+      "h1": "Thermador repair in San Diego"
+    },
+    "order": 30,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "viking",
+    "name": "Viking",
+    "tier": "luxury",
+    "products": [
+      { "service": "stove-cooktop-repair", "label": "Ranges and rangetops" },
+      { "service": "oven-repair", "label": "Ovens" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" }
+    ],
+    "seo": {
+      "title": "Viking Range & Refrigerator Repair in San Diego",
+      "description": "Viking range, oven and refrigerator repair in San Diego. Ovens that won't heat, burners that won't light and refrigerators that won't cool.",
+      "h1": "Viking range, oven and refrigerator repair in San Diego"
+    },
+    "order": 40,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "miele",
+    "name": "Miele",
+    "tier": "luxury",
+    "products": [
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "washer-repair", "label": "Washers" },
+      { "service": "dryer-repair", "label": "Dryers" },
+      { "service": "oven-repair", "label": "Ovens and steam ovens" }
+    ],
+    "seo": {
+      "title": "Miele Dishwasher & Appliance Repair in San Diego",
+      "description": "Miele dishwasher, washer, dryer and steam oven repair in San Diego. Fault codes like F11, F70 and F78, drainage and heating problems.",
+      "h1": "Miele dishwasher, laundry and oven repair in San Diego"
+    },
+    "order": 50,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "dacor",
+    "name": "Dacor",
+    "tier": "luxury",
+    "products": [
+      { "service": "oven-repair", "label": "Wall ovens and ranges" },
+      { "service": "stove-cooktop-repair", "label": "Cooktops" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" }
+    ],
+    "seo": {
+      "title": "Dacor Oven & Range Repair in San Diego",
+      "description": "Dacor oven, range, cooktop, warming drawer and refrigerator repair in San Diego and coastal North County. Independent service; book online.",
+      "h1": "Dacor oven and range repair in San Diego"
+    },
+    "order": 60,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "monogram",
+    "name": "Monogram",
+    "tier": "luxury",
+    "parent": "ge",
+    "products": [
+      { "service": "refrigerator-repair", "label": "Built-in refrigerators" },
+      { "service": "oven-repair", "label": "Wall ovens" },
+      { "service": "stove-cooktop-repair", "label": "Ranges and cooktops" }
+    ],
+    "seo": {
+      "title": "Monogram Appliance Repair in San Diego",
+      "description": "Monogram built-in refrigerator, wall oven, range and cooktop repair in San Diego and North County. Independent service; book a diagnosis.",
+      "h1": "Monogram refrigerator and oven repair in San Diego"
+    },
+    "order": 70,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "fisher-paykel",
+    "name": "Fisher & Paykel",
+    "tier": "premium",
+    "products": [
+      { "service": "dishwasher-repair", "label": "DishDrawer dishwashers" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" },
+      { "service": "oven-repair", "label": "Ovens and ranges" }
+    ],
+    "seo": {
+      "title": "Fisher & Paykel DishDrawer & Fridge Repair, San Diego",
+      "description": "Fisher & Paykel DishDrawer, refrigerator and oven repair in San Diego. Drainage, leaks, error codes and cooling problems. Independent service.",
+      "h1": "Fisher & Paykel repair in San Diego"
+    },
+    "order": 80,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "bosch",
+    "name": "Bosch",
+    "tier": "premium",
+    "products": [
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" },
+      { "service": "oven-repair", "label": "Ovens and ranges" },
+      { "service": "washer-repair", "label": "Washers" }
+    ],
+    "seo": {
+      "title": "Bosch Dishwasher & Appliance Repair in San Diego",
+      "description": "Bosch dishwasher, refrigerator, oven and washer repair in San Diego. E24, E15 and E25 codes, drainage, leaks and heating faults.",
+      "h1": "Bosch dishwasher and appliance repair in San Diego"
+    },
+    "order": 90,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "tier": "standard",
+    "products": [
+      { "service": "washer-repair", "label": "Washers" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" },
+      { "service": "dryer-repair", "label": "Dryers" },
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "oven-repair", "label": "Ovens and ranges" }
+    ],
+    "seo": {
+      "title": "Samsung Washer & Refrigerator Repair in San Diego",
+      "description": "Samsung washer, refrigerator, dryer, dishwasher and range repair in San Diego. 4C, SC, UE and LC codes, ice makers and cooling faults.",
+      "h1": "Samsung appliance repair in San Diego"
+    },
+    "order": 100,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "lg",
+    "name": "LG",
+    "tier": "standard",
+    "products": [
+      { "service": "refrigerator-repair", "label": "Refrigerators" },
+      { "service": "washer-repair", "label": "Washers" },
+      { "service": "dryer-repair", "label": "Dryers" },
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "oven-repair", "label": "Ovens and ranges" }
+    ],
+    "seo": {
+      "title": "LG Refrigerator, Washer & Dryer Repair in San Diego",
+      "description": "LG refrigerator, washer, dryer, dishwasher and range repair in San Diego. OE, UE and D80 codes, cooling, drainage and heating problems.",
+      "h1": "LG appliance repair in San Diego"
+    },
+    "order": 110,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "whirlpool",
+    "name": "Whirlpool",
+    "tier": "standard",
+    "products": [
+      { "service": "washer-repair", "label": "Washers" },
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" },
+      { "service": "dryer-repair", "label": "Dryers" },
+      { "service": "oven-repair", "label": "Ovens and ranges" }
+    ],
+    "seo": {
+      "title": "Whirlpool Washer & Appliance Repair in San Diego",
+      "description": "Whirlpool washer, dryer, dishwasher, refrigerator and oven repair in San Diego. Drainage, spin, heating and cooling faults and error codes.",
+      "h1": "Whirlpool appliance repair in San Diego"
+    },
+    "order": 120,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "ge",
+    "name": "GE",
+    "tier": "standard",
+    "products": [
+      { "service": "washer-repair", "label": "Washers" },
+      { "service": "dishwasher-repair", "label": "Dishwashers" },
+      { "service": "refrigerator-repair", "label": "Refrigerators" },
+      { "service": "dryer-repair", "label": "Dryers" },
+      { "service": "oven-repair", "label": "Ovens and ranges" }
+    ],
+    "seo": {
+      "title": "GE, Profile & Café Appliance Repair in San Diego",
+      "description": "GE, GE Profile and Café washer, dishwasher, refrigerator, dryer and oven repair in San Diego. Independent service; book a diagnosis online.",
+      "h1": "GE, GE Profile and Café appliance repair in San Diego"
+    },
+    "order": 130,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  }
+]

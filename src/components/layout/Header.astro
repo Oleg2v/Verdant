@@ -1,0 +1,363 @@
+---
+/**
+ * Site header (doc 06 §8.1). Desktop >= 960 px: 64 px, logo, 5 nav items, phone as text, Book.
+ * Mobile: 56 px, logo, Call (visible label), Book, Menu -> full-screen <dialog>.
+ * The menu opens with Invoker Commands (zero JS); a ~0.3 KB fallback script covers older browsers.
+ */
+import Logo from '../brand/Logo.astro';
+import Fact from '../ui/Fact.astro';
+import Icon from '../ui/Icon.astro';
+import { PRIMARY_NAV, COMPANY_NAV, routes, isCurrent } from '../../lib/site';
+import { factValue, telHref } from '../../lib/facts';
+import { getServices } from '../../lib/content';
+
+const path = Astro.url.pathname;
+const tel = telHref();
+const phone = factValue('phone.display') as string | null;
+const callLabel = phone ? `Call ${phone}` : undefined;
+const services = await getServices();
+---
+
+<header class="site-header">
+  <div class="site-header__bar container">
+    <Logo class="site-header__logo" />
+
+    <nav class="site-header__nav" aria-label="Main">
+      <ul role="list">
+        {
+          PRIMARY_NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href, path) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={tel} aria-label={callLabel}>
+        <Icon name="phone" size={18} />
+        <span class="visually-hidden">Call </span>
+        <Fact k="phone.display" class="tnum" />
+      </a>
+      <a class="site-header__call" href={tel} aria-label={callLabel}>
+        <Icon name="phone" size={18} />
+        <span>Call</span>
+      </a>
+      <a class="btn btn--signal site-header__book" href={routes.book} data-book data-source="header">
+        Book<Icon name="arrow-right" size={18} class="site-header__book-arrow" />
+      </a>
+      <button
+        type="button"
+        class="site-header__menu-btn"
+        commandfor="site-menu"
+        command="show-modal"
+        aria-haspopup="dialog"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="site-menu" class="site-menu" aria-label="Site menu">
+  <div class="site-menu__inner container">
+    <div class="site-menu__top">
+      <Logo compact />
+      <button type="button" class="site-menu__close" commandfor="site-menu" command="close" aria-label="Close menu">
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+    <nav aria-label="Menu">
+      <ul role="list" class="site-menu__primary">
+        {
+          PRIMARY_NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href, path) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="label muted site-menu__heading">Repairs</p>
+      <ul role="list" class="site-menu__services">
+        {
+          services.map((s) => (
+            <li data-temp={s.data.temp}>
+              <a href={routes.service(s.id)}>{s.data.navLabel}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul role="list" class="site-menu__company">
+        {
+          COMPANY_NAV.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-menu__foot">
+      <a class="btn btn--line btn--block" href={tel} aria-label={callLabel}>
+        <Icon name="phone" size={18} />
+        <span class="visually-hidden">Call </span>
+        <Fact k="phone.display" class="tnum" />
+      </a>
+      <a class="btn btn--signal btn--block" href={routes.book} data-book data-source="menu">
+        Book a repair<Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.getElementById('site-menu');
+  if (menu instanceof HTMLDialogElement) {
+    // Invoker Commands fallback (Chrome < 135, Safari < 26.2, Firefox < 144).
+    if (!('command' in HTMLButtonElement.prototype)) {
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as Element | null)?.closest('button[commandfor="site-menu"]');
+        if (!btn) return;
+        if (btn.getAttribute('command') === 'show-modal') menu.showModal();
+        else menu.close();
+      });
+    }
+    // Close before navigating so a bfcache restore never shows an open menu.
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element | null)?.closest('a')) menu.close();
+    });
+    window.addEventListener('pagehide', () => menu.open && menu.close());
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    height: var(--header-h);
+    background: var(--paper);
+    border-bottom: var(--hairline);
+    view-transition-name: site-header;
+  }
+  .site-header__bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .site-header__nav {
+    display: none;
+    margin-inline-start: var(--space-5);
+  }
+  .site-header__nav ul {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding-inline: var(--space-3);
+    font-weight: 560;
+    font-size: 0.975rem;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .site-header__nav a:hover {
+    background: var(--paper-2);
+  }
+  .site-header__nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+    text-decoration-color: var(--signal);
+  }
+  .site-header__actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .site-header__phone {
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding-inline: var(--space-3);
+    font-weight: 620;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-header__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-ui);
+    font-weight: 620;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .site-header__book {
+    min-height: 44px;
+    padding-inline: 0.9rem;
+  }
+  .site-header__book :global(.site-header__book-arrow) {
+    display: none;
+  }
+  .site-header__menu-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-ui);
+  }
+  .site-header__menu-btn:hover {
+    background: var(--paper-2);
+  }
+
+  @media (max-width: 23.99rem) {
+    .site-header :global(.logo__words) {
+      display: none;
+    }
+  }
+  @media (max-width: 29.99rem) {
+    .site-header :global(.logo__prefix) {
+      display: none;
+    }
+    .site-header :global(.logo__name) {
+      font-size: 1rem;
+    }
+    .site-header__actions {
+      gap: 0.375rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .site-header__nav,
+    .site-header__phone {
+      display: flex;
+    }
+    .site-header__call,
+    .site-header__menu-btn {
+      display: none;
+    }
+    .site-header__book {
+      min-height: var(--tap);
+      padding-inline: var(--space-5);
+    }
+    .site-header__book :global(.site-header__book-arrow) {
+      display: inline;
+    }
+  }
+  @media (min-width: 60rem) and (max-width: 74.99rem) {
+    .site-header__nav a {
+      padding-inline: var(--space-2);
+    }
+    .site-header :global(.logo__prefix) {
+      display: none;
+    }
+  }
+
+  /* Full-screen menu */
+  .site-menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .site-menu::backdrop {
+    background: var(--paper);
+  }
+  .site-menu[open] {
+    animation: menu-in var(--dur-ui) var(--ease-out);
+  }
+  @keyframes menu-in {
+    from {
+      transform: translateY(-8px);
+    }
+  }
+  .site-menu__inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+  .site-menu__top {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: var(--hairline);
+  }
+  .site-menu__close {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-ui);
+  }
+  .site-menu__primary a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+    font-weight: 720;
+    font-stretch: 104%;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    border-bottom: var(--hairline);
+  }
+  .site-menu__primary a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 3px;
+  }
+  .site-menu__heading {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+  .site-menu__services {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    column-gap: var(--gutter);
+  }
+  .site-menu__services a,
+  .site-menu__company a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 560;
+    text-decoration: none;
+  }
+  .site-menu__services li {
+    border-left: 2px solid var(--accent);
+    padding-left: var(--space-3);
+  }
+  .site-menu__company {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .site-menu__foot {
+    margin-top: auto;
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

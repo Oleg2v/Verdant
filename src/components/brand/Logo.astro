@@ -1,0 +1,62 @@
+---
+/**
+ * Placeholder logo lockup: mark + two-line wordmark ("APPLIANCE & HVAC" mono prefix over
+ * "Repair Experts"). Pure SVG/CSS, no image request. The link's accessible name is the full brand.
+ */
+import LogoMark from './LogoMark.astro';
+import { brand } from '../../lib/facts';
+
+interface Props {
+  href?: string | null;
+  /** compact: hide the mono prefix (small screens) */
+  compact?: boolean;
+  class?: string;
+}
+const { href = '/', compact = false, class: className } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href ?? undefined}
+  class:list={['logo', { 'logo--compact': compact }, className]}
+  aria-label={href ? `${brand.name}, home` : undefined}
+>
+  <LogoMark />
+  <span class="logo__words" aria-hidden={href ? 'true' : undefined}>
+    <span class="logo__prefix">{brand.prefix}</span>
+    <span class="logo__name">{brand.short}</span>
+  </span>
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: var(--tap);
+    color: inherit;
+    text-decoration: none;
+  }
+  .logo__words {
+    display: grid;
+    line-height: 1;
+  }
+  .logo__prefix {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .logo__name {
+    font-size: 1.125rem;
+    font-weight: 760;
+    font-stretch: 96%;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo--compact .logo__prefix {
+    display: none;
+  }
+</style>

@@ -1,0 +1,398 @@
+/*
+ * Reset + element defaults + a few shared utilities. Keep this small: it is inlined into every page
+ * (budget: all inline CSS <= 15 KB brotli per page, doc 06 §9.1). Component styles live in the
+ * component's own <style> block.
+ */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    scrollbar-gutter: stable;
+    hanging-punctuation: first last;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  img,
+  video {
+    height: auto;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  li,
+  dd,
+  figcaption {
+    overflow-wrap: break-word;
+  }
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+  dialog {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    color-scheme: light;
+    scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  }
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--step-body);
+    line-height: var(--leading-body);
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headings. The H1 is the LCP element: visible at first paint, never animated in (doc 06 §9.6). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+  h1,
+  .h1 {
+    font-size: var(--step-h1);
+    font-weight: var(--h1-weight);
+    font-stretch: var(--h1-width);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  h2,
+  .h2 {
+    font-size: var(--step-h2);
+    font-weight: 720;
+    letter-spacing: -0.015em;
+  }
+  h3,
+  .h3 {
+    font-size: var(--step-h3);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  strong,
+  b {
+    font-weight: 650;
+  }
+  small {
+    font-size: var(--step-small);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color var(--dur-micro) var(--ease-out);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--hairline);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Focus: 2 px ink ring + 2 px offset on paper, inverted on dark sections (doc 06 §8.6). */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  [data-surface='ink'] :focus-visible {
+    outline-color: var(--paper);
+  }
+  main:focus {
+    outline: none;
+  }
+
+  /* Dark sections */
+  [data-surface='ink'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Cross-document View Transitions (doc 06 §9.5): zero JS, unsupported browsers just navigate. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--dur-ui);
+    animation-timing-function: var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation-duration: 0.12s !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Line diagrams (shared contract): stroke inherits text colour, hairlines stay hairlines. */
+  .diagram {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--stroke-diagram);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  .diagram :is(path, line, rect, circle, ellipse, polyline, polygon) {
+    vector-effect: non-scaling-stroke;
+  }
+  .diagram text,
+  .diagram [data-callout] {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+@layer utilities {
+  /* Page container + 12-column grid */
+  .container {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  /* Visible hairline column grid (decorative). Put on the same element as .grid-12. */
+  .grid-hairlines {
+    --_col: calc((100% - (var(--grid-cols) - 1) * var(--gutter)) / var(--grid-cols));
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent var(--_col),
+      var(--rule) var(--_col),
+      var(--rule) calc(var(--_col) + 1px),
+      transparent calc(var(--_col) + 1px),
+      transparent calc(var(--_col) + var(--gutter))
+    );
+    background-clip: content-box;
+  }
+  .span-full {
+    grid-column: 1 / -1;
+  }
+  .rule-top {
+    border-top: var(--hairline);
+  }
+  .rule-bottom {
+    border-bottom: var(--hairline);
+  }
+  .section {
+    padding-block: var(--section-y);
+  }
+  .measure {
+    max-width: var(--measure);
+  }
+  .lead {
+    font-size: var(--step-lead);
+    line-height: 1.45;
+  }
+  .muted {
+    color: var(--graphite);
+  }
+  [data-surface='ink'] .muted {
+    color: var(--graphite-on-ink);
+  }
+  .accent {
+    color: var(--accent);
+  }
+
+  /* Mono spec-label voice (Geist Mono caps) */
+  .label,
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--step-label);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .mono {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buttons: real <a>/<button>, >= 48 px tall */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-ui);
+    border: 1px solid transparent;
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      transform var(--dur-micro) var(--ease-out);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn--signal {
+    background: var(--signal);
+    color: var(--ink);
+  }
+  .btn--signal:hover {
+    background: var(--signal-hover);
+  }
+  .btn--ink {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn--ink:hover {
+    background: var(--ink-2);
+  }
+  .btn--line {
+    border-color: currentColor;
+    color: inherit;
+    background: transparent;
+  }
+  .btn--line:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .btn--block {
+    width: 100%;
+  }
+
+  /* Placeholder slot for an unconfirmed client fact (preview builds only; production fails). */
+  .fact-slot {
+    display: inline-block;
+    padding: 0 0.4em;
+    border: 1px dashed currentColor;
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: 0.06em;
+  }
+
+  .visually-hidden:not(:focus-within, :active) {
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .skip-link {
+    position: absolute;
+    inset-inline-start: var(--space-4);
+    top: var(--space-2);
+    z-index: var(--z-overlay);
+    padding: var(--space-3) var(--space-4);
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-ui);
+    font-weight: 650;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+    outline-color: var(--signal);
+  }
+}

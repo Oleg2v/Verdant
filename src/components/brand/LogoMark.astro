@@ -1,0 +1,27 @@
+---
+/**
+ * Placeholder mark (until a real identity exists): an "exploded" appliance body. A solid ink
+ * cabinet, one outlined panel drifting off it, and the signal dot. Decorative: aria-hidden.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 28, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['logo-mark', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect x="3" y="6" width="17" height="23" rx="2.5" fill="currentColor"></rect>
+  <rect x="12.5" y="3" width="16.5" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"
+  ></rect>
+  <line x1="6.5" y1="20" x2="6.5" y2="25" stroke="var(--paper, #F4F2ED)" stroke-width="1.5" stroke-linecap="round"
+  ></line>
+  <circle cx="24.5" cy="24.5" r="3.5" fill="var(--signal, #FF6A2B)"></circle>
+</svg>

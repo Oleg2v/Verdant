@@ -1,0 +1,53 @@
+---
+/**
+ * The one page shell. Every page renders through this layout:
+ *
+ *   <Base seo={{ title, description }} temp="cold" jsonLd={[...nodes]}>  ...sections...  </Base>
+ *
+ * - Head (SEO, fonts, speculation rules, JSON-LD), skip link, Header, <main>, Footer,
+ *   StickyActionBar, BookingSheet.
+ * - `temp` sets data-temp on <html> (cold | heat | neutral) -> --accent everywhere.
+ * - `jsonLd` = page nodes from src/lib/schema; WebSite is added automatically.
+ * - Global CSS (tokens + base) is imported here and inlined (build.inlineStylesheets: 'always').
+ */
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Head from '../components/seo/Head.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import StickyActionBar from '../components/layout/StickyActionBar.astro';
+import BookingSheet from '../components/booking/BookingSheet.astro';
+import { buildGraph, websiteNode, type Node } from '../lib/schema';
+import { seoWarnings, type SeoProps } from '../lib/seo';
+import type { Temp } from '../lib/taxonomy';
+
+interface Props {
+  seo: SeoProps;
+  temp?: Temp;
+  jsonLd?: Array<Node | undefined | null | false>;
+  /** Extra class on <body>. */
+  bodyClass?: string;
+}
+
+const { seo, temp = 'neutral', jsonLd = [], bodyClass } = Astro.props;
+if (import.meta.env.DEV) for (const w of seoWarnings(seo)) console.warn(`[seo] ${Astro.url.pathname}: ${w}`);
+const graph = buildGraph(websiteNode(), ...jsonLd);
+---
+
+<!doctype html>
+<html lang="en" data-temp={temp}>
+  <head>
+    <Head {...seo} jsonLd={graph} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <StickyActionBar />
+    <BookingSheet />
+  </body>
+</html>

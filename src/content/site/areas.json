@@ -1,0 +1,743 @@
+[
+  {
+    "id": "san-diego",
+    "name": "San Diego",
+    "kind": "city",
+    "tier": "core",
+    "exposure": "coastal",
+    "zips": [
+      "92101",
+      "92102",
+      "92103",
+      "92104",
+      "92105",
+      "92106",
+      "92107",
+      "92108",
+      "92109",
+      "92110",
+      "92111",
+      "92113",
+      "92114",
+      "92115",
+      "92116",
+      "92117",
+      "92119",
+      "92120",
+      "92121",
+      "92122",
+      "92123",
+      "92124",
+      "92126",
+      "92131"
+    ],
+    "lat": 32.7157,
+    "lon": -117.1611,
+    "page": false,
+    "wikipedia": "https://en.wikipedia.org/wiki/San_Diego",
+    "note": "The home page is the San Diego page (doc 04 §6.0.3); no /service-areas/san-diego/ URL.",
+    "zipsVerified": false,
+    "order": 0,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "la-jolla",
+    "name": "La Jolla",
+    "kind": "community",
+    "tier": "primary",
+    "exposure": "coastal",
+    "zips": [
+      "92037"
+    ],
+    "lat": 32.8328,
+    "lon": -117.2713,
+    "page": true,
+    "parent": "san-diego",
+    "wikipedia": "https://en.wikipedia.org/wiki/La_Jolla",
+    "seo": {
+      "title": "Appliance Repair in La Jolla | Built-In & Luxury Brands",
+      "h1": "Appliance repair in La Jolla",
+      "description": "Appliance repair in La Jolla (92037) for built-in and everyday brands: refrigerators, ovens, ranges, dishwashers and laundry. Book a diagnosis online."
+    },
+    "water": [
+      {
+        "supplier": "City of San Diego Public Utilities",
+        "hardness": "about 16 gr/gal (276 ppm), range 16-18 gr/gal",
+        "sourceUrl": "https://www.sandiego.gov/public-utilities/water-quality",
+        "verified": true
+      }
+    ],
+    "zipsVerified": false,
+    "order": 10,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "del-mar",
+    "name": "Del Mar",
+    "kind": "city",
+    "tier": "primary",
+    "exposure": "coastal",
+    "zips": [
+      "92014"
+    ],
+    "lat": 32.9595,
+    "lon": -117.2653,
+    "page": true,
+    "wikipedia": "https://en.wikipedia.org/wiki/Del_Mar,_California",
+    "seo": {
+      "title": "Appliance Repair in Del Mar & Solana Beach",
+      "h1": "Appliance repair in Del Mar and Solana Beach",
+      "description": "Appliance repair in Del Mar and Solana Beach: refrigerators, dishwashers, ovens, ranges, washers and dryers, including built-in brands. Book online."
+    },
+    "zipsVerified": false,
+    "order": 20,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "rancho-santa-fe",
+    "name": "Rancho Santa Fe",
+    "kind": "community",
+    "tier": "primary",
+    "exposure": "inland",
+    "zips": [
+      "92067",
+      "92091"
+    ],
+    "lat": 33.0203,
+    "lon": -117.2028,
+    "page": true,
+    "wikipedia": "https://en.wikipedia.org/wiki/Rancho_Santa_Fe,_California",
+    "seo": {
+      "title": "Appliance Repair in Rancho Santa Fe | Sub-Zero, Wolf",
+      "h1": "Appliance repair in Rancho Santa Fe",
+      "description": "Appliance repair in Rancho Santa Fe, Fairbanks Ranch and Santaluz: built-in refrigeration, pro ranges, wall ovens and laundry. Book a diagnosis."
+    },
+    "zipsVerified": false,
+    "order": 30,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "encinitas",
+    "name": "Encinitas",
+    "kind": "city",
+    "tier": "primary",
+    "exposure": "coastal",
+    "zips": [
+      "92024",
+      "92007"
+    ],
+    "lat": 33.037,
+    "lon": -117.292,
+    "page": true,
+    "wikipedia": "https://en.wikipedia.org/wiki/Encinitas,_California",
+    "seo": {
+      "title": "Appliance Repair in Encinitas, Cardiff & Leucadia",
+      "h1": "Appliance repair in Encinitas, Cardiff and Leucadia",
+      "description": "Appliance repair in Encinitas, Cardiff, Leucadia and Olivenhain: washers, dryers, refrigerators, dishwashers and ovens. Book a diagnosis online."
+    },
+    "water": [
+      {
+        "supplier": "Olivenhain Municipal Water District (part of Encinitas)",
+        "hardness": "up to about 250 ppm (about 15 gr/gal)",
+        "sourceUrl": "https://www.olivenhain.com/",
+        "verified": true
+      },
+      {
+        "supplier": "San Dieguito Water District (Cardiff, Leucadia, old Encinitas)",
+        "hardness": null,
+        "sourceUrl": null,
+        "verified": false
+      }
+    ],
+    "zipsVerified": false,
+    "order": 40,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "carlsbad",
+    "name": "Carlsbad",
+    "kind": "city",
+    "tier": "primary",
+    "exposure": "coastal",
+    "zips": [
+      "92008",
+      "92009",
+      "92010",
+      "92011"
+    ],
+    "lat": 33.1581,
+    "lon": -117.3506,
+    "page": true,
+    "wikipedia": "https://en.wikipedia.org/wiki/Carlsbad,_California",
+    "seo": {
+      "title": "Appliance Repair in Carlsbad, CA | Fridge, Washer, Oven",
+      "h1": "Appliance repair in Carlsbad",
+      "description": "Appliance repair in Carlsbad, CA: refrigerators, washers, dryers, dishwashers, ovens and ranges, from everyday to built-in brands. Book online."
+    },
+    "zipsVerified": false,
+    "order": 50,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "carmel-valley",
+    "name": "Carmel Valley",
+    "kind": "community",
+    "tier": "primary",
+    "exposure": "coastal",
+    "zips": [
+      "92130"
+    ],
+    "lat": 32.9396,
+    "lon": -117.2251,
+    "page": true,
+    "parent": "san-diego",
+    "wikipedia": "https://en.wikipedia.org/wiki/Carmel_Valley,_San_Diego",
+    "seo": {
+      "title": "Appliance Repair in Carmel Valley, San Diego (92130)",
+      "h1": "Appliance repair in Carmel Valley",
+      "description": "Appliance repair in Carmel Valley, Torrey Hills and Pacific Highlands Ranch (92130): refrigerators, laundry, dishwashers and ovens. Book online."
+    },
+    "water": [
+      {
+        "supplier": "City of San Diego Public Utilities",
+        "hardness": "about 16 gr/gal (276 ppm), range 16-18 gr/gal",
+        "sourceUrl": "https://www.sandiego.gov/public-utilities/water-quality",
+        "verified": true
+      }
+    ],
+    "zipsVerified": false,
+    "order": 60,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "rancho-bernardo",
+    "name": "Rancho Bernardo",
+    "kind": "community",
+    "tier": "primary",
+    "exposure": "inland",
+    "zips": [
+      "92127",
+      "92128"
+    ],
+    "lat": 33.019,
+    "lon": -117.076,
+    "page": true,
+    "parent": "san-diego",
+    "wikipedia": "https://en.wikipedia.org/wiki/Rancho_Bernardo,_San_Diego",
+    "seo": {
+      "title": "Appliance Repair in Rancho Bernardo & 4S Ranch",
+      "h1": "Appliance repair in Rancho Bernardo and 4S Ranch",
+      "description": "Appliance repair in Rancho Bernardo, 4S Ranch, Carmel Mountain and Sabre Springs: refrigerators, laundry, dishwashers and ovens. Book online."
+    },
+    "zipsVerified": false,
+    "order": 70,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "rancho-penasquitos",
+    "name": "Rancho Peñasquitos",
+    "kind": "community",
+    "tier": "primary",
+    "exposure": "inland",
+    "zips": [
+      "92129"
+    ],
+    "lat": 32.96,
+    "lon": -117.13,
+    "page": true,
+    "parent": "san-diego",
+    "wikipedia": "https://en.wikipedia.org/wiki/Rancho_Pe%C3%B1asquitos,_San_Diego",
+    "seo": {
+      "title": "Appliance Repair in Rancho Peñasquitos, San Diego",
+      "h1": "Appliance repair in Rancho Peñasquitos",
+      "description": "Appliance repair in Rancho Peñasquitos and Torrey Highlands (92129): refrigerators, washers, dryers, dishwashers and ovens. Book a diagnosis online."
+    },
+    "zipsVerified": false,
+    "order": 80,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "poway",
+    "name": "Poway",
+    "kind": "city",
+    "tier": "primary",
+    "exposure": "inland",
+    "zips": [
+      "92064"
+    ],
+    "lat": 32.9628,
+    "lon": -117.0359,
+    "page": true,
+    "wikipedia": "https://en.wikipedia.org/wiki/Poway,_California",
+    "seo": {
+      "title": "Appliance Repair in Poway, CA | Fridge, Washer, Oven",
+      "h1": "Appliance repair in Poway",
+      "description": "Appliance repair in Poway, CA (92064): refrigerators, washers, dryers, dishwashers, ovens and ranges, including garage fridges and freezers."
+    },
+    "zipsVerified": false,
+    "order": 90,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "san-marcos",
+    "name": "San Marcos",
+    "kind": "city",
+    "tier": "primary",
+    "exposure": "inland",
+    "zips": [
+      "92069",
+      "92078"
+    ],
+    "lat": 33.1434,
+    "lon": -117.1661,
+    "page": true,
+    "wikipedia": "https://en.wikipedia.org/wiki/San_Marcos,_California",
+    "seo": {
+      "title": "Appliance Repair in San Marcos, CA & San Elijo Hills",
+      "h1": "Appliance repair in San Marcos",
+      "description": "Appliance repair in San Marcos and San Elijo Hills: refrigerators, washers, dryers, dishwashers and ovens. Book a diagnosis online."
+    },
+    "zipsVerified": false,
+    "order": 100,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "escondido",
+    "name": "Escondido",
+    "kind": "city",
+    "tier": "boundary",
+    "exposure": "inland",
+    "zips": [
+      "92025",
+      "92026",
+      "92027",
+      "92029"
+    ],
+    "lat": 33.1192,
+    "lon": -117.0864,
+    "page": false,
+    "wikipedia": "https://en.wikipedia.org/wiki/Escondido,_California",
+    "note": "Owner decision: at the ~28-30 mi boundary.",
+    "zipsVerified": false,
+    "order": 200,
+    "status": "review",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "oceanside",
+    "name": "Oceanside",
+    "kind": "city",
+    "tier": "boundary",
+    "exposure": "coastal",
+    "zips": [
+      "92054",
+      "92056",
+      "92057",
+      "92058"
+    ],
+    "lat": 33.1959,
+    "lon": -117.3795,
+    "page": false,
+    "wikipedia": "https://en.wikipedia.org/wiki/Oceanside,_California",
+    "note": "Owner decision: at the ~30 mi boundary.",
+    "zipsVerified": false,
+    "order": 210,
+    "status": "review",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "vista",
+    "name": "Vista",
+    "kind": "city",
+    "tier": "boundary",
+    "exposure": "inland",
+    "zips": [
+      "92081",
+      "92083",
+      "92084"
+    ],
+    "lat": 33.2,
+    "lon": -117.2425,
+    "page": false,
+    "wikipedia": "https://en.wikipedia.org/wiki/Vista,_California",
+    "note": "Owner decision: the prototype covered only 'South Vista' at ZIP/address level.",
+    "zipsVerified": false,
+    "order": 220,
+    "status": "review",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "solana-beach",
+    "name": "Solana Beach",
+    "kind": "city",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92075"
+    ],
+    "lat": 32.9912,
+    "lon": -117.2712,
+    "page": false,
+    "parent": "del-mar",
+    "wikipedia": "https://en.wikipedia.org/wiki/Solana_Beach,_California",
+    "zipsVerified": false,
+    "order": 300,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "cardiff",
+    "name": "Cardiff-by-the-Sea",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92007"
+    ],
+    "lat": 33.0203,
+    "lon": -117.2795,
+    "page": false,
+    "parent": "encinitas",
+    "zipsVerified": false,
+    "order": 310,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "leucadia",
+    "name": "Leucadia",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92024"
+    ],
+    "lat": 33.067,
+    "lon": -117.302,
+    "page": false,
+    "parent": "encinitas",
+    "zipsVerified": false,
+    "order": 320,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "olivenhain",
+    "name": "Olivenhain",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92024"
+    ],
+    "lat": 33.0581,
+    "lon": -117.2306,
+    "page": false,
+    "parent": "encinitas",
+    "zipsVerified": false,
+    "order": 330,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "torrey-hills",
+    "name": "Torrey Hills",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92130"
+    ],
+    "lat": 32.92,
+    "lon": -117.22,
+    "page": false,
+    "parent": "carmel-valley",
+    "zipsVerified": false,
+    "order": 340,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "pacific-highlands-ranch",
+    "name": "Pacific Highlands Ranch",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92130"
+    ],
+    "lat": 32.956,
+    "lon": -117.19,
+    "page": false,
+    "parent": "carmel-valley",
+    "zipsVerified": false,
+    "order": 350,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "sorrento-valley",
+    "name": "Sorrento Valley",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92121"
+    ],
+    "lat": 32.899,
+    "lon": -117.215,
+    "page": false,
+    "parent": "carmel-valley",
+    "note": "Residential only.",
+    "zipsVerified": false,
+    "order": 360,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "fairbanks-ranch",
+    "name": "Fairbanks Ranch",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92067"
+    ],
+    "lat": 32.993,
+    "lon": -117.187,
+    "page": false,
+    "parent": "rancho-santa-fe",
+    "zipsVerified": false,
+    "order": 370,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "santaluz",
+    "name": "Santaluz",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92127"
+    ],
+    "lat": 32.985,
+    "lon": -117.16,
+    "page": false,
+    "parent": "rancho-santa-fe",
+    "zipsVerified": false,
+    "order": 380,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "4s-ranch",
+    "name": "4S Ranch",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92127"
+    ],
+    "lat": 33.0219,
+    "lon": -117.1197,
+    "page": false,
+    "parent": "rancho-bernardo",
+    "zipsVerified": false,
+    "order": 390,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "carmel-mountain-ranch",
+    "name": "Carmel Mountain Ranch",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92128"
+    ],
+    "lat": 32.985,
+    "lon": -117.082,
+    "page": false,
+    "parent": "rancho-bernardo",
+    "zipsVerified": false,
+    "order": 400,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "sabre-springs",
+    "name": "Sabre Springs",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92128"
+    ],
+    "lat": 32.952,
+    "lon": -117.086,
+    "page": false,
+    "parent": "rancho-bernardo",
+    "zipsVerified": false,
+    "order": 410,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "torrey-highlands",
+    "name": "Torrey Highlands",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92129"
+    ],
+    "lat": 32.965,
+    "lon": -117.155,
+    "page": false,
+    "parent": "rancho-penasquitos",
+    "zipsVerified": false,
+    "order": 420,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "san-elijo-hills",
+    "name": "San Elijo Hills",
+    "kind": "community",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92078"
+    ],
+    "lat": 33.097,
+    "lon": -117.203,
+    "page": false,
+    "parent": "san-marcos",
+    "zipsVerified": false,
+    "order": 430,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "pacific-beach",
+    "name": "Pacific Beach",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92109"
+    ],
+    "lat": 32.7978,
+    "lon": -117.24,
+    "page": false,
+    "parent": "san-diego",
+    "zipsVerified": false,
+    "order": 500,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "point-loma",
+    "name": "Point Loma",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92106",
+      "92107"
+    ],
+    "lat": 32.7244,
+    "lon": -117.2437,
+    "page": false,
+    "parent": "san-diego",
+    "zipsVerified": false,
+    "order": 510,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "clairemont",
+    "name": "Clairemont",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92117"
+    ],
+    "lat": 32.818,
+    "lon": -117.19,
+    "page": false,
+    "parent": "san-diego",
+    "zipsVerified": false,
+    "order": 520,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "university-city",
+    "name": "University City / UTC",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "coastal",
+    "zips": [
+      "92122"
+    ],
+    "lat": 32.8708,
+    "lon": -117.2108,
+    "page": false,
+    "parent": "san-diego",
+    "zipsVerified": false,
+    "order": 530,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "mira-mesa",
+    "name": "Mira Mesa",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92126"
+    ],
+    "lat": 32.9156,
+    "lon": -117.1436,
+    "page": false,
+    "parent": "san-diego",
+    "zipsVerified": false,
+    "order": 540,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "scripps-ranch",
+    "name": "Scripps Ranch",
+    "kind": "neighborhood",
+    "tier": "secondary",
+    "exposure": "inland",
+    "zips": [
+      "92131"
+    ],
+    "lat": 32.9094,
+    "lon": -117.0985,
+    "page": false,
+    "parent": "san-diego",
+    "zipsVerified": false,
+    "order": 550,
+    "status": "published",
+    "updatedAt": "2026-12-03"
+  }
+]

@@ -1,0 +1,42 @@
+---
+/**
+ * Prints a business fact. The ONLY way templates should show phone, address, licence numbers,
+ * fee, warranty, hours, rating... (never type them into copy).
+ *
+ *   <Fact k="phone.display" />              known            -> "(619) 555-0123"
+ *                                            preview, missing -> <span class="fact-slot">[PHONE]</span>
+ *                                            production, missing -> build error (MissingFactError)
+ *   <Fact k="warranty.summary" optional />  production, missing -> renders nothing (use for nice-to-have
+ *                                            facts whose absence must not block a launch)
+ *   <Fact k="pricing.diagnosticFee" prefix="Diagnostic visit " />
+ */
+import { fact, factToken, hasFact, IS_PREVIEW, type FactKey } from '../../lib/facts';
+
+interface Props {
+  k: FactKey;
+  /** Text printed before / after the value (only when the value is known). */
+  prefix?: string;
+  suffix?: string;
+  /** Missing in production -> render nothing instead of failing the build. */
+  optional?: boolean;
+  class?: string;
+}
+const { k, prefix = '', suffix = '', optional = false, class: className } = Astro.props;
+const known = hasFact(k);
+const skip = !known && optional && !IS_PREVIEW;
+const value = known || !skip ? fact(k) : ''; // fact() throws in production when missing
+---
+
+{
+  skip ? null : known ? (
+    className ? (
+      <span class={className}>{`${prefix}${value}${suffix}`}</span>
+    ) : (
+      <Fragment>{`${prefix}${value}${suffix}`}</Fragment>
+    )
+  ) : (
+    <span class:list={['fact-slot', className]} data-fact={k} title="Awaiting owner confirmation">
+      {factToken(k)}
+    </span>
+  )
+}
