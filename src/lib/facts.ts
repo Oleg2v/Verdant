@@ -18,6 +18,8 @@ export const FACT_LABELS = {
   'phone.display': 'PHONE',
   'phone.e164': 'PHONE',
   'sms.e164': 'SMS NUMBER',
+  /** Derived: sms.e164 formatted like a US phone number, else phone.display (texts go to the main line). */
+  'sms.display': 'TEXT NUMBER',
   email: 'EMAIL',
   'address.street': 'STREET ADDRESS',
   'address.locality': 'CITY',
@@ -29,7 +31,8 @@ export const FACT_LABELS = {
   'pricing.diagnosticFee': 'DIAGNOSTIC FEE',
   'pricing.feeCreditedToRepair': 'FEE CREDIT POLICY',
   'pricing.paymentMethods': 'PAYMENT METHODS',
-  'warranty.summary': 'WARRANTY',
+  // warranty.summary is deprecated (business.json keeps it null; facts-guard rejects a value): the warranty
+  // sentence is built from partsDays + laborDays + brand.legalName (16 CCR §2751(b)).
   'warranty.partsDays': 'PARTS WARRANTY DAYS',
   'warranty.laborDays': 'LABOR WARRANTY DAYS',
   responseTime: 'RESPONSE TIME',
@@ -94,6 +97,13 @@ function lookup(key: FactKey): unknown {
       const a = business.address;
       if (!a.street || !a.locality || !a.postalCode) return null;
       return `${a.street}, ${a.locality}, ${a.region} ${a.postalCode}`;
+    }
+    case 'sms.display': {
+      const n = business.sms.e164;
+      const m = typeof n === 'string' ? n.match(/^\+1(\d{3})(\d{3})(\d{4})$/) : null;
+      if (m) return `(${m[1]}) ${m[2]}-${m[3]}`;
+      if (typeof n === 'string' && n) return n;
+      return business.phone.display;
     }
     case 'hours': {
       if (!business.hours?.length) return null;

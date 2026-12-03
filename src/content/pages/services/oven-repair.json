@@ -201,7 +201,7 @@
           "type": "callout",
           "tone": "safety",
           "title": "If you smell gas near the oven",
-          "text": "Don’t touch light switches, the oven controls or anything that could spark. Get everyone out of the home, then call SDG&E at 1-800-411-7343 or 911 from outside."
+          "text": "Don’t touch light switches, the oven controls or anything that could spark. Get everyone out of the home, then call SDG&E at 1-800-611-7343 or 911 from outside."
         }
       ]
     },
@@ -522,6 +522,10 @@
     ]
   },
   "sources": [
+    {
+      "label": "SDG&E, Contact us (gas or electric emergency: 911, then 1-800-611-7343)",
+      "url": "https://www.sdge.com/customer-service/contact-us"
+    },
     {
       "label": "GE Appliances, Range and wall oven F-codes",
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238"

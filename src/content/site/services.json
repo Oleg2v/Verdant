@@ -14,7 +14,7 @@
     "keyword": "refrigerator repair san diego",
     "seo": {
       "title": "Refrigerator Repair in San Diego | Fridge & Freezer",
-      "description": "Refrigerator and freezer repair in San Diego and coastal North County. Not cooling, frost, leaks or noise: tell us the symptom and book a diagnosis.",
+      "description": "Refrigerator and freezer repair in San Diego, from French-door models to Sub-Zero built-ins: not cooling, leaks, ice makers, noise. Written estimate first.",
       "h1": "Refrigerator and freezer repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -39,7 +39,7 @@
     "keyword": "ice maker repair",
     "seo": {
       "title": "Ice Maker Repair in San Diego | Built-In & Undercounter",
-      "description": "Ice maker repair in San Diego for built-in, undercounter and refrigerator ice makers: no ice, slow ice, leaks and jams. Book a diagnosis online.",
+      "description": "Ice maker repair in San Diego for in-door, freezer and undercounter units, including built-in models. We find the fault and price it in writing first.",
       "h1": "Ice maker repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -60,10 +60,10 @@
       "washer"
     ],
     "blurb": "Won’t drain, spin or finish a cycle. Front-load, top-load and stacked units.",
-    "keyword": "washing machine repair",
+    "keyword": "washer repair san diego",
     "seo": {
       "title": "Washer Repair in San Diego | Washing Machine Service",
-      "description": "Washing machine repair in San Diego and North County. Won’t drain, won’t spin, leaks or error codes on front-load, top-load and stacked washers.",
+      "description": "Washing machine repair in San Diego for front-load and top-load washers: won’t drain, won’t spin, leaks, error codes. Written estimate before any work.",
       "h1": "Washing machine repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -86,7 +86,7 @@
     "keyword": "dryer repair",
     "seo": {
       "title": "Dryer Repair in San Diego | Gas & Electric Dryers",
-      "description": "Gas and electric dryer repair in San Diego. No heat, long drying times, a drum that won’t turn or a dryer that won’t start: book a diagnosis.",
+      "description": "Gas and electric dryer repair in San Diego: no heat, long dry times, won’t start or spin, noise. We find the fault and put the price in writing first.",
       "h1": "Dryer repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -109,7 +109,7 @@
     "keyword": "dishwasher repair san diego",
     "seo": {
       "title": "Dishwasher Repair in San Diego | Bosch, Miele & More",
-      "description": "Dishwasher repair in San Diego for Bosch, Miele, Thermador and everyday brands. Not draining, not cleaning, leaking or showing an error code.",
+      "description": "Dishwasher repair in San Diego, including Bosch, Miele, Thermador and panel-ready models: not draining, leaks, error codes, poor cleaning in hard water.",
       "h1": "Dishwasher repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -133,7 +133,7 @@
     "keyword": "oven repair",
     "seo": {
       "title": "Oven Repair in San Diego | Wall, Range & Steam Ovens",
-      "description": "Oven repair in San Diego for wall, range, convection and steam ovens. Not heating, uneven baking, igniter faults or error codes: book a diagnosis.",
+      "description": "Oven repair in San Diego for wall, range, steam and speed ovens: not heating, wrong temperature, igniter and control faults. Written estimate first.",
       "h1": "Oven repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -155,10 +155,10 @@
       "rangetop"
     ],
     "blurb": "Burners that won’t light, keep clicking or lose the flame. Gas, electric and induction.",
-    "keyword": "gas stove repair",
+    "keyword": "stove repair san diego",
     "seo": {
       "title": "Stove, Range & Cooktop Repair in San Diego",
-      "description": "Gas, electric and induction stove, range and cooktop repair in San Diego. Burners that won’t light, constant clicking or a zone that won’t heat.",
+      "description": "Gas, electric and induction range and cooktop repair in San Diego: burners that click but won’t light, dead elements, induction errors, rangetops.",
       "h1": "Stove, range and cooktop repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -186,7 +186,7 @@
     "keyword": "luxury appliance repair",
     "seo": {
       "title": "Built-In & Luxury Appliance Repair in San Diego",
-      "description": "Built-in and luxury appliance repair in San Diego: Sub-Zero, Wolf, Thermador, Viking, Miele and more. Panel-ready, column and pro-style units.",
+      "description": "Built-in and luxury appliance repair in San Diego: Sub-Zero, Wolf, Thermador, Miele, Viking, Dacor and Monogram. Independent service, written estimates.",
       "h1": "Built-in and luxury appliance repair in San Diego"
     },
     "requiresLicense": "bhgs",
@@ -208,10 +208,10 @@
       "mini-split"
     ],
     "blurb": "Warm air, short cycling, a frozen coil or a condenser that won’t start.",
-    "keyword": "ac repair san diego",
+    "keyword": "air conditioner repair san diego",
     "seo": {
       "title": "AC Repair in San Diego | Air Conditioner Repair",
-      "description": "Air conditioner repair in San Diego and North County. Warm air, short cycling, frozen coils, leaks or an outdoor unit that won’t start.",
+      "description": "Air conditioner repair in San Diego and North County: warm air, frozen coils, water leaks and outdoor units that won’t start. Written estimate first.",
       "h1": "Air conditioner repair in San Diego"
     },
     "requiresLicense": "cslb",
@@ -222,7 +222,7 @@
   },
   {
     "id": "furnace-repair",
-    "name": "Furnace and heating repair",
+    "name": "Furnace and heater repair",
     "navLabel": "Heating & furnaces",
     "category": "hvac",
     "machine": "furnace",
@@ -234,9 +234,9 @@
     "blurb": "No heat, cold air from the vents, ignition faults or a blinking control board.",
     "keyword": "furnace repair san diego",
     "seo": {
-      "title": "Furnace & Heating Repair in San Diego",
-      "description": "Furnace and heating repair in San Diego. No heat, cold air from the vents, ignition or flame-sensor faults and a blinking control board.",
-      "h1": "Furnace and heating repair in San Diego"
+      "title": "Furnace & Heater Repair in San Diego",
+      "description": "Furnace and heater repair in San Diego: cold air from the vents, ignition lockouts, short cycling and blinking codes. Written estimate before any work.",
+      "h1": "Furnace and heater repair in San Diego"
     },
     "requiresLicense": "cslb",
     "order": 120,

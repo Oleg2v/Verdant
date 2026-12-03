@@ -1235,7 +1235,7 @@
     "service": "dryer-repair",
     "label": "Error code or flow warning",
     "title": "Dryer error code or blocked-vent warning",
-    "summary": "The most-searched dryer codes are airflow warnings. On LG, d80 and d90 mean the dryer has measured a heavily restricted exhaust.",
+    "summary": "The most-searched dryer codes are airflow warnings. On LG, d75 through d95 mean the dryer has measured a restricted exhaust.",
     "parts": [
       "lint-duct",
       "control-board"
@@ -1470,7 +1470,7 @@
     ],
     "tryFirst": [
       "Write down the code and the model number from the door frame.",
-      "Reset once: breaker off for five minutes. If the code returns, it is real."
+      "Reset once: breaker off for one minute, then on. If the code returns, it is real."
     ],
     "stopIf": [
       "The oven heats on its own or will not turn off: switch off the breaker.",

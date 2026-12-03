@@ -23,7 +23,7 @@ const walk = (d) =>
 // ------------------------------------------------------------------ reference data
 const factsSrc = fs.readFileSync('src/lib/facts.ts', 'utf8');
 const labels = factsSrc.slice(factsSrc.indexOf('FACT_LABELS = {'), factsSrc.indexOf('} as const'));
-const FACT_KEYS = new Set([...labels.matchAll(/^\s*'?([A-Za-z.]+)'?\s*:/gm)].map((m) => m[1]));
+const FACT_KEYS = new Set([...labels.matchAll(/^\s*'?([A-Za-z0-9.]+)'?\s*:/gm)].map((m) => m[1]));
 const taxSrc = fs.readFileSync('src/lib/taxonomy.ts', 'utf8');
 const partsSrc = taxSrc.slice(taxSrc.indexOf('MACHINE_PARTS = {'));
 const PARTS = {};
@@ -144,7 +144,7 @@ const KNOWN = new Set(KNOWN_IN_PRODUCTION);
 function checkGates(f, page) {
   const visit = (v, at, gated) => {
     if (typeof v === 'string') {
-      for (const m of v.matchAll(/\{\{(fact|if|claim):([A-Za-z.]+)/g))
+      for (const m of v.matchAll(/\{\{(fact|if|claim):([A-Za-z0-9.]+)/g))
         if (!KNOWN.has(m[2]) && !gated.has(m[2]))
           err(f, `${at || 'page'}: {{${m[1]}:${m[2]}}} can be null in production and would crash the build. Add "requires": { "facts": ["${m[2]}"] } to this block, item or section (or ask TEMPLATES to make it a required fact)`);
       return;
@@ -198,7 +198,11 @@ for (const file of files) {
     if (!page.primaryKeyword) err(f, 'primaryKeyword missing');
     else {
       const hay = `${t} ${page.h1}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-‐–—]/g, ' ');
-      const miss = page.primaryKeyword.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !['near', 'the', 'and', 'for'].includes(w) && !hay.includes(w));
+      // Question-style keywords: skip stop words; a plural keyword word matches its singular in the title/H1.
+      const STOP = ['near', 'the', 'and', 'for', 'does', 'have', 'how', 'what', 'are', 'can', 'you', 'your', 'with'];
+      const miss = page.primaryKeyword
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/\s+/)
+        .filter((w) => w.length > 2 && !STOP.includes(w) && !hay.includes(w) && !(w.endsWith('s') && hay.includes(w.slice(0, -1))));
       if (miss.length) warn(f, `primary keyword words not in title/H1: ${miss.join(', ')}`);
     }
   }

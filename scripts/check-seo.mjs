@@ -230,7 +230,8 @@ if (fs.existsSync(redirectsPath)) {
 const LEGAL = {
   '/privacy/': [
     [
-      /No mobile information will be shared with third parties or affiliates for marketing or promotional purposes/i,
+      // Twilio's sample uses slashes ("third parties/affiliates for marketing/promotional purposes"); both forms pass.
+      /No mobile information will be shared with third parties(?:\s+or\s+|\s*\/\s*)affiliates for marketing(?:\s+or\s+|\s*\/\s*)promotional purposes/i,
       'the A2P 10DLC mobile-data clause',
     ],
     [/do not track/i, 'the CalOPPA Do Not Track statement'],
